@@ -132,9 +132,9 @@ async function loadLeagueQuestions() {
   if (PracticeState.leagueLoaded) return;
   try {
     const results = await Promise.all([
-      _fetchLocalJsonWithRetry('resource/all.json').catch(function (e) { return { ok: false, error: e }; }),
-      _fetchLocalJsonWithRetry('resource/ibo.json').catch(function (e) { return { ok: false, error: e }; }),
-      _fetchLocalJsonWithRetry('resource/provincial.json').catch(function (e) { return { ok: false, error: e }; })
+      _fetchLocalJsonWithRetry('resource/all.json?v=20261205a').catch(function (e) { return { ok: false, error: e }; }),
+      _fetchLocalJsonWithRetry('resource/ibo.json?v=20261205a').catch(function (e) { return { ok: false, error: e }; }),
+      _fetchLocalJsonWithRetry('resource/provincial.json?v=20261205a').catch(function (e) { return { ok: false, error: e }; })
     ]);
     let items = [];
     results.forEach(function (res) {
@@ -353,6 +353,74 @@ function applyFilters() {
   }
 }
 
+/**
+ * 将候选题池按「共用题干」折叠为抽样单元：
+ * - 带 stemGroup 的题（联赛材料题，如 99-101 题共用题干）合并为一个单元；
+ * - 其余题各自成一个单元。
+ * 单元内部保持题池原顺序（已按年份/题号排序），抽取时整组相邻出现；
+ * 单元之间保持题池原顺序，由抽样函数决定先后。
+ * @param {Array} pool
+ * @returns {Array<{key:string, items:Array}>}
+ */
+function _buildPracticeUnits(pool) {
+  var units = [];
+  var groupIndex = {};
+  for (var i = 0; i < pool.length; i++) {
+    var q = pool[i];
+    var key = (q && typeof q.stemGroup === 'string' && q.stemGroup) ? q.stemGroup : '';
+    if (!key) {
+      units.push({ key: '', items: [q] });
+      continue;
+    }
+    if (groupIndex[key] === undefined) {
+      groupIndex[key] = units.length;
+      units.push({ key: key, items: [q] });
+    } else {
+      units[groupIndex[key]].items.push(q);
+    }
+  }
+  return units;
+}
+
+/**
+ * 从抽样单元中抽取约 count 道题（同组题不拆散、整组相邻）。
+ * 组大于剩余名额时本轮跳过该组；若无任何组能放下，则从最小单元按顺序
+ * 截取剩余名额（保证有题可练）。
+ * @param {Array} units
+ * @param {number} count
+ * @param {Function|null} getUnitWeight 返回单元权重；null 时等概率
+ * @returns {Array} 抽中的题目（已按单元顺序展开）
+ */
+function _pickPracticeUnits(units, count, getUnitWeight) {
+  var picked = [];
+  var remaining = Math.min(count, units.reduce(function (n, u) { return n + u.items.length; }, 0));
+  var available = units.slice();
+  var weightFn = (typeof getUnitWeight === 'function')
+    ? function (unit) { return getUnitWeight(unit); }
+    : function () { return 1; };
+
+  while (remaining > 0 && available.length > 0) {
+    var fit = available.filter(function (u) { return u.items.length <= remaining; });
+    if (fit.length === 0) {
+      // 所有整组都超过剩余名额：按单元大小升序，截取恰好填满的部分
+      available.sort(function (a, b) { return a.items.length - b.items.length; });
+      var tail = available[0];
+      picked = picked.concat(tail.items.slice(0, remaining));
+      remaining = 0;
+      break;
+    }
+    var chosen = null;
+    var rnd = (typeof window !== 'undefined' && window.RatingCore && typeof window.RatingCore.weightedPick === 'function')
+      ? window.RatingCore.weightedPick(fit, weightFn, 1)
+      : [fit[Math.floor(Math.random() * fit.length)]];
+    chosen = chosen || rnd[0] || fit[0];
+    picked = picked.concat(chosen.items);
+    remaining -= chosen.items.length;
+    available = available.filter(function (u) { return u !== chosen; });
+  }
+  return picked;
+}
+
 function generateQuestionSet() {
   applyFilters();
 
@@ -371,24 +439,42 @@ function generateQuestionSet() {
   });
   if (pool.length === 0) return [];
 
+  // 共用题干题目先折叠为抽样单元：整组被抽中时保持相邻，不被打散。
+  const units = _buildPracticeUnits(pool);
+
   // 基于题目平滑评分（带中性先验，评分从中位起步）做加权抽取：
   // 高分题出现率最多 1.3 倍、低分题最低 0.7 倍，浮动受限避免两级分化。
   if (typeof window.RatingCore === 'object' && window.RatingCore.weightedPick) {
-    const picked = window.RatingCore.weightedPick(
-      pool,
-      function (q) {
-        const rating = _getQuestionRating(q);
+    const picked = _pickPracticeUnits(units, Math.min(count, pool.length), function (unit) {
+      // 组权重 = 组内题目的平均出现率权重（避免单题评分绑架整组）
+      var sum = 0;
+      for (var i = 0; i < unit.items.length; i++) {
+        const rating = _getQuestionRating(unit.items[i]);
         const score01 = window.RatingCore.wilsonScore(rating.up, rating.down);
-        return window.RatingCore.ratingWeight(score01);
-      },
-      Math.min(count, pool.length)
-    );
+        sum += window.RatingCore.ratingWeight(score01);
+      }
+      return unit.items.length > 0 ? sum / unit.items.length : 1;
+    });
     return picked.map(preparePracticeQuestion);
   }
 
-  // 兜底：等概率随机
-  const shuffled = shuffle(pool);
-  return shuffled.slice(0, count).map(preparePracticeQuestion);
+  // 兜底：等概率随机（组内保序，组间随机）
+  const shuffledUnits = shuffle(units);
+  const fallbackPicked = [];
+  let fallbackLeft = count;
+  shuffledUnits.forEach(function (unit) {
+    if (fallbackLeft <= 0) return;
+    if (unit.items.length <= fallbackLeft) {
+      fallbackPicked.push.apply(fallbackPicked, unit.items);
+      fallbackLeft -= unit.items.length;
+    }
+  });
+  // 极端情况下（所有组都大于 count）截取最小单元的前 count 题
+  if (fallbackPicked.length === 0 && shuffledUnits.length > 0) {
+    const smallest = shuffledUnits.slice().sort(function (a, b) { return a.items.length - b.items.length; })[0];
+    fallbackPicked.push.apply(fallbackPicked, smallest.items.slice(0, count));
+  }
+  return fallbackPicked.map(preparePracticeQuestion);
 }
 
 /**

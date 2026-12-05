@@ -77,6 +77,23 @@ describe('M-01 practice.js 子模块拆分', () => {
     expect(src).toContain('window.showSummary = showSummary;');
   });
 
+  test('supabase.js 不覆盖练习页 savePracticeRecord（同名函数冲突回归）', () => {
+    // 历史 REST 层曾声明同名 savePracticeRecord(rec)，加载顺序晚于 practice-session.js
+    // 时会覆盖无参入口，导致每次练习结束都报 "reading 'question_id'"。
+    const legacy = read('js/core/supabase.js');
+    expect(legacy).not.toContain('window.savePracticeRecord =');
+    expect(legacy).not.toContain('async function savePracticeRecord(');
+    expect(legacy).toContain('async function savePracticeRecordLegacy(');
+  });
+
+  test('共用题干题目按组抽取（stemGroup 单元不拆散）', () => {
+    const src = read('js/pages/practice-data.js');
+    expect(src).toContain('function _buildPracticeUnits');
+    expect(src).toContain('function _pickPracticeUnits');
+    expect(src).toContain('stemGroup');
+    expect(src).toContain('_buildPracticeUnits(pool)');
+  });
+
   test('practice-filters.js 提供筛选函数并挂载全局入口', () => {
     const src = read('js/pages/practice-filters.js');
     expect(src).toContain('function renderFilterPanel');

@@ -217,7 +217,10 @@ async function getPracticeRecords() {
   return { data: result.ok && result.data ? result.data.data : [] };
 }
 
-async function savePracticeRecord(rec) {
+// 历史 REST 版练习记录写入（纯前端化后前端不再走该路径）。
+// 注意：函数名必须与 js/pages/practice-session.js 的 savePracticeRecord() 区分，
+// 否则后加载的本文件会覆盖练习页入口，导致每次练习结束都因参数为空而报错。
+async function savePracticeRecordLegacy(rec) {
   if (_useSupabase && typeof window.sbInsert === 'function' && getUserRef()) {
     await window.sbInsert('practice_records', {
       profile_id: _getCurrentUserId(),
@@ -380,7 +383,8 @@ window.getFavorites = getFavorites;
 window.saveFavorite = saveFavorite;
 window.deleteFavorite = deleteFavorite;
 window.getPracticeRecords = getPracticeRecords;
-window.savePracticeRecord = savePracticeRecord;
+// 注意：不导出 savePracticeRecord，练习页入口由 practice-session.js 提供。
+window.savePracticeRecordLegacy = savePracticeRecordLegacy;
 window.syncToCloud = syncToCloud;
 window.mergeCloudData = mergeCloudData;
 // window.updateBioScore 由 supabase-client.js 提供

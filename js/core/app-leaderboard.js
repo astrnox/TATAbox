@@ -6,6 +6,55 @@ var _currentLbTab = 'bio';
 /** 排行榜自动刷新定时器（弹窗打开期间每 8s 静默刷新，保证实时性） */
 var _lbAutoRefreshTimer = null;
 
+/** 排行榜依赖服务（supabase-client + sb-gamify）的懒加载 Promise */
+var _lbServicePromise = null;
+
+/**
+ * 确保排行榜依赖就绪：
+ * 深链直达 #/leaderboard 或弹窗早开时，app-auth 可能尚未加载完
+ * supabase-client（getSupabase）和 sb-gamify（getLeaderboard）。
+ * 缺任一直接查询会抛 ReferenceError / 返回空数组，表现为「排行榜加载不出」。
+ */
+function _ensureLeaderboardService() {
+  if (typeof window.getLeaderboard === 'function' && typeof window.getSupabase === 'function') {
+    return Promise.resolve(true);
+  }
+  if (_lbServicePromise) return _lbServicePromise;
+
+  function waitSupabase(timeoutMs) {
+    if (typeof window.getSupabase === 'function') return Promise.resolve(true);
+    return new Promise(function (resolve) {
+      var started = Date.now();
+      var timer = setInterval(function () {
+        if (typeof window.getSupabase === 'function') {
+          clearInterval(timer);
+          resolve(true);
+        } else if (Date.now() - started >= timeoutMs) {
+          clearInterval(timer);
+          resolve(false);
+        }
+      }, 120);
+    });
+  }
+
+  _lbServicePromise = waitSupabase(6000).then(function (ready) {
+    if (!ready) return false;
+    if (typeof window.getLeaderboard === 'function') return true;
+    var loader = (typeof window.loadScriptOnce === 'function') ? window.loadScriptOnce : null;
+    if (!loader) return false;
+    var base = (typeof window.__jsBase === 'string') ? window.__jsBase : '';
+    return loader(base + 'js/core/sb-gamify.js?v=20261205a', {
+      verify: function () { return typeof window.getLeaderboard === 'function'; }
+    }).then(function () {
+      return typeof window.getLeaderboard === 'function';
+    });
+  }).catch(function () {
+    _lbServicePromise = null;
+    return false;
+  });
+  return _lbServicePromise;
+}
+
 window.showLeaderboard = showLeaderboard;
 
 window.switchLbTab = switchLbTab;
@@ -22,6 +71,11 @@ async function loadLbData(tabName) {
 
   // 排行榜是公开数据，游客也可查看（仅未登录时不显示"我的排名"）
   try {
+    var ready = await _ensureLeaderboardService();
+    if (!ready) {
+      listEl.innerHTML = '<div class="bq-empty-note">排行榜服务暂时无法连接<br><span style="font-size:0.78rem;color:#8a8a8a;">请检查网络后刷新重试</span></div>';
+      return;
+    }
     var items = [];
     if (typeof window.getLeaderboard === 'function') {
       // 打开/切换时始终拿到最新数据（清掉可能导致"死数据"的缓存）
@@ -186,6 +240,11 @@ async function loadLbPageData(tabName) {
 
   // 排行榜是公开数据，游客也可查看（仅未登录时不显示"我的排名"）
   try {
+    var ready = await _ensureLeaderboardService();
+    if (!ready) {
+      listEl.innerHTML = '<div class="bq-empty-note">排行榜服务暂时无法连接<br><span style="font-size:0.78rem;color:#8a8a8a;">请检查网络后刷新重试</span></div>';
+      return;
+    }
     var items = [];
     if (typeof window.getLeaderboard === 'function') {
       // 进入/切换页面时清缓存，保证展示的是最新数据（实时更新，非死数据）

@@ -122,7 +122,7 @@ async function getLeaderboard(tab, limit) {
   // 防抖：复用同 tab 在途请求，避免 SDK 并发 cancel → ERR_ABORTED
   if (_leaderboardInflight[cacheKey]) return _leaderboardInflight[cacheKey];
 
-  var sb = getSupabase();
+  var sb = (typeof getSupabase === 'function') ? getSupabase() : null;
   if (!sb) {
     console.warn('[leaderboard] Supabase 客户端未初始化');
     return [];
@@ -158,10 +158,21 @@ async function getLeaderboard(tab, limit) {
         }
       };
       if (ctrl && typeof ctrl.signal !== 'undefined') fetchOpts.signal = ctrl.signal;
-      var restRes = await fetch(SUPABASE_URL + '/rest/v1/profiles?' + restParams, fetchOpts);
-      var data = restRes.ok ? (await restRes.json()) : null;
+      // 排行榜只读公开视图 public_profiles：
+      // profiles 在 migration_v18 后已收回 anon 权限，直读会 401，
+      // 表现为「排行榜加载不出 / 暂无数据」。public_profiles 不含邮箱等敏感列。
+      var restRes = await fetch(SUPABASE_URL + '/rest/v1/public_profiles?' + restParams, fetchOpts);
+      if (!restRes.ok) {
+        var errText = '';
+        try {
+          var errBody = await restRes.json();
+          errText = (errBody && (errBody.message || errBody.hint)) || '';
+        } catch (_) { /* 非 JSON 响应忽略 */ }
+        throw new Error('排行榜服务暂不可用（HTTP ' + restRes.status + '）' + (errText ? '：' + errText : ''));
+      }
+      var data = await restRes.json();
       // 过滤孤儿行（无 username 的注册残留），避免榜上出现一堆"匿名用户"
-      if (restRes.ok && Array.isArray(data)) {
+      if (Array.isArray(data)) {
         data = data.filter(function (p) { return p && p.username; });
       }
       if (!data || data.length === 0) return [];
@@ -194,7 +205,7 @@ async function getLeaderboard(tab, limit) {
       if (_currentUser && _currentUser.id) {
         try {
           var myQ = 'select=' + orderCol + '&id=eq.' + encodeURIComponent(_currentUser.id);
-          var myRes = await fetch(SUPABASE_URL + '/rest/v1/profiles?' + myQ, {
+          var myRes = await fetch(SUPABASE_URL + '/rest/v1/public_profiles?' + myQ, {
             method: 'GET',
             headers: {
               'apikey': SUPABASE_ANON_KEY,
@@ -215,7 +226,7 @@ async function getLeaderboard(tab, limit) {
               if (myRank === null) {
                 try {
                   var cntQ = 'select=id&' + orderCol + '=gt.' + myValue;
-                  var cntRes = await fetch(SUPABASE_URL + '/rest/v1/profiles?' + cntQ, {
+                  var cntRes = await fetch(SUPABASE_URL + '/rest/v1/public_profiles?' + cntQ, {
                     method: 'GET',
                     headers: {
                       'apikey': SUPABASE_ANON_KEY,
@@ -514,12 +525,24 @@ async function resolveCRAppeal(appealId, action, adminNote) {
 
 /**
  * 获取用户当前信用指数（含自然衰减）
+ * @returns {Promise<{points:number, level:Object, user_group?:string, source:'cloud'|'local'}>}
+ *   source 标明数字来自云端 profiles.points 还是本地离线口径，
+ *   供「我的」与「信用中心」用同一份快照，避免两处显示不同。
  */
 async function getUserPoints(userId) {
-  var sb = getSupabase();
+  var sb = (typeof getSupabase === 'function') ? getSupabase() : null;
   var uid = userId || (_currentUser ? _currentUser.id : null);
-  if (!sb || !uid) {
-    return { points: (_currentUser && typeof _currentUser.points === 'number') ? _currentUser.points : POINTS_DEFAULT, level: getPointsLevel(_currentUser && _currentUser.points) };
+  // 本地信用模型（getPoints）才是游客/离线时的权威值；
+  // 不能回退到 _currentUser.points（那是登录时缓存的云端旧值，常与本地不同）。
+  function localFallback() {
+    var local = (typeof window.getPoints === 'function') ? Number(window.getPoints()) : null;
+    if (!isFinite(local)) local = (_currentUser && typeof _currentUser.points === 'number') ? _currentUser.points : POINTS_DEFAULT;
+    local = Math.round(local * 10) / 10;
+    return { points: local, level: getPointsLevel(local), source: 'local' };
+  }
+  var loggedIn = (typeof isLoggedIn === 'function') ? isLoggedIn() : !!(_currentUser && !_currentUser.isGuest);
+  if (!sb || !uid || (!loggedIn && !userId)) {
+    return localFallback();
   }
   try {
     var { data, error } = await sb.from('profiles')
@@ -531,10 +554,42 @@ async function getUserPoints(userId) {
     // v2 模型：points 已由服务端按流水近因模型推导（见 migration_v23），
     // 不再在读取时做累加器式的复利衰减（旧逻辑每读一次就掉 1%/天，信用必然蒸发）
     var points = raw;
-    return { points: Math.round(points * 10) / 10, level: getPointsLevel(points), user_group: data ? data.user_group : 'member' };
+    return { points: Math.round(points * 10) / 10, level: getPointsLevel(points), user_group: data ? data.user_group : 'member', source: 'cloud' };
   } catch (e) {
-    return { points: (_currentUser && typeof _currentUser.points === 'number') ? _currentUser.points : POINTS_DEFAULT, level: getPointsLevel(_currentUser && _currentUser.points) };
+    return localFallback();
   }
+}
+
+
+/**
+ * 信用快照（全站唯一口径）：
+ *   登录态优先读云端 profiles.points（与信用排行榜一致）；
+ *   未登录 / 云端不可用时回退本地信用，并标明 source='local'。
+ * 「我的」顶部徽标、个人资料面板、信用中心都从这里取值，
+ * 保证同一用户在任何入口看到的 CR 数字一致。
+ * @returns {Promise<{points:number, localPoints:number, cloudPoints:number|null,
+ *                    source:'cloud'|'local', level:Object}>}
+ */
+async function getCreditSnapshot() {
+  var localPoints = (typeof window.getPoints === 'function') ? Number(window.getPoints()) : POINTS_DEFAULT;
+  if (!isFinite(localPoints)) localPoints = POINTS_DEFAULT;
+  localPoints = Math.round(localPoints * 10) / 10;
+
+  var info = null;
+  try { info = await getUserPoints(); } catch (e) { info = null; }
+  var source = (info && info.source === 'cloud' && typeof info.points === 'number') ? 'cloud' : 'local';
+  var points = (source === 'local')
+    ? localPoints
+    : ((info && typeof info.points === 'number') ? info.points : localPoints);
+  points = Math.round(points * 10) / 10;
+
+  return {
+    points: points,
+    localPoints: localPoints,
+    cloudPoints: source === 'cloud' ? points : null,
+    source: source,
+    level: getPointsLevel(points)
+  };
 }
 
 
@@ -634,7 +689,9 @@ async function syncPointsToCloud(points) {
  * @param {number} [limit] - 返回条数，默认 50
  */
 async function getPointsLeaderboard(limit) {
-  var sb = getSupabase();
+  // sb-gamify 可能先于 supabase-client 加载（信用排行榜深链会主动补载本文件），
+  // 此时 getSupabase 尚未定义。缺失时返回空数组，由页面提示稍后重试。
+  var sb = (typeof getSupabase === 'function') ? getSupabase() : null;
   var n = limit || 50;
   if (!sb) return [];
   try {
@@ -1044,6 +1101,8 @@ window.recordDailyCheckIn = recordDailyCheckIn;
 window.getCheckInData = getCheckInData;
 
 window.getUserPoints = getUserPoints;
+
+window.getCreditSnapshot = getCreditSnapshot;
 
 window.adjustUserPoints = adjustUserPoints;
 

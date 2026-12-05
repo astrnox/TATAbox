@@ -61,7 +61,7 @@ function renderUserPage(target) {
           <div class="user-profile-info">
             <div class="user-profile-name">${escapeHtml(displayName)} <span class="user-profile-badge">${groupLabels[userGroup] || '会员'}</span></div>
             <div class="user-profile-meta">
-              <span class="user-profile-meta-points" id="userCompactPointsBadge" title="信用指数（CR）：社区对用户的信任程度，随时间衰减">信用&nbsp;<span class="user-points-val">100</span></span>
+              <span class="user-profile-meta-points" id="userCompactPointsBadge" role="button" tabindex="0" aria-label="查看信用中心" title="信用指数（CR）：社区对你可靠程度的量化，与信用中心同源">CR&nbsp;<span class="user-points-val">—</span><span class="user-points-arrow" aria-hidden="true">›</span></span>
               <span class="user-profile-meta-arrow">点击查看仪表盘 →</span>
             </div>
           </div>
@@ -166,7 +166,21 @@ function renderUserPage(target) {
     // 绑定头像上传逻辑
     setupAvatarUpload();
 
-    // 渲染后立刻刷新信用徽标（刷新 localStorage 里的数字到 DOM）
+    // 信用徽标：点击直达信用中心（阻止冒泡，避免同时跳到仪表盘）
+    var pointsBadge = document.getElementById('userCompactPointsBadge');
+    if (pointsBadge) {
+      var openCreditCenter = function (e) {
+        if (e) { e.preventDefault(); e.stopPropagation(); }
+        if (typeof navigateTo === 'function') navigateTo('/credit');
+        else window.location.hash = '#/credit';
+      };
+      pointsBadge.addEventListener('click', openCreditCenter);
+      pointsBadge.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') openCreditCenter(e);
+      });
+    }
+
+    // 渲染后刷新信用徽标（与信用中心同一口径：登录态优先云端值）
     try {
       if (typeof window.refreshPointsBadge === 'function') window.refreshPointsBadge();
     } catch (_) {}
@@ -203,21 +217,36 @@ function renderUserPage(target) {
 
 /**
  * 刷新头部紧凑资料卡上的"信用指数"数字
- *  - addPoints / deductPoints / penalizePoints 变更后都会自动调用
- *  - 也会在每次页面初始化时被调用
- *  - 找不到 DOM 就静默跳过（不会 crash）
+ *  - 与信用中心共用 getCreditSnapshot()：登录态优先云端 profiles.points，
+ *    未登录/离线才回退本地信用，避免两处出现不同的 CR。
+ *  - addPoints / deductPoints / penalizePoints 变更后会再次调用；
+ *  - 找不到 DOM 就静默跳过（不会 crash）。
  */
 function refreshPointsBadge() {
   try {
     var badge = document.getElementById('userCompactPointsBadge');
     var valEl = badge ? badge.querySelector('.user-points-val') : null;
-    var total = (typeof window.getPoints === 'function') ? window.getPoints() : _POINTS_DEFAULTS.BASE;
-    if (total === null || typeof total !== 'number' || !isFinite(total)) total = _POINTS_DEFAULTS.BASE;
-    if (valEl) valEl.textContent = String(Math.round(total * 10) / 10);
-    if (badge) {
-      badge.setAttribute('data-low', total < 80 ? 'true' : 'false');
-      badge.setAttribute('title',
-        '信用指数（CR）' + (Math.round(total * 10) / 10) + '：社区信任度，随活跃衰减，违规扣减');
+
+    var paint = function (snap) {
+      var total = (snap && typeof snap.points === 'number' && isFinite(snap.points))
+        ? Math.round(snap.points * 10) / 10
+        : ((typeof window.getPoints === 'function') ? window.getPoints() : _POINTS_DEFAULTS.BASE);
+      var level = (snap && snap.level) || ((typeof window.getPointsLevel === 'function') ? window.getPointsLevel(total) : null);
+      if (valEl) valEl.textContent = String(total);
+      if (badge) {
+        badge.setAttribute('data-low', total < 40 ? 'true' : 'false');
+        var levelText = level && level.title ? level.title : '';
+        var nextText = (level && level.nextAt) ? (' · 距下一等级还差 ' + Math.max(0, Math.round((level.nextAt - total) * 10) / 10)) : ' · 已达最高等级';
+        badge.setAttribute('title',
+          '信用指数（CR）' + total + (levelText ? ' · ' + levelText : '') + nextText +
+          '。与信用中心同源' + (snap && snap.source === 'local' ? '（当前为本地离线值）' : '') + '，点击查看明细');
+      }
+    };
+
+    // 先用本地值即时渲染，避免空白；随后用统一快照校正
+    paint(null);
+    if (typeof window.getCreditSnapshot === 'function') {
+      window.getCreditSnapshot().then(paint).catch(function () {});
     }
   } catch (e) {
     // 不对外抛错，避免破坏 initUser 主流程

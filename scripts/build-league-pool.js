@@ -15,7 +15,8 @@
  *   3. concept 补全（考的范围）：卷内内容级 section（如「第一部分：生物化学
  *      分子生物学 细胞生物学」）→ 学科名归一短语；题型级 section（如「一、
  *      单项选择」）→ 用该题所属模块的学科名兜底；
- *   4. 共用题干聚合：group.stimulus（材料题共用背景）拼进题干；
+ *   4. 共用题干聚合：group.stimulus（材料题共用背景）拼进题干，
+ *      并保留 stemGroup（卷 key + 题号区间）供练习页整组抽取、相邻出题；
  *   5. multiple / mtf 转 subQuestions 判卷格式（练习页对/错 UI 直接可用），
  *      single 保留 options+字母答案（练习页单选 UI）；
  *   6. 裁剪冗余字段（images[] 与 image 重复、paper.pdf 等）控制体积。
@@ -236,6 +237,13 @@ function normalize(raw) {
     ? (stimulus + '\n\n' + questionOf(raw))
     : questionOf(raw);
 
+  // 共用题干分组键：同组题（如 99-101 题）在练习页被抽中时保持相邻。
+  // 用「卷 key + 题号区间」保证跨年稳定且不与其它卷冲突。
+  const groupRange = String((raw.group && raw.group.range) || '').trim();
+  const stemGroup = groupRange
+    ? ((paper.key || raw.year || 'paper') + ':' + groupRange)
+    : null;
+
   // multiple / mtf → subQuestions（练习页对/错 UI）；single 保留 options 单选 UI
   const out = {
     id: raw.id,
@@ -262,6 +270,9 @@ function normalize(raw) {
       question_no: paper.question_no == null ? null : paper.question_no
     }
   };
+
+  // 共用题干分组（仅材料题有）：练习页抽取时同组题目必须连在一起
+  if (stemGroup) out.stemGroup = stemGroup;
 
   if (Array.isArray(raw.explanation_tags) && raw.explanation_tags.length > 0) {
     out.explanation_tags = raw.explanation_tags.slice();

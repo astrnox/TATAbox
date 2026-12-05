@@ -89,8 +89,24 @@ function renderProfilePanel(container) {
     </div>
   `;
 
-  // 异步刷新最新信用指数（云端为准）
-  if (typeof window.getUserPoints === 'function') {
+  // 异步刷新最新信用指数（与「我的」徽标 / 信用中心同一口径）
+  if (typeof window.getCreditSnapshot === 'function') {
+    window.getCreditSnapshot().then(function(snap) {
+      if (!snap || typeof snap.points !== 'number') return;
+      var scoreEl = document.getElementById('user-points-score');
+      var barEl = document.getElementById('user-points-bar');
+      var levelEl = document.getElementById('user-points-level');
+      var lv = snap.level || ((typeof window.getPointsLevel === 'function') ? window.getPointsLevel(snap.points) : null);
+      if (scoreEl) scoreEl.textContent = snap.points;
+      if (barEl && lv) {
+        barEl.style.width = (lv.nextAt ? Math.round(lv.progress * 100) : 100) + '%';
+        barEl.style.background = lv.color;
+      }
+      if (levelEl && lv) {
+        levelEl.textContent = lv.title + (snap.source === 'local' ? ' · 本地' : '');
+      }
+    }).catch(function() {});
+  } else if (typeof window.getUserPoints === 'function') {
     window.getUserPoints().then(function(info) {
       if (!info || typeof info.points !== 'number') return;
       var scoreEl = document.getElementById('user-points-score');

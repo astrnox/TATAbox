@@ -1,8 +1,10 @@
 /**
  * M-01：user.js 子模块拆分回归
  * -------------------------------------------------
- * user.js 只保留共享工具（showToast / escapeHtml / user key / fallback copy），
- * 各面板与入口拆到 user-*.js，并通过 loadModule('user') 依赖链先行加载。
+ * user.js 只保留共享工具（escapeHtml / user key / fallback copy），
+ * showToast 唯一实现在 js/core/utils.js（此前 user.js 的同名函数会覆盖全局
+ * 实现并退化成 2.2 秒自动消失的 toast，已移除）。各面板与入口拆到
+ * user-*.js，并通过 loadModule('user') 依赖链先行加载。
  */
 'use strict';
 
@@ -29,9 +31,10 @@ describe('M-01 user.js 子模块拆分', () => {
     ].forEach((sig) => expect(src).not.toContain(sig));
   });
 
-  test('user.js 保留共享工具', () => {
+  test('user.js 保留共享工具且不覆盖全局 showToast', () => {
     const src = read('js/pages/user.js');
-    expect(src).toContain('function showToast');
+    // 全局 showToast（常驻错误卡片 + 一键反馈）在 utils.js，user.js 不能再声明同名函数
+    expect(src).not.toContain('function showToast');
     expect(src).toContain('var escapeHtml');
     expect(src).toContain('function _getUserKey');
     expect(src).toContain('function _fallbackCopy');

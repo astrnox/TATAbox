@@ -6,7 +6,7 @@
  */
 'use strict';
 
-function showFeedbackModal() {
+function showFeedbackModal(prefill) {
   var existing = document.getElementById('feedback-modal');
   if (existing) {
     existing.classList.add('visible');
@@ -63,6 +63,19 @@ function showFeedbackModal() {
     </div>
   `;
   document.body.appendChild(overlay);
+
+  // 支持带预填内容打开（错误卡片「一键反馈」/题目反馈等场景）
+  if (prefill && typeof prefill === 'object') {
+    var typeEl = document.getElementById('feedback-type');
+    var titleEl = document.getElementById('feedback-title');
+    var descEl = document.getElementById('feedback-description');
+    if (typeEl && prefill.type) typeEl.value = prefill.type;
+    if (titleEl && prefill.title) titleEl.value = prefill.title;
+    if (descEl && prefill.description) descEl.value = prefill.description;
+    if (titleEl) {
+      setTimeout(function () { try { titleEl.focus({ preventScroll: true }); } catch (e) {} }, 30);
+    }
+  }
 
   overlay.addEventListener('click', function(e) {
     if (e.target === overlay) closeFeedbackModal();
@@ -148,6 +161,77 @@ function handleFeedbackSubmit() {
 }
 
 /**
+ * 常驻错误卡片「一键反馈」：把错误上下文直接落为一条 Bug 反馈。
+ * - 本地始终保存（离线/未登录也不丢）；
+ * - 登录态额外写入 Supabase feedbacks；
+ * - 返回 false 表示本地保存都失败，调用方据此提示重试。
+ * @param {{message:string, detail?:Object, url?:string, time?:string, userAgent?:string}} payload
+ * @returns {boolean}
+ */
+function submitErrorFeedback(payload) {
+  var p = payload || {};
+  var message = String(p.message || '页面报错').slice(0, 500);
+  var detail = p.detail || {};
+  var pageUrl = p.url || ((typeof location !== 'undefined') ? location.href : '');
+  var happenedAt = p.time || new Date().toISOString();
+  var ua = p.userAgent || ((typeof navigator !== 'undefined') ? navigator.userAgent : '');
+  var stack = detail && detail.stack ? String(detail.stack).slice(0, 4000) : '';
+
+  var description = [
+    '【自动反馈】页面运行错误',
+    '错误信息：' + message,
+    '页面：' + pageUrl,
+    '时间：' + happenedAt,
+    stack ? '错误栈：\n' + stack : ''
+  ].filter(Boolean).join('\n');
+
+  var currentUser = (typeof getCurrentUser === 'function') ? getCurrentUser() : null;
+  var feedback = {
+    id: 'fb_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+    type: 'bug',
+    title: '页面报错：' + message.slice(0, 60),
+    description: description,
+    contact: (currentUser && currentUser.email) || '',
+    user: currentUser ? { id: currentUser.id, username: currentUser.username } : null,
+    createdAt: happenedAt,
+    userAgent: ua,
+    url: pageUrl,
+    source: 'error-card'
+  };
+
+  try {
+    var existing = [];
+    var raw = localStorage.getItem('tatabox_feedbacks');
+    if (raw) existing = JSON.parse(raw);
+    if (!Array.isArray(existing)) existing = [];
+    existing.push(feedback);
+    localStorage.setItem('tatabox_feedbacks', JSON.stringify(existing));
+  } catch (e) {
+    return false;
+  }
+
+  if (currentUser && !currentUser.isGuest) {
+    try {
+      var sb = (typeof getSupabase === 'function') ? getSupabase() : null;
+      if (sb) {
+        sb.from('feedbacks').insert({
+          type: 'bug',
+          title: feedback.title,
+          description: description,
+          contact: feedback.contact,
+          user_id: currentUser.id,
+          user_agent: ua
+        }).then(function () { /* 静默 */ }).catch(function () { /* 本地已保存 */ });
+      }
+    } catch (e) { /* 静默 */ }
+  }
+
+  // 不弹成功 toast：它会替换掉常驻错误卡片，导致「报错内容留在屏幕上」失效。
+  // 错误卡片自身的按钮会变为「已反馈，感谢」，作为提交成功的即时反馈。
+  return true;
+}
+
+/**
  * P1-21：带“撤销”按钮的操作反馈条，用于删除等可逆操作。
  * 自动经过 options.duration 后消失（不触发撤销）；点“撤销”则执行 onUndo 并收起。
  * 返回 { dismiss }，调用方可主动收起（例如已重新恢复场景）。
@@ -162,6 +246,7 @@ function handleFeedbackSubmit() {
 window.showFeedbackModal = showFeedbackModal;
 window.closeFeedbackModal = closeFeedbackModal;
 window.handleFeedbackSubmit = handleFeedbackSubmit;
+window.submitErrorFeedback = submitErrorFeedback;
 
 // 注册到全站唯一命名空间（window.BioQuest；旧全局别名保留）
 (function () {

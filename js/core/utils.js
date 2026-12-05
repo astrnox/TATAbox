@@ -324,9 +324,43 @@ function ensureToastStyle() {
     '#bioquest-toast .toast-body{flex:1;min-width:0}' +
     '#bioquest-toast .toast-msg{line-height:1.6;word-break:break-word}' +
     '#bioquest-toast .toast-hint{margin-top:6px;font-size:0.78rem;opacity:0.82;line-height:1.5}' +
-    '#bioquest-toast .toast-close{flex:none;border:1px solid rgba(255,255,255,0.45);background:transparent;color:#fff;border-radius:9999px;padding:4px 12px;font-size:0.78rem;cursor:pointer}' +
-    '#bioquest-toast .toast-close:focus-visible{outline:2px solid #fff;outline-offset:2px}';
+    '#bioquest-toast .toast-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}' +
+    '#bioquest-toast .toast-feedback{border:1px solid rgba(255,255,255,0.6);background:rgba(255,255,255,0.14);color:#fff;border-radius:9999px;padding:5px 14px;font-size:0.78rem;font-weight:600;cursor:pointer}' +
+    '#bioquest-toast .toast-feedback:hover{background:rgba(255,255,255,0.24)}' +
+    '#bioquest-toast .toast-feedback:disabled{opacity:0.65;cursor:default}' +
+    '#bioquest-toast .toast-close{flex:none;border:1px solid rgba(255,255,255,0.45);background:transparent;color:#fff;border-radius:9999px;padding:4px 12px;font-size:0.78rem;cursor:pointer;white-space:nowrap}' +
+    '#bioquest-toast .toast-close:focus-visible,#bioquest-toast .toast-feedback:focus-visible{outline:2px solid #fff;outline-offset:2px}';
   document.head.appendChild(style);
+}
+
+/** 常驻错误卡片在本地留存，刷新/切换页面后仍能看到，直到用户点「知道了」。 */
+var TOAST_ERROR_STORAGE_KEY = 'tatabox_persistent_error';
+
+function _rememberErrorToast(message, detail) {
+  try {
+    var prev = null;
+    try { prev = JSON.parse(localStorage.getItem(TOAST_ERROR_STORAGE_KEY) || 'null'); } catch (e) {}
+    localStorage.setItem(TOAST_ERROR_STORAGE_KEY, JSON.stringify({
+      message: String(message || ''),
+      detail: detail || null,
+      url: location.href,
+      firstSeen: (prev && prev.firstSeen) ? prev.firstSeen : Date.now(),
+      lastSeen: Date.now()
+    }));
+  } catch (e) { /* 隐私模式/配额满时忽略 */ }
+}
+
+function _clearErrorToastRecord() {
+  try { localStorage.removeItem(TOAST_ERROR_STORAGE_KEY); } catch (e) {}
+}
+
+function _restorePersistentErrorToast() {
+  if (typeof document === 'undefined' || !document.body) return;
+  if (document.getElementById('bioquest-toast')) return; // 当前已有提示，不重复
+  var rec = null;
+  try { rec = JSON.parse(localStorage.getItem(TOAST_ERROR_STORAGE_KEY) || 'null'); } catch (e) { rec = null; }
+  if (!rec || !rec.message) return;
+  showToast(rec.message, 'error', 0, rec.detail);
 }
 
 /**
@@ -337,8 +371,9 @@ function ensureToastStyle() {
  * @param {string} message 提示文本
  * @param {string|number} [typeOrDuration] 'error'|'success'|'info' 或毫秒数
  * @param {number} [duration] 显示时长（毫秒），默认 success/info 3000、error 常驻（0）
+ * @param {Object} [detail] 可选错误详情（错误栈/来源等），随「一键反馈」一起提交
  */
-function showToast(message, typeOrDuration, duration) {
+function showToast(message, typeOrDuration, duration, detail) {
   var type = 'info';
   if (typeOrDuration === 'error' || typeOrDuration === 'success' || typeOrDuration === 'info') {
     type = typeOrDuration;
@@ -383,11 +418,14 @@ function showToast(message, typeOrDuration, duration) {
     'border:1px solid ' + typeBorder,
     'animation:toastSlideUp 0.3s ease',
     'max-width:' + (type === 'error' ? 'min(92vw, 560px)' : '90vw'),
-    'text-align:center',
+    'text-align:' + (type === 'error' ? 'left' : 'center'),
     'pointer-events:' + (type === 'error' ? 'auto' : 'none')
   ].join(';');
 
   if (type === 'error') {
+    // 常驻错误卡片：内容写入本地，刷新后仍保留，直到用户主动关闭
+    _rememberErrorToast(message, detail);
+
     var body = document.createElement('div');
     body.className = 'toast-body';
     var msg = document.createElement('div');
@@ -395,20 +433,62 @@ function showToast(message, typeOrDuration, duration) {
     msg.textContent = message;
     var hint = document.createElement('div');
     hint.className = 'toast-hint';
-    hint.textContent = '这条提示会一直保留，读完再关。可以刷新页面重试；如果反复出现，请点右上角「反馈」告诉我们。';
-    body.appendChild(msg);
-    body.appendChild(hint);
+    hint.textContent = '这条提示会一直保留，直到你点「知道了」。可以刷新页面重试；如果反复出现，点「一键反馈」把错误信息发给我们。';
+
+    var actions = document.createElement('div');
+    actions.className = 'toast-actions';
+
+    var feedback = document.createElement('button');
+    feedback.type = 'button';
+    feedback.className = 'toast-feedback';
+    feedback.textContent = '一键反馈';
+    feedback.addEventListener('click', function () {
+      var payload = {
+        message: String(message || ''),
+        detail: detail || null,
+        url: (typeof location !== 'undefined') ? location.href : '',
+        time: new Date().toISOString(),
+        userAgent: (typeof navigator !== 'undefined') ? navigator.userAgent : ''
+      };
+      var done = false;
+      try {
+        if (typeof window.submitErrorFeedback === 'function') {
+          done = window.submitErrorFeedback(payload) !== false;
+        } else if (typeof window.showFeedbackModal === 'function') {
+          window.showFeedbackModal({
+            type: 'bug',
+            title: '页面报错：' + String(message || '').slice(0, 40),
+            description: '错误信息：' + String(message || '') +
+              '\n页面：' + payload.url +
+              '\n时间：' + payload.time +
+              (detail && detail.stack ? '\n错误栈：\n' + detail.stack : '')
+          });
+          done = true;
+        }
+      } catch (e) { done = false; }
+      if (done) {
+        feedback.disabled = true;
+        feedback.textContent = '已反馈，感谢';
+      } else if (typeof showToast === 'function') {
+        showToast('反馈通道暂时不可用，请稍后重试', 'error');
+      }
+    });
 
     var close = document.createElement('button');
     close.type = 'button';
     close.className = 'toast-close';
     close.textContent = '知道了';
     close.addEventListener('click', function () {
+      _clearErrorToastRecord();
       if (toast.parentNode) toast.parentNode.removeChild(toast);
     });
 
+    body.appendChild(msg);
+    body.appendChild(hint);
+    actions.appendChild(feedback);
     toast.appendChild(body);
     toast.appendChild(close);
+    body.appendChild(actions);
     document.body.appendChild(toast);
     ensureToastStyle();
     // 常驻错误不设自动消失；把焦点交给关闭按钮，键盘用户可立即关掉
@@ -441,6 +521,17 @@ if (_toolRoot) {
     _toolRoot.BioQuest.escapeHtml = escapeHtml;
     _toolRoot.BioQuest.errText = errText;
     _toolRoot.BioQuest.showToast = showToast;
+  }
+}
+
+// 上次未关闭的错误卡片：页面加载后重新展示（持久化到用户主动关闭为止）
+if (typeof document !== 'undefined') {
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () {
+      setTimeout(_restorePersistentErrorToast, 600);
+    });
+  } else {
+    setTimeout(_restorePersistentErrorToast, 600);
   }
 }
 

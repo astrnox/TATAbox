@@ -236,6 +236,12 @@ function _tryRefreshPointsBadge() {
   try {
     if (typeof window.refreshPointsBadge === 'function') window.refreshPointsBadge();
   } catch (e) {}
+  // 广播信用变化：信用中心/其它已打开的 UI 可即时刷新，避免各处数字漂移
+  try {
+    if (typeof window.dispatchEvent === 'function' && typeof CustomEvent === 'function') {
+      window.dispatchEvent(new CustomEvent('bq:credit-changed', { detail: { points: getPoints() } }));
+    }
+  } catch (e) {}
 }
 
 window.getPoints = getPoints;

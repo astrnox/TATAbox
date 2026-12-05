@@ -462,6 +462,22 @@
       font-size: 0.76rem;
       border: 1px solid rgba(196, 149, 106, 0.3);
       white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+    .user-profile-meta-points:hover,
+    .user-profile-meta-points:focus-visible {
+      background: rgba(196, 149, 106, 0.22);
+      border-color: rgba(196, 149, 106, 0.6);
+      transform: translateY(-1px);
+      outline: none;
+    }
+    .user-profile-meta-points:focus-visible {
+      box-shadow: 0 0 0 3px rgba(196, 149, 106, 0.25);
+    }
+    .user-profile-meta-points .user-points-arrow {
+      font-size: 0.9em;
+      opacity: 0.6;
     }
     .user-profile-meta-points[data-low="true"] {
       background: rgba(255, 107, 107, 0.12);

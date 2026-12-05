@@ -104,6 +104,52 @@
   background: none;
   border: none;
   cursor: pointer;
+  position: relative;
+}
+
+/* 呼吸灯：用一圈柔和的琥珀色光晕提示「这里可以点」。
+   仅在菜单未展开时呼吸；键盘聚焦时保持清晰可见；尊重减少动态偏好。 */
+.hamburger::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: 12px;
+  pointer-events: none;
+  border: 1.5px solid rgba(232, 168, 48, 0.55);
+  animation: hamburgerBreath 2.6s ease-in-out infinite;
+}
+
+@keyframes hamburgerBreath {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.92);
+    box-shadow: 0 0 0 0 rgba(232, 168, 48, 0.18);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.04);
+    box-shadow: 0 0 0 5px rgba(232, 168, 48, 0.1), 0 0 14px rgba(232, 168, 48, 0.35);
+  }
+}
+
+.hamburger.active::after {
+  animation: none;
+  opacity: 0;
+}
+
+.hamburger:focus-visible::after {
+  animation: none;
+  opacity: 1;
+  transform: scale(1);
+  box-shadow: 0 0 0 3px rgba(232, 168, 48, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hamburger::after {
+    animation: none;
+    opacity: 0.55;
+    transform: none;
+  }
 }
 
 .hamburger-line {

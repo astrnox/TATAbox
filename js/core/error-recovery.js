@@ -11,6 +11,30 @@
   var ERROR_WINDOW_MS = 10000; // 10秒内超过5个错误触发恢复
   var errorTimestamps = [];
   var errorLog = [];
+  var _visibleErrorKeys = {};
+  var VISIBLE_ERROR_MAX = 30;
+
+  // 无需打扰用户的噪声错误（第三方脚本/浏览器扩展/布局观察器）
+  function isIgnorableError(message) {
+    var msg = String(message || '');
+    return /ResizeObserver loop|Script error\.?$|Non-Error promise rejection|^Load failed$|^NetworkError/i.test(msg);
+  }
+
+  function _visibleKey(message) {
+    return String(message || '').replace(/\d{4}-\d{2}-\d{2}T[\d:.]+Z?/g, '').slice(0, 180);
+  }
+
+  function reportVisibleError(message, detail) {
+    if (typeof window.showToast !== 'function') return;
+    if (isIgnorableError(message)) return;
+    var key = _visibleKey(message);
+    if (_visibleErrorKeys[key]) return;
+    if (Object.keys(_visibleErrorKeys).length >= VISIBLE_ERROR_MAX) _visibleErrorKeys = {};
+    _visibleErrorKeys[key] = true;
+    var brief = String(message || '').trim();
+    if (brief.length > 140) brief = brief.slice(0, 140) + '…';
+    window.showToast('页面遇到问题：' + brief, 'error', 0, detail || null);
+  }
 
   function pruneOldErrors() {
     var now = Date.now();
@@ -53,6 +77,16 @@
     pruneOldErrors();
     errorTimestamps.push(Date.now());
     logError(event.message, event.filename, event.lineno, event.colno, event.error);
+    // 同步执行错误此前只在控制台可见；现在以常驻卡片展示，用户可一键反馈
+    reportVisibleError(event.message, {
+      type: 'window.error',
+      message: event.message,
+      source: event.filename,
+      lineno: event.lineno,
+      colno: event.colno,
+      stack: event.error && event.error.stack ? event.error.stack : '',
+      url: location.href
+    });
     if (errorTimestamps.length >= MAX_ERRORS) {
       attemptRecovery();
     }
@@ -71,11 +105,14 @@
     var now = Date.now();
     if (now - _lastRejectionToastAt < 5000) return;
     _lastRejectionToastAt = now;
-    if (typeof window.showToast === 'function') {
-      var brief = errText(msg);
-      if (brief.length > 80) brief = brief.slice(0, 80) + '…';
-      window.showToast('操作遇到问题：' + brief, 'error');
-    }
+    var brief = errText(msg);
+    if (brief.length > 140) brief = brief.slice(0, 140) + '…';
+    reportVisibleError('操作遇到问题：' + brief, {
+      type: 'unhandledrejection',
+      message: msg,
+      stack: reason && reason.stack ? reason.stack : '',
+      url: location.href
+    });
   });
 
   console.log('[TATABOX] 全局错误恢复机制已启动');
