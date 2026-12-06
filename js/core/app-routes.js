@@ -26,7 +26,8 @@ const Routes = {
   '/analytics': {
     title: '学习分析',
     render: 'renderAnalyticsPage',
-    module: 'analytics'
+    module: 'analytics',
+    waitAuth: true
   },
   '/user': {
     title: '用户中心',
@@ -60,12 +61,14 @@ const Routes = {
   '/community': {
     title: '社区',
     render: 'renderCommunityPage',
-    module: 'community'
+    module: 'community',
+    waitAuth: true
   },
   '/leaderboard': {
     title: '排行榜',
     render: 'renderLeaderboardPage',
-    module: 'leaderboard'
+    module: 'leaderboard',
+    waitAuth: true
   },
   '/points-leaderboard': {
     title: '信用排行榜',
@@ -74,12 +77,14 @@ const Routes = {
   '/credit-leaderboard': {
     title: '信用排行榜',
     render: 'renderCreditLeaderboardPage',
-    module: 'points-ui'
+    module: 'points-ui',
+    waitAuth: true
   },
   '/credit': {
     title: '信用中心',
     render: 'renderCreditCenterPage',
-    module: 'points-ui'
+    module: 'points-ui',
+    waitAuth: true
   },
   '/knowledge-graph': {
     title: '知识图谱',
@@ -107,7 +112,8 @@ const Routes = {
   '/wrongbook': {
     title: '错题与复盘',
     render: 'renderWrongbookPage',
-    module: 'wrongbook'
+    module: 'wrongbook',
+    waitAuth: true
   },
   '/review-deep': {
     title: '错题与复盘',
@@ -116,7 +122,8 @@ const Routes = {
   '/study': {
     title: '学习管理',
     render: 'renderStudyPage',
-    module: 'study'
+    module: 'study',
+    waitAuth: true
   },
   '/videos': {
     title: '生物动画视频',
@@ -151,12 +158,14 @@ const Routes = {
   '/trends': {
     title: '学情趋势',
     render: 'renderTrendsPage',
-    module: 'trends'
+    module: 'trends',
+    waitAuth: true
   },
   '/teacher': {
     title: '教师协同视图',
     render: 'renderTeacherPage',
-    module: 'teacher'
+    module: 'teacher',
+    waitAuth: true
   },
   // 注意：/classroom 路由已移除（模块不稳定已下线），保留显式 redirect 避免老书签白屏
   '/classroom': {
@@ -192,12 +201,14 @@ const Routes = {
   '/daily-billion': {
     title: '每日亿题',
     render: 'renderDailyBillionPage',
-    module: 'daily-billion'
+    module: 'daily-billion',
+    waitAuth: true
   },
   '/bio-calc': {
     title: 'Bio 分计算器',
     render: 'renderBioCalcPage',
-    module: 'bio-calc'
+    module: 'bio-calc',
+    waitAuth: true
     // 独立页此前缺失（bio-calc.js 文件头宣称的 #/bio-calc 入口不存在），
     // 访问会被「未知路由」回退到首页 —— 这是"用户看不到 Bio 分计算器"的根因
   },

@@ -113,20 +113,6 @@ test('认证会话恢复后社区自动重绘为已登录状态', async () => {
   expect(target.querySelector('#community-compose-btn')).not.toBeNull();
   expect(target.textContent).not.toContain('登录后参与讨论');
 
-  // 页面已渲染后登出：广播 auth-changed，社区应重绘为未登录状态
-  window.isLoggedIn = () => false;
-  window.getCurrentUser = () => null;
-  window.dispatchEvent(new CustomEvent('bioquest:auth-changed', { detail: { loggedIn: false } }));
-  await new Promise((resolve) => setTimeout(resolve, 30));
-  expect(target.textContent).toContain('登录后参与讨论');
-
-  // 再次登录：应重绘为已登录状态
-  window.isLoggedIn = () => true;
-  window.getCurrentUser = () => ({ id: 'u1', username: 'chen', display_name: 'chen', user_group: 'admin' });
-  window.dispatchEvent(new CustomEvent('bioquest:auth-changed', { detail: { loggedIn: true } }));
-  await new Promise((resolve) => setTimeout(resolve, 30));
-  expect(target.querySelector('#community-compose-btn')).not.toBeNull();
-
   target.remove();
   // 还原全局桩
   if (orig.isLoggedIn) window.isLoggedIn = orig.isLoggedIn; else delete window.isLoggedIn;

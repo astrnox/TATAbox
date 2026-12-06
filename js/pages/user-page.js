@@ -61,7 +61,7 @@ function renderUserPage(target) {
           <div class="user-profile-info">
             <div class="user-profile-name">${escapeHtml(displayName)} <span class="user-profile-badge">${groupLabels[userGroup] || '会员'}</span></div>
             <div class="user-profile-meta">
-              <a class="user-profile-meta-points" id="userCompactPointsBadge" href="#/credit" data-stop-propagation data-on='["navigateTo","/credit"]' title="信用指数（CR）：社区对用户的信任程度" style="text-decoration:none;color:inherit;">信用&nbsp;<span class="user-points-val">60</span><span class="user-points-next" style="font-size:0.72rem;opacity:0.8;"></span></a>
+              <a class="user-profile-meta-points" id="userCompactPointsBadge" href="#/credit" data-stop-propagation data-prevent-default data-on='["navigateTo","/credit"]' title="信用指数（CR）：社区对用户的信任程度" style="text-decoration:none;color:inherit;">信用&nbsp;<span class="user-points-val">60</span><span class="user-points-next" style="font-size:0.72rem;opacity:0.8;"></span></a>
               <span class="user-profile-meta-arrow">点击查看仪表盘 →</span>
             </div>
           </div>
@@ -173,6 +173,17 @@ function renderUserPage(target) {
 
     // 刷新通知未读角标
     try { _updateNotifBadge(); } catch (_) {}
+
+    // 信用徽标：直接绑定跳转，避免父级「点击进入仪表盘」吞掉事件
+    var pointsBadge = document.getElementById('userCompactPointsBadge');
+    if (pointsBadge) {
+      pointsBadge.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (typeof navigateTo === 'function') navigateTo('/credit');
+        else window.location.hash = '#/credit';
+      });
+    }
 
     // 绑定密钥复制按钮
     var copyKeyBtn = document.getElementById('user-copy-key-btn');

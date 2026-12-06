@@ -7,6 +7,19 @@
  */
 'use strict';
 
+/** 正在等待认证恢复的路由（防止重复排队渲染） */
+var _pendingAuthRoute = null;
+/** 最近一次渲染认证敏感页面时使用的登录态（用于登录/登出后重绘） */
+var _lastRenderedAuthState = null;
+
+function _currentAuthState() {
+  try {
+    return (typeof isLoggedIn === 'function') ? !!isLoggedIn() : false;
+  } catch (e) {
+    return false;
+  }
+}
+
 function getRouteFromHash() {
   const hash = window.location.hash.slice(1) || '/';
   if (hash.startsWith('/')) {
@@ -254,6 +267,18 @@ function handleRoute(route) {
     return;
   }
 
+  // 认证敏感但允许游客访问的页面：先等待会话恢复，避免把已登录用户渲染成未登录。
+  if (routeCfg && routeCfg.waitAuth && window._authReadyDone !== true &&
+      typeof window.waitAuthReady === 'function' && _pendingAuthRoute !== route) {
+    _pendingAuthRoute = route;
+    var _renderAfterAuth = function () {
+      _pendingAuthRoute = null;
+      if (getRouteFromHash() === route) handleRoute(route);
+    };
+    window.waitAuthReady().then(_renderAfterAuth).catch(_renderAfterAuth);
+    return;
+  }
+
   // 防止递归调用导致栈溢出；同时把最新请求记下来，当前渲染结束后补跑
   if (_routingInProgress) {
     _pendingRoute = route;
@@ -264,6 +289,9 @@ function handleRoute(route) {
   _pendingRoute = null;
 
   _AppState.currentRoute = route;
+  if (routeCfg && (routeCfg.waitAuth || routeCfg.auth)) {
+    _lastRenderedAuthState = _currentAuthState();
+  }
   updatePageTitle(route);
   updateNavActive(route);
 
@@ -487,6 +515,34 @@ function _flushPendingRoute() {
  * 动态加载 JS 模块文件
  * 特性：并发去重、失败重试、超时保护、子目录自适应
  */
+
+/**
+ * 登录/登出后重绘当前路由：仅对声明了 waitAuth / auth 的页面生效，
+ * 避免打断练习、考试等正在进行中的页面。
+ */
+function _onAuthChangedRerenderRoute(e) {
+  var route = (typeof _AppState !== 'undefined') ? _AppState.currentRoute : null;
+  var cfg = route ? Routes[route] : null;
+  if (!cfg || (!cfg.waitAuth && !cfg.auth)) return;
+  if (_pendingAuthRoute) return;
+
+  var loggedIn = !!(e && e.detail && e.detail.loggedIn);
+  if (_lastRenderedAuthState === loggedIn) return;
+
+  setTimeout(function () {
+    if (getRouteFromHash() !== route) return;
+    _lastRenderedAuthState = loggedIn;
+    try {
+      handleRoute(route);
+    } catch (err) {
+      console.warn('[TATABOX] 登录态变化后重绘路由失败:', err);
+    }
+  }, 0);
+}
+
+if (typeof window.addEventListener === 'function') {
+  window.addEventListener('bioquest:auth-changed', _onAuthChangedRerenderRoute);
+}
 
 // M-01：显式挂载对外入口
 window.handleRoute = handleRoute;
