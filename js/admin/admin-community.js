@@ -46,6 +46,7 @@ async function renderCommunityTab(container) {
   }
 
   window._adminCurrentPosts = posts; // 保存当前帖子列表供详情视图使用
+  window._adminCommunityTotalPosts = totalPosts;
   var postPage = (postsData && postsData.page) || 1;
   var postPerPage = (postsData && postsData.per_page) || 20;
   var postTotalPages = Math.ceil(totalPosts / postPerPage);
@@ -92,6 +93,10 @@ async function renderCommunityTab(container) {
           <input type="text" class="admin-form-input" id="admin-community-search" placeholder="搜索帖子内容..." value="${_adminCommunityPostSearch}" style="padding-left:36px;">
           <span style="position:absolute;left:12px;top:50%;transform:translateY(-50%);">${ICONS.search}</span>
         </div>
+        <button class="admin-btn admin-btn--danger" data-on='["handleClearAllCommunityPosts"]' ${totalPosts === 0 ? 'disabled' : ''}>
+          ${ICONS.trash}
+          清空全部帖子
+        </button>
       </div>
   `;
 
@@ -449,6 +454,113 @@ async function renderCommunityTab(container) {
 }
 
 /* ===== 社区管理全局操作 ===== */
+
+/**
+ * 一键清空社区全部帖子（硬删除，级联评论/点赞/举报）。
+ * 依赖 sql/migration_v25_community.sql 中的 admin_clear_community_posts() RPC；
+ * 未执行迁移时给出明确提示，绝不静默假装成功。
+ */
+window.handleClearAllCommunityPosts = function() {
+  var total = Number(window._adminCommunityTotalPosts) || (window._adminCurrentPosts || []).length;
+  if (!total) {
+    showAdminToast('当前没有可清空的帖子', 'info');
+    return;
+  }
+
+  var existing = document.getElementById('admin-clear-community-modal');
+  if (existing) existing.remove();
+
+  var overlay = document.createElement('div');
+  overlay.className = 'admin-modal-overlay';
+  overlay.id = 'admin-clear-community-modal';
+  overlay.style.display = 'flex';
+  overlay.style.zIndex = '10050';
+  overlay.innerHTML =
+    '<div class="admin-modal" style="max-width:460px;">' +
+      '<div class="admin-modal-header">' +
+        '<h3 class="admin-modal-title">清空社区全部帖子</h3>' +
+        '<button type="button" class="admin-modal-close" id="admin-clear-community-close">×</button>' +
+      '</div>' +
+      '<div class="admin-modal-body" style="padding:20px;">' +
+        '<p style="margin:0 0 10px;font-size:0.9rem;color:var(--text-primary);">即将永久删除 <strong>' + total + '</strong> 篇帖子，及其全部评论、点赞和举报记录。该操作不可恢复。</p>' +
+        '<p style="margin:0 0 8px;font-size:0.82rem;color:var(--text-muted);">请输入「清空」两个字确认：</p>' +
+        '<input type="text" class="admin-form-input" id="admin-clear-community-confirm" placeholder="清空" autocomplete="off">' +
+        '<div style="display:flex;gap:10px;justify-content:flex-end;margin-top:18px;">' +
+          '<button type="button" class="admin-btn admin-btn--ghost" id="admin-clear-community-cancel">取消</button>' +
+          '<button type="button" class="admin-btn admin-btn--danger" id="admin-clear-community-submit">确认清空</button>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  document.body.appendChild(overlay);
+
+  var input = overlay.querySelector('#admin-clear-community-confirm');
+  var submitBtn = overlay.querySelector('#admin-clear-community-submit');
+  function close() { overlay.remove(); }
+  overlay.querySelector('#admin-clear-community-close').addEventListener('click', close);
+  overlay.querySelector('#admin-clear-community-cancel').addEventListener('click', close);
+  overlay.addEventListener('click', function(e) { if (e.target === overlay) close(); });
+
+  submitBtn.addEventListener('click', async function() {
+    if ((input.value || '').trim() !== '清空') {
+      showAdminToast('请输入「清空」两个字以确认操作', 'error');
+      input.focus();
+      return;
+    }
+    submitBtn.disabled = true;
+    submitBtn.textContent = '清空中...';
+
+    var sb = (typeof window.getSupabase === 'function') ? window.getSupabase() : null;
+    if (!sb || typeof sb.rpc !== 'function') {
+      showAdminToast('数据服务不可用，请刷新页面后重试', 'error');
+      submitBtn.disabled = false;
+      submitBtn.textContent = '确认清空';
+      return;
+    }
+
+    try {
+      var res = await sb.rpc('admin_clear_community_posts');
+      if (res.error) {
+        var err = res.error;
+        var missing = err.code === 'PGRST202' || err.code === '42883' ||
+          /function .*does not exist|could not find the function|schema cache/i.test(err.message || '');
+        if (missing) {
+          // v25 未执行时的兜底：管理员 RLS 策略 posts_delete_admin 允许直接 DELETE，
+          // 子表（评论/点赞/举报）由外键 ON DELETE CASCADE 清理。
+          var delRes = await sb.from('community_posts').delete().not('id', 'is', null);
+          if (delRes.error) {
+            showAdminToast('清空失败：请先在 SQL Editor 执行 sql/community_clear_all_posts.sql（' + (delRes.error.message || '无权限') + '）', 'error');
+            submitBtn.disabled = false;
+            submitBtn.textContent = '确认清空';
+            return;
+          }
+          close();
+          showAdminToast('已清空 ' + total + ' 条帖子', 'success');
+          _adminCommunityPostPage = 1;
+          var c1 = document.getElementById('admin-tab-content');
+          if (c1) await renderCommunityTab(c1);
+          return;
+        }
+        showAdminToast('清空失败：' + (err.message || '请稍后重试'), 'error');
+        submitBtn.disabled = false;
+        submitBtn.textContent = '确认清空';
+        return;
+      }
+      var deleted = Array.isArray(res.data) ? res.data[0] : res.data;
+      close();
+      showAdminToast('已清空 ' + (Number(deleted) || total) + ' 条帖子', 'success');
+      _adminCommunityPostPage = 1;
+      var container = document.getElementById('admin-tab-content');
+      if (container) await renderCommunityTab(container);
+    } catch (e) {
+      showAdminToast('清空失败：' + (e && e.message ? e.message : '请稍后重试'), 'error');
+      submitBtn.disabled = false;
+      submitBtn.textContent = '确认清空';
+    }
+  });
+
+  setTimeout(function() { if (input) input.focus(); }, 30);
+};
+
 window.handleDeleteCommunityPost = async function(id) {
   if (confirm('确定要删除该帖子吗？')) {
     const success = await deleteCommunityPost(id);

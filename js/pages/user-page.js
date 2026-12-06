@@ -61,7 +61,7 @@ function renderUserPage(target) {
           <div class="user-profile-info">
             <div class="user-profile-name">${escapeHtml(displayName)} <span class="user-profile-badge">${groupLabels[userGroup] || '会员'}</span></div>
             <div class="user-profile-meta">
-              <span class="user-profile-meta-points" id="userCompactPointsBadge" title="信用指数（CR）：社区对用户的信任程度，随时间衰减">信用&nbsp;<span class="user-points-val">100</span></span>
+              <a class="user-profile-meta-points" id="userCompactPointsBadge" href="#/credit" data-stop-propagation data-on='["navigateTo","/credit"]' title="信用指数（CR）：社区对用户的信任程度" style="text-decoration:none;color:inherit;">信用&nbsp;<span class="user-points-val">60</span><span class="user-points-next" style="font-size:0.72rem;opacity:0.8;"></span></a>
               <span class="user-profile-meta-arrow">点击查看仪表盘 →</span>
             </div>
           </div>
@@ -211,13 +211,41 @@ function refreshPointsBadge() {
   try {
     var badge = document.getElementById('userCompactPointsBadge');
     var valEl = badge ? badge.querySelector('.user-points-val') : null;
-    var total = (typeof window.getPoints === 'function') ? window.getPoints() : _POINTS_DEFAULTS.BASE;
-    if (total === null || typeof total !== 'number' || !isFinite(total)) total = _POINTS_DEFAULTS.BASE;
-    if (valEl) valEl.textContent = String(Math.round(total * 10) / 10);
-    if (badge) {
-      badge.setAttribute('data-low', total < 80 ? 'true' : 'false');
-      badge.setAttribute('title',
-        '信用指数（CR）' + (Math.round(total * 10) / 10) + '：社区信任度，随活跃衰减，违规扣减');
+    var nextEl = badge ? badge.querySelector('.user-points-next') : null;
+
+    function paint(snap) {
+      var total = (snap && typeof snap.points === 'number' && isFinite(snap.points))
+        ? snap.points
+        : ((typeof window.getPoints === 'function') ? window.getPoints() : _POINTS_DEFAULTS.BASE);
+      if (total === null || typeof total !== 'number' || !isFinite(total)) total = _POINTS_DEFAULTS.BASE;
+      total = Math.round(total * 10) / 10;
+
+      var level = (snap && snap.level) ||
+        ((typeof window.getPointsLevel === 'function') ? window.getPointsLevel(total) : null);
+      if (valEl) valEl.textContent = String(total);
+      if (nextEl) {
+        if (level && level.nextAt) {
+          nextEl.textContent = ' · 还差 ' + Math.max(0, Math.round((level.nextAt - total) * 10) / 10);
+        } else {
+          nextEl.textContent = '';
+        }
+      }
+      if (badge) {
+        badge.setAttribute('data-low', total < 40 ? 'true' : 'false');
+        var sourceNote = (snap && snap.source === 'local') ? '（当前为本机离线值）' : '';
+        var levelText = (level && level.title) ? (' · ' + level.title) : '';
+        var nextText = (level && level.nextAt)
+          ? (' · 距下一等级还差 ' + Math.max(0, Math.round((level.nextAt - total) * 10) / 10))
+          : ' · 已达最高等级';
+        badge.setAttribute('title',
+          '信用指数（CR）' + total + levelText + nextText + sourceNote + '。点击查看信用中心明细');
+      }
+    }
+
+    // 先用本机值即时渲染，随后用统一快照校正（登录态以云端为准）
+    paint(null);
+    if (typeof window.getCreditSnapshot === 'function') {
+      window.getCreditSnapshot().then(paint).catch(function () {});
     }
   } catch (e) {
     // 不对外抛错，避免破坏 initUser 主流程

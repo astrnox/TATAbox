@@ -46,7 +46,11 @@ if (typeof window._cspHoverOut !== 'function') {
     loading: false,
     expandedPostId: null,
     commentsCache: {},
-    commentsExpanded: {}      // { postId: true/false }  — 是否展开全部评论
+    commentsExpanded: {},     // { postId: true/false }  — 是否展开全部评论
+    commentSort: 'asc',       // 'asc' 最早优先 | 'desc' 最新优先
+    replyTarget: null,        // { postId, commentId, name } — 当前正在回复的评论
+    loadError: false,
+    seedMode: false
   };
 
   var TAG_LIST = [
@@ -58,12 +62,13 @@ if (typeof window._cspHoverOut !== 'function') {
   ];
 
 
-  function _showToast(msg) {
+  function _showToast(msg, type) {
     var existing = document.getElementById('community-toast');
     if (existing) existing.remove();
     var toast = document.createElement('div');
     toast.id = 'community-toast';
-    toast.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:var(--color-error);color:#fff;padding:12px 24px;border-radius:12px;font-size:14px;z-index:10000;animation:fadeInUp 0.3s ease;max-width:90%;text-align:center;';
+    var bg = type === 'success' ? 'var(--color-sage)' : (type === 'info' ? 'var(--text-primary)' : 'var(--color-error)');
+    toast.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:' + bg + ';color:#fff;padding:12px 24px;border-radius:12px;font-size:14px;z-index:10000;animation:fadeInUp 0.3s ease;max-width:90%;text-align:center;';
     toast.textContent = msg;
     document.body.appendChild(toast);
     setTimeout(function() { toast.remove(); }, 3000);
@@ -158,7 +163,30 @@ if (typeof window._cspHoverOut !== 'function') {
   window.renderMarkdown = renderMarkdown;
   window.communityEscapeHtml = escapeHtml;
 
+  /**
+   * 完整 Markdown 渲染（复用 js/core/utils.js 的 window.BioQuestMarkdown）：
+   * 支持代码块、标题、列表、引用、表格、图片、链接等；DOMPurify 消毒后输出。
+   * 仅在渲染器缺失/抛错时回退到本文件的历史简化实现。
+   */
   function renderMarkdown(text) {
+    if (text == null || text === '') return '';
+    if (typeof window.BioQuestMarkdown === 'function') {
+      try {
+        return _decorateMarkdownImages(window.BioQuestMarkdown(String(text), { sanitize: true }));
+      } catch (e) {
+        console.warn('[TATABOX Community] 完整 Markdown 渲染失败，回退简化渲染:', e);
+      }
+    }
+    return _legacyRenderMarkdown(String(text));
+  }
+
+  /** 给 Markdown 输出中的图片补上灯箱类与隐私属性 */
+  function _decorateMarkdownImages(html) {
+    if (!html) return '';
+    return String(html).replace(/<img\b/gi, '<img class="community-img-clickable" referrerpolicy="no-referrer"');
+  }
+
+  function _legacyRenderMarkdown(text) {
     if (!text) return '';
     var html = escapeHtml(text);
     // Bold: **text** or __text__
@@ -247,6 +275,14 @@ if (typeof window._cspHoverOut !== 'function') {
   function getInitial(name) {
     if (!name) return '?';
     return name.charAt(0).toUpperCase();
+  }
+
+  /** 仅允许 http(s) 或 data:image 头像，避免 javascript: 等协议进入 src */
+  function _safeAvatarUrl(url) {
+    if (!url || typeof url !== 'string') return '';
+    var u = url.trim();
+    if (/^https?:\/\//i.test(u) || /^data:image\//i.test(u)) return u;
+    return '';
   }
 
   function isUserLoggedIn() {
@@ -647,11 +683,11 @@ if (typeof window._cspHoverOut !== 'function') {
         color: var(--text-primary);\
         margin-bottom: 8px;\
         word-break: break-word;\
-        cursor: pointer;\
+        cursor: auto;\
       }\
 \
-      .community-post-content:hover {\
-        color: var(--text-secondary);\
+      .community-post-content a:hover {\
+        color: var(--color-sage-dark, #3a6b4a);\
       }\
 \
       .community-post-tags {\
@@ -1225,6 +1261,173 @@ if (typeof window._cspHoverOut !== 'function') {
         margin-left: 8px;\
       }\
 \
+      /* ===== Markdown 渲染排版（BioQuestMarkdown 输出） ===== */\
+      .community-md p { margin: 0 0 0.68em; }\
+      .community-md > :last-child { margin-bottom: 0; }\
+      .community-md h1, .community-md h2, .community-md h3, .community-md h4, .community-md h5, .community-md h6 {\
+        margin: 0.95em 0 0.45em;\
+        line-height: 1.45;\
+        font-weight: 700;\
+        color: var(--text-primary);\
+      }\
+      .community-md h1 { font-size: 1.3rem; }\
+      .community-md h2 { font-size: 1.18rem; }\
+      .community-md h3 { font-size: 1.06rem; }\
+      .community-md h4 { font-size: 0.98rem; }\
+      .community-md h5, .community-md h6 { font-size: 0.92rem; }\
+      .community-md ul, .community-md ol { margin: 0 0 0.68em; padding-left: 1.45em; }\
+      .community-md li { margin: 0.18em 0; }\
+      .community-md li > p { margin: 0; }\
+      .community-md blockquote {\
+        margin: 0.65em 0;\
+        padding: 0.4em 0.85em;\
+        border-left: 3px solid var(--color-sage);\
+        background: rgba(90,125,92,0.06);\
+        color: var(--text-secondary);\
+        border-radius: 0 6px 6px 0;\
+      }\
+      .community-md code {\
+        padding: 1px 5px;\
+        background: rgba(90,125,92,0.1);\
+        border-radius: 4px;\
+        font-family: var(--font-mono, monospace);\
+        font-size: 0.88em;\
+      }\
+      .community-md pre {\
+        overflow-x: auto;\
+        margin: 0.7em 0;\
+        padding: 12px 14px;\
+        background: var(--color-deep, #1a3a2a);\
+        color: #f3f7f2;\
+        border-radius: 8px;\
+        line-height: 1.6;\
+      }\
+      .community-md pre code {\
+        padding: 0;\
+        background: none;\
+        color: inherit;\
+        font-size: 0.82rem;\
+        white-space: pre;\
+      }\
+      .community-md table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }\
+      .community-md th, .community-md td {\
+        border: 1px solid var(--border-light);\
+        padding: 6px 10px;\
+        text-align: left;\
+        vertical-align: top;\
+      }\
+      .community-md th { background: rgba(90,125,92,0.08); font-weight: 600; }\
+      .community-md a { color: var(--color-sage); text-decoration: underline; text-underline-offset: 2px; }\
+      .community-md hr { border: none; border-top: 1px solid var(--border-light); margin: 1em 0; }\
+      .community-md img { max-width: 100%; height: auto; border-radius: 8px; margin: 0.5em 0; }\
+      .community-md del { opacity: 0.7; }\
+\
+      /* ===== 评论楼中楼 / 排序 / 操作 ===== */\
+      .community-comments-head {\
+        display: flex;\
+        align-items: center;\
+        justify-content: space-between;\
+        gap: 8px;\
+        margin-bottom: 8px;\
+      }\
+      .community-comments-title { font-size: 0.76rem; font-weight: 600; color: var(--text-secondary); }\
+      .community-comments-sort {\
+        border: none;\
+        background: none;\
+        padding: 2px 4px;\
+        color: var(--text-muted);\
+        font-size: 0.72rem;\
+        cursor: pointer;\
+      }\
+      .community-comments-sort:hover { color: var(--color-sage); }\
+      .community-comment-actions {\
+        display: flex;\
+        align-items: center;\
+        gap: 10px;\
+        margin-top: 3px;\
+        flex-wrap: wrap;\
+      }\
+      .community-comment-actions .community-comment-time { margin-top: 0; }\
+      .community-comment-link {\
+        border: none;\
+        background: none;\
+        padding: 0;\
+        color: var(--text-muted);\
+        font-size: 0.7rem;\
+        cursor: pointer;\
+      }\
+      .community-comment-link:hover { color: var(--color-sage); }\
+      .community-comment-link.danger:hover { color: var(--color-error); }\
+      .community-comment-replies {\
+        margin: 2px 0 10px 30px;\
+        padding-left: 10px;\
+        border-left: 2px solid var(--border-light);\
+      }\
+      .community-comment--reply { margin-bottom: 8px; }\
+      .community-comment-reply-target { color: var(--color-sage); font-size: 0.72rem; }\
+      .community-comment-pending { opacity: 0.55; }\
+      .community-comment-input-hint {\
+        display: flex;\
+        align-items: center;\
+        justify-content: space-between;\
+        gap: 8px;\
+        margin-top: 10px;\
+        padding: 6px 12px;\
+        background: rgba(90,125,92,0.06);\
+        border-radius: 10px;\
+        font-size: 0.74rem;\
+        color: var(--text-secondary);\
+      }\
+      .community-avatar-img { object-fit: cover; background: var(--surface-secondary); }\
+\
+      /* ===== 发帖 Markdown 预览 ===== */\
+      .community-compose-tabs { display: flex; gap: 6px; margin-bottom: 10px; }\
+      .community-compose-tab {\
+        padding: 4px 14px;\
+        border-radius: var(--radius-full);\
+        border: 1px solid var(--border-default);\
+        background: transparent;\
+        color: var(--text-secondary);\
+        font-size: 0.78rem;\
+        cursor: pointer;\
+      }\
+      .community-compose-tab.active {\
+        background: var(--color-sage);\
+        border-color: var(--color-sage);\
+        color: #fff;\
+      }\
+      .community-compose-preview {\
+        display: none;\
+        width: 100%;\
+        min-height: 140px;\
+        max-height: 320px;\
+        overflow: auto;\
+        padding: 12px;\
+        border: 1.5px solid var(--border-default);\
+        border-radius: var(--radius-sm);\
+        background: var(--surface-secondary);\
+        box-sizing: border-box;\
+        font-size: 0.9rem;\
+        line-height: 1.7;\
+        color: var(--text-primary);\
+        word-break: break-word;\
+      }\
+      .community-compose-preview.active { display: block; }\
+      .community-compose-preview-empty { color: var(--text-muted); font-size: 0.85rem; margin: 0; }\
+      .community-hidden { display: none !important; }\
+      .community-empty-action {\
+        margin-top: 16px;\
+        padding: 8px 22px;\
+        border: none;\
+        border-radius: var(--radius-full);\
+        background: var(--color-sage);\
+        color: #fff;\
+        font-size: 0.85rem;\
+        font-weight: 500;\
+        cursor: pointer;\
+      }\
+      .community-empty-action:hover { box-shadow: var(--shadow-md); }\
+\
       /* 响应式 */\
       @media (max-width: 860px) {\
         .community-sidebar {\
@@ -1326,54 +1529,8 @@ if (typeof window._cspHoverOut !== 'function') {
   }
 
 
-  var _SAMPLE_POSTS = [
-    {
-      id: 'sample-1',
-      author: { display_name: '生物竞赛达人', username: 'bio_master' },
-      content: '分享一下我的**细胞呼吸**学习笔记：有氧呼吸分为三个阶段，糖酵解、柠檬酸循环和氧化磷酸化。其中**ATP产量最多**的是第三阶段，通过电子传递链产生大量ATP。建议配合代谢图一起记忆！',
-      tags: ['经验分享', '笔记'],
-      likes: 42,
-      comment_count: 8,
-      liked_by_me: false,
-      created_at: new Date(Date.now() - 3600000 * 2).toISOString()
-    },
-    {
-      id: 'sample-2',
-      author: { display_name: '生竞萌新', username: 'bio_newbie' },
-      content: '**求助**：遗传学中的连锁互换率怎么计算？如果两个基因之间的交换率是15%，那么F2代中重组型的比例是多少？求大佬指点！',
-      tags: ['求助'],
-      likes: 12,
-      comment_count: 5,
-      liked_by_me: false,
-      created_at: new Date(Date.now() - 3600000 * 8).toISOString()
-    },
-    {
-      id: 'sample-3',
-      author: { display_name: '实验小能手', username: 'lab_lover' },
-      content: '关于**光合作用**的光反应和暗反应，我整理了一个对比表：\n\n| | 光反应 | 暗反应 |\n|---|---|---|\n| 场所 | 类囊体薄膜 | 叶绿体基质 |\n| 条件 | 光、色素、酶 | 酶、ATP、[H] |\n| 产物 | O₂、ATP、[H] | 有机物、C₅ |\n\n希望对大家有帮助~',
-      tags: ['笔记', '经验分享'],
-      likes: 67,
-      comment_count: 14,
-      liked_by_me: false,
-      created_at: new Date(Date.now() - 3600000 * 24).toISOString()
-    },
-    {
-      id: 'sample-4',
-      author: { display_name: '生态观察者', username: 'eco_watcher' },
-      content: '讨论一下种群增长模型：**"S"型曲线**的K值（环境容纳量）在实际生态中如何测定？我们实验室用的是标记重捕法，但误差好像挺大的，大家有什么好方法吗？',
-      tags: ['讨论'],
-      likes: 23,
-      comment_count: 11,
-      liked_by_me: false,
-      created_at: new Date(Date.now() - 3600000 * 48).toISOString()
-    }
-  ];
-
-
   async function fetchPosts(page, tag) {
-    // 等待 Supabase 客户端动态加载完成（有限超时）：
-    // 如果脚本尚未就绪就直接渲染 seed，随后又被真实数据替换，
-    // 会造成「列表忽然变化」的不一致体验；但也不能无限等待阻塞首屏。
+    // 等待 Supabase 客户端动态加载完成（有限超时）。
     var cloudReady = await _waitSupabaseClient(2500);
     // 排序依据：热榜按点赞倒序，其余按时间倒序
     var sortBy = _communityState.activeTab === 'hot' ? 'hot' : 'recent';
@@ -1381,15 +1538,19 @@ if (typeof window._cspHoverOut !== 'function') {
     if (cloudReady && typeof window.getCommunityPosts === 'function') {
       try {
         var result = await window.getCommunityPosts(page, tag, sortBy);
-        if (result && result.posts && result.posts.length > 0) {
+        // 云端成功（包括「真的没有帖子」）一律以云端为准，绝不再用种子帖冒充。
+        if (result && result.ok !== false) {
           return result;
         }
-      } catch (e) {}
-      // Supabase 返回空结果时降级到本地 seed 数据，避免冷启动死寂（P1-5）
-      return _loadSeedPosts(page, tag, sortBy);
+        return { posts: [], total: 0, ok: false };
+      } catch (e) {
+        return { posts: [], total: 0, ok: false };
+      }
     }
-    // Supabase 未配置 / 未就绪 → 直接走 seed
-    return _loadSeedPosts(page, tag, sortBy);
+    // Supabase 未配置 / 客户端脚本未就绪 → 才使用本地种子数据
+    var seed = await _loadSeedPosts(page, tag, sortBy);
+    seed.seedMode = true;
+    return seed;
   }
 
   /**
@@ -1410,8 +1571,9 @@ if (typeof window._cspHoverOut !== 'function') {
   }
 
   /**
-   * 从 data/community.json 加载种子帖（修复 P1-5 社区冷启动）
-   * 仅在 Supabase 无数据时使用，不替代真实社区
+   * 从 data/community.json 加载本地种子帖。
+   * 仅在 Supabase 未配置 / 客户端脚本不可用时作为离线演示；
+   * 云端可用但结果为空时必须展示真实空状态，不能用种子数据填充。
    */
   var _seedCache = null;
   function _loadSeedPosts(page, tag, sortBy) {
@@ -1443,7 +1605,7 @@ if (typeof window._cspHoverOut !== 'function') {
         resolve({ posts: paged, has_more: start + pageSize < posts.length, total: posts.length });
       }
       if (_seedCache) { applyFilter(_seedCache); return; }
-      fetch('data/community.json?v=20260629a', { cache: 'force-cache' })
+      fetch('data/community.json?v=20261206b', { cache: 'force-cache' })
         .then(function (r) { return r.json(); })
         .then(function (data) { _seedCache = data; applyFilter(data); })
         .catch(function () { resolve({ posts: [], has_more: false }); });
@@ -1527,17 +1689,17 @@ if (typeof window._cspHoverOut !== 'function') {
     return null;
   }
 
-  async function addComment(postId, content) {
+  async function addComment(postId, content, parentId) {
     // 使用 Supabase 直连
     if (typeof window.addPostComment === 'function' && typeof window.getSupabase === 'function') {
       var sb = window.getSupabase();
       if (sb) {
         try {
-          var result = await window.addPostComment(postId, content);
+          var result = await window.addPostComment(postId, content, parentId || null);
           // 兼容旧版返回布尔值
           var ok = (result && typeof result === 'object') ? result.ok : !!result;
           if (ok) {
-            return true;
+            return result && typeof result === 'object' ? result : { ok: true };
           }
           // 不文明检测导致的失败，提供申诉入口
           if (result && result.appeal_id) {
@@ -1555,6 +1717,38 @@ if (typeof window._cspHoverOut !== 'function') {
     // Supabase 未配置
     _showToast('Supabase 未配置，无法评论');
     return false;
+  }
+
+  async function deleteComment(commentId, postId) {
+    if (typeof window.deletePostComment !== 'function') {
+      _showToast('删除功能暂不可用');
+      return false;
+    }
+    try {
+      var result = await window.deletePostComment(commentId, postId);
+      if (result && result.ok) return result;
+      _showToast((result && result.error) || '删除评论失败，请稍后重试');
+      return false;
+    } catch (e) {
+      _showToast('删除评论出错，请稍后重试');
+      return false;
+    }
+  }
+
+  async function deleteOwnPost(postId) {
+    if (typeof window.deleteOwnCommunityPost !== 'function') {
+      _showToast('删除功能暂不可用');
+      return false;
+    }
+    try {
+      var result = await window.deleteOwnCommunityPost(postId);
+      if (result && result.ok) return true;
+      _showToast((result && result.error) || '删除帖子失败，请稍后重试');
+      return false;
+    } catch (e) {
+      _showToast('删除帖子出错，请稍后重试');
+      return false;
+    }
   }
 
 
@@ -1652,6 +1846,7 @@ if (typeof window._cspHoverOut !== 'function') {
     var authorName = post.author_name || (post.author ? (post.author.display_name || post.author.username || '匿名用户') : '匿名用户');
     var authorInitial = getInitial(authorName);
     var avatarColor = getAvatarColor(authorName);
+    var avatarUrl = _safeAvatarUrl(post.author && post.author.avatar_url);
     var likedClass = post.liked_by_me ? ' liked' : '';
     var heartFill = post.liked_by_me ? 'currentColor' : 'none';
     var isPinned = post.is_pinned || post.pinned;
@@ -1675,7 +1870,11 @@ if (typeof window._cspHoverOut !== 'function') {
 
     // 头部：头像、作者、徽章、时间
     html += '<div class="community-post-header">';
-    html += '<div class="community-avatar" style="background:' + avatarColor + '">' + escapeHtml(authorInitial) + '</div>';
+    if (avatarUrl) {
+      html += '<img class="community-avatar community-avatar-img" src="' + escapeHtml(avatarUrl) + '" alt="' + escapeHtml(authorName) + '" loading="lazy" referrerpolicy="no-referrer">';
+    } else {
+      html += '<div class="community-avatar" style="background:' + avatarColor + '">' + escapeHtml(authorInitial) + '</div>';
+    }
     html += '<span class="community-post-author">' + escapeHtml(authorName) + '</span>';
     if (isPinned) {
       html += '<span class="community-post-badge pin-badge">置顶</span>';
@@ -1686,8 +1885,8 @@ if (typeof window._cspHoverOut !== 'function') {
     html += '<span class="community-post-time">' + relativeTime(post.created_at) + '</span>';
     html += '</div>';
 
-    // 内容
-    html += '<div class="community-post-content">' + renderMarkdown(post.content) + '</div>';
+    // 内容（完整 Markdown：标题/列表/引用/代码块/表格/图片/链接）
+    html += '<div class="community-post-content community-md">' + renderMarkdown(post.content) + '</div>';
 
     // 标签
     if (post.tags && post.tags.length > 0) {
@@ -1712,12 +1911,17 @@ if (typeof window._cspHoverOut !== 'function') {
     html += '<span>分享</span>';
     html += '</button>';
 
-    // 举报按钮（不显示在自己的帖子上）
+    // 自己的帖子显示删除；他人的帖子显示举报
     var currentUserId = (typeof getCurrentUser === 'function' && getCurrentUser()) ? getCurrentUser().id : null;
     if (currentUserId && post.author_id !== currentUserId) {
       html += '<button class="community-action-btn community-report-btn" data-post-id="' + escapeHtml(post.id) + '" title="举报" style="margin-left:auto;">';
       html += '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>';
       html += '<span>举报</span>';
+      html += '</button>';
+    } else if (currentUserId && post.author_id === currentUserId) {
+      html += '<button class="community-action-btn community-delete-post-btn" data-post-id="' + escapeHtml(post.id) + '" title="删除我的帖子" style="margin-left:auto;">';
+      html += '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>';
+      html += '<span>删除</span>';
       html += '</button>';
     }
     html += '</div>';
@@ -1732,7 +1936,7 @@ if (typeof window._cspHoverOut !== 'function') {
 
   /**
    * 评论输入区（登录用户）或登录引导（未登录）。
-   * textarea 支持换行：Enter 发送、Shift+Enter 换行。
+   * textarea 支持换行：Enter 发送、Shift+Enter 换行；支持 Markdown。
    */
   function renderCommentInput(postId) {
     var pid = escapeHtml(postId);
@@ -1742,12 +1946,79 @@ if (typeof window._cspHoverOut !== 'function') {
         '<button type="button" class="community-comment-login-btn" data-on=\'["_cspShowAuth"]\'>去登录</button>' +
         '</div>';
     }
+    var reply = _communityState.replyTarget;
+    var replyHtml = '';
+    var replyTo = '';
+    if (reply && reply.postId === postId) {
+      replyTo = escapeHtml(reply.commentId);
+      replyHtml = '<div class="community-comment-input-hint">' +
+        '<span>回复 <strong class="community-comment-reply-target">@' + escapeHtml(reply.name) + '</strong></span>' +
+        '<button type="button" class="community-comment-link" data-cancel-reply data-post-id="' + pid + '">取消回复</button>' +
+        '</div>';
+    }
     // 注意：textarea 不内置 data-on 触发 Enter（防止重复绑定 keydown 事件）。
     // Enter 发送 / Shift+Enter 换行统一在 feed 的 keydown 委托中处理。
-    return '<div class="community-comment-input-area">' +
-      '<textarea rows="1" class="community-comment-input" placeholder="写下你的评论...（Enter 发送，Shift+Enter 换行）" data-post-id="' + pid + '"></textarea>' +
-      '<button type="button" class="community-comment-submit" data-post-id="' + pid + '">发送</button>' +
+    return replyHtml + '<div class="community-comment-input-area">' +
+      '<textarea rows="1" class="community-comment-input" placeholder="写下你的评论...（支持 Markdown，Enter 发送，Shift+Enter 换行）" data-post-id="' + pid + '" data-reply-to="' + replyTo + '"></textarea>' +
+      '<button type="button" class="community-comment-submit" data-post-id="' + pid + '" data-reply-to="' + replyTo + '">发送</button>' +
       '</div>';
+  }
+
+  /** 按评论创建时间排序（'asc' 最早优先 / 'desc' 最新优先） */
+  function _sortComments(list) {
+    var dir = _communityState.commentSort === 'desc' ? -1 : 1;
+    return list.slice().sort(function (a, b) {
+      var ta = new Date(a.created_at || 0).getTime();
+      var tb = new Date(b.created_at || 0).getTime();
+      if (ta === tb) return 0;
+      return ta < tb ? -dir : dir;
+    });
+  }
+
+  /** 找到评论的顶层父评论（楼中楼最多渲染一层） */
+  function _rootCommentId(cmt, byId, seen) {
+    var cur = cmt;
+    seen = seen || {};
+    while (cur && cur.parent_id && byId[cur.parent_id] && !seen[cur.id]) {
+      seen[cur.id] = true;
+      cur = byId[cur.parent_id];
+    }
+    return cur ? cur.id : cmt.id;
+  }
+
+  function _renderCommentItem(cmt, post, byId, isReply) {
+    var cmtAuthor = cmt.author ? (cmt.author.display_name || cmt.author.username || '匿名') : '匿名';
+    var cmtColor = getAvatarColor(cmtAuthor);
+    var cmtInitial = getInitial(cmtAuthor);
+    var cmtAvatar = _safeAvatarUrl(cmt.author && cmt.author.avatar_url);
+    var currentUserId = (typeof getCurrentUser === 'function' && getCurrentUser()) ? getCurrentUser().id : null;
+    var parent = cmt.parent_id ? byId[cmt.parent_id] : null;
+    var parentName = parent && parent.author ? (parent.author.display_name || parent.author.username || '') : '';
+
+    var html = '<div class="community-comment' + (isReply ? ' community-comment--reply' : '') + (cmt._pending ? ' community-comment-pending' : '') + '" data-comment-id="' + escapeHtml(cmt.id) + '">';
+    if (cmtAvatar) {
+      html += '<img class="community-comment-avatar community-avatar-img" src="' + escapeHtml(cmtAvatar) + '" alt="' + escapeHtml(cmtAuthor) + '" loading="lazy" referrerpolicy="no-referrer">';
+    } else {
+      html += '<div class="community-comment-avatar" style="background:' + cmtColor + '">' + escapeHtml(cmtInitial) + '</div>';
+    }
+    html += '<div class="community-comment-body">';
+    html += '<span class="community-comment-author">' + escapeHtml(cmtAuthor) + '</span>';
+    if (parentName) {
+      html += ' <span class="community-comment-reply-target">回复 @' + escapeHtml(parentName) + '</span>';
+    }
+    html += '<div class="community-comment-text community-md">' + renderMarkdown(cmt.content) + '</div>';
+    html += '<div class="community-comment-actions">';
+    html += '<span class="community-comment-time">' + (cmt._pending ? '发送中…' : relativeTime(cmt.created_at)) + '</span>';
+    if (isUserLoggedIn() && !cmt._pending) {
+      html += '<button type="button" class="community-comment-link community-comment-reply-btn" data-post-id="' + escapeHtml(post.id) + '" data-comment-id="' + escapeHtml(cmt.id) + '" data-author="' + escapeHtml(cmtAuthor) + '">回复</button>';
+      if (currentUserId && cmt.author_id === currentUserId) {
+        html += '<button type="button" class="community-comment-link danger community-comment-delete-btn" data-post-id="' + escapeHtml(post.id) + '" data-comment-id="' + escapeHtml(cmt.id) + '">删除</button>';
+      }
+    }
+    html += '</div>';
+    html += '</div>';
+    html += '</div>';
+    return html;
   }
 
   function renderCommentsSection(post) {
@@ -1763,34 +2034,61 @@ if (typeof window._cspHoverOut !== 'function') {
       return html;
     }
 
+    var sorted = _sortComments(comments);
+    var byId = {};
+    sorted.forEach(function (c) { byId[c.id] = c; });
+
+    var roots = [];
+    var repliesByRoot = {};
+    sorted.forEach(function (c) {
+      if (c.parent_id && byId[c.parent_id]) {
+        var rid = _rootCommentId(c, byId);
+        if (rid !== c.id) {
+          if (!repliesByRoot[rid]) repliesByRoot[rid] = [];
+          repliesByRoot[rid].push(c);
+          return;
+        }
+      }
+      roots.push(c);
+    });
+    // 父评论缺失的孤儿回复提升为顶层，避免评论凭空消失
+    Object.keys(repliesByRoot).forEach(function (rid) {
+      if (!byId[rid]) {
+        repliesByRoot[rid].forEach(function (c) { roots.push(c); });
+        delete repliesByRoot[rid];
+      }
+    });
+
     html += '<div class="community-comments-inline">';
+    html += '<div class="community-comments-head">';
+    html += '<span class="community-comments-title">' + (comments.length || totalComments) + ' 条评论</span>';
+    if (comments.length > 1) {
+      html += '<button type="button" class="community-comments-sort" data-post-id="' + escapeHtml(post.id) + '" title="切换评论排序">' +
+        (_communityState.commentSort === 'desc' ? '最新优先' : '最早优先') + ' ⇅</button>';
+    }
+    html += '</div>';
 
-    if (comments.length > 0) {
-      var showCount = isExpanded ? comments.length : Math.min(comments.length, PREVIEW_LIMIT);
-      for (var i = 0; i < showCount; i++) {
-        var cmt = comments[i];
-        var cmtAuthor = cmt.author ? (cmt.author.display_name || cmt.author.username || '匿名') : '匿名';
-        var cmtColor = getAvatarColor(cmtAuthor);
-        var cmtInitial = getInitial(cmtAuthor);
-
-        html += '<div class="community-comment">';
-        html += '<div class="community-comment-avatar" style="background:' + cmtColor + '">' + escapeHtml(cmtInitial) + '</div>';
-        html += '<div class="community-comment-body">';
-        html += '<span class="community-comment-author">' + escapeHtml(cmtAuthor) + '</span>';
-        html += '<div class="community-comment-text">' + renderMarkdown(cmt.content) + '</div>';
-        html += '<div class="community-comment-time">' + relativeTime(cmt.created_at) + '</div>';
-        html += '</div>';
+    var showRoots = isExpanded ? roots : roots.slice(0, PREVIEW_LIMIT);
+    for (var i = 0; i < showRoots.length; i++) {
+      var root = showRoots[i];
+      html += _renderCommentItem(root, post, byId, false);
+      var replies = repliesByRoot[root.id] || [];
+      if (replies.length > 0) {
+        html += '<div class="community-comment-replies">';
+        for (var r = 0; r < replies.length; r++) {
+          html += _renderCommentItem(replies[r], post, byId, true);
+        }
         html += '</div>';
       }
     }
 
     // 查看全部评论按钮
-    if (comments.length > PREVIEW_LIMIT && !isExpanded) {
+    if (roots.length > PREVIEW_LIMIT && !isExpanded) {
       html += '<button class="community-expand-comments-btn" data-post-id="' + escapeHtml(post.id) + '">查看全部 ' + comments.length + ' 条评论</button>';
     }
 
     // 收起评论按钮
-    if (isExpanded && comments.length > PREVIEW_LIMIT) {
+    if (isExpanded && roots.length > PREVIEW_LIMIT) {
       html += '<button class="community-expand-comments-btn" data-post-id="' + escapeHtml(post.id) + '" data-collapse="1">收起评论</button>';
     }
 
@@ -1808,12 +2106,25 @@ if (typeof window._cspHoverOut !== 'function') {
         '<div class="community-empty-icon"></div>' +
         '<div class="community-empty-title">该标签下暂无帖子</div>' +
         '<div class="community-empty-desc">试试其他标签，或发布第一帖开启讨论吧</div>' +
+        '<button type="button" class="community-empty-action" data-community-empty="compose">发布帖子</button>' +
         '</div>';
     }
+    if (reason === 'error') {
+      return '<div class="community-empty">' +
+        '<div class="community-empty-icon"></div>' +
+        '<div class="community-empty-title">社区加载失败</div>' +
+        '<div class="community-empty-desc">网络或数据服务暂时不可用，请稍后重试</div>' +
+        '<button type="button" class="community-empty-action" data-community-empty="retry">重新加载</button>' +
+        '</div>';
+    }
+    var loggedIn = isUserLoggedIn();
     return '<div class="community-empty">' +
       '<div class="community-empty-icon"></div>' +
       '<div class="community-empty-title">还没有帖子</div>' +
       '<div class="community-empty-desc">成为第一个发帖的人，分享你的学习心得吧</div>' +
+      (loggedIn
+        ? '<button type="button" class="community-empty-action" data-community-empty="compose">发布第一帖</button>'
+        : '<button type="button" class="community-empty-action" data-on=\'["_cspShowAuth"]\'>登录后发帖</button>') +
       '</div>';
   }
 
@@ -1917,7 +2228,11 @@ if (typeof window._cspHoverOut !== 'function') {
         loading: false,
         expandedPostId: null,
         commentsCache: {},
-        commentsExpanded: {}
+        commentsExpanded: {},
+        commentSort: 'asc',
+        replyTarget: null,
+        loadError: false,
+        seedMode: false
       };
 
       var loggedIn = isUserLoggedIn();
@@ -2076,6 +2391,15 @@ if (typeof window._cspHoverOut !== 'function') {
     var feed = document.getElementById('community-feed');
     if (feed) {
       feed.addEventListener('click', function (e) {
+        // 空状态操作（发布第一帖 / 重新加载）
+        var emptyAction = e.target.closest('[data-community-empty]');
+        if (emptyAction) {
+          var action = emptyAction.getAttribute('data-community-empty');
+          if (action === 'compose') showComposeModal();
+          if (action === 'retry') loadPosts();
+          return;
+        }
+
         // 投票按钮（赞同）
         var voteUpBtn = e.target.closest('.community-vote-up');
         if (voteUpBtn) {
@@ -2100,6 +2424,44 @@ if (typeof window._cspHoverOut !== 'function') {
           return;
         }
 
+        // 评论排序切换
+        var sortBtn = e.target.closest('.community-comments-sort');
+        if (sortBtn) {
+          _communityState.commentSort = _communityState.commentSort === 'desc' ? 'asc' : 'desc';
+          refreshFeed();
+          return;
+        }
+
+        // 回复某条评论
+        var replyBtn = e.target.closest('.community-comment-reply-btn');
+        if (replyBtn) {
+          var postId = replyBtn.getAttribute('data-post-id');
+          var commentId = replyBtn.getAttribute('data-comment-id');
+          var author = replyBtn.getAttribute('data-author') || '该用户';
+          _communityState.replyTarget = { postId: postId, commentId: commentId, name: author };
+          refreshFeed();
+          var input = document.querySelector('.community-comment-input[data-post-id="' + postId + '"]');
+          if (input) input.focus();
+          return;
+        }
+
+        // 取消回复
+        var cancelReplyBtn = e.target.closest('[data-cancel-reply]');
+        if (cancelReplyBtn) {
+          _communityState.replyTarget = null;
+          refreshFeed();
+          return;
+        }
+
+        // 删除自己的评论
+        var deleteCommentBtn = e.target.closest('.community-comment-delete-btn');
+        if (deleteCommentBtn) {
+          var postId = deleteCommentBtn.getAttribute('data-post-id');
+          var commentId = deleteCommentBtn.getAttribute('data-comment-id');
+          handleDeleteComment(postId, commentId);
+          return;
+        }
+
         // 评论提交
         var submitBtn = e.target.closest('.community-comment-submit');
         if (submitBtn) {
@@ -2113,6 +2475,14 @@ if (typeof window._cspHoverOut !== 'function') {
         if (shareBtn) {
           var postId = shareBtn.getAttribute('data-post-id');
           handleShare(postId);
+          return;
+        }
+
+        // 删除自己的帖子
+        var deletePostBtn = e.target.closest('.community-delete-post-btn');
+        if (deletePostBtn) {
+          var postId = deletePostBtn.getAttribute('data-post-id');
+          handleDeleteOwnPost(postId);
           return;
         }
 
@@ -2162,10 +2532,23 @@ if (typeof window._cspHoverOut !== 'function') {
   }
 
 
+  function _applyVoteUI(postId, liked, likes) {
+    var card = document.querySelector('.community-post-card[data-post-id="' + postId + '"]');
+    if (!card) return;
+    var countEl = card.querySelector('.community-vote-count');
+    var upBtn = card.querySelector('.community-vote-up');
+    if (countEl) {
+      countEl.textContent = likes || 0;
+      countEl.classList.toggle('voted', !!liked);
+    }
+    if (upBtn) upBtn.classList.toggle('voted', !!liked);
+  }
+
   /**
    * 赞同/取消赞同（社区点赞为单一模型：喜欢=1，再点取消；无点踩。
    * 历史上 UI 曾提供「反对」按钮但与点赞共用 toggleLike，行为与「赞同」
    * 完全一致且会把赞加到同一计数上，属误导——已移除该按钮）。
+   * 交互采用乐观更新：先改 UI，失败再回滚。
    */
   async function handleVote(postId) {
     if (!isUserLoggedIn()) {
@@ -2173,30 +2556,37 @@ if (typeof window._cspHoverOut !== 'function') {
       return;
     }
 
+    var post = _communityState.posts.find(function (p) { return p.id === postId; });
+    var prevLiked = post ? !!post.liked_by_me : false;
+    var prevLikes = post ? (post.likes || 0) : 0;
+    if (post) {
+      post.liked_by_me = !prevLiked;
+      post.likes = Math.max(0, prevLikes + (post.liked_by_me ? 1 : -1));
+      _applyVoteUI(postId, post.liked_by_me, post.likes);
+    }
+
     try {
       var result = await toggleLike(postId);
       if (result) {
-        var post = _communityState.posts.find(function (p) { return p.id === postId; });
         if (post) {
           post.liked_by_me = result.liked;
           post.likes = result.likes;
         }
-
-        // 更新 UI：点赞计数和按钮状态
-        var card = document.querySelector('.community-post-card[data-post-id="' + postId + '"]');
-        if (card) {
-          var countEl = card.querySelector('.community-vote-count');
-          var upBtn = card.querySelector('.community-vote-up');
-          if (countEl) {
-            countEl.textContent = result.likes || 0;
-            countEl.classList.toggle('voted', !!result.liked);
-          }
-          if (upBtn) upBtn.classList.toggle('voted', !!result.liked);
-        }
+        _applyVoteUI(postId, !!result.liked, result.likes);
       } else {
+        if (post) {
+          post.liked_by_me = prevLiked;
+          post.likes = prevLikes;
+          _applyVoteUI(postId, prevLiked, prevLikes);
+        }
         _showToast('操作失败，请稍后重试');
       }
     } catch (e) {
+      if (post) {
+        post.liked_by_me = prevLiked;
+        post.likes = prevLikes;
+        _applyVoteUI(postId, prevLiked, prevLikes);
+      }
       _showToast('操作出错，请稍后重试');
     }
   }
@@ -2277,26 +2667,111 @@ if (typeof window._cspHoverOut !== 'function') {
     var content = input.value.trim();
     if (!content) return;
 
+    var parentId = input.getAttribute('data-reply-to') || null;
+    var prevReplyTarget = _communityState.replyTarget;
+    var user = (typeof getCurrentUser === 'function' && getCurrentUser()) ? getCurrentUser() : {};
+    var post = _communityState.posts.find(function (p) { return p.id === postId; });
+
+    // 乐观更新：先插入临时评论并清空输入框，失败再回滚
+    var tempId = 'temp-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+    var tempComment = {
+      id: tempId,
+      author_id: user.id || '',
+      author: {
+        username: user.username || '',
+        display_name: user.display_name || user.username || '我',
+        avatar_url: user.avatar_url || ''
+      },
+      content: content,
+      parent_id: parentId,
+      created_at: new Date().toISOString(),
+      _pending: true
+    };
+    if (!_communityState.commentsCache[postId]) _communityState.commentsCache[postId] = [];
+    _communityState.commentsCache[postId].push(tempComment);
+    if (post) post.comment_count = (post.comment_count || 0) + 1;
+
+    input.value = '';
     input.disabled = true;
-    var ok = await addComment(postId, content);
+    _communityState.replyTarget = null;
+    refreshFeed();
+
+    var result = await addComment(postId, content, parentId);
     input.disabled = false;
 
-    if (ok) {
-      input.value = '';
-      // 刷新评论
-      var result = await fetchComments(postId);
-      if (result && result.comments) {
-        _communityState.commentsCache[postId] = result.comments;
+    if (result) {
+      var list = _communityState.commentsCache[postId] || [];
+      var idx = -1;
+      for (var i = 0; i < list.length; i++) {
+        if (list[i].id === tempId) { idx = i; break; }
       }
-      // 更新评论数
-      var post = _communityState.posts.find(function (p) { return p.id === postId; });
-      if (post) {
-        post.comment_count = (post.comment_count || 0) + 1;
+      if (result.comment) {
+        if (idx >= 0) list[idx] = result.comment; else list.push(result.comment);
+        if (post && result.comment_count != null) post.comment_count = result.comment_count;
+      } else {
+        // 服务端未返回行：以重新拉取的结果为准
+        var fresh = await fetchComments(postId);
+        if (fresh && fresh.comments) _communityState.commentsCache[postId] = fresh.comments;
       }
       refreshFeed();
-      _showToast('评论已发布');
+      _showToast('评论已发布', 'success');
     } else {
-      _showToast('评论发送失败，请稍后重试');
+      // 回滚临时评论与评论数
+      var list2 = _communityState.commentsCache[postId] || [];
+      _communityState.commentsCache[postId] = list2.filter(function (c) { return c.id !== tempId; });
+      if (post) post.comment_count = Math.max(0, (post.comment_count || 0) - 1);
+      _communityState.replyTarget = prevReplyTarget;
+      var input2 = document.querySelector('.community-comment-input[data-post-id="' + postId + '"]');
+      if (input2 && !input2.value.trim()) input2.value = content;
+      refreshFeed();
+      // 具体错误提示已由 addComment 统一展示
+    }
+  }
+
+  async function handleDeleteComment(postId, commentId) {
+    if (!isUserLoggedIn() || !commentId) return;
+    if (!confirm('确定删除这条评论吗？')) return;
+
+    var result = await deleteComment(commentId, postId);
+    if (!result) return;
+
+    var post = _communityState.posts.find(function (p) { return p.id === postId; });
+    if (post) {
+      post.comment_count = (result.comment_count != null)
+        ? result.comment_count
+        : Math.max(0, (post.comment_count || 0) - 1);
+    }
+    // 以服务端为准刷新评论（删除父评论时回复会被提升/级联）
+    var fresh = await fetchComments(postId);
+    if (fresh && fresh.comments) _communityState.commentsCache[postId] = fresh.comments;
+    refreshFeed();
+    _showToast('评论已删除', 'success');
+  }
+
+  async function handleDeleteOwnPost(postId) {
+    if (!isUserLoggedIn()) return;
+    if (!confirm('确定删除这篇帖子吗？删除后评论和点赞也会一并移除，不可恢复。')) return;
+
+    var ok = await deleteOwnPost(postId);
+    if (!ok) return;
+
+    _communityState.posts = _communityState.posts.filter(function (p) { return p.id !== postId; });
+    _communityState.totalPosts = Math.max(0, (_communityState.totalPosts || 1) - 1);
+    _communityState.totalPages = Math.max(1, Math.ceil(_communityState.totalPosts / 7));
+    delete _communityState.commentsCache[postId];
+    if (_communityState.replyTarget && _communityState.replyTarget.postId === postId) {
+      _communityState.replyTarget = null;
+    }
+    refreshFeed();
+    renderPagination();
+    var sidebarEl = document.getElementById('community-sidebar');
+    if (sidebarEl) sidebarEl.innerHTML = renderSidebar();
+    _showToast('帖子已删除', 'success');
+
+    // 当前页删空时自动回到上一页，避免停留在空白页
+    if (_communityState.posts.length === 0 && _communityState.currentPage > 1) {
+      _communityState.currentPage -= 1;
+      loadPosts();
     }
   }
 
@@ -2305,12 +2780,12 @@ if (typeof window._cspHoverOut !== 'function') {
     var url = window.location.origin + window.location.pathname + '#/community?post=' + encodeURIComponent(postId);
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(url).then(function () {
-        _showToast('链接已复制到剪贴板');
+        _showToast('链接已复制到剪贴板', 'success');
       }).catch(function () {
-        _showToast('分享链接：' + url);
+        _showToast('分享链接：' + url, 'info');
       });
     } else {
-      _showToast('分享链接：' + url);
+      _showToast('分享链接：' + url, 'info');
     }
   }
 
@@ -2415,7 +2890,7 @@ if (typeof window._cspHoverOut !== 'function') {
       var result = await window.reportCommunityPost(postId, fullReason);
       if (result.ok) {
         closeReport();
-        _showToast('举报已提交，管理员将尽快处理');
+        _showToast('举报已提交，管理员将尽快处理', 'success');
       } else {
         _showToast(result.error || '举报失败，请稍后重试');
         btn.disabled = false;
@@ -2429,8 +2904,8 @@ if (typeof window._cspHoverOut !== 'function') {
     if (!feed) return;
 
     if (_communityState.posts.length === 0) {
-      // 标签筛选无结果时给出更具体的空状态文案
-      feed.innerHTML = renderEmptyState(_communityState.currentTag ? 'tag' : '');
+      // 加载失败优先展示可重试的错误态；标签筛选无结果时给出更具体的空状态文案
+      feed.innerHTML = renderEmptyState(_communityState.loadError ? 'error' : (_communityState.currentTag ? 'tag' : ''));
       return;
     }
 
@@ -2455,6 +2930,8 @@ if (typeof window._cspHoverOut !== 'function') {
     var result = await fetchPosts(_communityState.currentPage, _communityState.currentTag);
 
     _communityState.loading = false;
+    _communityState.loadError = !!(result && result.ok === false);
+    _communityState.seedMode = !!(result && result.seedMode);
 
     if (result) {
       var posts = Array.isArray(result.posts) ? result.posts : [];
@@ -2465,6 +2942,7 @@ if (typeof window._cspHoverOut !== 'function') {
       _communityState.posts = [];
       _communityState.totalPosts = 0;
       _communityState.totalPages = 1;
+      _communityState.loadError = true;
     }
 
     refreshFeed();
@@ -2631,21 +3109,28 @@ if (typeof window._cspHoverOut !== 'function') {
       '<span class="community-compose-title">发帖</span>' +
       '<button class="community-compose-close" id="community-compose-close">&times;</button>' +
       '</div>' +
+      '<div class="community-compose-tabs">' +
+        '<button type="button" class="community-compose-tab active" data-compose-view="edit">编辑</button>' +
+        '<button type="button" class="community-compose-tab" data-compose-view="preview">预览</button>' +
+      '</div>' +
       '<div class="community-compose-md-toolbar" style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px;padding:6px;background:var(--color-cream-dark,#f0ebe0);border-radius:8px;">' +
         '<button type="button" class="community-md-btn" data-md="bold" title="加粗 (Ctrl+B)" style="padding:4px 10px;border:none;background:transparent;border-radius:8px;cursor:pointer;font-weight:700;font-size:0.85rem;color:var(--text-primary);"><b>B</b></button>' +
         '<button type="button" class="community-md-btn" data-md="italic" title="斜体 (Ctrl+I)" style="padding:4px 10px;border:none;background:transparent;border-radius:8px;cursor:pointer;font-style:italic;font-size:0.85rem;color:var(--text-primary);"><i>I</i></button>' +
         '<button type="button" class="community-md-btn" data-md="code" title="行内代码" style="padding:4px 10px;border:none;background:transparent;border-radius:8px;cursor:pointer;font-family:monospace;font-size:0.85rem;color:var(--text-primary);">&lt;/&gt;</button>' +
         '<button type="button" class="community-md-btn bq-btn--quiet" data-md="h2" title="标题" >H</button>' +
         '<button type="button" class="community-md-btn bq-btn--quiet" data-md="quote" title="引用" >”</button>' +
-        '<button type="button" class="community-md-btn bq-btn--quiet" data-md="list" title="列表" >•</button>' +
+        '<button type="button" class="community-md-btn bq-btn--quiet" data-md="list" title="无序列表" >•</button>' +
+        '<button type="button" class="community-md-btn bq-btn--quiet" data-md="ol" title="有序列表" >1.</button>' +
+        '<button type="button" class="community-md-btn bq-btn--quiet" data-md="table" title="表格" >▦</button>' +
         '<button type="button" class="community-md-btn bq-btn--quiet" data-md="link" title="链接" >链接</button>' +
         '<button type="button" class="community-md-btn bq-btn--quiet" data-md="image" title="图片" >图片</button>' +
       '</div>' +
-      '<textarea class="community-compose-textarea" id="community-compose-textarea" placeholder="分享你的学习心得、提问或讨论...&#10;&#10;支持 Markdown：**加粗** *斜体* `代码` # 标题 > 引用 - 列表 [链接](url) ![图片](url)"></textarea>' +
+      '<textarea class="community-compose-textarea" id="community-compose-textarea" placeholder="分享你的学习心得、提问或讨论...&#10;&#10;支持完整 Markdown：**加粗** *斜体* `代码` # 标题 > 引用 - 列表 1. 有序列表 | 表格 | [链接](url) ![图片](url)"></textarea>' +
+      '<div class="community-compose-preview community-md" id="community-compose-preview"></div>' +
       '<div class="community-compose-toolbar">' +
       '<button class="community-compose-img-btn" id="community-compose-img-btn" type="button">图片</button>' +
       '<input type="file" id="community-compose-img-input" accept="image/*" style="display:none">' +
-      '<span style="font-size:0.72rem;color:var(--text-muted,#8a8a8a);margin-left:auto;">支持 Markdown · Ctrl+Enter 发布</span>' +
+      '<span style="font-size:0.72rem;color:var(--text-muted,#8a8a8a);margin-left:auto;">支持 Markdown 表格/代码块 · Ctrl+Enter 发布</span>' +
       '</div>' +
       '<div class="community-compose-tags-area" id="community-compose-tags">' + tagsHtml + '</div>' +
       '<div class="community-compose-footer">' +
@@ -2727,6 +3212,42 @@ if (typeof window._cspHoverOut !== 'function') {
       });
     }
 
+    // Markdown 编辑/预览切换
+    var composeTabs = overlay.querySelector('.community-compose-tabs');
+    var previewEl = document.getElementById('community-compose-preview');
+    function updateComposePreview() {
+      if (!previewEl) return;
+      var ta = document.getElementById('community-compose-textarea');
+      var value = ta ? ta.value : '';
+      previewEl.innerHTML = value.trim()
+        ? renderMarkdown(value)
+        : '<p class="community-compose-preview-empty">还没有内容，切换到「编辑」开始写作。</p>';
+    }
+    function setComposeView(view) {
+      var ta = document.getElementById('community-compose-textarea');
+      if (ta) ta.classList.toggle('community-hidden', view === 'preview');
+      if (previewEl) previewEl.classList.toggle('active', view === 'preview');
+      if (composeTabs) {
+        composeTabs.querySelectorAll('.community-compose-tab').forEach(function (t) {
+          t.classList.toggle('active', t.getAttribute('data-compose-view') === view);
+        });
+      }
+      if (view === 'preview') updateComposePreview();
+    }
+    if (composeTabs) {
+      composeTabs.addEventListener('click', function (e) {
+        var tab = e.target.closest('.community-compose-tab');
+        if (!tab) return;
+        setComposeView(tab.getAttribute('data-compose-view') || 'edit');
+      });
+    }
+    if (previewEl) {
+      previewEl.addEventListener('click', function (e) {
+        var img = e.target.closest('.community-img-clickable');
+        if (img) _showImageLightbox(img.src, img.alt);
+      });
+    }
+
     // Markdown 工具栏：在选区周围插入对应语法
     var mdToolbar = document.querySelector('.community-compose-md-toolbar');
     if (mdToolbar) {
@@ -2747,6 +3268,8 @@ if (typeof window._cspHoverOut !== 'function') {
           h2:     { pre: '## ',post: '',    placeholder: '标题' },
           quote:  { pre: '> ', post: '',    placeholder: '引用' },
           list:   { pre: '- ', post: '',    placeholder: '列表项' },
+          ol:     { pre: '1. ', post: '',   placeholder: '有序列表项' },
+          table:  { pre: '', post: '', placeholder: '| 列1 | 列2 |\n| --- | --- |\n| 内容1 | 内容2 |\n' },
           link:   { pre: '[',  post: '](https://)', placeholder: '链接文字' },
           image:  { pre: '![', post: '](https://)', placeholder: '图片描述' }
         }[type];
@@ -2761,16 +3284,19 @@ if (typeof window._cspHoverOut !== 'function') {
       });
     }
 
-    // Ctrl+Enter 发布 + Ctrl+B/I 快捷键
+    // Ctrl+Enter 发布（编辑/预览两种视图均可）
     var composeTextarea = document.getElementById('community-compose-textarea');
     if (composeTextarea) {
-      composeTextarea.addEventListener('keydown', function (e) {
-        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
-          e.preventDefault();
-          document.getElementById('community-compose-submit').click();
-        }
+      composeTextarea.addEventListener('input', function () {
+        if (previewEl && previewEl.classList.contains('active')) updateComposePreview();
       });
     }
+    overlay.addEventListener('keydown', function (e) {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        e.preventDefault();
+        document.getElementById('community-compose-submit').click();
+      }
+    });
 
     // 发布
     document.getElementById('community-compose-submit').addEventListener('click', async function () {
@@ -2786,7 +3312,7 @@ if (typeof window._cspHoverOut !== 'function') {
         var ok = await createPost(content, selectedTags);
         if (ok) {
           closeCompose();
-          _showToast('发布成功');
+          _showToast('发布成功', 'success');
           // 刷新列表
           _communityState.currentPage = 1;
           _communityState.posts = [];

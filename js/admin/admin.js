@@ -170,21 +170,8 @@ window._onAuthUserLoaded = function(user) {
   }
 };
 
-// showToast 本地 fallback
-function showToast(message) {
-  if (typeof window.showToast === 'function' && window.showToast !== showToast) {
-    window.showToast(message);
-    return;
-  }
-  var existing = document.getElementById('admin-toast');
-  if (existing) existing.remove();
-  var toast = document.createElement('div');
-  toast.id = 'admin-toast';
-  toast.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:var(--color-deep,#1a3a2a);color:#fff;padding:12px 28px;border-radius:12px;font-size:0.88rem;z-index:9999;box-shadow:var(--shadow-lg);animation:slideUp 0.3s ease,fadeOut 0.3s ease 1.7s forwards;';
-  toast.textContent = message;
-  document.body.appendChild(toast);
-  setTimeout(function() { if (toast.parentNode) toast.remove(); }, 2200);
-}
+// 注意：showToast 的唯一实现在 js/core/utils.js（错误常驻 + 一键反馈）。
+// 这里不要声明同名全局函数，否则后台脚本加载后会覆盖统一实现。
 
 function injectAdminStyles() {
   const styleId = 'admin-styles';

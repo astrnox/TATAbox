@@ -217,7 +217,13 @@ async function getPracticeRecords() {
   return { data: result.ok && result.data ? result.data.data : [] };
 }
 
-async function savePracticeRecord(rec) {
+/**
+ * 旧 REST 版练习记录写入（兼容历史调用）。
+ * 命名必须与 practice-session.js 的 savePracticeRecord() 区分：
+ * 两者都曾是全局函数，script 加载顺序不同会让练习页在结算时调用到这里，
+ * 触发 "Cannot read properties of undefined (reading 'question_id')"。
+ */
+async function savePracticeRecordLegacy(rec) {
   if (_useSupabase && typeof window.sbInsert === 'function' && getUserRef()) {
     await window.sbInsert('practice_records', {
       profile_id: _getCurrentUserId(),
@@ -380,7 +386,9 @@ window.getFavorites = getFavorites;
 window.saveFavorite = saveFavorite;
 window.deleteFavorite = deleteFavorite;
 window.getPracticeRecords = getPracticeRecords;
-window.savePracticeRecord = savePracticeRecord;
+// 注意：不要导出为 window.savePracticeRecord —— practice-session.js 已提供
+// 无参的练习结算入口，同名会按加载顺序互相覆盖（历史线上故障根因）。
+window.savePracticeRecordLegacy = savePracticeRecordLegacy;
 window.syncToCloud = syncToCloud;
 window.mergeCloudData = mergeCloudData;
 // window.updateBioScore 由 supabase-client.js 提供

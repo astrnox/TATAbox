@@ -38,6 +38,14 @@ var _captchaFailCount = { register: 0, login: 0 };
  * 更新认证 UI
  */
 function updateAuthUI() {
+  // 登录成功后补交之前离线/未登录时暂存的反馈与信用事件
+  try {
+    if (typeof window.isLoggedIn === 'function' && window.isLoggedIn()) {
+      if (typeof window.flushPendingFeedbacks === 'function') window.flushPendingFeedbacks();
+      if (typeof window.flushPendingCreditEvents === 'function') window.flushPendingCreditEvents();
+    }
+  } catch (e) { /* 补交失败不影响 UI */ }
+
   var authBtn = document.getElementById('auth-btn');
   if (!authBtn) return;
 

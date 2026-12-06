@@ -1119,7 +1119,7 @@
   <!-- Supabase 相关脚本：首屏不需要，由 app.js 在 initSupabase 中按需动态加载 -->
   <!-- supabase-client.js / supabase.js / storage.js 已从 HTML 移除，节省 ~140KB 首屏加载 -->
 
-  <script src="js/core/utils.js?v=20261121a" defer></script>
+  <script src="js/core/utils.js?v=20261206a" defer></script>
   <!-- M-05：Trusted Types 默认策略（存量 innerHTML 自动走 safeHtml 清洗） -->
   <script src="js/core/trusted-types.js?v=20261031a" defer></script>
   <!-- 全站统一题图入口：window.BioQuestFigure（渲染 + 查看器 + 标注 + 下载） -->
@@ -1242,9 +1242,9 @@
   <script src="js/core/app-leaderboard.js?v=20261009a" defer></script>
   <!-- v= 同时是动态 loadModule（practice/wrongbook/quiz 等 pages）的公共缓存键：
        修改任何 js/pages/* 后须同步 bump，避免部署窗口期旧页新逻辑错配 -->
-  <script src="js/core/app.js?v=20261121d" defer></script>
+  <script src="js/core/app.js?v=20261206a" defer></script>
   <!-- M-01：认证 / 首页辅助 / 路由 / 模块加载自 app.js 拆分（按依赖顺序加载） -->
-  <script src="js/core/app-auth.js?v=20261121c" defer></script>
+  <script src="js/core/app-auth.js?v=20261206a" defer></script>
   <script src="js/core/app-home.js?v=20261031a" defer></script>
   <script src="js/pages/home-quiz.js?v=20261114b" defer></script>
   <script src="js/core/app-router.js?v=20261121d" defer></script>
@@ -1258,11 +1258,11 @@
   <script src="js/core/app-shell.js?v=20261031a" defer></script>
   <!-- M-01：启动流程 / 反馈弹窗自 app.js 拆分（boot 最后加载并触发 initApp） -->
   <script src="js/core/app-boot.js?v=20261031a" defer></script>
-  <script src="js/core/app-feedback.js?v=20261031a" defer></script>
+  <script src="js/core/app-feedback.js?v=20261206a" defer></script>
   <!-- PRD §5 补全模块 -->
   <script src="js/core/micro-details.js?v=20260803a" defer></script>
   <script src="js/core/sync-tabs.js?v=20260803a" defer></script>
-  <script src="js/core/error-recovery.js?v=20260803a" defer></script>
+  <script src="js/core/error-recovery.js?v=20261206a" defer></script>
   <script src="js/core/question-model.js?v=20261013a" defer></script>
   <script src="js/core/question-i18n.js?v=20261108a" defer></script>
   <!-- 打印工具：错题/练习/组卷统一 A4 打印（原生 window.print，零依赖） -->

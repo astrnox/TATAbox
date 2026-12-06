@@ -70,48 +70,215 @@ var ACHIEVE_NOTIF_DISPLAY_MS = 4000;           // 成就通知展示时长
 var ACHIEVE_NOTIF_FADE_MS = 500;               // 成就通知淡出动画时长
 
 
-/**
- * 更新用户分数
- */
-async function updateBioScore(bioScore, stats) {
-  var sb = getSupabase();
-  if (!sb || !_currentUser) return;
-  try {
-    // 直接更新字段，不使用 rpc
-    var updates = {
-      bio_score: bioScore,
-      practice_count: stats.practice_count || 0,
-      total_answered: stats.total_answered || 0,
-      total_correct: stats.total_correct || 0,
-      accuracy: stats.accuracy || 0,
-      updated_at: new Date().toISOString()
-    };
-    await sb.from('profiles').upsert({ id: _currentUser.id, ...updates, device_id: localStorage.getItem('tatabox_device_id') || 'unknown' }, { onConflict: 'id' });
-    // 分数已变化：失效排行榜缓存，保证下次查询立即拿到最新值（实时更新）
-    invalidateLeaderboardCache();
-
-    // 刷题奖励：每答满10题获得信用
-    try {
-      var answered = stats.total_answered || 0;
-      var milestone = Math.floor(answered / 10);
-      var lastMilestone = 0;
-      try { lastMilestone = parseInt(localStorage.getItem('tatabox_points_practice_milestone') || '0', 10); } catch (e) {}
-      if (milestone > lastMilestone) {
-        var rewardSteps = milestone - lastMilestone;
-        for (var i = 0; i < rewardSteps; i++) {
-          var delta = await calculateEarnedPoints('practice_milestone');
-          if (delta > 0) {
-            await adjustUserPoints(delta, POINTS_EARN_RULES.practice_milestone.reason, { source: 'practice' });
-          }
-        }
-        localStorage.setItem('tatabox_points_practice_milestone', String(milestone));
-      }
-    } catch (e) { /* 静默 */ }
-  } catch (e) {
-    // 静默失败
-  }
+/** 判断 RPC 是否尚未部署（用于回退旧路径；其它错误不静默吞掉） */
+function _isRpcMissing(err) {
+  var code = err && err.code;
+  var msg = String((err && err.message) || err || '');
+  return code === 'PGRST202' || code === '42883' || code === 'PGRST205' ||
+    /Could not find the function|does not exist|schema cache/i.test(msg);
 }
 
+/** 本地离线信用（游客/断网兜底；不是云端权威值） */
+function _localCreditPoints() {
+  try {
+    if (typeof window.getPoints === 'function') return window.getPoints();
+  } catch (e) {}
+  return POINTS_DEFAULT;
+}
+
+/** 旧版整行 upsert（仅在 v24 RPC 尚未部署时兜底） */
+async function _legacyUpdateBioScore(sb, bioScore, stats) {
+  stats = stats || {};
+  await sb.from('profiles').upsert({
+    id: _currentUser.id,
+    bio_score: bioScore,
+    practice_count: stats.practice_count || 0,
+    total_answered: stats.total_answered || 0,
+    total_correct: stats.total_correct || 0,
+    accuracy: stats.accuracy || 0,
+    updated_at: new Date().toISOString(),
+    device_id: localStorage.getItem('tatabox_device_id') || 'unknown'
+  }, { onConflict: 'id' });
+}
+
+/**
+ * 更新用户分数
+ * v24：走 sync_practice_stats RPC —— 服务端用 GREATEST 合并统计，
+ * 避免低进度设备把云端累计值覆盖成更小的数。
+ */
+async function updateBioScore(bioScore, stats) {
+  if (typeof getSupabase !== 'function') return;
+  var sb = getSupabase();
+  if (!sb || !_currentUser || _currentUser.isGuest) return;
+  stats = stats || {};
+  try {
+    var res = await sb.rpc('sync_practice_stats', {
+      p_bio_score: bioScore,
+      p_practice_count: stats.practice_count || 0,
+      p_total_answered: stats.total_answered || 0,
+      p_total_correct: stats.total_correct || 0,
+      p_accuracy: stats.accuracy || 0
+    });
+    if (res && res.error) throw res.error;
+    invalidateLeaderboardCache();
+  } catch (e) {
+    if (_isRpcMissing(e)) {
+      try {
+        await _legacyUpdateBioScore(sb, bioScore, stats);
+        invalidateLeaderboardCache();
+      } catch (e2) { /* 静默 */ }
+    } else {
+      console.warn('[CR] 练习统计同步失败:', (e && e.message) || e);
+    }
+  }
+
+  // 刷题奖励：每答满10题获得信用（服务端按 PRACTICE_MILESTONE 定价并做每日上限）
+  try {
+    var answered = stats.total_answered || 0;
+    var milestone = Math.floor(answered / 10);
+    var lastMilestone = 0;
+    try { lastMilestone = parseInt(localStorage.getItem('tatabox_points_practice_milestone') || '0', 10); } catch (e) {}
+    if (milestone > lastMilestone) {
+      for (var m = lastMilestone + 1; m <= milestone; m++) {
+        await adjustUserPoints(0.3, POINTS_EARN_RULES.practice_milestone.reason, {
+          source: 'practice',
+          actionKey: 'PRACTICE_MILESTONE',
+          eventKey: 'milestone:' + m
+        });
+      }
+      localStorage.setItem('tatabox_points_practice_milestone', String(milestone));
+    }
+  } catch (e) { /* 静默 */ }
+}
+
+
+function _leaderboardOrderCol(tab) {
+  return tab === 'practice' ? 'total_answered' : (tab === 'checkin' ? 'current_streak' : 'bio_score');
+}
+
+function _leaderboardGrade(score) {
+  if (score >= 90) return 'S';
+  if (score >= 80) return 'A';
+  if (score >= 70) return 'B';
+  if (score >= 60) return 'C';
+  if (score >= 40) return 'D';
+  return 'F';
+}
+
+function _withTimeout(promise, ms, message) {
+  return new Promise(function (resolve, reject) {
+    var timer = setTimeout(function () { reject(new Error(message || '请求超时')); }, ms);
+    Promise.resolve(promise).then(function (v) {
+      clearTimeout(timer); resolve(v);
+    }, function (e) {
+      clearTimeout(timer); reject(e);
+    });
+  });
+}
+
+/** 统一排行榜行形状（RPC / REST 兜底共用） */
+function _normalizeLeaderboardRows(rows, tab) {
+  var me = (typeof _currentUser !== 'undefined') ? _currentUser : null;
+  return (rows || []).map(function (p, i) {
+    var isAnon = !!p.is_anon || !!p.leader_anon;
+    var isMe = (typeof p.is_me === 'boolean') ? p.is_me : !!(me && p.id && p.id === me.id);
+    var score = p.bio_score || 0;
+    return {
+      rank: i + 1,
+      id: isAnon ? null : (p.id || null),
+      username: isAnon ? '' : (p.username || ''),
+      display_name: p.display_name || (isAnon ? '匿名同学' : '用户'),
+      bio_score: score,
+      practice_count: p.practice_count || 0,
+      total_answered: p.total_answered || 0,
+      total_correct: p.total_correct || 0,
+      accuracy: p.accuracy || 0,
+      current_streak: p.current_streak || 0,
+      grade: _leaderboardGrade(score),
+      is_me: isMe,
+      is_anon: isAnon
+    };
+  });
+}
+
+async function _fetchLeaderboardRpc(sb, tab, limit) {
+  var res = await _withTimeout(
+    sb.rpc('get_public_leaderboard', { p_metric: tab, p_limit: limit }),
+    LEADERBOARD_FETCH_TIMEOUT,
+    '排行榜请求超时'
+  );
+  if (res && res.error) throw res.error;
+  return Array.isArray(res && res.data) ? res.data : [];
+}
+
+/** 旧库兜底：public_profiles 直读（只读公开列，带隐私过滤） */
+async function _fetchLeaderboardRest(tab, limit, ctrl) {
+  if (typeof SUPABASE_URL !== 'string' || typeof SUPABASE_ANON_KEY !== 'string') {
+    throw new Error('数据服务未配置');
+  }
+  var orderCol = _leaderboardOrderCol(tab);
+  var colSets = [
+    // v24 完整列
+    'id,username,display_name,bio_score,practice_count,total_answered,total_correct,accuracy,current_streak,leader_anon,leader_optout',
+    // 已有统计列、但尚未加隐私列的旧视图（线上最常见的中间态）
+    'id,username,display_name,bio_score,practice_count,total_answered,total_correct,accuracy,current_streak',
+    // 仅隐私列（bio 榜可退到最基础列）
+    'id,username,display_name,bio_score,leader_anon,leader_optout'
+  ];
+  if (tab === 'bio') colSets.push('id,username,display_name,bio_score');
+
+  var lastErr = null;
+  for (var i = 0; i < colSets.length; i++) {
+    var url = SUPABASE_URL + '/rest/v1/public_profiles?select=' + colSets[i] +
+      '&order=' + orderCol + '.desc.nullslast' +
+      '&' + orderCol + '=gt.0' +
+      '&limit=' + (limit || 20);
+    var fetchOpts = {
+      method: 'GET',
+      headers: {
+        'apikey': SUPABASE_ANON_KEY,
+        'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
+        'Accept': 'application/json'
+      }
+    };
+    if (ctrl && ctrl.signal) fetchOpts.signal = ctrl.signal;
+    try {
+      var res = await fetch(url, fetchOpts);
+      if (!res.ok) {
+        var body = '';
+        try { body = await res.text(); } catch (e) {}
+        lastErr = new Error('HTTP ' + res.status + (body ? '：' + body.slice(0, 180) : ''));
+        lastErr.status = res.status;
+        // 400/404 多半是公开视图缺列，尝试下一组列
+        if (res.status === 400 || res.status === 404) continue;
+        throw lastErr;
+      }
+      var data = await res.json();
+      return (Array.isArray(data) ? data : []).filter(function (p) {
+        return p && p.username && !p.leader_optout;
+      });
+    } catch (e) {
+      if (e && e.name === 'AbortError') throw e;
+      lastErr = e;
+    }
+  }
+  if (tab !== 'bio' && lastErr) {
+    throw new Error('公开榜单缺少 ' + orderCol + ' 字段，请先执行 sql/migration_v24_public_contract.sql');
+  }
+  throw lastErr || new Error('排行榜查询失败');
+}
+
+async function _fetchMyRankRpc(sb, tab) {
+  try {
+    var res = await _withTimeout(
+      sb.rpc('get_my_public_rank', { p_metric: tab }),
+      LEADERBOARD_FETCH_TIMEOUT,
+      '排名请求超时'
+    );
+    if (res && !res.error && typeof res.data === 'number') return res.data;
+  } catch (e) { /* 排名失败不影响榜单 */ }
+  return null;
+}
 
 async function getLeaderboard(tab, limit) {
   var cacheKey = tab === 'practice' ? 'practice' : (tab === 'checkin' ? 'checkin' : 'bio');
@@ -122,13 +289,18 @@ async function getLeaderboard(tab, limit) {
   // 防抖：复用同 tab 在途请求，避免 SDK 并发 cancel → ERR_ABORTED
   if (_leaderboardInflight[cacheKey]) return _leaderboardInflight[cacheKey];
 
+  if (typeof getSupabase !== 'function') {
+    var missing = [];
+    missing._error = '数据服务尚未加载，请刷新页面重试';
+    return missing;
+  }
   var sb = getSupabase();
   if (!sb) {
-    console.warn('[leaderboard] Supabase 客户端未初始化');
-    return [];
+    var noClient = [];
+    noClient._error = '数据服务尚未初始化，请检查网络后重试';
+    return noClient;
   }
 
-  // AbortController + 5s 短超时：超时/abort/网络波动 全部静默返回 []，不把红色 error 打到用户控制台
   var timer = null;
   var ctrl = null;
   if (typeof AbortController !== 'undefined') {
@@ -143,104 +315,30 @@ async function getLeaderboard(tab, limit) {
 
   var inflightPromise = (async function () {
     try {
-      var orderCol = tab === 'practice' ? 'total_answered' : (tab === 'checkin' ? 'current_streak' : 'bio_score');
-      // 直接走 REST API（更稳定，不会互相 abort），带 AbortSignal 短超时
-      var restParams = 'select=id,username,display_name,bio_score,practice_count,total_answered,total_correct,accuracy,current_streak' +
-        '&order=' + orderCol + '.desc.nullslast' +
-        '&' + orderCol + '=gt.0' +
-        '&limit=' + (limit || 20);
-      var fetchOpts = {
-        method: 'GET',
-        headers: {
-          'apikey': SUPABASE_ANON_KEY,
-          'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
-          'Accept': 'application/json'
-        }
-      };
-      if (ctrl && typeof ctrl.signal !== 'undefined') fetchOpts.signal = ctrl.signal;
-      var restRes = await fetch(SUPABASE_URL + '/rest/v1/profiles?' + restParams, fetchOpts);
-      var data = restRes.ok ? (await restRes.json()) : null;
-      // 过滤孤儿行（无 username 的注册残留），避免榜上出现一堆"匿名用户"
-      if (restRes.ok && Array.isArray(data)) {
-        data = data.filter(function (p) { return p && p.username; });
+      var rows = null;
+      try {
+        rows = await _fetchLeaderboardRpc(sb, tab, limit || 20);
+      } catch (rpcErr) {
+        if (!_isRpcMissing(rpcErr)) throw rpcErr;
+        // v24 尚未部署：退回 public_profiles（仍比直接查 profiles 可用）
+        rows = await _fetchLeaderboardRest(tab, limit || 20, ctrl);
       }
-      if (!data || data.length === 0) return [];
 
-      var result = data.map(function(p, i) {
-        var score = p.bio_score || 0;
-        var grade = 'F';
-        if (score >= 90) grade = 'S';
-        else if (score >= 80) grade = 'A';
-        else if (score >= 70) grade = 'B';
-        else if (score >= 60) grade = 'C';
-        else if (score >= 40) grade = 'D';
-        return {
-          rank: i + 1,
-          id: p.id,
-          username: p.username || 'user',
-          display_name: p.display_name || 'User',
-          bio_score: score,
-          practice_count: p.practice_count || 0,
-          total_answered: p.total_answered || 0,
-          total_correct: p.total_correct || 0,
-          accuracy: p.accuracy || 0,
-          current_streak: p.current_streak || 0,
-          grade: grade
-        };
-      });
-
-      // 当前用户的排名（尽量查，查不到不影响）
+      var result = _normalizeLeaderboardRows(rows, tab);
       var myRank = null;
-      if (_currentUser && _currentUser.id) {
-        try {
-          var myQ = 'select=' + orderCol + '&id=eq.' + encodeURIComponent(_currentUser.id);
-          var myRes = await fetch(SUPABASE_URL + '/rest/v1/profiles?' + myQ, {
-            method: 'GET',
-            headers: {
-              'apikey': SUPABASE_ANON_KEY,
-              'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
-              'Accept': 'application/json'
-            },
-            signal: (ctrl && ctrl.signal) || undefined
-          });
-          if (myRes.ok) {
-            var myData = await myRes.json();
-            if (myData && myData[0]) {
-              var myValue = (tab === 'checkin') ? (myData[0].current_streak || 0) :
-                ((tab === 'practice') ? (myData[0].total_answered || 0) : (myData[0].bio_score || 0));
-              // 先用返回榜里找
-              for (var ri = 0; ri < result.length; ri++) {
-                if (result[ri].id === _currentUser.id) { myRank = result[ri].rank; break; }
-              }
-              if (myRank === null) {
-                try {
-                  var cntQ = 'select=id&' + orderCol + '=gt.' + myValue;
-                  var cntRes = await fetch(SUPABASE_URL + '/rest/v1/profiles?' + cntQ, {
-                    method: 'GET',
-                    headers: {
-                      'apikey': SUPABASE_ANON_KEY,
-                      'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
-                      'Accept': 'application/json'
-                    },
-                    signal: (ctrl && ctrl.signal) || undefined
-                  });
-                  if (cntRes.ok) {
-                    var rows = await cntRes.json();
-                    myRank = (rows ? rows.length : 0) + 1;
-                  }
-                } catch (_) { /* 排名查询失败静默跳过 */ }
-              }
-            }
-          }
-        } catch (_) { /* 查当前用户失败静默 */ }
+      for (var i = 0; i < result.length; i++) {
+        if (result[i].is_me) { myRank = result[i].rank; break; }
       }
-
+      if (myRank === null && _currentUser && _currentUser.id) {
+        myRank = await _fetchMyRankRpc(sb, tab);
+      }
       result._myRank = myRank;
+
       _leaderboardCache[cacheKey] = result;
       _leaderboardCache[cacheKey + '_ts'] = Date.now();
       return result;
     } catch (err) {
-      // 失败不静默：让 UI 能区分"暂无数据"与"查询失败"（倒排到前端提示）
+      // 失败不静默：让 UI 能区分"暂无数据"与"查询失败"
       console.warn('[leaderboard] 查询失败, tab=' + tab + ':', err && err.message ? err.message : err);
       var errArr = [];
       errArr._error = (err && err.message) || '排行榜请求超时或网络异常';
@@ -515,145 +613,267 @@ async function resolveCRAppeal(appealId, action, adminNote) {
 /**
  * 获取用户当前信用指数（含自然衰减）
  */
-async function getUserPoints(userId) {
-  var sb = getSupabase();
-  var uid = userId || (_currentUser ? _currentUser.id : null);
-  if (!sb || !uid) {
-    return { points: (_currentUser && typeof _currentUser.points === 'number') ? _currentUser.points : POINTS_DEFAULT, level: getPointsLevel(_currentUser && _currentUser.points) };
-  }
+function _notifyCreditChanged(points, source) {
   try {
-    var { data, error } = await sb.from('profiles')
+    window.dispatchEvent(new CustomEvent('bq:credit-changed', {
+      detail: { points: (typeof points === 'number') ? points : null, source: source || 'rpc' }
+    }));
+  } catch (e) { /* 老浏览器忽略 */ }
+  try { invalidateLeaderboardCache(); } catch (e) {}
+}
+
+async function getUserPoints(userId) {
+  var uid = userId || ((typeof _currentUser !== 'undefined' && _currentUser) ? _currentUser.id : null);
+  var local = _localCreditPoints();
+  var localSnap = {
+    points: Math.round(local * 10) / 10,
+    localPoints: Math.round(local * 10) / 10,
+    cloudPoints: null,
+    source: 'local',
+    level: getPointsLevel(local),
+    user_group: (_currentUser && _currentUser.user_group) || 'guest'
+  };
+  if (typeof getSupabase !== 'function') return localSnap;
+  var sb = getSupabase();
+  if (!sb || !uid) return localSnap;
+  try {
+    var res = await sb.from('profiles')
       .select('points, points_updated_at, user_group')
       .eq('id', uid)
       .maybeSingle();
-    if (error) throw error;
+    if (res && res.error) throw res.error;
+    var data = res && res.data;
     var raw = (data && typeof data.points === 'number') ? data.points : POINTS_DEFAULT;
-    // v2 模型：points 已由服务端按流水近因模型推导（见 migration_v23），
-    // 不再在读取时做累加器式的复利衰减（旧逻辑每读一次就掉 1%/天，信用必然蒸发）
-    var points = raw;
-    return { points: Math.round(points * 10) / 10, level: getPointsLevel(points), user_group: data ? data.user_group : 'member' };
+    var points = Math.round(raw * 10) / 10;
+    return {
+      points: points,
+      localPoints: localSnap.localPoints,
+      cloudPoints: points,
+      source: 'cloud',
+      level: getPointsLevel(points),
+      user_group: (data && data.user_group) || 'member',
+      updatedAt: data ? data.points_updated_at : null
+    };
   } catch (e) {
-    return { points: (_currentUser && typeof _currentUser.points === 'number') ? _currentUser.points : POINTS_DEFAULT, level: getPointsLevel(_currentUser && _currentUser.points) };
+    return localSnap;
   }
 }
 
-
 /**
- * 调整用户信用指数（普通用户仅能通过任务/违规被动调整；管理员可主动修改他人）
- * @param {number} amount - 变化量（正为增加，负为扣除）
- * @param {string} reason - 原因
- * @param {Object} [options] - { userId, source }
+ * 统一信用快照：「我的」徽标、个人资料、信用中心、信用排行榜同一口径。
+ * 登录态以云端 profiles.points 为权威；游客/离线才回退本机信用。
  */
-async function adjustUserPoints(amount, reason, options) {
-  options = options || {};
-  var sb = getSupabase();
-  var userId = options.userId || (_currentUser ? _currentUser.id : null);
-  if (!sb || !userId) return { ok: false, error: '未登录或未初始化' };
-  // 信用≠消费：成本为 0 时不再落库，避免产生无意义的 0 增量流水
-  if (!amount || !isFinite(amount)) return { ok: true, skipped: true };
+async function getCreditSnapshot() {
+  var info = await getUserPoints();
+  var points = (typeof info.points === 'number' && isFinite(info.points)) ? info.points : POINTS_DEFAULT;
+  return {
+    points: Math.round(points * 10) / 10,
+    localPoints: (typeof info.localPoints === 'number') ? info.localPoints : _localCreditPoints(),
+    cloudPoints: (typeof info.cloudPoints === 'number') ? info.cloudPoints : null,
+    source: info.source || 'local',
+    level: info.level || getPointsLevel(points),
+    user_group: info.user_group || 'member',
+    updatedAt: info.updatedAt || null
+  };
+}
 
+/** 行为 → 服务端定价动作（必须与 migration_v24 的 award_credit 白名单一致） */
+function _creditActionFrom(amount, reason, options) {
+  if (options && options.actionKey) return options.actionKey;
+  var src = String((options && options.source) || '').toLowerCase();
+  var r = String(reason || '');
+
+  if (src === 'bounty_bonus' || /悬赏.*(成功|优质)/.test(r)) return 'VALID_REPORT';
+  if (src === 'review' || /错题复习/.test(r)) return 'PRACTICE_MILESTONE';
+
+  if (amount < 0) {
+    if (/刷屏|spam/i.test(r) || src === 'spam') return 'SPAM';
+    if (/不文明|言论/.test(r) || src === 'bad_speech') return 'BAD_SPEECH';
+    if (/多次.*举报/.test(r)) return 'FALSE_REPORT_REPEAT';
+    if (/举报/.test(r)) return 'FALSE_REPORT_SINGLE';
+    return '';
+  }
+
+  if (/答对/.test(r) || /ANSWER_CORRECT/i.test(r)) return 'ANSWER_CORRECT';
+  if (/答错|答题鼓励/.test(r) || /ANSWER_WRONG/i.test(r)) return 'ANSWER_WRONG';
+  if (/打卡|签到/.test(r)) return 'DAILY_CHECKIN';
+  if (/在线/.test(r)) return 'ONLINE_TIME';
+  if (/刷题/.test(r)) return 'PRACTICE_MILESTONE';
+  if (/发帖|帖子/.test(r)) return 'POST';
+  if (/评论/.test(r)) return 'COMMENT';
+  if (/反馈/.test(r)) return 'FEEDBACK';
+  if (/登录|每日启动/.test(r)) return 'DAILY_LOGIN';
+  return '';
+}
+
+/** v24 未部署时的旧版直写（仅兼容，部署迁移后不会走到） */
+async function _legacyAdjustUserPoints(sb, me, userId, amount, reason, options) {
   try {
-    var { data: profile, error: fetchError } = await sb.from('profiles')
-      .select('points, points_updated_at, user_group')
-      .eq('id', userId)
-      .maybeSingle();
-    if (fetchError) throw fetchError;
-
+    var res = await sb.from('profiles').select('points, user_group').eq('id', userId).maybeSingle();
+    if (res && res.error) throw res.error;
+    var profile = res && res.data;
     var rawPoints = (profile && typeof profile.points === 'number') ? profile.points : POINTS_DEFAULT;
-    // v2：不再对存量做复利衰减，直接叠加本次增量并夹在 [0, 200]
-    // （服务端 migration_v23 的记账触发器会用流水重算，这里的写入只是兜底）
     var newPoints = Math.max(0, Math.min(200, Math.round((rawPoints + amount) * 10) / 10));
-
-    var { error: updateError } = await sb.from('profiles')
+    var upd = await sb.from('profiles')
       .update({ points: newPoints, points_updated_at: new Date().toISOString() })
       .eq('id', userId);
-    if (updateError) throw updateError;
-
-    // 记录审计日志（表可能不存在，忽略错误）
+    if (upd && upd.error) throw upd.error;
     try {
       await sb.from('cr_logs').insert({
         user_id: userId,
         amount: Math.round(amount * 100) / 100,
         reason: reason || '手动调整',
-        source: options.source || 'manual'
+        source: (options && options.source) || 'manual'
       });
-    } catch (logErr) { /* 静默忽略 */ }
-
-    // 重新读取，获取触发器可能更新的 user_group
-    var { data: updated } = await sb.from('profiles')
-      .select('points, user_group')
-      .eq('id', userId)
-      .maybeSingle();
-    var finalPoints = (updated && typeof updated.points === 'number') ? updated.points : newPoints;
-    var finalGroup = (updated && updated.user_group) ? updated.user_group : (profile && profile.user_group) || 'member';
-
-    if (_currentUser && _currentUser.id === userId) {
-      _currentUser.points = finalPoints;
-      _currentUser.user_group = finalGroup;
-    }
-
-    return { ok: true, points: finalPoints, user_group: finalGroup };
+    } catch (logErr) { /* 静默 */ }
+    if (me && me.id === userId) me.points = newPoints;
+    _notifyCreditChanged(newPoints, (options && options.source) || 'legacy');
+    return { ok: true, points: newPoints, legacy: true };
   } catch (e) {
-    console.error('[Points] 调整失败:', e.message);
-    return { ok: false, error: e.message };
+    return { ok: false, error: (e && e.message) || String(e) };
   }
 }
 
-
 /**
- * 将本地信用同步到云端（登录状态下回写，取本地与云端较高者）
- * @param {number} points - 本地最新信用指数
+ * 调整用户信用指数。
+ * v24 起所有写入走服务端 RPC：
+ *   - 自己 → award_credit（固定定价 + 幂等 + 每日上限）/ spend_credit
+ *   - 转赠 → transfer_credit（校验余额）
+ *   - 管理员/申诉 → admin_adjust_credit（服务端校验管理员）
+ * RPC 未部署时才回退旧直写。
+ * @param {number} amount - 变化量（正为增加，负为扣除）
+ * @param {string} reason - 原因
+ * @param {Object} [options] - { userId, source, actionKey, eventKey, allowTransfer }
  */
-async function syncPointsToCloud(points) {
+async function adjustUserPoints(amount, reason, options) {
+  options = options || {};
+  if (!amount || !isFinite(amount)) return { ok: true, skipped: true };
+  if (typeof getSupabase !== 'function') return { ok: false, error: '数据服务未加载' };
   var sb = getSupabase();
-  if (!sb || !_currentUser || _currentUser.isGuest) return { ok: false, error: '未登录' };
-  var val = (typeof points === 'number' && isFinite(points)) ? Math.max(0, Math.min(200, Math.round(points * 10) / 10)) : 0;
+  var me = (typeof _currentUser !== 'undefined') ? _currentUser : null;
+  if (!sb || !me || me.isGuest) return { ok: false, error: '未登录或未初始化' };
+
+  var userId = options.userId || me.id;
+  var isSelf = userId === me.id;
+  var amt = Math.round(amount * 100) / 100;
+  var eventKey = options.eventKey || null;
+
   try {
-    var { data } = await sb.from('profiles')
-      .select('points')
-      .eq('id', _currentUser.id)
-      .maybeSingle();
-    var cloudPoints = (data && typeof data.points === 'number') ? data.points : 0;
-    var target = Math.max(cloudPoints, val);
-    if (target !== cloudPoints) {
-      var { error } = await sb.from('profiles')
-        .update({ points: target, points_updated_at: new Date().toISOString() })
-        .eq('id', _currentUser.id);
-      if (error) throw error;
+    var res = null;
+    if (!isSelf) {
+      if (options.source === 'bounty_reward' || options.allowTransfer) {
+        res = await sb.rpc('transfer_credit', {
+          p_to_user_id: userId,
+          p_amount: Math.abs(amt),
+          p_reason: reason || '信用转移',
+          p_event_key: eventKey
+        });
+      } else {
+        res = await sb.rpc('admin_adjust_credit', {
+          p_user_id: userId,
+          p_amount: amt,
+          p_reason: reason || '管理员调整',
+          p_event_key: eventKey
+        });
+      }
+    } else if (amt < 0) {
+      var negAction = _creditActionFrom(amt, reason, options);
+      if (negAction) {
+        res = await sb.rpc('award_credit', { p_action: negAction, p_event_key: eventKey });
+      } else {
+        res = await sb.rpc('spend_credit', {
+          p_amount: Math.abs(amt),
+          p_reason: reason || '信用支出',
+          p_event_key: eventKey
+        });
+      }
+    } else {
+      var posAction = _creditActionFrom(amt, reason, options);
+      if (posAction) {
+        res = await sb.rpc('award_credit', { p_action: posAction, p_event_key: eventKey });
+      } else {
+        // 任意自定义加分只允许管理员
+        res = await sb.rpc('admin_adjust_credit', {
+          p_user_id: me.id,
+          p_amount: amt,
+          p_reason: reason || '信用调整',
+          p_event_key: eventKey
+        });
+      }
     }
-    _currentUser.points = target;
-    return { ok: true, points: target };
+
+    if (res && res.error) throw res.error;
+    var payload = (res && res.data) || {};
+    var finalPoints = (typeof payload.points === 'number') ? payload.points : null;
+    if (finalPoints !== null && isSelf) me.points = finalPoints;
+    _notifyCreditChanged(finalPoints, options.source || 'rpc');
+    return {
+      ok: true,
+      points: finalPoints,
+      duplicate: !!payload.duplicate,
+      capped: !!payload.capped
+    };
   } catch (e) {
-    return { ok: false, error: e.message };
+    if (_isRpcMissing(e)) {
+      return _legacyAdjustUserPoints(sb, me, userId, amt, reason, options);
+    }
+    console.error('[Points] 调整失败:', (e && e.message) || e);
+    return { ok: false, error: (e && e.message) || String(e) };
   }
 }
 
+/**
+ * 兼容旧调用：云端信用只由 RPC 记账，不再把本地值 max-merge 上去。
+ * @returns {Promise<{ok:boolean, points:number, skipped:boolean, source:string}>}
+ */
+async function syncPointsToCloud() {
+  var info = await getUserPoints();
+  return { ok: true, points: info.points, skipped: true, source: info.source };
+}
 
 /**
- * 获取信用排行榜（按 profiles.points 降序）
+ * 获取信用排行榜（按服务端 points 降序；应用匿名/退出榜单隐私规则）
  * @param {number} [limit] - 返回条数，默认 50
  */
 async function getPointsLeaderboard(limit) {
-  var sb = getSupabase();
   var n = limit || 50;
-  if (!sb) return [];
+  if (typeof getSupabase !== 'function') {
+    var noService = [];
+    noService._error = '数据服务尚未加载';
+    return noService;
+  }
+  var sb = getSupabase();
+  if (!sb) {
+    var noClient = [];
+    noClient._error = '数据服务尚未初始化';
+    return noClient;
+  }
   try {
-    // H-01：profiles 已收紧为本人/管理员可读，排行榜改走窄 RPC
-    // （只返回榜单需要的公开字段，不暴露 email/user_key）。
-    var { data, error } = await sb.rpc('get_points_leaderboard', { p_limit: n });
-    if (error) throw error;
-    return (data || []).map(function(p) {
+    var res = await _withTimeout(
+      sb.rpc('get_points_leaderboard', { p_limit: n }),
+      LEADERBOARD_FETCH_TIMEOUT,
+      '信用排行榜请求超时'
+    );
+    if (res && res.error) throw res.error;
+    var me = (typeof _currentUser !== 'undefined') ? _currentUser : null;
+    return (res.data || []).map(function (p) {
+      var pts = (typeof p.points === 'number') ? Math.max(0, Math.round(p.points * 10) / 10) : 0;
+      var isAnon = !!p.is_anon;
       return {
-        id: p.id,
-        username: p.username,
-        display_name: p.display_name,
-        points: (typeof p.points === 'number') ? Math.max(0, p.points) : 0,
+        id: isAnon ? null : p.id,
+        username: isAnon ? '' : p.username,
+        display_name: p.display_name || (isAnon ? '匿名同学' : '用户'),
+        points: pts,
         user_group: p.user_group || 'member',
-        level: getPointsLevel(p.points)
+        level: getPointsLevel(pts),
+        is_me: (typeof p.is_me === 'boolean') ? p.is_me : !!(me && p.id && p.id === me.id),
+        is_anon: isAnon
       };
-    });
+    }).filter(function (p) { return p.points > 0 || p.is_me; });
   } catch (e) {
-    return [];
+    var errArr = [];
+    errArr._error = (e && e.message) || '信用排行榜加载失败';
+    return errArr;
   }
 }
 
@@ -918,6 +1138,38 @@ function getAchievementCategories() {
  */
 async function recordDailyCheckIn() {
   if (!_currentUser) return null;
+  if (!_currentUser.isGuest && typeof getSupabase === 'function') {
+    var sb = getSupabase();
+    if (sb) {
+      try {
+        var res = await sb.rpc('record_checkin');
+        if (res && res.error) throw res.error;
+        var d = res && res.data;
+        if (d && d.ok) {
+          if (!d.already && typeof window.checkAchievement === 'function') {
+            window.checkAchievement('streak', d.streak || 0);
+          }
+          if (typeof d.points === 'number') {
+            _currentUser.points = d.points;
+            _notifyCreditChanged(d.points, 'checkin');
+          }
+          return { already: !!d.already, date: d.date || _localDateStr(), streak: d.streak || 0 };
+        }
+      } catch (e) {
+        if (!_isRpcMissing(e)) {
+          console.warn('[打卡] 服务端打卡失败:', (e && e.message) || e);
+          return null;
+        }
+        // v24 未部署 → 旧路径兜底
+      }
+    }
+  }
+  return _legacyRecordDailyCheckIn();
+}
+
+/** 旧版打卡（v24 未部署时的兼容路径） */
+async function _legacyRecordDailyCheckIn() {
+  if (!_currentUser) return null;
   try {
     var today = _localDateStr(); // YYYY-MM-DD（本地时区）
     var userId = _currentUser.id;
@@ -970,11 +1222,15 @@ async function recordDailyCheckIn() {
       console.warn('[TATABOX] 打卡后更新 profiles 失败:', patchResult.status);
     }
 
-    // 打卡加信用
+    // 打卡加信用（幂等键：同一天只发一次）
     try {
       var delta = await calculateEarnedPoints('daily_checkin');
       if (delta > 0) {
-        await adjustUserPoints(delta, POINTS_EARN_RULES.daily_checkin.reason, { source: 'checkin' });
+        await adjustUserPoints(delta, POINTS_EARN_RULES.daily_checkin.reason, {
+          source: 'checkin',
+          actionKey: 'DAILY_CHECKIN',
+          eventKey: 'checkin:' + today
+        });
       }
     } catch (e) { /* 静默 */ }
 
@@ -1044,6 +1300,8 @@ window.recordDailyCheckIn = recordDailyCheckIn;
 window.getCheckInData = getCheckInData;
 
 window.getUserPoints = getUserPoints;
+
+window.getCreditSnapshot = getCreditSnapshot;
 
 window.adjustUserPoints = adjustUserPoints;
 

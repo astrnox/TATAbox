@@ -91,8 +91,8 @@ describe('BioQuestSession.question（每题提交）', () => {
     s.question({ module: 'daily-billion', q: q('植物学'), correct: true });
     s.question({ module: 'daily-billion', q: q('植物学'), correct: false });
     expect(window.addPoints.mock.calls).toEqual([
-      ['ANSWER_CORRECT', 0.25],
-      ['ANSWER_WRONG', 0.05]
+      ['DAILY_BILLION_CORRECT', 0.25],
+      ['DAILY_BILLION_WRONG', 0.05]
     ]);
   });
 
@@ -199,8 +199,8 @@ describe('信用点挂起补发（user.js 按需加载）', () => {
     window.addPoints = jest.fn(() => 100);
     await new Promise((r) => setTimeout(r, 0)); // 触发 .then(_flushPendingGrants)
     expect(window.addPoints.mock.calls).toEqual([
-      ['ANSWER_CORRECT', 0.25],
-      ['ANSWER_WRONG', 0.05]
+      ['DAILY_BILLION_CORRECT', 0.25],
+      ['DAILY_BILLION_WRONG', 0.05]
     ]);
   });
 });

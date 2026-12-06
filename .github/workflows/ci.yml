@@ -10,8 +10,8 @@
 name: CI
 
 on:
+  # 所有分支 push 都跑门禁：功能分支不再依赖“记得开 PR”才触发 CI
   push:
-    branches: [main, master]
   pull_request:
 
 jobs:

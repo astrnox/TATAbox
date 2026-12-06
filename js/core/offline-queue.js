@@ -17,6 +17,8 @@
 
   var DB_NAME = 'BioQuestOfflineQueue';
   var STORE = 'ops';
+  var MAX_RETRY = 5;
+  var DEAD_KEY = 'tatabox_offline_dead';
   var _handlers = {};   // type -> fn(payload) => Promise
   var _flushing = false;
 
@@ -91,8 +93,28 @@
     });
   }
 
+  function _markRetry(op, err) {
+    var retry = (op.retry_count || 0) + 1;
+    var lastError = (err && err.message) || String(err || '');
+    if (retry >= MAX_RETRY) {
+      // 死信：不再阻塞后续操作，保留最近 20 条供诊断
+      try {
+        var raw = localStorage.getItem(DEAD_KEY);
+        var dead = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(dead)) dead = [];
+        dead.push({ type: op.type, payload: op.payload, error: lastError, ts: Date.now() });
+        localStorage.setItem(DEAD_KEY, JSON.stringify(dead.slice(-20)));
+      } catch (e) { /* 忽略 */ }
+      return _remove(op.id).then(function () { return 'dead'; });
+    }
+    return _withStore('readwrite', function (store) {
+      return store.put(Object.assign({}, op, { retry_count: retry, last_error: lastError }));
+    }).then(function () { return 'retry'; }, function () { return 'retry'; });
+  }
+
   /**
-   * 重放全部积压操作（成功出队，失败即停止，等待下次网络恢复再试）。
+   * 重放全部积压操作：成功出队；单条失败累计 retry_count 并继续，
+   * 连续失败 MAX_RETRY 次后进入死信，避免一条坏数据永久堵住队列。
    * @returns {Promise<{replayed:number, remaining:number, stopped:boolean}>}
    */
   function flush() {
@@ -106,15 +128,14 @@
       if (i >= ops.length) return Promise.resolve();
       var op = ops[i];
       var fn = _handlers[op.type];
-      if (!fn) return replayNext(ops, i + 1);
+      if (!fn) return _remove(op.id).then(function () { return replayNext(ops, i + 1); });
       return fn(op.payload).then(function () {
         replayed++;
         return _remove(op.id).then(function () { return replayNext(ops, i + 1); });
       }, function (err) {
-        console.warn('[OfflineQueue] 重放失败，暂停队列等待网络恢复:', op.type, (err && err.message) || err);
+        console.warn('[OfflineQueue] 重放失败:', op.type, (err && err.message) || err);
         stopped = true;
-        remaining = ops.length - i;
-        return Promise.resolve();
+        return _markRetry(op, err).then(function () { return replayNext(ops, i + 1); });
       });
     }
 
@@ -139,7 +160,15 @@
     return _all().then(function (list) { return list.length; }).catch(function () { return 0; });
   }
 
-  window.OfflineQueue = { register: register, enqueue: enqueue, flush: flush, size: size };
+  function deadLetters() {
+    try {
+      var raw = localStorage.getItem(DEAD_KEY);
+      var list = raw ? JSON.parse(raw) : [];
+      return Array.isArray(list) ? list : [];
+    } catch (e) { return []; }
+  }
+
+  window.OfflineQueue = { register: register, enqueue: enqueue, flush: flush, size: size, deadLetters: deadLetters };
 
   // 网络恢复后自动重放；在线启动时若有积压也顺带清理一次。
   if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {

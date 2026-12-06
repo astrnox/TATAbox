@@ -330,32 +330,77 @@ window.handleEditUser = function(userId, username, displayName, bioScore, totalA
     if (!sb) { showAdminToast('Supabase 未连接', 'error'); return; }
     const newUsername = document.getElementById('edit-username').value.trim();
     const newDisplayName = document.getElementById('edit-display-name').value.trim();
-    const updates = {
-      username: newUsername || undefined,
-      display_name: newDisplayName || undefined,
-      bio_score: parseInt(document.getElementById('edit-bio-score').value),
-      points: parseInt(document.getElementById('edit-points').value),
-      total_answered: parseInt(document.getElementById('edit-total-answered').value),
-      total_correct: parseInt(document.getElementById('edit-total-correct').value),
-      accuracy: parseFloat(document.getElementById('edit-accuracy').value)
-    };
-    // 移除空字符串字段，避免覆盖为空；数值字段空输入会得 NaN，必须剔除防脏数据入库
-    if (!newUsername) delete updates.username;
-    if (!newDisplayName) delete updates.display_name;
-    if (isNaN(updates.points)) delete updates.points;
-    if (isNaN(updates.bio_score)) delete updates.bio_score;
-    if (isNaN(updates.total_answered)) delete updates.total_answered;
-    if (isNaN(updates.total_correct)) delete updates.total_correct;
-    if (isNaN(updates.accuracy)) delete updates.accuracy;
+    // 基础资料仍可直接改；信用与战绩在 v24 起必须走服务端 RPC（列保护会拦截直写）
+    const updates = {};
+    if (newUsername) updates.username = newUsername;
+    if (newDisplayName) updates.display_name = newDisplayName;
+
+    const stats = {};
+    const bioScore = parseInt(document.getElementById('edit-bio-score').value, 10);
+    const totalAnswered = parseInt(document.getElementById('edit-total-answered').value, 10);
+    const totalCorrect = parseInt(document.getElementById('edit-total-correct').value, 10);
+    const accuracy = parseFloat(document.getElementById('edit-accuracy').value);
+    const points = parseInt(document.getElementById('edit-points').value, 10);
+    if (!isNaN(bioScore)) stats.bio_score = bioScore;
+    if (!isNaN(totalAnswered)) stats.total_answered = totalAnswered;
+    if (!isNaN(totalCorrect)) stats.total_correct = totalCorrect;
+    if (!isNaN(accuracy)) stats.accuracy = accuracy;
+
+    function isMissingRpc(err) {
+      const code = err && err.code;
+      const msg = String((err && err.message) || err || '');
+      return code === 'PGRST202' || code === '42883' ||
+        /Could not find the function|does not exist|schema cache/i.test(msg);
+    }
+
     try {
       // 必须用 select() 回读受影响行：RLS 把这次 UPDATE 过滤掉时 PostgREST
       // 仍返回 2xx/0 行，旧写法不报错，界面就会「显示成功但实际没改」。
-      var { data: updatedRows, error } = await sb.from('profiles').update(updates).eq('id', userId).select('id');
-      if (error) { showAdminToast('更新失败: ' + parseSupabaseError(error), 'error'); return; }
-      if (!updatedRows || updatedRows.length === 0) {
-        showAdminToast('更新未生效：当前账号没有管理员写入权限，请重新完成动态码验证后重试', 'error');
-        return;
+      if (Object.keys(updates).length > 0) {
+        var { data: updatedRows, error } = await sb.from('profiles').update(updates).eq('id', userId).select('id');
+        if (error) { showAdminToast('更新失败: ' + parseSupabaseError(error), 'error'); return; }
+        if (!updatedRows || updatedRows.length === 0) {
+          showAdminToast('更新未生效：当前账号没有管理员写入权限，请重新完成动态码验证后重试', 'error');
+          return;
+        }
       }
+
+      // 战绩：管理员可覆盖为精确值（服务端校验管理员身份）
+      if (Object.keys(stats).length > 0) {
+        var params = { p_user_id: userId };
+        if (stats.bio_score !== undefined) params.p_bio_score = stats.bio_score;
+        if (stats.total_answered !== undefined) params.p_total_answered = stats.total_answered;
+        if (stats.total_correct !== undefined) params.p_total_correct = stats.total_correct;
+        if (stats.accuracy !== undefined) params.p_accuracy = stats.accuracy;
+        var rpcRes = await sb.rpc('sync_practice_stats', params);
+        if (rpcRes && rpcRes.error) {
+          if (isMissingRpc(rpcRes.error)) {
+            var fallback = await sb.from('profiles').update(stats).eq('id', userId).select('id');
+            if (fallback.error) throw fallback.error;
+          } else {
+            throw rpcRes.error;
+          }
+        }
+      }
+
+      // 信用：按差值调用统一调整入口（服务端限制单次 -50..50 并校验管理员）
+      if (!isNaN(points)) {
+        var curRes = await sb.from('profiles').select('points').eq('id', userId).maybeSingle();
+        if (curRes && curRes.error) throw curRes.error;
+        var curPoints = (curRes && curRes.data && typeof curRes.data.points === 'number') ? curRes.data.points : 60;
+        var delta = Math.round((points - curPoints) * 100) / 100;
+        if (Math.abs(delta) >= 0.01) {
+          var adjust = (typeof window.adjustUserPoints === 'function')
+            ? await window.adjustUserPoints(delta, '管理员后台调整', {
+                userId: userId,
+                source: 'admin',
+                eventKey: 'admin:' + userId + ':' + Date.now()
+              })
+            : { ok: false, error: '信用调整模块未加载' };
+          if (!adjust || !adjust.ok) throw new Error((adjust && adjust.error) || '信用调整失败');
+        }
+      }
+
       closeUserModal();
       const users = await getUsers();
       const container = document.getElementById('admin-tab-content');

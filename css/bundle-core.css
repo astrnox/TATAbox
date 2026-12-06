@@ -2,7 +2,7 @@
  * TATABOX — 首屏同步 CSS 合并包（Issue #108，由
  * scripts/build-css-bundle.js 自动生成，勿手改。
  * 合并源：globals.css + layout.css + header.css + learning-hub.css + home.css + debug-fix.css
- * 生成时间：2026-11-14T09:38:34.055Z
+ * 生成时间：2026-12-06T07:20:51.313Z
  * ============================================================ */
 
 /* ---------- 来源: css/globals.css ---------- */
@@ -5033,6 +5033,7 @@ html[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
 }
 
 .hamburger {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 5px;
@@ -5040,6 +5041,40 @@ html[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
   background: none;
   border: none;
   cursor: pointer;
+}
+
+/* 呼吸灯：提示这里可以打开导航；关闭菜单/键盘聚焦时停止动画 */
+.hamburger::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  border-radius: 12px;
+  box-shadow: 0 0 0 2px rgba(196, 149, 106, 0.35), 0 0 12px 3px rgba(196, 149, 106, 0.45);
+  opacity: 0.35;
+  pointer-events: none;
+  animation: hamburgerBreath 2.6s ease-in-out infinite;
+}
+
+.hamburger.active::after {
+  animation: none;
+  opacity: 0;
+}
+
+.hamburger:focus-visible::after {
+  animation: none;
+  opacity: 0.85;
+}
+
+@keyframes hamburgerBreath {
+  0%, 100% { opacity: 0.22; transform: scale(0.94); }
+  50% { opacity: 0.72; transform: scale(1.04); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hamburger::after {
+    animation: none;
+    opacity: 0.55;
+  }
 }
 
 .hamburger-line {
