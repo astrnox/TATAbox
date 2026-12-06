@@ -9,17 +9,29 @@
 'use strict';
 
 function _resolveAuthReady() {
-  if (_authReadyResolve) {
-    _authReadyResolve = null;
-    _authReadyPromise = Promise.resolve();
-    window._authReadyPromise = _authReadyPromise;
-    window._authReadyDone = true;
+  var resolve = _authReadyResolve;
+  _authReadyResolve = null;
+  _authReadyPromise = Promise.resolve();
+  window._authReadyPromise = _authReadyPromise;
+  window._authReadyDone = true;
+  // 关键：释放早先调用 waitAuthReady() 的等待者（此前只替换 Promise，旧等待永不 resolve）
+  if (typeof resolve === 'function') {
+    try { resolve(); } catch (e) { /* 忽略 */ }
   }
+  // 通知路由/页面认证已就绪，便于按最终登录态重绘
+  try {
+    window.dispatchEvent(new CustomEvent('bioquest:auth-changed', {
+      detail: {
+        loggedIn: typeof window.isLoggedIn === 'function' && !!window.isLoggedIn(),
+        ready: true
+      }
+    }));
+  } catch (e) { /* 自定义事件不可用时忽略 */ }
 }
 
 async function initSupabase() {
   try {
-    var v = '20261206a';
+    var v = '20261206b';
     // 等待 Supabase SDK 加载完成（由 HTML 中的 requestIdleCallback 触发加载）
     var sdkWait = 0;
     while (typeof window.supabase === 'undefined' && sdkWait < 10000) {

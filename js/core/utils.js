@@ -1319,9 +1319,10 @@ if (typeof window !== 'undefined' && typeof window.loadScriptOnce !== 'function'
       if (!src) return Promise.reject(new Error('loadScriptOnce: src 为空'));
       if (_cache[src]) return _cache[src];
       opts = opts || {};
+      var maxRetry = (typeof opts.retries === 'number' && opts.retries >= 0) ? opts.retries : MAX_RETRY;
       var p = (function retry(n) {
         return _attempt(src, opts, n).catch(function (err) {
-          if (n >= MAX_RETRY) throw err;
+          if (n >= maxRetry) throw err;
           return new Promise(function (r) { setTimeout(r, 400 * (n + 1)); })
             .then(function () { return retry(n + 1); });
         });

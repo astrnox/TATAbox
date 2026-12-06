@@ -21,7 +21,8 @@
 (function () {
   'use strict';
 
-  var V = '20260809a';
+  var V = '20261206a';
+  var CDN_IGV = 'https://cdn.jsdelivr.net/npm/igv@3.8.4/dist/igv.min.js';
   var _igvLoaded = false;
   var _browser = null;
   var _genomeConfigCache = {};   // 本地基因组配置缓存（避免重复 fetch）
@@ -85,6 +86,15 @@
     { id: 'danRer11', label: '斑马鱼 danRer11' }
   ];
 
+  // 内嵌基因组配置：data/genomes/*.json 在分享产物/离线包中可能缺失，
+  // 内嵌一份可作为兜底，避免 igv.js 因拿不到染色体长度而一直加载或报错。
+  var BUILTIN_GENOMES = {
+    hg38: { name: 'Human (GRCh38/hg38)', chromosomes: [['chr1',248956422],['chr2',242193529],['chr3',198295559],['chr4',190214555],['chr5',181538259],['chr6',170805979],['chr7',159345973],['chr8',145138636],['chr9',138394717],['chr10',133797422],['chr11',135086622],['chr12',133275309],['chr13',114364328],['chr14',107043718],['chr15',101991189],['chr16',90338345],['chr17',83257441],['chr18',80373285],['chr19',58617616],['chr20',64444167],['chr21',46709983],['chr22',50818468],['chrX',156040895],['chrY',57227415],['chrM',16569]] },
+    hg19: { name: 'Human (GRCh37/hg19)', chromosomes: [['chr1',249250621],['chr2',243199373],['chr3',198022430],['chr4',191154276],['chr5',180915260],['chr6',171115067],['chr7',159138663],['chr8',146364022],['chr9',141213431],['chr10',135534747],['chr11',135006516],['chr12',133851895],['chr13',115169878],['chr14',107349540],['chr15',102531392],['chr16',90354753],['chr17',81195210],['chr18',78077248],['chr19',59128983],['chr20',63025520],['chr21',48129895],['chr22',51304566],['chrX',155270560],['chrY',59373566],['chrM',16571]] },
+    mm10: { name: 'Mouse (GRCm38/mm10)', chromosomes: [['chr1',195471971],['chr2',182113224],['chr3',160039680],['chr4',156508116],['chr5',151834684],['chr6',149736546],['chr7',145441459],['chr8',129401213],['chr9',124595110],['chr10',130694993],['chr11',122082543],['chr12',120129022],['chr13',120421639],['chr14',124902244],['chr15',104043685],['chr16',98207768],['chr17',94987271],['chr18',90702639],['chr19',61431566],['chrX',171031299],['chrY',91744698],['chrM',16299]] },
+    danRer11: { name: 'Zebrafish (GRCz11/danRer11)', chromosomes: [['chr1',59534613],['chr2',54242772],['chr3',61413970],['chr4',50251659],['chr5',53795606],['chr6',51042138],['chr7',49905907],['chr8',46314307],['chr9',40223328],['chr10',43210983],['chr11',45074924],['chr12',40107370],['chr13',38762370],['chr14',41153282],['chr15',41278485],['chr16',48697039],['chr17',48697039],['chr18',48697039],['chr19',48697039],['chr20',48697039],['chr21',48697039],['chr22',48697039],['chr23',48697039],['chr24',48697039],['chr25',48697039],['chrM',16596]] }
+  };
+
   /**
    * 懒加载 igv.min.js
    */
@@ -92,10 +102,24 @@
     if (_igvLoaded && typeof window.igv === 'object') {
       return Promise.resolve();
     }
+    if (typeof window.loadScriptOnce !== 'function') {
+      return Promise.reject(new Error('脚本加载器不可用，请刷新页面重试'));
+    }
+    var verify = function () {
+      return typeof window.igv === 'object' && typeof window.igv.createBrowser === 'function';
+    };
+    // 本地优先（10s 上限、不重试），失败回退 jsDelivr，避免一直卡在加载中
     return window.loadScriptOnce('js/vendor/igv.min.js?v=' + V, {
-      verify: function () {
-        return typeof window.igv === 'object' && typeof window.igv.createBrowser === 'function';
-      }
+      timeout: 10000,
+      retries: 0,
+      verify: verify
+    }).catch(function () {
+      console.warn('[GenomeBrowser] 本地 igv.js 加载失败，回退 CDN');
+      return window.loadScriptOnce(CDN_IGV, {
+        timeout: 25000,
+        retries: 1,
+        verify: verify
+      });
     }).then(function () {
       _igvLoaded = true;
     });
@@ -289,8 +313,20 @@
         return genomeObj;
       })
       .catch(function (err) {
-        console.warn('[GenomeBrowser] 本地基因组配置加载失败，回退到 igv 内置 ID:', err);
-        // 回退：直接用字符串 ID（可能触发 igv.org 联网，但作为最后兜底）
+        console.warn('[GenomeBrowser] 本地基因组配置加载失败，使用内嵌配置:', err);
+        var builtin = BUILTIN_GENOMES[genomeId];
+        if (builtin) {
+          var fallbackObj = {
+            id: genomeId,
+            name: builtin.name,
+            chromosomes: builtin.chromosomes.map(function (c) {
+              return { name: c[0], bpLength: c[1] };
+            })
+          };
+          _genomeConfigCache[genomeId] = fallbackObj;
+          return fallbackObj;
+        }
+        // 最后兜底：字符串 ID（可能触发 igv.org 联网）
         return genomeId;
       });
   }
@@ -302,6 +338,25 @@
     var loadingEl = document.getElementById('igv-loading');
     if (loadingEl) loadingEl.style.display = 'block';
 
+    var settled = false;
+    var timer = setTimeout(function () {
+      if (settled || !container.isConnected) return;
+      settled = true;
+      if (loadingEl) loadingEl.style.display = 'none';
+      container.innerHTML =
+        '<div style="text-align:center;padding:40px;color:var(--color-error,#e53935);">' +
+        '<div style="margin-bottom:10px;">基因组浏览器加载超时</div>' +
+        '<div style="font-size:0.8rem;color:var(--text-muted,#8a8a8a);margin-bottom:14px;">请检查网络后重试；首次加载需下载 igv.js（约 1.5MB）</div>' +
+        '<button type="button" data-on=\'["_cspReload"]\' style="padding:7px 20px;background:var(--color-sage,#5a7d5c);color:#fff;border:none;border-radius:16px;font-size:0.82rem;cursor:pointer;">刷新重试</button>' +
+        '</div>';
+    }, 15000);
+
+    function _finish() {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+    }
+
     // 使用本地基因组配置，避免依赖 igv.org CDN（genomes3.json 不可访问时会导致 Unknown genome id）
     _loadLocalGenomeConfig(genome).then(function (genomeConfig) {
       var opts = {
@@ -309,6 +364,7 @@
         locus: 'chr1:1-5,000,000',
         showNavigation: true,
         showRuler: true,
+        showSequence: false,   // 本地配置不含 fastaURL，关闭序列轨道避免 igv 请求缺失的参考序列
         tracks: []
         // 注意：Refseq Genes 轨道依赖 s3.amazonaws.com CDN，在离线/受限环境下会超时
         // 如需基因注释，用户可在联网环境下通过 igv 内置菜单手动添加
@@ -316,15 +372,19 @@
 
       return createBrowser(container, opts);
     }).then(function (browser) {
+      _finish();
       _browser = browser;
       if (loadingEl) loadingEl.style.display = 'none';
     }).catch(function (err) {
+      _finish();
+      if (!container.isConnected) return;
       console.error('[GenomeBrowser] 初始化失败:', err);
       container.innerHTML =
         '<div style="text-align:center;padding:40px;color:var(--color-error,#e53935);">' +
         '<div style="margin-bottom:8px;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>' +
           '<div>基因组浏览器加载失败</div>' +
-          '<small class="bq-text-muted">' + (err.message || err) + '</small>' +
+          '<small class="bq-text-muted">' + escapeHtml(err && err.message ? err.message : String(err)) + '</small>' +
+          '<div style="margin-top:14px;"><button type="button" data-on=\'["_cspReload"]\' style="padding:7px 20px;background:var(--color-sage,#5a7d5c);color:#fff;border:none;border-radius:16px;font-size:0.82rem;cursor:pointer;">刷新重试</button></div>' +
         '</div>';
     });
   }

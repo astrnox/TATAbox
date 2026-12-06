@@ -9,6 +9,9 @@
   var _rdkit = null;
   var _loadingPromise = null;
   var _scriptInjected = false;
+  var V = '20261206a';
+  var CDN_BASE = 'https://cdn.jsdelivr.net/npm/@rdkit/rdkit/dist/';
+  var _wasmBase = 'js/vendor/';
 
   var SMILES_PRESETS = {
     'glucose':      { smiles: 'OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O', name: '葡萄糖' },
@@ -25,25 +28,45 @@
   function injectScript() {
     if (_scriptInjected) return Promise.resolve();
     if (typeof window.initRDKitModule === 'function') return Promise.resolve();
-    return window.loadScriptOnce('js/vendor/RDKit_minimal.js?v=20260723d', {
+    if (typeof window.loadScriptOnce !== 'function') return Promise.reject(new Error('loadScriptOnce 不可用'));
+    // 本地优先（短超时、不重试），失败后回退 jsDelivr；同时把 WASM 定位切到 CDN
+    return window.loadScriptOnce('js/vendor/RDKit_minimal.js?v=' + V, {
+      timeout: 8000,
+      retries: 0,
       verify: function () { return typeof window.initRDKitModule === 'function'; }
+    }).catch(function () {
+      console.warn('[RDKitViewer] 本地引擎加载失败，回退 CDN');
+      _wasmBase = CDN_BASE;
+      return window.loadScriptOnce(CDN_BASE + 'RDKit_minimal.js', {
+        timeout: 25000,
+        retries: 1,
+        verify: function () { return typeof window.initRDKitModule === 'function'; }
+      });
     }).then(function () {
       _scriptInjected = true;
+    });
+  }
+
+  function _initEngine() {
+    return window.initRDKitModule({
+      locateFile: function (path) {
+        if (path.indexOf('.wasm') !== -1) {
+          return _wasmBase + 'RDKit_minimal.wasm' + (V ? '?v=' + V : '');
+        }
+        return path;
+      }
     });
   }
 
   function ensureReady() {
     if (_rdkit) return Promise.resolve(_rdkit);
     if (_loadingPromise) return _loadingPromise;
-    _loadingPromise = injectScript().then(function () {
-      return window.initRDKitModule({
-        locateFile: function (path) {
-          if (path.indexOf('.wasm') !== -1) {
-            return 'js/vendor/RDKit_minimal.wasm?v=20260723d';
-          }
-          return path;
-        }
-      });
+    _loadingPromise = injectScript().then(_initEngine).catch(function (err) {
+      // 本地 wasm 可能缺失/被缓存为坏文件：换 CDN wasm 再试一次
+      if (_wasmBase === CDN_BASE || typeof window.initRDKitModule !== 'function') throw err;
+      console.warn('[RDKitViewer] 本地 WASM 初始化失败，回退 CDN WASM:', err);
+      _wasmBase = CDN_BASE;
+      return _initEngine();
     }).then(function (rdkit) {
       _rdkit = rdkit;
       console.info('[RDKitViewer] WASM 初始化完成');
@@ -109,7 +132,10 @@
       }
     }).catch(function (err) {
       console.error('[RDKitViewer] 引擎加载失败:', err);
-      container.innerHTML = '<p style="color:var(--color-error);text-align:center;padding:40px;">分子引擎加载失败</p>';
+      container.innerHTML = '<div style="text-align:center;padding:40px;">' +
+        '<p style="color:var(--color-error);margin:0 0 12px;">分子引擎加载失败</p>' +
+        '<button type="button" data-on=\'["_cspReload"]\' style="padding:6px 16px;border:1px solid var(--border-light,#ece8e1);border-radius:9999px;background:transparent;color:var(--text-secondary,#4a4a4a);font-size:0.8rem;cursor:pointer;">刷新重试</button>' +
+        '</div>';
       return false;
     });
   }

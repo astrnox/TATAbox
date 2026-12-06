@@ -275,7 +275,10 @@ function handleRoute(route) {
       _pendingAuthRoute = null;
       if (getRouteFromHash() === route) handleRoute(route);
     };
-    window.waitAuthReady().then(_renderAfterAuth).catch(_renderAfterAuth);
+    // 最多等待 5s：极端慢网/认证失效时先渲染，登录态恢复后由 auth-changed 再重绘
+    var _authWait = window.waitAuthReady();
+    var _authCap = new Promise(function (resolve) { setTimeout(resolve, 5000); });
+    Promise.race([_authWait, _authCap]).then(_renderAfterAuth).catch(_renderAfterAuth);
     return;
   }
 
@@ -525,6 +528,8 @@ function _onAuthChangedRerenderRoute(e) {
   var cfg = route ? Routes[route] : null;
   if (!cfg || (!cfg.waitAuth && !cfg.auth)) return;
   if (_pendingAuthRoute) return;
+  // 启动阶段的认证变化由 waitAuthReady/路由门禁处理，避免重复排队
+  if (window._authReadyDone !== true) return;
 
   var loggedIn = !!(e && e.detail && e.detail.loggedIn);
   if (_lastRenderedAuthState === loggedIn) return;

@@ -8,26 +8,62 @@
     '1BNA': 'DNA 双螺旋（B 型）',
     '1MBN': '肌红蛋白（Myoglobin）',
     '1HHO': '血红蛋白（Hemoglobin）',
-    '1CRN': '膜蛋白（Crambin）',
+    '1CRN': 'Crambin（疏水小蛋白）',
     '6LU7': '新冠病毒主蛋白酶',
     '1AKE': '腺苷酸激酶（Adenylate Kinase）',
-    '2DN2': 'DNA 结合蛋白',
+    '2DN2': '人类脱氧血红蛋白（Deoxyhemoglobin）',
     '1IGT': '抗体（IgG）'
   };
 
   var _currentViewer = null;
   var _currentPdbId = null;
 
+  // 资源版本：更新后强制绕过 /js/vendor/* 的 immutable 缓存
+  var V = '20261206a';
+  var CDN_THREE = 'https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js';
+  var CDN_3DMOL = 'https://cdn.jsdelivr.net/npm/3dmol@2.4.2/build/3Dmol-min.js';
+
   // P0 性能优化：three.min.js / 3Dmol-min.js 不再于首屏预载，改为点击预览时按需加载。
-  // 走统一 loadScriptOnce（带去重与超时），零依赖；保持与首屏 boot 一致的加载顺序（THREE 先于 3Dmol）。
+  // 本地优先（离线/内网可用），失败后回退 jsDelivr（CSP script-src 已放行）。
   var _loading3Dmol = false;
+  function _load3DmolPair(threeSrc, molSrc, timeout, retries) {
+    return window.loadScriptOnce(threeSrc, {
+      timeout: timeout,
+      retries: retries,
+      verify: function () { return typeof window.THREE !== 'undefined'; }
+    }).then(function () {
+      return window.loadScriptOnce(molSrc, {
+        timeout: timeout,
+        retries: retries,
+        verify: function () { return typeof window.$3Dmol !== 'undefined'; }
+      });
+    });
+  }
+
   function load3Dmol() {
     if (typeof window.$3Dmol !== 'undefined') return Promise.resolve(true);
     if (typeof window.loadScriptOnce !== 'function') return Promise.resolve(false);
-    return window.loadScriptOnce('js/vendor/three.min.js?v=20260723d')
-      .then(function () { return window.loadScriptOnce('js/vendor/3Dmol-min.js?v=20260723d'); })
+    return _load3DmolPair('js/vendor/three.min.js?v=' + V, 'js/vendor/3Dmol-min.js?v=' + V, 8000, 0)
+      .catch(function () {
+        console.warn('[MoleculeViewer] 本地 3Dmol 加载失败，回退 CDN');
+        return _load3DmolPair(CDN_THREE, CDN_3DMOL, 20000, 1);
+      })
       .then(function () { return typeof window.$3Dmol !== 'undefined'; })
       .catch(function () { return false; });
+  }
+
+  /** 优先读取随站点分发的 PDB 文件，避免依赖外网与 CSP connect-src */
+  function _fetchLocalPdb(pdbId) {
+    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch 不可用'));
+    return fetch('data/pdb/' + pdbId + '.pdb', { cache: 'force-cache' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.text();
+      })
+      .then(function (text) {
+        if (!text || !/^(ATOM|HETATM)/m.test(text)) throw new Error('PDB 内容为空');
+        return text;
+      });
   }
 
   function destroyViewer(container) {
@@ -78,17 +114,16 @@
       var isPdbId = typeof pdbData === 'string' && /^[1-9][A-Za-z0-9]{3}$/.test(pdbData);
 
       if (isPdbId) {
-        viewer.addModel('', 'pdb');
-        var loaded = false;
+        var settled = false;
         var timeoutId = setTimeout(function () {
-          if (!loaded) {
-            destroyViewer(container);
-            container.innerHTML = '<p style="color:var(--color-error);text-align:center;padding:40px;">加载超时：PDB ' + pdbData + '</p>';
-          }
+          if (settled) return;
+          settled = true;
+          destroyViewer(container);
+          container.innerHTML = '<p style="color:var(--color-error);text-align:center;padding:40px;">加载超时：PDB ' + pdbData + '</p>';
         }, 15000);
 
-        window.$3Dmol.download('pdb:' + pdbData, viewer, {}, function () {
-          if (loaded) return;
+        var finish = function () {
+          if (settled) return;
           clearTimeout(timeoutId);
           var hasAtoms = false;
           try {
@@ -101,16 +136,44 @@
               }
             }
           } catch (e) {}
-
+          settled = true;
           if (!hasAtoms) {
             destroyViewer(container);
             container.innerHTML = '<p style="color:var(--color-error);text-align:center;padding:40px;">加载失败：PDB ' + pdbData + '</p>';
             return;
           }
-          loaded = true;
           applyStyle(viewer, style);
           viewer.zoomTo();
           viewer.render();
+        };
+
+        var fail = function (msg) {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timeoutId);
+          destroyViewer(container);
+          container.innerHTML = '<p style="color:var(--color-error);text-align:center;padding:40px;">' + msg + '</p>';
+        };
+
+        // 本地 PDB 优先（随站点分发，断网/受限网络可用）；失败再回退 RCSB。
+        _fetchLocalPdb(pdbData).then(function (text) {
+          if (settled) return;
+          try {
+            viewer.addModel(text, 'pdb');
+          } catch (e) {
+            fail('分子结构解析失败：PDB ' + pdbData);
+            return;
+          }
+          finish();
+        }).catch(function () {
+          if (settled) return;
+          try {
+            window.$3Dmol.download('pdb:' + pdbData, viewer, {}, function () {
+              finish();
+            });
+          } catch (e) {
+            fail('加载失败：PDB ' + pdbData);
+          }
         });
       } else {
         viewer.addModel(pdbData, 'pdb');

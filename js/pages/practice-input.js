@@ -183,8 +183,8 @@ function _practiceBackToList() {
 }
 
 function handlePracticeKeydown(e) {
-  // 仅练习答题流程生效
-  if (!PracticeState.started) return;
+  // 仅练习答题流程生效；practice.js 未加载时（全局 keydown 监听仍存在）直接让出
+  if (typeof PracticeState === 'undefined' || !PracticeState || !PracticeState.started) return;
   // 任意弹窗 / 面板 / 移动导航打开时全部让出
   if (_practiceOverlayOpen()) return;
 
