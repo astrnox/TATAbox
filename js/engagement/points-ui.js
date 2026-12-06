@@ -99,7 +99,11 @@
         '<button type="button" data-credit-retry style="margin-top:10px;padding:6px 16px;border:1px solid var(--border-light,#ece8e1);border-radius:9999px;background:transparent;color:inherit;font-size:0.8rem;cursor:pointer;">重试</button>' +
       '</div>';
     }
-    if (!history || history.length === 0) {
+    // 0 分变动没有信息量（旧版在线时长封顶后仍写流水），直接过滤
+    var rows = (history || []).filter(function (h) {
+      return amtRound((h && typeof h.amount === 'number') ? h.amount : 0) !== 0;
+    });
+    if (rows.length === 0) {
       if (root.BioQuest && typeof root.BioQuest.emptyStateHTML === 'function') {
         return root.BioQuest.emptyStateHTML({
           title: '暂无信用变动记录',
@@ -116,14 +120,28 @@
         return d.getFullYear() + '-' + m + '-' + day;
       } catch (e) { return ''; }
     };
-    var html = '<div style="display:flex;flex-direction:column;gap:8px;">';
-    history.forEach(function (h) {
-      var amt = (typeof h.amount === 'number') ? amtRound(h.amount) : 0;
+    // 旧版发帖/举报扣费已在 v24 后取消；保留历史用于对账，但明确标注，避免误读为当前规则
+    var isLegacyCost = function (h) {
+      if (!h || !(h.amount < 0)) return false;
+      var label = _reasonLabel(h);
+      return label.indexOf('发布帖子') !== -1 || label.indexOf('举报') !== -1;
+    };
+    var legacyCount = rows.filter(isLegacyCost).length;
+    var html = '';
+    if (legacyCount > 0) {
+      html += '<div style="margin-bottom:10px;padding:8px 12px;border-radius:10px;background:rgba(196,149,106,0.1);color:var(--text-secondary,#4a4a4a);font-size:0.76rem;line-height:1.6;">' +
+        '其中 ' + legacyCount + ' 条是旧版「发帖/举报扣费」记录。当前规则已改为只设信用门槛、不再扣费；历史记录保留用于对账。' +
+        '</div>';
+    }
+    html += '<div style="display:flex;flex-direction:column;gap:8px;">';
+    rows.forEach(function (h) {
+      var amt = amtRound(h.amount);
       var color = amt >= 0 ? 'var(--color-success,#3a8c5c)' : 'var(--color-error,#c0553a)';
+      var label = _reasonLabel(h) + (isLegacyCost(h) ? '（旧版规则）' : '');
       html += '<div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--surface-secondary,#faf7f2);border:1px solid var(--border-light,#ece8e1);border-radius:12px;gap:10px;flex-wrap:wrap;">' +
         '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">' +
           '<span style="font-size:0.78rem;color:var(--text-muted);font-family:var(--font-mono,monospace);min-width:80px;">' + fmtTime(h.ts) + '</span>' +
-          '<span style="font-size:0.85rem;color:var(--text-primary);">' + escapeHtml(_reasonLabel(h)) + '</span>' +
+          '<span style="font-size:0.85rem;color:var(--text-primary);">' + escapeHtml(label) + '</span>' +
         '</div>' +
         '<span style="font-size:0.9rem;font-weight:700;color:' + color + ';">' + (amt > 0 ? '+' : '') + amt + '</span>' +
       '</div>';

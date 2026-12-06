@@ -65,6 +65,8 @@ function _savePointsState(st) {
 
 function _appendPointsHistory(st, type, amount, reason, note) {
   try {
+    // 0 分变动不写历史，避免「在线时长奖励 0」等噪音记录
+    if (typeof amount !== 'number' || !isFinite(amount) || Math.abs(amount) < 0.0001) return;
     st.history.push({ ts: Date.now(), type: type, amount: amount, reason: reason || '', note: note || '' });
   } catch (e) {}
 }
