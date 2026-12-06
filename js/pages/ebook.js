@@ -2401,9 +2401,17 @@ function _initEbookCore() {
   });
 }
 
-// 启动
+// 启动：仅在电子书页面 DOM 存在时初始化。
+// admin-ebook 会动态加载本文件读取 ALL_BOOKS，若此处无条件 initEbook，
+// 会在管理后台找不到 #ebookBookSelector 而抛错。
+function _hasEbookPageDom() {
+  return !!(document.getElementById('ebookBookSelector') || document.getElementById('ebookContent'));
+}
+function _autoInitEbook() {
+  if (_hasEbookPageDom()) initEbook();
+}
 if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initEbook);
+  document.addEventListener('DOMContentLoaded', _autoInitEbook);
 } else {
-  initEbook();
+  _autoInitEbook();
 }
