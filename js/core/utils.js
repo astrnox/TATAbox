@@ -312,120 +312,364 @@ function errText(err, fallback) {
 }
 
 /**
- * toast 动效样式（一次性注入）。showToast / showUndoToast 共用。
+ * toast / 常驻错误卡片动效样式（一次性注入）。showToast / showUndoToast 共用。
  */
 function ensureToastStyle() {
   if (typeof document === 'undefined' || !document.getElementById) return;
   if (document.getElementById('toast-style')) return;
   var style = document.createElement('style');
   style.id = 'toast-style';
-  style.textContent = '@keyframes toastSlideUp{from{transform:translateX(-50%) translateY(20px);opacity:0}to{transform:translateX(-50%) translateY(0);opacity:1}}@keyframes toastSlideDown{from{transform:translateX(-50%) translateY(0);opacity:1}to{transform:translateX(-50%) translateY(20px);opacity:0}}' +
-    '#bioquest-toast.toast-error{pointer-events:auto;text-align:left;display:flex;gap:12px;align-items:flex-start}' +
-    '#bioquest-toast .toast-body{flex:1;min-width:0}' +
-    '#bioquest-toast .toast-msg{line-height:1.6;word-break:break-word}' +
-    '#bioquest-toast .toast-hint{margin-top:6px;font-size:0.78rem;opacity:0.82;line-height:1.5}' +
-    '#bioquest-toast .toast-close{flex:none;border:1px solid rgba(255,255,255,0.45);background:transparent;color:#fff;border-radius:9999px;padding:4px 12px;font-size:0.78rem;cursor:pointer}' +
-    '#bioquest-toast .toast-close:focus-visible{outline:2px solid #fff;outline-offset:2px}';
+  style.textContent = [
+    '@keyframes toastSlideUp{from{transform:translateX(-50%) translateY(20px);opacity:0}to{transform:translateX(-50%) translateY(0);opacity:1}}',
+    '@keyframes toastSlideDown{from{transform:translateX(-50%) translateY(0);opacity:1}to{transform:translateX(-50%) translateY(20px);opacity:0}}',
+    '#bioquest-toast{position:fixed;left:50%;transform:translateX(-50%);z-index:99999;background:rgba(26,58,42,0.95);color:#fff;border-radius:16px;box-shadow:var(--shadow-lg);animation:toastSlideUp 0.3s ease;max-width:90vw;padding:12px 24px;font-size:0.9rem;font-weight:500;text-align:center;pointer-events:none}',
+    '#bioquest-error-stack{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);z-index:100000;width:min(92vw,560px);max-height:46vh;overflow-y:auto;display:flex;flex-direction:column;gap:8px;pointer-events:none}',
+    '.bq-error-card{pointer-events:auto;background:rgba(160,58,44,0.97);color:#fff;border:1px solid rgba(200,90,70,0.55);border-radius:16px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,0.22);text-align:left}',
+    '.bq-error-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:0.74rem;opacity:0.86;margin-bottom:6px}',
+    '.bq-error-card-msg{font-size:0.9rem;line-height:1.6;word-break:break-word}',
+    '.bq-error-card-detail{margin-top:6px;font-size:0.76rem;line-height:1.5;opacity:0.85;white-space:pre-wrap;word-break:break-word;max-height:96px;overflow:auto}',
+    '.bq-error-card-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}',
+    '.bq-error-card-actions button{border:1px solid rgba(255,255,255,0.5);background:transparent;color:#fff;border-radius:9999px;padding:4px 12px;font-size:0.76rem;cursor:pointer}',
+    '.bq-error-card-actions button:hover{background:rgba(255,255,255,0.12)}',
+    '.bq-error-card-actions button[disabled]{opacity:0.65;cursor:default}',
+    '.bq-error-card-actions button:focus-visible{outline:2px solid #fff;outline-offset:2px}',
+    '.bq-error-dismiss-all{align-self:flex-end;pointer-events:auto;border:none;background:rgba(255,255,255,0.14);color:#fff;border-radius:9999px;padding:4px 12px;font-size:0.74rem;cursor:pointer}',
+    '@media(prefers-reduced-motion:reduce){#bioquest-toast{animation:none}}'
+  ].join('\n');
   document.head.appendChild(style);
 }
 
+/* ============================================================
+ * 常驻错误卡片（Issue：错误提示必须持续可见 + 一键反馈）
+ * ------------------------------------------------------------
+ * 约束：
+ *   - 错误写入 localStorage，刷新/切页后恢复，只有用户主动“知道了”才消失；
+ *   - 错误与 success/info toast 使用不同容器，普通提示永远不会覆盖错误；
+ *   - 同一错误按文案去重并累计次数，最多保留 5 条，避免刷屏；
+ *   - 每条错误提供「一键反馈 / 复制详情 / 知道了」。
+ * ============================================================ */
+var _PERSISTENT_ERROR_KEY = 'tatabox_persistent_error';
+var _MAX_PERSISTENT_ERRORS = 5;
+
+function _hasStorage() {
+  return (typeof localStorage !== 'undefined' && localStorage && typeof localStorage.getItem === 'function');
+}
+
+function _readPersistentErrors() {
+  if (!_hasStorage()) return [];
+  try {
+    var raw = localStorage.getItem(_PERSISTENT_ERROR_KEY);
+    if (!raw) return [];
+    var list = JSON.parse(raw);
+    if (!Array.isArray(list)) return [];
+    var changed = false;
+    var cleaned = list.filter(function (e) {
+      return e && typeof e.message === 'string' && e.message;
+    }).map(function (e) {
+      if (!e.id) { e.id = _newErrorId(); changed = true; }
+      if (typeof e.ts !== 'number') { e.ts = Date.now(); changed = true; }
+      if (typeof e.count !== 'number') { e.count = 1; changed = true; }
+      return e;
+    });
+    if (changed) _writePersistentErrors(cleaned);
+    return cleaned.slice(0, _MAX_PERSISTENT_ERRORS);
+  } catch (e) {
+    return [];
+  }
+}
+
+function _writePersistentErrors(list) {
+  if (!_hasStorage()) return;
+  try {
+    localStorage.setItem(_PERSISTENT_ERROR_KEY, JSON.stringify((list || []).slice(0, _MAX_PERSISTENT_ERRORS)));
+  } catch (e) {
+    // 配额满时至少保留最近 1 条，避免错误提示彻底丢失
+    try { localStorage.setItem(_PERSISTENT_ERROR_KEY, JSON.stringify((list || []).slice(0, 1))); } catch (e2) {}
+  }
+}
+
+function _newErrorId() {
+  return 'err_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+}
+
+function _captureError(message, detail) {
+  var msg = String(message == null ? '' : message).trim() || '操作遇到问题';
+  var det = (detail == null) ? '' : String(detail);
+  if (det.length > 2000) det = det.slice(0, 2000) + '…';
+  var list = _readPersistentErrors();
+  var found = null;
+  for (var i = 0; i < list.length; i++) {
+    if (list[i].message === msg) { found = list[i]; break; }
+  }
+  var now = Date.now();
+  if (found) {
+    found.count = (found.count || 1) + 1;
+    found.ts = now;
+    if (det) found.detail = det;
+    // 重新置顶
+    list.splice(list.indexOf(found), 1);
+    list.unshift(found);
+  } else {
+    list.unshift({
+      id: _newErrorId(),
+      message: msg,
+      detail: det,
+      ts: now,
+      count: 1,
+      route: (typeof location !== 'undefined' && location.hash) ? location.hash : ''
+    });
+  }
+  if (list.length > _MAX_PERSISTENT_ERRORS) list.length = _MAX_PERSISTENT_ERRORS;
+  _writePersistentErrors(list);
+  return list;
+}
+
+function _fmtErrorTime(ts) {
+  try {
+    var d = new Date(ts);
+    var hh = ('0' + d.getHours()).slice(-2);
+    var mm = ('0' + d.getMinutes()).slice(-2);
+    return hh + ':' + mm;
+  } catch (e) { return ''; }
+}
+
+function _copyText(text) {
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+  } catch (e) { /* fall through */ }
+  try {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', 'readonly');
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+  } catch (e2) { /* 忽略 */ }
+  return Promise.resolve();
+}
+
+function _errorReportText(entry) {
+  var lines = [
+    '【TATABOX 错误反馈】',
+    '时间：' + new Date(entry.ts || Date.now()).toLocaleString(),
+    '页面：' + (entry.route || (typeof location !== 'undefined' ? location.hash : '') || '未知'),
+    '提示：' + entry.message
+  ];
+  if (entry.detail) lines.push('详情：' + entry.detail);
+  if (typeof navigator !== 'undefined' && navigator.userAgent) lines.push('UA：' + navigator.userAgent);
+  return lines.join('\n');
+}
+
+function _buildErrorCard(entry) {
+  var card = document.createElement('div');
+  card.className = 'bq-error-card';
+  card.setAttribute('data-error-id', entry.id || '');
+
+  var head = document.createElement('div');
+  head.className = 'bq-error-card-head';
+  var title = document.createElement('span');
+  title.textContent = '提示' + ((entry.count || 1) > 1 ? ' · 第 ' + entry.count + ' 次' : '') + (entry.ts ? ' · ' + _fmtErrorTime(entry.ts) : '');
+  head.appendChild(title);
+  card.appendChild(head);
+
+  var msg = document.createElement('div');
+  msg.className = 'bq-error-card-msg';
+  msg.textContent = entry.message;
+  card.appendChild(msg);
+
+  if (entry.detail) {
+    var detail = document.createElement('div');
+    detail.className = 'bq-error-card-detail';
+    detail.textContent = entry.detail;
+    card.appendChild(detail);
+  }
+
+  var actions = document.createElement('div');
+  actions.className = 'bq-error-card-actions';
+
+  var fb = document.createElement('button');
+  fb.type = 'button';
+  fb.textContent = '一键反馈';
+  fb.addEventListener('click', function () {
+    if (fb.disabled) return;
+    fb.disabled = true;
+    fb.textContent = '正在提交…';
+    function done(res) {
+      var status = res && res.status;
+      if (status === 'submitted') {
+        fb.textContent = '已提交，感谢';
+      } else if (status === 'saved_local') {
+        fb.textContent = '已保存，稍后自动重试';
+        fb.disabled = false;
+      } else {
+        fb.textContent = '提交失败，点此重试';
+        fb.disabled = false;
+      }
+    }
+    try {
+      if (typeof window !== 'undefined' && typeof window.submitErrorFeedback === 'function') {
+        Promise.resolve(window.submitErrorFeedback(entry)).then(done, function () { done({ status: 'failed' }); });
+        return;
+      }
+    } catch (e) { /* fall through */ }
+    fb.disabled = false;
+    fb.textContent = '一键反馈';
+    if (typeof window !== 'undefined' && typeof window.showFeedbackModal === 'function') {
+      window.showFeedbackModal();
+    } else {
+      fb.textContent = '反馈入口未加载';
+    }
+  });
+
+  var copy = document.createElement('button');
+  copy.type = 'button';
+  copy.textContent = '复制详情';
+  copy.addEventListener('click', function () {
+    _copyText(_errorReportText(entry)).then(function () {
+      copy.textContent = '已复制';
+      setTimeout(function () { copy.textContent = '复制详情'; }, 1600);
+    });
+  });
+
+  var close = document.createElement('button');
+  close.type = 'button';
+  close.textContent = '知道了';
+  close.addEventListener('click', function () {
+    clearPersistentError(entry.id);
+  });
+
+  actions.appendChild(fb);
+  actions.appendChild(copy);
+  actions.appendChild(close);
+  card.appendChild(actions);
+  return card;
+}
+
+function _renderPersistentErrors() {
+  if (typeof document === 'undefined' || !document.body) return;
+  var list = _readPersistentErrors();
+  var stack = document.getElementById('bioquest-error-stack');
+
+  if (list.length === 0) {
+    if (stack && stack.parentNode) stack.parentNode.removeChild(stack);
+    return;
+  }
+  if (!stack) {
+    stack = document.createElement('div');
+    stack.id = 'bioquest-error-stack';
+    stack.setAttribute('role', 'alert');
+    stack.setAttribute('aria-live', 'assertive');
+    document.body.appendChild(stack);
+  }
+  ensureToastStyle();
+  while (stack.firstChild) stack.removeChild(stack.firstChild);
+
+  if (list.length > 1) {
+    var clearAll = document.createElement('button');
+    clearAll.type = 'button';
+    clearAll.className = 'bq-error-dismiss-all';
+    clearAll.textContent = '全部知道了';
+    clearAll.addEventListener('click', clearAllPersistentErrors);
+    stack.appendChild(clearAll);
+  }
+  list.forEach(function (entry) { stack.appendChild(_buildErrorCard(entry)); });
+
+  // 普通成功提示浮在错误卡片上方，避免被遮住
+  var toast = document.getElementById('bioquest-toast');
+  if (toast) {
+    var h = Math.min(stack.offsetHeight || 0, (typeof window !== 'undefined' ? window.innerHeight : 800) * 0.46);
+    toast.style.bottom = (80 + h + 10) + 'px';
+  }
+}
+
+function clearPersistentError(id) {
+  var list = _readPersistentErrors().filter(function (e) { return e.id !== id; });
+  _writePersistentErrors(list);
+  _renderPersistentErrors();
+}
+
+function clearAllPersistentErrors() {
+  _writePersistentErrors([]);
+  _renderPersistentErrors();
+}
+
 /**
- * 显示 Toast 通知（全站唯一实现，Q-01 统一；原先散在 app.js 导致无 app.js 页面静默丢提示）
- * P1-12（Issue #121）增强：
- *   - 第二参数兼容两种形态：'error'|'success'|'info'（类型化样式）或数字（毫秒时长）；
- *   - 增加 role="alert" + aria-live，读屏用户可感知错误/状态提示。
+ * 对用户可见的错误：写入常驻栈（本地持久化），并由 UI 呈现。
+ * @param {string} message
+ * @param {string} [detail] 堆栈/接口返回等诊断信息
+ */
+function reportVisibleError(message, detail) {
+  _captureError(message, detail);
+  _renderPersistentErrors();
+}
+
+/**
+ * 显示 Toast 通知（全站唯一实现，Q-01 统一）。
+ * 错误类型写入常驻错误栈；success/info 自动消失，且不会移除错误卡片。
  * @param {string} message 提示文本
  * @param {string|number} [typeOrDuration] 'error'|'success'|'info' 或毫秒数
- * @param {number} [duration] 显示时长（毫秒），默认 success/info 3000、error 常驻（0）
+ * @param {number} [duration] 显示时长（毫秒），默认 success/info 3000
+ * @param {string} [detail] 错误诊断详情（仅 error 使用）
  */
-function showToast(message, typeOrDuration, duration) {
+function showToast(message, typeOrDuration, duration, detail) {
   var type = 'info';
   if (typeOrDuration === 'error' || typeOrDuration === 'success' || typeOrDuration === 'info') {
     type = typeOrDuration;
   } else if (typeof typeOrDuration === 'number' && typeOrDuration >= 0) {
-    duration = typeOrDuration; // 旧签名 showToast(msg, ms) 兼容（0 = 常驻）
+    duration = typeOrDuration; // 旧签名 showToast(msg, ms) 兼容
   } else if (typeof typeOrDuration === 'undefined') {
-    // 历史调用大多没传类型；按文案识别错误，避免「错误提示 3 秒就消失」。
-    if (/失败|错误|异常|无法|不能|超时|未找到|不可用|已失效|请先|不足/.test(String(message || ''))) {
+    // 历史调用大多没传类型；仅对明确的失败语义归类为错误。
+    // 注意：不要把“请先登录 / 不足”等引导语误判成常驻错误。
+    if (/失败|错误|异常|无法|不可用|超时|未找到|已失效/.test(String(message || ''))) {
       type = 'error';
     }
   }
-  if (!(typeof duration === 'number' && duration >= 0)) {
-    // 错误提示默认常驻，必须由用户主动关闭；成功/信息提示仍自动消失。
-    duration = type === 'error' ? 0 : 3000;
+
+  if (type === 'error') {
+    reportVisibleError(message, detail);
+    return;
   }
+
+  if (!(typeof duration === 'number' && duration >= 0)) duration = 3000;
 
   var existing = document.getElementById('bioquest-toast');
   if (existing) existing.remove();
 
-  var typeBg = type === 'error' ? 'rgba(160,58,44,0.96)' : type === 'success' ? 'rgba(38,92,58,0.96)' : 'rgba(26,58,42,0.95)';
-  var typeBorder = type === 'error' ? 'rgba(200,90,70,0.5)' : type === 'success' ? 'rgba(90,180,120,0.5)' : 'rgba(58,140,92,0.3)';
-
   var toast = document.createElement('div');
   toast.id = 'bioquest-toast';
-  if (type === 'error') toast.className = 'toast-error';
-  // P1-12：错误用 assertive（立即播报），其余 polite
-  toast.setAttribute('role', type === 'error' ? 'alert' : 'status');
-  toast.setAttribute('aria-live', type === 'error' ? 'assertive' : 'polite');
-  toast.style.cssText = [
-    'position:fixed',
-    'bottom:80px',
-    'left:50%',
-    'transform:translateX(-50%)',
-    'z-index:99999',
-    'background:' + typeBg,
-    'color:#fff',
-    'padding:' + (type === 'error' ? '14px 16px' : '12px 24px'),
-    'border-radius:16px',
-    'font-size:0.9rem',
-    'font-weight:500',
-    'box-shadow:var(--shadow-lg)',
-    'border:1px solid ' + typeBorder,
-    'animation:toastSlideUp 0.3s ease',
-    'max-width:' + (type === 'error' ? 'min(92vw, 560px)' : '90vw'),
-    'text-align:center',
-    'pointer-events:' + (type === 'error' ? 'auto' : 'none')
-  ].join(';');
-
-  if (type === 'error') {
-    var body = document.createElement('div');
-    body.className = 'toast-body';
-    var msg = document.createElement('div');
-    msg.className = 'toast-msg';
-    msg.textContent = message;
-    var hint = document.createElement('div');
-    hint.className = 'toast-hint';
-    hint.textContent = '这条提示会一直保留，读完再关。可以刷新页面重试；如果反复出现，请点右上角「反馈」告诉我们。';
-    body.appendChild(msg);
-    body.appendChild(hint);
-
-    var close = document.createElement('button');
-    close.type = 'button';
-    close.className = 'toast-close';
-    close.textContent = '知道了';
-    close.addEventListener('click', function () {
-      if (toast.parentNode) toast.parentNode.removeChild(toast);
-    });
-
-    toast.appendChild(body);
-    toast.appendChild(close);
-    document.body.appendChild(toast);
-    ensureToastStyle();
-    // 常驻错误不设自动消失；把焦点交给关闭按钮，键盘用户可立即关掉
-    try { close.focus({ preventScroll: true }); } catch (e) { /* 老浏览器忽略 */ }
-    return;
+  toast.setAttribute('role', 'status');
+  toast.setAttribute('aria-live', 'polite');
+  if (type === 'success') {
+    toast.style.background = 'rgba(38,92,58,0.96)';
+    toast.style.border = '1px solid rgba(90,180,120,0.5)';
   }
-
+  var stack = document.getElementById('bioquest-error-stack');
+  var stackH = stack ? Math.min(stack.offsetHeight || 0, (typeof window !== 'undefined' ? window.innerHeight : 800) * 0.46) : 0;
+  toast.style.bottom = (80 + (stackH ? stackH + 10 : 0)) + 'px';
   toast.textContent = message;
   document.body.appendChild(toast);
   ensureToastStyle();
 
-  setTimeout(function() {
+  setTimeout(function () {
     toast.style.animation = 'toastSlideDown 0.3s ease forwards';
-    setTimeout(function() {
+    setTimeout(function () {
       if (toast.parentNode) toast.parentNode.removeChild(toast);
     }, 300);
   }, duration);
+}
+
+// 恢复上次未关闭的错误（刷新/切页后仍然可见）
+if (typeof document !== 'undefined' && document) {
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', _renderPersistentErrors);
+  } else {
+    setTimeout(_renderPersistentErrors, 0);
+  }
 }
 
 // 显式暴露，作为全站共享工具的规范挂载点（Q-01/Q-03 统一）。
@@ -437,10 +681,16 @@ if (_toolRoot) {
   _toolRoot.errText = errText;
   _toolRoot.showToast = showToast;
   _toolRoot.ensureToastStyle = ensureToastStyle;
+  _toolRoot.reportVisibleError = reportVisibleError;
+  _toolRoot.clearPersistentError = clearPersistentError;
+  _toolRoot.clearAllPersistentErrors = clearAllPersistentErrors;
+  _toolRoot.getPersistentErrors = _readPersistentErrors;
   if (_toolRoot.BioQuest) {
     _toolRoot.BioQuest.escapeHtml = escapeHtml;
     _toolRoot.BioQuest.errText = errText;
     _toolRoot.BioQuest.showToast = showToast;
+    _toolRoot.BioQuest.reportVisibleError = reportVisibleError;
+    _toolRoot.BioQuest.getPersistentErrors = _readPersistentErrors;
   }
 }
 

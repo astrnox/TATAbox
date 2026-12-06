@@ -12,6 +12,30 @@ window.switchLbTab = switchLbTab;
 
 
 /**
+ * 排行榜服务就绪检查：深链/首次进入时 sb-gamify.js 可能尚未注入，
+ * 这里补一次懒加载，避免把“服务未加载”误报成“暂无排行数据”。
+ */
+function _ensureLeaderboardService() {
+  if (typeof window.getLeaderboard === 'function') return Promise.resolve(true);
+  if (window.__leaderboardServicePromise) return window.__leaderboardServicePromise;
+
+  var loader = (typeof window.loadScriptOnce === 'function') ? window.loadScriptOnce : null;
+  if (!loader) return Promise.resolve(false);
+
+  var base = (typeof window.__jsBase === 'string') ? window.__jsBase : '';
+  window.__leaderboardServicePromise = loader(base + 'js/core/sb-gamify.js?v=20261206a', {
+    verify: function () { return typeof window.getLeaderboard === 'function'; }
+  }).then(function () {
+    return typeof window.getLeaderboard === 'function';
+  }).catch(function () {
+    window.__leaderboardServicePromise = null;
+    return false;
+  });
+  return window.__leaderboardServicePromise;
+}
+
+
+/**
  * 加载排行榜数据
  */
 async function loadLbData(tabName) {
@@ -19,6 +43,8 @@ async function loadLbData(tabName) {
   if (!listEl) return;
 
   listEl.innerHTML = '<div class="bq-empty-note">加载中...</div>';
+
+  await _ensureLeaderboardService();
 
   // 排行榜是公开数据，游客也可查看（仅未登录时不显示"我的排名"）
   try {
@@ -106,9 +132,10 @@ function renderLbItems(items, tabName) {
       displayScore = String(item.bio_score || 0);
     }
 
-    html += '<div class="leaderboard-item">' +
+    html += '<div class="leaderboard-item"' + (item.is_me ? ' style="background:rgba(196,149,106,0.12);border-radius:10px;"' : '') + '>' +
       '<span class="leaderboard-rank ' + rankClass + '">' + (item.rank || i + 1) + '</span>' +
-      '<span class="leaderboard-name">' + escapeHtml(item.display_name || item.username || '匿名用户') + '</span>' +
+      '<span class="leaderboard-name">' + escapeHtml(item.display_name || item.username || '匿名用户') +
+        (item.is_anon ? ' <span style="font-size:0.7rem;color:var(--text-muted);">匿名</span>' : '') + '</span>' +
       '<span class="leaderboard-score">' + displayScore + '</span>';
     if (tabName === 'bio' || tabName === 'checkin') {
       html += '<span class="leaderboard-grade">' + (item.grade || '-') + '</span>';
@@ -183,6 +210,8 @@ async function loadLbPageData(tabName) {
   if (!listEl) return;
 
   listEl.innerHTML = '<div class="bq-empty-note">加载中...</div>';
+
+  await _ensureLeaderboardService();
 
   // 排行榜是公开数据，游客也可查看（仅未登录时不显示"我的排名"）
   try {

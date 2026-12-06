@@ -31,18 +31,22 @@
     CAP: 200,           // 上限
     FLOOR: 0,           // 下限
     // 符合社区期望的行为 → 单次增量（日常行为有每日上限）
+    // 必须与 migration_v24 的 award_credit 定价表、user-points.js 的 REWARD 一致
     GAINS: {
-      DAILY_LOGIN: 1,            // 每日打卡/登录
-      PRACTICE_FULL: 0.03,       // 答题全对 1 题（PRACTICE_DAILY_CAP/天 封顶）
-      PRACTICE_DAILY_CAP: 3,     // 答题奖励每日封顶
-      FEEDBACK: 5,               // 有效建议反馈 / 有效举报
-      POST: 4,                   // 发布优质内容
-      COMMENT: 1                 // 有效评论
+      DAILY_LOGIN: 0.3,          // 每日首次启动
+      DAILY_CHECKIN: 1,          // 每日打卡
+      ANSWER_CORRECT: 0.5,       // 答对 1 题（服务端每日封顶 5）
+      ANSWER_WRONG: 0.1,         // 答错鼓励（每日封顶 0.3）
+      PRACTICE_MILESTONE: 0.3,   // 每答满 10 题
+      ONLINE_TIME: 0.3,          // 在线 5 分钟
+      FEEDBACK: 5,               // 有效建议反馈
+      POST: 2,                   // 发布帖子
+      COMMENT: 0.8               // 发表评论
     },
     // 违规 → 扣减（近因淡出更快，意味可改过自新）
     PENALTIES: {
-      UNCIVIL_POST: 6,
-      UNCIVIL_COMMENT: 4,
+      UNCIVIL_POST: 12,
+      UNCIVIL_COMMENT: 12,
       SPAM: 8,
       INVALID_REPORT: 2,
       INVALID_REPORT_REPEAT: 4
@@ -188,7 +192,7 @@
     title: '信用指数 CR（0-200，基础 60）',
     formula: 'CR = clamp( 60 + Σ 行为×近因权重 − Σ 违规×近因权重, 0, 200 )；消费只设门槛，不扣信用',
     nearCause: '行为半衰期约 23 天（κ=0.03）；违规半衰期约 7 天（κ=0.099），一次违规不会长期压死信用',
-    baseNote: '基础信任 100 常驻、不随时间蒸发；只有违规会扣减，且会较快淡出',
+    baseNote: '基础信任 60 常驻、不随时间蒸发；只有违规会扣减，且会较快淡出',
     gains: CR_V2.GAINS,
     penalties: CR_V2.PENALTIES,
     costs: CR_V2.COSTS,

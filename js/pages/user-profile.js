@@ -213,6 +213,27 @@ function renderSettingsPanel(container) {
       </div>
     </div>
 
+    <!-- 排行榜隐私 -->
+    <div class="user-card">
+      <div class="user-card-title">排行榜隐私</div>
+      <div class="user-card-subtitle">控制你在 Bio 分 / 练习量 / 签到 / 信用榜中的展示方式</div>
+      <div class="user-setting-row">
+        <div>
+          <div class="user-setting-label">匿名上榜</div>
+          <div class="user-setting-desc">榜单显示为「同学 #XXXX」，不展示昵称</div>
+        </div>
+        <input type="checkbox" id="userLeaderAnon" style="width:18px;height:18px;accent-color:var(--color-sage,#5a7d5c);cursor:pointer;">
+      </div>
+      <div class="user-setting-row">
+        <div>
+          <div class="user-setting-label">不参与排行榜</div>
+          <div class="user-setting-desc">开启后不会出现在任何公开榜单（仍可正常练习）</div>
+        </div>
+        <input type="checkbox" id="userLeaderOptout" style="width:18px;height:18px;accent-color:var(--color-sage,#5a7d5c);cursor:pointer;">
+      </div>
+      <div id="userLeaderPrivacyHint" style="font-size:0.78rem;color:var(--text-muted,#8a8a8a);line-height:1.6;"></div>
+    </div>
+
     <!-- 头像上传（已迁移到设置） -->
     <div class="user-card">
       <div class="user-card-title">个人头像</div>
@@ -356,6 +377,62 @@ function renderSettingsPanel(container) {
     }
     showToast(val === 'local' ? '已切换为本地题库，考试/练习将读取 data/ 题目' : '已切换为云端同步');
   });
+
+  // 排行榜隐私（匿名 / 退出榜单）——服务端榜单 RPC 会执行这两个开关
+  (function bindLeaderPrivacy() {
+    var anonEl = document.getElementById('userLeaderAnon');
+    var optEl = document.getElementById('userLeaderOptout');
+    var hint = document.getElementById('userLeaderPrivacyHint');
+    if (!anonEl || !optEl) return;
+
+    var sb = (typeof window.getSupabase === 'function') ? window.getSupabase() : null;
+    var me = (typeof window.getCurrentUser === 'function') ? window.getCurrentUser() : null;
+    if (!sb || !me || me.isGuest) {
+      anonEl.disabled = true;
+      optEl.disabled = true;
+      if (hint) hint.textContent = '登录后可用。游客默认不进入排行榜。';
+      return;
+    }
+
+    sb.from('profiles').select('leader_anon,leader_optout').eq('id', me.id).maybeSingle().then(function (res) {
+      if (!res || res.error) {
+        anonEl.disabled = true;
+        optEl.disabled = true;
+        if (hint) hint.textContent = '当前数据库尚未支持隐私设置，请先执行 sql/migration_v24_public_contract.sql。';
+        return;
+      }
+      var d = res.data || {};
+      anonEl.checked = !!d.leader_anon;
+      optEl.checked = !!d.leader_optout;
+      if (hint) hint.textContent = '';
+    }).catch(function () {
+      if (hint) hint.textContent = '隐私设置读取失败，稍后重试。';
+    });
+
+    function savePrivacy() {
+      anonEl.disabled = true;
+      optEl.disabled = true;
+      var patch = { leader_anon: !!anonEl.checked, leader_optout: !!optEl.checked };
+      sb.from('profiles').update(patch).eq('id', me.id).then(function (res) {
+        anonEl.disabled = false;
+        optEl.disabled = false;
+        if (res && res.error) {
+          showToast('隐私设置保存失败：' + errText(res.error), 'error', 0, res.error.message || '');
+          return;
+        }
+        if (typeof window.invalidateLeaderboardCache === 'function') window.invalidateLeaderboardCache();
+        if (hint) hint.textContent = '';
+        showToast(patch.leader_optout ? '已退出排行榜' : (patch.leader_anon ? '已开启匿名上榜' : '已使用昵称上榜'));
+      }).catch(function (e) {
+        anonEl.disabled = false;
+        optEl.disabled = false;
+        showToast('隐私设置保存失败：' + errText(e), 'error');
+      });
+    }
+
+    anonEl.addEventListener('change', savePrivacy);
+    optEl.addEventListener('change', savePrivacy);
+  })();
 
   // 头像上传（设置页内）
   if (typeof setupAvatarUpload === 'function') {

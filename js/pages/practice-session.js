@@ -57,6 +57,13 @@ function getEffectiveSubQuestions(q) {
 function initNewSession() {
   resetSyncCounter(); // 重置同步计数器
   PracticeState.currentSet = generateQuestionSet();
+
+  // 材料题按整组出题时，实际题量可能略偏离请求值：提前说明，避免用户以为抽题出错
+  var sampleMeta = PracticeState.lastSampleMeta;
+  if (sampleMeta && sampleMeta.truncated && sampleMeta.groupedUnits > 0 &&
+      typeof showToast === 'function') {
+    showToast('已按材料题组完整出题，本次共 ' + sampleMeta.actual + ' 题');
+  }
   PracticeState.currentIndex = 0;
   PracticeState.userAnswers = {};
   PracticeState._counted = {};
@@ -68,6 +75,8 @@ function initNewSession() {
   PracticeState.startTime = Date.now();
   PracticeState.started = true;
   PracticeState.redoMode = false;
+  // 结算幂等：重复点击「完成」/重复进入成绩单不应重复写记录
+  PracticeState._finished = false;
 
   PracticeState.favorites = new Set(
     typeof getFavorites === 'function' ? getFavorites() : []
@@ -305,6 +314,11 @@ function handleNextQuestion() {
     PracticeState.submitted = false;
     renderQuiz();
   } else {
+    if (PracticeState._finished) {
+      showSummary();
+      return;
+    }
+    PracticeState._finished = true;
     savePracticeRecord();
     showSummary();
   }
@@ -316,30 +330,44 @@ function savePracticeRecord() {
   // 统一落盘入口（js/core/record-session.js）：练习记录 saveRecord + bio 分
   // 六维重算与云端同步。模块统计/打卡/成就/错题/信用已由每题的
   // BioQuestSession.question 写入，此处 stats/checkin 关闭防双计。
-  if (!window.BioQuestSession || typeof window.BioQuestSession.finish !== 'function') return;
-  window.BioQuestSession.finish({
-    module: 'practice',
-    duration,
-    questions: PracticeState.currentSet.map((q, i) => {
-      const ua = PracticeState.userAnswers[i] || {};
-      const result = calculateQuestionScore(q, ua);
-      return {
-        q,
-        questionId: getQuestionBioId(q),
-        userAnswers: ua,
-        score: result.score,
-        // 满分口径：按单题实际满分（IBO 官方 1.0/1.25，其余练习题 2.0），
-        // 与判分内核 getQuestionMaxScore 同源，避免「得分 / 满分」比值错乱
-        totalScore: QuestionModel.getQuestionMaxScore(q, 'practice'),
-        correctSubs: result.correct,
-        totalSubs: result.total,
-        // MTF 题型：全部子题正确才算对；逻辑推理题：correct === total 即对
-        correct: result.correct === result.total
-      };
-    }),
-    stats: false,
-    checkin: false
-  });
+  if (!window.BioQuestSession || typeof window.BioQuestSession.finish !== 'function') {
+    if (typeof showToast === 'function') {
+      showToast('练习记录暂时无法保存：数据服务未加载', 'error');
+    }
+    return;
+  }
+  try {
+    window.BioQuestSession.finish({
+      module: 'practice',
+      duration,
+      questions: PracticeState.currentSet.map((q, i) => {
+        const ua = PracticeState.userAnswers[i] || {};
+        const result = calculateQuestionScore(q, ua);
+        return {
+          q,
+          questionId: getQuestionBioId(q),
+          userAnswers: ua,
+          score: result.score,
+          // 满分口径：按单题实际满分（IBO 官方 1.0/1.25，其余练习题 2.0），
+          // 与判分内核 getQuestionMaxScore 同源，避免「得分 / 满分」比值错乱
+          totalScore: QuestionModel.getQuestionMaxScore(q, 'practice'),
+          correctSubs: result.correct,
+          totalSubs: result.total,
+          // MTF 题型：全部子题正确才算对；逻辑推理题：correct === total 即对
+          correct: result.correct === result.total
+        };
+      }),
+      stats: false,
+      checkin: false
+    });
+  } catch (e) {
+    // 结算失败不应阻断成绩单展示，但必须让用户看见（常驻错误卡片）
+    console.error('[Practice] 练习结算失败:', e);
+    if (typeof showToast === 'function') {
+      showToast('练习记录保存失败：' + ((typeof errText === 'function') ? errText(e) : (e && e.message)), 'error',
+        0, e && e.stack ? e.stack : '');
+    }
+  }
 }
 
 // M-01：显式挂载对外入口

@@ -152,11 +152,16 @@
     var cfg = MODULE_POINTS[module];
     if (!cfg) return 0; // 该模块不给信用
 
+    // 每日亿题与普通练习在服务端是两套定价动作（0.25/0.05 vs 0.5/0.1）
+    var reasonKey = module === 'daily-billion'
+      ? (correct ? 'DAILY_BILLION_CORRECT' : 'DAILY_BILLION_WRONG')
+      : (correct ? 'ANSWER_CORRECT' : 'ANSWER_WRONG');
+
     // user.js 尚未加载：挂起本次发放并按需加载补发
     if (typeof window.addPoints !== 'function') {
       if (_pendingGrants.length < 200) {
         _pendingGrants.push({
-          reason: correct ? 'ANSWER_CORRECT' : 'ANSWER_WRONG',
+          reason: reasonKey,
           amount: correct ? cfg.correct : cfg.wrong,
           cap: cfg.dailyCap
         });
@@ -166,7 +171,7 @@
     }
     _flushPendingGrants();
     return _doGrant(
-      correct ? 'ANSWER_CORRECT' : 'ANSWER_WRONG',
+      reasonKey,
       correct ? cfg.correct : cfg.wrong,
       cfg.dailyCap
     );

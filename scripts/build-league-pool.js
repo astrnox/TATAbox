@@ -236,6 +236,11 @@ function normalize(raw) {
     ? (stimulus + '\n\n' + questionOf(raw))
     : questionOf(raw);
 
+  // 材料题分组键：同一卷同一 group.range 的小题必须整体出现且保持原顺序。
+  // 只写稳定键，不写数组下标 —— 前端抽样后仍需可按题库原序排列。
+  const groupRange = (raw.group && raw.group.range) ? String(raw.group.range).trim() : '';
+  const stemGroup = groupRange ? ((paper.key || '') + ':' + groupRange) : '';
+
   // multiple / mtf → subQuestions（练习页对/错 UI）；single 保留 options 单选 UI
   const out = {
     id: raw.id,
@@ -262,6 +267,8 @@ function normalize(raw) {
       question_no: paper.question_no == null ? null : paper.question_no
     }
   };
+
+  if (stemGroup) out.stemGroup = stemGroup;
 
   if (Array.isArray(raw.explanation_tags) && raw.explanation_tags.length > 0) {
     out.explanation_tags = raw.explanation_tags.slice();
@@ -336,6 +343,15 @@ function main() {
     (a.year || 0) - (b.year || 0) ||
     String(a.paper.key || '').localeCompare(String(b.paper.key || '')) ||
     (a.paper.question_no || 0) - (b.paper.question_no || 0));
+
+  // 组内只剩 1 道可用题（其余作废/残缺）时去掉分组键，避免“材料题组”元数据失真
+  const groupSize = {};
+  questions.forEach((q) => {
+    if (q.stemGroup) groupSize[q.stemGroup] = (groupSize[q.stemGroup] || 0) + 1;
+  });
+  questions.forEach((q) => {
+    if (q.stemGroup && groupSize[q.stemGroup] < 2) delete q.stemGroup;
+  });
 
   const all = {
     _meta: {

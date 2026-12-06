@@ -147,7 +147,8 @@ function getPointsLevel(points) {
  * @param {number} [amount] - 可选，覆盖默认值
  * @returns {number} 最新信用指数
  */
-function addPoints(reasonKey, amount) {
+function addPoints(reasonKey, amount, options) {
+  options = options || {};
   var d = _getPointsDecayed();
   var st = d.state;
   var def = _POINTS_DEFAULTS.REWARD;
@@ -157,7 +158,7 @@ function addPoints(reasonKey, amount) {
     _appendPointsHistory(st, 'reward', amt, reasonKey || '');
   }
   _savePointsState(st);
-  _trySyncPointsToCloud();
+  _sendCreditToServer(reasonKey, amt, options);
   _tryRefreshPointsBadge();
   return getPoints();
 }
@@ -169,7 +170,8 @@ function addPoints(reasonKey, amount) {
  * @param {number} [amount] - 可选，覆盖默认值
  * @returns {number} 最新信用指数
  */
-function deductPoints(reasonKey, amount) {
+function deductPoints(reasonKey, amount, options) {
+  options = options || {};
   var d = _getPointsDecayed();
   var st = d.state;
   var amt = (typeof amount === 'number' && isFinite(amount)) ? amount : 0;
@@ -184,7 +186,7 @@ function deductPoints(reasonKey, amount) {
   if (remaining > 0) st.base = Math.max(_POINTS_DEFAULTS.MIN, st.base - remaining);
   if (amt > 0) _appendPointsHistory(st, 'spend', -amt, reasonKey || '');
   _savePointsState(st);
-  _trySyncPointsToCloud();
+  _sendCreditToServer(reasonKey, -amt, { source: 'spend', actionKey: options && options.actionKey });
   _tryRefreshPointsBadge();
   return getPoints();
 }
@@ -195,7 +197,8 @@ function deductPoints(reasonKey, amount) {
  * @param {number} [amount]
  * @returns {number} 最新信用指数
  */
-function penalizePoints(reasonKey, amount) {
+function penalizePoints(reasonKey, amount, options) {
+  options = options || {};
   var d = _getPointsDecayed();
   var st = d.state;
   var amt = (typeof amount === 'number' && isFinite(amount)) ? amount : (_POINTS_DEFAULTS.PENALTY[reasonKey] || 0);
@@ -210,7 +213,10 @@ function penalizePoints(reasonKey, amount) {
   if (remaining > 0) st.base = Math.max(_POINTS_DEFAULTS.MIN, st.base - remaining);
   if (amt > 0) _appendPointsHistory(st, 'penalty', -amt, reasonKey || '');
   _savePointsState(st);
-  _trySyncPointsToCloud();
+  _sendCreditToServer(reasonKey, -amt, {
+    source: 'penalty',
+    actionKey: options.actionKey || reasonKey
+  });
   _tryRefreshPointsBadge();
   return getPoints();
 }
@@ -225,11 +231,121 @@ function resetPoints() {
   return st.base;
 }
 
-/** 云端同步：本地信用指数变更后调用（函数在 supabase-client.js 中挂载，未挂载则静默） */
-function _trySyncPointsToCloud() {
+/* ============================================================
+ * 信用记账：本地只是游客/离线镜像，登录态由服务端 RPC 定价并落账。
+ * 断网时把事件放进待提交队列，联网后带同一 eventKey 重放（服务端幂等）。
+ * ============================================================ */
+var _CREDIT_QUEUE_KEY = 'tatabox_credit_pending';
+
+function _readCreditQueue() {
   try {
-    if (typeof window.syncPointsToCloud === 'function') window.syncPointsToCloud(getPoints());
+    var raw = localStorage.getItem(_CREDIT_QUEUE_KEY);
+    var list = raw ? JSON.parse(raw) : [];
+    return Array.isArray(list) ? list : [];
+  } catch (e) { return []; }
+}
+
+function _writeCreditQueue(list) {
+  try {
+    localStorage.setItem(_CREDIT_QUEUE_KEY, JSON.stringify((list || []).slice(-100)));
   } catch (e) {}
+}
+
+function _makeCreditEventKey(prefix) {
+  return String(prefix || 'cr').toLowerCase() + ':' + Date.now().toString(36) + ':' +
+    Math.random().toString(36).slice(2, 7);
+}
+
+function _queueCreditGrant(reasonKey, amount, options) {
+  var list = _readCreditQueue();
+  var item = {
+    reasonKey: reasonKey,
+    amount: amount,
+    options: options || {},
+    ts: Date.now()
+  };
+  if (!item.options.eventKey) item.options.eventKey = _makeCreditEventKey(reasonKey);
+  list.push(item);
+  _writeCreditQueue(list);
+}
+
+/**
+ * 把一次信用变更提交到服务端。
+ * @param {string} reasonKey
+ * @param {number} signedAmount 正为奖励，负为扣减
+ * @param {Object} [options] { actionKey, eventKey, source }
+ */
+function _sendCreditToServer(reasonKey, signedAmount, options) {
+  options = options || {};
+  if (!signedAmount || !isFinite(signedAmount)) return;
+  if (typeof window.adjustUserPoints !== 'function') return;
+  var eventKey = options.eventKey ||
+    (reasonKey === 'DAILY_LOGIN'
+      ? ('login:' + new Date().toISOString().slice(0, 10))
+      : _makeCreditEventKey(reasonKey));
+
+  var payload = {
+    source: options.source || 'local',
+    actionKey: options.actionKey || reasonKey,
+    eventKey: eventKey
+  };
+
+  window.adjustUserPoints(signedAmount, reasonKey, payload).then(function (res) {
+    if (res && res.ok) {
+      if (typeof res.points === 'number') {
+        try {
+          window.dispatchEvent(new CustomEvent('bq:credit-changed', { detail: { points: res.points, source: payload.source } }));
+        } catch (e) {}
+      }
+      return;
+    }
+    if (res && res.error && /未登录|未初始化|数据服务未加载/.test(res.error)) return;
+    _queueCreditGrant(reasonKey, signedAmount, payload);
+  }).catch(function () {
+    _queueCreditGrant(reasonKey, signedAmount, payload);
+  });
+}
+
+/** 联网/恢复登录后重放待提交信用事件 */
+function flushPendingCreditEvents() {
+  var list = _readCreditQueue();
+  if (!list.length || typeof window.adjustUserPoints !== 'function') return Promise.resolve(0);
+  var remaining = [];
+  var sent = 0;
+
+  function next(i) {
+    if (i >= list.length) return Promise.resolve();
+    var item = list[i];
+    return window.adjustUserPoints(item.amount, item.reasonKey, item.options || {}).then(function (res) {
+      if (res && res.ok) sent++;
+      else remaining.push(item);
+      return next(i + 1);
+    }, function () {
+      remaining.push(item);
+      return next(i + 1);
+    });
+  }
+
+  return next(0).then(function () {
+    _writeCreditQueue(remaining);
+    if (sent > 0) {
+      try {
+        window.dispatchEvent(new CustomEvent('bq:credit-changed', { detail: { source: 'flush' } }));
+      } catch (e) {}
+    }
+    return sent;
+  });
+}
+
+if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+  window.addEventListener('online', function () {
+    flushPendingCreditEvents().catch(function () {});
+  });
+  setTimeout(function () {
+    if (typeof navigator !== 'undefined' && navigator.onLine !== false) {
+      flushPendingCreditEvents().catch(function () {});
+    }
+  }, 6000);
 }
 
 function _tryRefreshPointsBadge() {
@@ -267,13 +383,7 @@ window.POINTS_LEVELS = _POINTS_LEVELS;
 
 // 降级复制方案（clipboard API 不可用时）
 
-window.addPoints = addPoints;
-window.deductPoints = deductPoints;
-window.penalizePoints = penalizePoints;
-window.getPoints = getPoints;
-window.getPointsDetail = getPointsDetail;
-window.getPointsLevel = getPointsLevel;
-window.resetPoints = resetPoints;
+window.flushPendingCreditEvents = flushPendingCreditEvents;
 
 // 注册到全站唯一命名空间（window.BioQuest；旧全局别名保留）
 (function () {

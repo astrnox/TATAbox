@@ -29,9 +29,10 @@ describe('M-01 user.js 子模块拆分', () => {
     ].forEach((sig) => expect(src).not.toContain(sig));
   });
 
-  test('user.js 保留共享工具', () => {
+  test('user.js 保留共享工具且不重复实现 showToast', () => {
     const src = read('js/pages/user.js');
-    expect(src).toContain('function showToast');
+    // showToast 统一在 js/core/utils.js；user.js 再声明会覆盖常驻错误卡片
+    expect(src).not.toContain('function showToast');
     expect(src).toContain('var escapeHtml');
     expect(src).toContain('function _getUserKey');
     expect(src).toContain('function _fallbackCopy');
