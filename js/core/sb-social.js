@@ -1,8 +1,25 @@
 
 
+/** 判断 PostgREST 报错是否表示某列不存在（迁移未执行时的兼容降级依据） */
+function _isMissingColumnError(error, column) {
+  if (!error) return false;
+  var msg = (error.message || '') + ' ' + (error.details || '') + ' ' + (error.hint || '');
+  if (column && msg.indexOf(column) === -1) return false;
+  return error.code === 'PGRST204' || error.code === '42703' ||
+    /column .* does not exist|could not find the .* column/i.test(msg);
+}
+
+/** 判断 RPC 是否不存在（v25 迁移未执行时回退到直连表操作） */
+function _isMissingRpcError(error) {
+  if (!error) return false;
+  var msg = (error.message || '') + ' ' + (error.details || '');
+  return error.code === 'PGRST202' || error.code === '42883' ||
+    /function .* does not exist|could not find the function|schema cache/i.test(msg);
+}
+
 async function getCommunityPosts(page, tag, sortBy) {
   var sb = getSupabase();
-  if (!sb) return { posts: [], total: 0 };
+  if (!sb) return { posts: [], total: 0, ok: false };
   try {
     // 排序规则：
     //   推荐流：置顶优先 + 时间倒序（稳定：置顶帖常驻顶部，避免频繁跳位）
@@ -20,7 +37,7 @@ async function getCommunityPosts(page, tag, sortBy) {
     }
 
     var mainRes = await query;
-    if (mainRes.error) return { posts: [], total: 0 };
+    if (mainRes.error) return { posts: [], total: 0, ok: false, error: mainRes.error.message };
     var data = mainRes.data || [];
     var total = mainRes.count || data.length;
 
@@ -30,27 +47,31 @@ async function getCommunityPosts(page, tag, sortBy) {
 
     // 并行执行：作者信息 + 当前用户点赞 + 所有点赞计数
     var tasks = [];
+    var profileIdx = -1, myLikeIdx = -1, allLikeIdx = -1;
     if (authorIds.length > 0) {
+      profileIdx = tasks.length;
       tasks.push(sb.from('public_profiles')
-        .select('id, username, display_name')
+        .select('id, username, display_name, avatar_url')
         .in('id', authorIds));
     }
     if (_currentUser && postIds.length > 0) {
+      myLikeIdx = tasks.length;
       tasks.push(sb.from('community_post_likes')
         .select('post_id')
         .eq('user_id', _currentUser.id)
         .in('post_id', postIds));
     }
     if (postIds.length > 0) {
+      allLikeIdx = tasks.length;
       tasks.push(sb.from('community_post_likes')
         .select('post_id')
         .in('post_id', postIds));
     }
 
     var results = tasks.length > 0 ? await Promise.all(tasks) : [];
-    var profiles = results[0] && results[0].data ? results[0].data : [];
-    var myLikes = (_currentUser && results[1] && results[1].data) ? results[1].data : [];
-    var allLikes = (results.length > 0) ? (results[results.length - 1] && results[results.length - 1].data ? results[results.length - 1].data : []) : [];
+    var profiles = profileIdx >= 0 && results[profileIdx] && results[profileIdx].data ? results[profileIdx].data : [];
+    var myLikes = myLikeIdx >= 0 && results[myLikeIdx] && results[myLikeIdx].data ? results[myLikeIdx].data : [];
+    var allLikes = allLikeIdx >= 0 && results[allLikeIdx] && results[allLikeIdx].data ? results[allLikeIdx].data : [];
 
     var authorMap = {};
     profiles.forEach(function(profile) { authorMap[profile.id] = profile; });
@@ -67,22 +88,25 @@ async function getCommunityPosts(page, tag, sortBy) {
       var author = authorMap[p.author_id] || { username: '匿名', display_name: '匿名用户' };
       return {
         id: p.id,
+        author_id: p.author_id,
         author: {
           username: author.username || '匿名',
-          display_name: author.display_name || '匿名用户'
+          display_name: author.display_name || '匿名用户',
+          avatar_url: author.avatar_url || ''
         },
         content: p.content,
         tags: p.tags || [],
         likes: likesCountMap[p.id] || p.like_count || 0,
         comment_count: p.comment_count || 0,
         liked_by_me: likedMap[p.id] || false,
+        is_pinned: !!p.is_pinned,
         created_at: p.created_at
       };
     });
 
-    return { posts: posts, total: total };
+    return { posts: posts, total: total, ok: true };
   } catch (e) {
-    return { posts: [], total: 0 };
+    return { posts: [], total: 0, ok: false, error: e && e.message ? e.message : '加载失败' };
   }
 }
 
@@ -177,49 +201,64 @@ async function togglePostLike(postId) {
 }
 
 
-async function getPostComments(postId) {
+async function getPostComments(postId, order) {
   var sb = getSupabase();
-  if (!sb) return { comments: [] };
+  if (!sb) return { comments: [], ok: false };
   try {
-    var { data, error } = await sb.from('community_comments')
-      .select('id, author_id, content, is_deleted, created_at')
+    var baseCols = 'id, author_id, content, is_deleted, created_at';
+    var res = await sb.from('community_comments')
+      .select(baseCols + ', parent_id')
       .eq('post_id', postId)
       .eq('is_deleted', false)
       .order('created_at', { ascending: true });
-    
-    if (error) return { comments: [] };
 
+    // v25 未执行时 parent_id 列不存在：退回旧列清单，评论按平铺展示
+    if (res.error && _isMissingColumnError(res.error, 'parent_id')) {
+      res = await sb.from('community_comments')
+        .select(baseCols)
+        .eq('post_id', postId)
+        .eq('is_deleted', false)
+        .order('created_at', { ascending: true });
+    }
+    if (res.error) return { comments: [], ok: false, error: res.error.message };
+
+    var data = res.data || [];
     // 获取作者信息
-    var authorIds = data ? data.map(function(c) { return c.author_id; }) : [];
+    var authorIds = data.map(function(c) { return c.author_id; }).filter(function (id) { return id != null; });
     var authorMap = {};
     if (authorIds.length > 0) {
-      var { data: profiles } = await sb.from('public_profiles')
-        .select('id, username, display_name')
+      var profilesRes = await sb.from('public_profiles')
+        .select('id, username, display_name, avatar_url')
         .in('id', authorIds);
-      
-      if (profiles) {
-        profiles.forEach(function(profile) {
+      if (profilesRes.data) {
+        profilesRes.data.forEach(function(profile) {
           authorMap[profile.id] = profile;
         });
       }
     }
 
-    var comments = (data || []).map(function(c) {
+    var comments = data.map(function(c) {
       var author = authorMap[c.author_id] || { username: '匿名', display_name: '匿名用户' };
       return {
         id: c.id,
+        author_id: c.author_id,
         author: {
           username: author.username || '匿名',
-          display_name: author.display_name || '匿名用户'
+          display_name: author.display_name || '匿名用户',
+          avatar_url: author.avatar_url || ''
         },
         content: c.content,
+        parent_id: c.parent_id || null,
         created_at: c.created_at
       };
     });
 
-    return { comments: comments };
+    if (order === 'desc') {
+      comments.reverse();
+    }
+    return { comments: comments, ok: true };
   } catch (e) {
-    return { comments: [] };
+    return { comments: [], ok: false, error: e && e.message ? e.message : '加载失败' };
   }
 }
 
@@ -237,37 +276,51 @@ async function getCommentsForPosts(postIds, limit) {
   if (!sb || !Array.isArray(postIds) || postIds.length === 0) return { commentsByPost: {} };
   try {
     var cap = Math.min((typeof limit === 'number' && limit > 0) ? limit : 300, 500);
-    var { data, error } = await sb.from('community_comments')
-      .select('id, post_id, author_id, content, is_deleted, created_at')
+    var baseCols = 'id, post_id, author_id, content, is_deleted, created_at';
+    var res = await sb.from('community_comments')
+      .select(baseCols + ', parent_id')
       .in('post_id', postIds)
       .eq('is_deleted', false)
       .order('created_at', { ascending: true })
       .limit(cap);
 
-    if (error) return { commentsByPost: {} };
+    // v25 未执行时 parent_id 列不存在：退回旧列清单
+    if (res.error && _isMissingColumnError(res.error, 'parent_id')) {
+      res = await sb.from('community_comments')
+        .select(baseCols)
+        .in('post_id', postIds)
+        .eq('is_deleted', false)
+        .order('created_at', { ascending: true })
+        .limit(cap);
+    }
+    if (res.error) return { commentsByPost: {} };
 
-    var authorIds = (data || []).map(function (c) { return c.author_id; }).filter(function (id) { return id != null; });
+    var data = res.data || [];
+    var authorIds = data.map(function (c) { return c.author_id; }).filter(function (id) { return id != null; });
     var authorMap = {};
     if (authorIds.length > 0) {
-      var { data: profiles } = await sb.from('public_profiles')
-        .select('id, username, display_name')
+      var profilesRes = await sb.from('public_profiles')
+        .select('id, username, display_name, avatar_url')
         .in('id', authorIds);
-      if (profiles) {
-        profiles.forEach(function (profile) { authorMap[profile.id] = profile; });
+      if (profilesRes.data) {
+        profilesRes.data.forEach(function (profile) { authorMap[profile.id] = profile; });
       }
     }
 
     var commentsByPost = {};
-    (data || []).forEach(function (c) {
+    data.forEach(function (c) {
       var author = authorMap[c.author_id] || { username: '匿名', display_name: '匿名用户' };
       if (!commentsByPost[c.post_id]) commentsByPost[c.post_id] = [];
       commentsByPost[c.post_id].push({
         id: c.id,
+        author_id: c.author_id,
         author: {
           username: author.username || '匿名',
-          display_name: author.display_name || '匿名用户'
+          display_name: author.display_name || '匿名用户',
+          avatar_url: author.avatar_url || ''
         },
         content: c.content,
+        parent_id: c.parent_id || null,
         created_at: c.created_at
       });
     });
@@ -278,7 +331,7 @@ async function getCommentsForPosts(postIds, limit) {
 }
 
 
-async function addPostComment(postId, content) {
+async function addPostComment(postId, content, parentId) {
   var sb = getSupabase();
   if (!sb || !_currentUser) return { ok: false, error: '未登录' };
   try {
@@ -309,28 +362,145 @@ async function addPostComment(postId, content) {
     }
     await adjustUserPoints(-POINTS_ACTION_COSTS.comment.cost, POINTS_ACTION_COSTS.comment.reason, { source: 'comment_cost' });
 
-    var { error } = await sb.from('community_comments')
-      .insert({
-        post_id: postId,
-        author_id: _currentUser.id,
-        content: content
-      });
+    // 3. 优先走 v25 的原子 RPC（插入评论 + 正确累加评论数，支持楼中楼）
+    var rpcRes = await sb.rpc('community_comment_add', {
+      p_post_id: postId,
+      p_content: content,
+      p_parent_id: parentId || null
+    });
+    if (!rpcRes.error) {
+      var row = Array.isArray(rpcRes.data) ? rpcRes.data[0] : rpcRes.data;
+      return {
+        ok: true,
+        comment: _mapNewCommentRow(row),
+        comment_count: row && row.post_comment_count != null ? row.post_comment_count : null
+      };
+    }
+    if (!_isMissingRpcError(rpcRes.error)) {
+      return { ok: false, error: rpcRes.error.message };
+    }
 
-    if (!error) {
-      // 获取当前评论数
+    // 4. 回退：v25 未执行时直接写表（parent_id 不存在则自动降级为顶层评论）
+    var payload = {
+      post_id: postId,
+      author_id: _currentUser.id,
+      content: content
+    };
+    if (parentId) payload.parent_id = parentId;
+
+    var insertRes = await sb.from('community_comments')
+      .insert(payload)
+      .select('id, author_id, content, parent_id, created_at')
+      .maybeSingle();
+
+    if (insertRes.error && parentId && _isMissingColumnError(insertRes.error, 'parent_id')) {
+      delete payload.parent_id;
+      insertRes = await sb.from('community_comments')
+        .insert(payload)
+        .select('id, author_id, content, created_at')
+        .maybeSingle();
+    }
+    // select 失败（旧环境权限/兼容性）时退回普通 insert，仍以写入结果为准
+    if (insertRes.error) {
+      var plain = await sb.from('community_comments').insert(payload);
+      if (plain.error) return { ok: false, error: plain.error.message };
+      insertRes.data = null;
+    }
+
+    // 5. 旧路径评论数：尽力累加（v25 RPC 已原子处理时不会走到这里）
+    var newCount = null;
+    try {
       var { data: postBefore } = await sb.from('community_posts')
         .select('comment_count')
         .eq('id', postId)
         .maybeSingle();
       var currentComments = postBefore ? postBefore.comment_count || 0 : 0;
-
-      // 更新评论数
+      newCount = currentComments + 1;
       await sb.from('community_posts')
-        .update({ comment_count: currentComments + 1 })
+        .update({ comment_count: newCount })
         .eq('id', postId);
+    } catch (e) { /* 评论已写入，计数失败不阻断 */ }
+
+    return {
+      ok: true,
+      comment: _mapNewCommentRow(insertRes.data),
+      comment_count: newCount
+    };
+  } catch (e) {
+    return { ok: false, error: e.message };
+  }
+}
+
+/** 把 RPC/insert 返回的评论行映射成前端统一结构（作者取当前登录用户） */
+function _mapNewCommentRow(row) {
+  if (!row) return null;
+  var u = _currentUser || {};
+  return {
+    id: row.comment_id || row.id,
+    author_id: row.comment_author_id || row.author_id || u.id || '',
+    author: {
+      username: u.username || '',
+      display_name: u.display_name || u.username || '我',
+      avatar_url: u.avatar_url || ''
+    },
+    content: row.comment_content || row.content || '',
+    parent_id: row.comment_parent_id || row.parent_id || null,
+    created_at: row.comment_created_at || row.created_at || new Date().toISOString()
+  };
+}
+
+/** 删除自己的评论（RPC 优先；旧环境退回直接 DELETE） */
+async function deletePostComment(commentId, postId) {
+  var sb = getSupabase();
+  if (!sb || !_currentUser) return { ok: false, error: '未登录' };
+  try {
+    var rpcRes = await sb.rpc('community_comment_delete', { p_comment_id: commentId });
+    if (!rpcRes.error) {
+      var count = Array.isArray(rpcRes.data) ? rpcRes.data[0] : rpcRes.data;
+      return { ok: true, comment_count: (typeof count === 'number') ? count : null };
+    }
+    if (!_isMissingRpcError(rpcRes.error)) {
+      return { ok: false, error: rpcRes.error.message };
     }
 
-    return { ok: !error, error: error ? error.message : null };
+    var delRes = await sb.from('community_comments')
+      .delete()
+      .eq('id', commentId)
+      .eq('author_id', _currentUser.id);
+    if (delRes.error) return { ok: false, error: delRes.error.message };
+
+    // 旧路径：重新统计该帖评论数并尽力写回
+    var countRes = await sb.from('community_comments')
+      .select('id', { count: 'exact', head: true })
+      .eq('post_id', postId)
+      .eq('is_deleted', false);
+    var newCount = typeof countRes.count === 'number' ? countRes.count : null;
+    if (newCount != null) {
+      try {
+        await sb.from('community_posts').update({ comment_count: newCount }).eq('id', postId);
+      } catch (e) { /* 非帖子作者可能被 RLS 拦截，忽略 */ }
+    }
+    return { ok: true, comment_count: newCount };
+  } catch (e) {
+    return { ok: false, error: e.message };
+  }
+}
+
+/** 删除自己的帖子（软删除，保留审计记录） */
+async function deleteOwnCommunityPost(postId) {
+  var sb = getSupabase();
+  if (!sb || !_currentUser) return { ok: false, error: '未登录' };
+  try {
+    var res = await sb.from('community_posts')
+      .update({ is_deleted: true, updated_at: new Date().toISOString() })
+      .eq('id', postId)
+      .eq('author_id', _currentUser.id)
+      .select('id');
+    if (res.error) return { ok: false, error: res.error.message };
+    if (Array.isArray(res.data) && res.data.length === 0) {
+      return { ok: false, error: '删除失败：无权删除该帖子' };
+    }
+    return { ok: true };
   } catch (e) {
     return { ok: false, error: e.message };
   }
@@ -351,6 +521,10 @@ window.getPostComments = getPostComments;
 window.getCommentsForPosts = getCommentsForPosts;
 
 window.addPostComment = addPostComment;
+
+window.deletePostComment = deletePostComment;
+
+window.deleteOwnCommunityPost = deleteOwnCommunityPost;
 
 
 /**
@@ -393,4 +567,6 @@ window.togglePostLike = togglePostLike;
 window.getPostComments = getPostComments;
 window.getCommentsForPosts = getCommentsForPosts;
 window.addPostComment = addPostComment;
+window.deletePostComment = deletePostComment;
+window.deleteOwnCommunityPost = deleteOwnCommunityPost;
 window.reportCommunityPost = reportCommunityPost;
