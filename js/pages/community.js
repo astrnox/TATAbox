@@ -35,6 +35,11 @@ if (typeof window._cspHoverOut !== 'function') {
   }
   window.initCommunity = _initCommunitySafe;
 
+  /** 认证会话恢复只等待一次，避免异常情况下反复重绘 */
+  var _communityAuthWaited = false;
+  /** 当前社区页渲染时使用的登录态，用于登录/登出后按需重绘 */
+  var _renderedLoggedIn = null;
+
   var _communityState = {
     posts: [],
     currentPage: 1,
@@ -286,12 +291,17 @@ if (typeof window._cspHoverOut !== 'function') {
   }
 
   function isUserLoggedIn() {
-    return typeof isLoggedIn === 'function' && isLoggedIn();
+    try {
+      if (typeof window.isLoggedIn === 'function' && window.isLoggedIn()) return true;
+      // 兜底：部分懒加载时序下 isLoggedIn 尚未挂载，但 _currentUser 已恢复
+      if (typeof window.getCurrentUser === 'function' && window.getCurrentUser()) return true;
+    } catch (e) { /* 忽略 */ }
+    return false;
   }
 
   function getCurrentUserInfo() {
-    if (typeof getCurrentUser === 'function') {
-      var user = getCurrentUser();
+    if (typeof window.getCurrentUser === 'function') {
+      var user = window.getCurrentUser();
       if (user) return { username: user.username || '', display_name: user.display_name || user.username || '' };
     }
     return { username: '', display_name: '' };
@@ -2217,6 +2227,24 @@ if (typeof window._cspHoverOut !== 'function') {
     try {
       injectCommunityStyles();
 
+      // 整页加载/硬刷新时 Supabase 会话恢复是异步的：认证未就绪先占位，
+      // 避免把已登录用户误判为未登录（页面显示「立即登录」而右上角已是登录态）。
+      if (window._authReadyDone !== true && !_communityAuthWaited &&
+          typeof window.waitAuthReady === 'function' && !isUserLoggedIn()) {
+        _communityAuthWaited = true;
+        _renderedLoggedIn = null;
+        target.innerHTML = '<div class="community-page" id="community-auth-wait">' +
+          '<div class="community-main">' + renderSkeletons(3) + '</div></div>';
+        window.waitAuthReady().then(function () {
+          var waitEl = document.getElementById('community-auth-wait');
+          if (waitEl && document.body.contains(target)) renderCommunityPage(target);
+        }).catch(function () {
+          var waitEl = document.getElementById('community-auth-wait');
+          if (waitEl && document.body.contains(target)) renderCommunityPage(target);
+        });
+        return;
+      }
+
       _communityState = {
         posts: [],
         currentPage: 1,
@@ -2236,6 +2264,7 @@ if (typeof window._cspHoverOut !== 'function') {
       };
 
       var loggedIn = isUserLoggedIn();
+      _renderedLoggedIn = loggedIn;
 
       var html = '<div class="community-page">';
 
@@ -3346,6 +3375,24 @@ if (typeof window._cspHoverOut !== 'function') {
     }, 100);
   }
 
+
+  /**
+   * 登录/登出后按需重绘社区页：auth-ui 会广播 bioquest:auth-changed。
+   * 仅在社区页可见且登录态确实变化时重绘，避免无谓刷新与状态丢失。
+   */
+  function _onCommunityAuthChanged() {
+    if (_renderedLoggedIn === null) return; // 仍在等待认证恢复
+    var loggedIn = isUserLoggedIn();
+    if (_renderedLoggedIn === loggedIn) return;
+    if (!document.querySelector('.community-page')) return;
+    var root = (typeof AppState !== 'undefined' && AppState.rootElement)
+      ? AppState.rootElement
+      : document.getElementById('page-content');
+    if (root) renderCommunityPage(root);
+  }
+  if (typeof window.addEventListener === 'function') {
+    window.addEventListener('bioquest:auth-changed', _onCommunityAuthChanged);
+  }
 
   function initCommunity(target) {
     try {

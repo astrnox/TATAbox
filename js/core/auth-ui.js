@@ -46,12 +46,19 @@ function updateAuthUI() {
     }
   } catch (e) { /* 补交失败不影响 UI */ }
 
+  var loggedIn = (typeof window.isLoggedIn === 'function') && !!window.isLoggedIn();
+
+  // 广播登录态变化：社区等已渲染页面据此重绘，避免出现
+  // 「右上角已登录、页面内仍提示立即登录」的状态不一致。
+  try {
+    window.dispatchEvent(new CustomEvent('bioquest:auth-changed', { detail: { loggedIn: loggedIn } }));
+  } catch (e) { /* 自定义事件不可用时忽略 */ }
+
   var authBtn = document.getElementById('auth-btn');
   if (!authBtn) return;
 
   // supabase-client 为懒加载（首屏不载入），Supabase 初始化失败走本地模式时
   // 这些全局函数可能尚未定义——必须守卫，避免 updateAuthUI 直接抛 ReferenceError
-  var loggedIn = (typeof window.isLoggedIn === 'function') && !!window.isLoggedIn();
   if (loggedIn) {
     var user = (typeof window.getCurrentUser === 'function') ? window.getCurrentUser() : null;
     if (!user) user = { user_group: 'guest', display_name: '', username: '' };

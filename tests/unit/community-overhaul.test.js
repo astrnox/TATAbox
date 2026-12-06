@@ -77,6 +77,66 @@ test('v25 迁移：楼中楼 + 评论 RPC + 管理员清空 RPC', () => {
   expect(migrationSrc).toContain("migration_record(\n      'migration_v25'");
 });
 
+test('认证会话恢复后社区自动重绘为已登录状态', async () => {
+  const orig = {
+    isLoggedIn: window.isLoggedIn,
+    getCurrentUser: window.getCurrentUser,
+    getSupabase: window.getSupabase,
+    getCommunityPosts: window.getCommunityPosts,
+    waitAuthReady: window.waitAuthReady,
+    authDone: window._authReadyDone
+  };
+  let resolveAuth;
+  window._authReadyDone = false;
+  window.waitAuthReady = () => new Promise((resolve) => { resolveAuth = resolve; });
+  window.isLoggedIn = () => false;
+  window.getCurrentUser = () => null;
+  window.getSupabase = () => ({});
+  window.getCommunityPosts = async () => ({ posts: [], total: 0, ok: true });
+
+  const target = document.createElement('div');
+  target.id = 'page-content';
+  document.body.appendChild(target);
+  window.renderCommunityPage(target);
+
+  // 首帧：认证未恢复，先显示占位骨架，不渲染「立即登录」
+  expect(target.querySelector('#community-auth-wait')).not.toBeNull();
+  expect(target.textContent).not.toContain('登录后参与讨论');
+
+  // 模拟 Supabase 会话恢复完成
+  window.isLoggedIn = () => true;
+  window.getCurrentUser = () => ({ id: 'u1', username: 'chen', display_name: 'chen', user_group: 'admin' });
+  resolveAuth();
+  await new Promise((resolve) => setTimeout(resolve, 30));
+
+  expect(target.querySelector('#community-auth-wait')).toBeNull();
+  expect(target.querySelector('#community-compose-btn')).not.toBeNull();
+  expect(target.textContent).not.toContain('登录后参与讨论');
+
+  // 页面已渲染后登出：广播 auth-changed，社区应重绘为未登录状态
+  window.isLoggedIn = () => false;
+  window.getCurrentUser = () => null;
+  window.dispatchEvent(new CustomEvent('bioquest:auth-changed', { detail: { loggedIn: false } }));
+  await new Promise((resolve) => setTimeout(resolve, 30));
+  expect(target.textContent).toContain('登录后参与讨论');
+
+  // 再次登录：应重绘为已登录状态
+  window.isLoggedIn = () => true;
+  window.getCurrentUser = () => ({ id: 'u1', username: 'chen', display_name: 'chen', user_group: 'admin' });
+  window.dispatchEvent(new CustomEvent('bioquest:auth-changed', { detail: { loggedIn: true } }));
+  await new Promise((resolve) => setTimeout(resolve, 30));
+  expect(target.querySelector('#community-compose-btn')).not.toBeNull();
+
+  target.remove();
+  // 还原全局桩
+  if (orig.isLoggedIn) window.isLoggedIn = orig.isLoggedIn; else delete window.isLoggedIn;
+  if (orig.getCurrentUser) window.getCurrentUser = orig.getCurrentUser; else delete window.getCurrentUser;
+  if (orig.getSupabase) window.getSupabase = orig.getSupabase; else delete window.getSupabase;
+  if (orig.getCommunityPosts) window.getCommunityPosts = orig.getCommunityPosts; else delete window.getCommunityPosts;
+  if (orig.waitAuthReady) window.waitAuthReady = orig.waitAuthReady; else delete window.waitAuthReady;
+  if (orig.authDone !== undefined) window._authReadyDone = orig.authDone; else delete window._authReadyDone;
+});
+
 test('社区导出评论删除与帖子自删能力', () => {
   expect(typeof window.deletePostComment).toBe('function');
   expect(typeof window.deleteOwnCommunityPost).toBe('function');
