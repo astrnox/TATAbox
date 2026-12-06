@@ -207,12 +207,15 @@ async function renderEbookTab(container) {
   `;
 
   container.innerHTML = html;
+  const formEl = document.getElementById('admin-ebook-edit-form');
+  if (!formEl) return;
 
   // Load BOOK_DATA from ebook.js for the cascading selects
   const partSelect = document.getElementById('ebook-part-select');
   const chapterSelect = document.getElementById('ebook-chapter-select');
   const sectionSelect = document.getElementById('ebook-section-select');
   const contentEdit = document.getElementById('ebook-content-edit');
+  if (!partSelect || !chapterSelect || !sectionSelect || !contentEdit) return;
 
   // 安全加载 ALL_BOOKS：优先读全局变量，无则动态加载脚本
   let bookData = null;
@@ -224,7 +227,7 @@ async function renderEbookTab(container) {
       // 动态加载 ebook.js 脚本，然后读取 window.ALL_BOOKS
       await new Promise(function(resolve, reject) {
         var script = document.createElement('script');
-        script.src = 'js/pages/ebook.js';
+        script.src = 'js/pages/ebook.js?v=20261206b';
         script.onload = resolve;
         script.onerror = reject;
         document.head.appendChild(script);
@@ -236,6 +239,9 @@ async function renderEbookTab(container) {
   } catch(e) {
     console.warn('[Admin] 无法加载笔记数据:', e);
   }
+
+  // 动态加载 ebook.js 期间 admin 可能已切到其它 tab/重绘，避免对已卸载 DOM 绑定事件
+  if (!container.isConnected || !container.contains(formEl)) return;
 
   function updateChapters() {
     const partId = partSelect.value;
@@ -306,7 +312,7 @@ async function renderEbookTab(container) {
   }
 
   // Save edit
-  document.getElementById('admin-ebook-edit-form').addEventListener('submit', (e) => {
+  formEl.addEventListener('submit', (e) => {
     e.preventDefault();
     const partId = partSelect.value;
     const chIdx = chapterSelect.value;

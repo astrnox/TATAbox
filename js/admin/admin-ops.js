@@ -596,6 +596,19 @@ async function refreshAnnouncementList(container) {
     if (announcements.length === 0 && typeof window.getAnnouncements === 'function') {
       announcements = await window.getAnnouncements({ onlyActive: false, limit: ADMIN_ANNOUNCEMENT_LIMIT });
     }
+    // 最后兜底：直接查 Supabase（sb-study 尚未加载/被缓存为旧版时仍能显示公告）
+    if (announcements.length === 0 && typeof window.getSupabase === 'function') {
+      var sbDirect = window.getSupabase();
+      if (sbDirect) {
+        var directRes = await sbDirect.from('announcements')
+          .select('*')
+          .order('created_at', { ascending: false })
+          .limit(ADMIN_ANNOUNCEMENT_LIMIT);
+        if (!directRes.error && Array.isArray(directRes.data)) {
+          announcements = directRes.data;
+        }
+      }
+    }
 
     if (!announcements || announcements.length === 0) {
       listEl.innerHTML = '<div class="admin-empty"><div class="admin-empty-icon">暂无公告</div><div class="admin-empty-text">尚未创建任何公告</div></div>';

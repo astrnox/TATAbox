@@ -2143,7 +2143,7 @@ function _ensureAdminModule(src) {
       return;
     }
     var s = document.createElement('script');
-    s.src = src + '?v=20261114c';
+    s.src = src + '?v=20261206b';
     s.setAttribute('data-admin-module', src);
     s.async = true;
     s.onload = function () { s.setAttribute('data-loaded', '1'); resolve(true); };

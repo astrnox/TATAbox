@@ -186,6 +186,14 @@ async function loadHomeAnnouncements() {
   if (!banner) return;
 
   try {
+    // 公告读取可能早于 Supabase 会话恢复/脚本就绪：先等一次认证就绪（最多 3s）
+    if (window._authReadyDone !== true && typeof window.waitAuthReady === 'function') {
+      await Promise.race([
+        window.waitAuthReady(),
+        new Promise(function (resolve) { setTimeout(resolve, 3000); })
+      ]);
+    }
+
     var announcements = [];
     if (typeof window.getAnnouncements === 'function') {
       announcements = await window.getAnnouncements({ onlyActive: true, limit: 10 });
@@ -229,6 +237,15 @@ function showAnnouncementAtIndex(index) {
   if (counterEl) {
     counterEl.textContent = (index + 1) + '/' + _announcementList.length;
   }
+}
+
+// 登录态恢复后若公告区此前为空，重试一次（避免首帧匿名读取被 RLS 拒绝后一直隐藏）
+if (typeof window.addEventListener === 'function') {
+  window.addEventListener('bioquest:auth-changed', function (e) {
+    if (!(e && e.detail && e.detail.loggedIn)) return;
+    var banner = document.getElementById('announcementBanner');
+    if (banner && banner.style.display === 'none') loadHomeAnnouncements();
+  });
 }
 
 /**

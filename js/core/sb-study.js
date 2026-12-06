@@ -636,18 +636,23 @@ async function getAnnouncements(options) {
   }
   try {
     var query = sb.from('announcements').select('*').order('is_pinned', { ascending: false }).order('created_at', { ascending: false });
-    if (opts.onlyActive !== false) {
-      query = query.eq('is_active', true);
-    }
+    // 不在 SQL 里过滤 is_active：旧库可能缺列或历史行为 NULL，
+    // 统一在客户端按「仅 false 视为下架」判断，避免已发布公告被误藏。
     if (opts.limit) {
-      query = query.limit(opts.limit);
+      // 多取一些再客户端过滤，避免 inactive 行占用 limit 名额
+      query = query.limit(Math.min(opts.limit * 5, 100));
     }
     var { data, error } = await query;
     if (error) {
       console.warn('[TATABOX] 获取公告失败:', error.message);
       return [];
     }
-    return data || [];
+    var rows = data || [];
+    if (opts.onlyActive !== false) {
+      rows = rows.filter(function (row) { return row && row.is_active !== false; });
+    }
+    if (opts.limit) rows = rows.slice(0, opts.limit);
+    return rows;
   } catch (e) {
     console.warn('[TATABOX] 获取公告异常:', e && e.message);
     return [];
