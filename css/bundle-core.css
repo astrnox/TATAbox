@@ -2,7 +2,7 @@
  * TATABOX — 首屏同步 CSS 合并包（Issue #108，由
  * scripts/build-css-bundle.js 自动生成，勿手改。
  * 合并源：globals.css + layout.css + header.css + learning-hub.css + home.css + debug-fix.css
- * 生成时间：2026-12-06T07:20:51.313Z
+ * 生成时间：2026-12-12T05:35:00.844Z
  * ============================================================ */
 
 /* ---------- 来源: css/globals.css ---------- */
@@ -125,6 +125,24 @@
   --z-toast: 500;
 
   --header-height: 64px;
+
+  /* ── 底部悬浮 Tab 栏安全区（Issue #183） ──
+     栏高约 66px，固定 bottom:14px，上下共 28px 间距；
+     页面内容/页脚统一引用 --tabbar-safe，避免最后一行被 Tab 栏遮挡。
+     env() 兼容 iPhone Home Indicator。 */
+  --tabbar-height: 66px;
+  --tabbar-gap: 14px;
+  --tabbar-safe: calc(var(--tabbar-height) + var(--tabbar-gap) * 2 + env(safe-area-inset-bottom, 0px));
+
+  /* ── 图表分类色（Issue #182）──
+     数据可视化统一 6 档分类色，暗色主题下自动提亮，页面内不再写死 hex。 */
+  --chart-1: #4a7c59;
+  --chart-2: #5a8cb8;
+  --chart-3: #c4956a;
+  --chart-4: #8a6ac4;
+  --chart-5: #4aa0a8;
+  --chart-6: #c0553a;
+
   /* 内页内容区宽度：从 1200px 提升到 min(1600px, 100%)，
      宽屏下更撑满屏幕减少两侧米白留白，小屏维持接近全宽不产生白边 */
   --content-max-width: min(1600px, 100%);
@@ -215,6 +233,14 @@
   --state-warning-bg: #2a2420;
   --state-error-bg: #2a1a1a;
   --state-info-bg: #1a2028;
+
+  /* 图表分类色：暗色下提亮，保证深色表面上的可辨识度（#182） */
+  --chart-1: #8fd8ae;
+  --chart-2: #8fb8dd;
+  --chart-3: #e0b98e;
+  --chart-4: #b4a0e8;
+  --chart-5: #7fd0d6;
+  --chart-6: #e89b91;
 
   --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.2);
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.25);
@@ -3984,8 +4010,9 @@ html[data-theme="dark"] .bottom-tab-bar.is-dragging .bottom-tab-glow {
 
 /* 底部标签栏常驻：给页面主内容留出底部空间，隐藏桌面页脚避免遮挡 */
 #page-content {
-  /* M-13：标签栏高度 + iPhone 底部安全区，避免最后一行内容被遮挡 */
-  padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  /* Issue #183：统一引用 --tabbar-safe（栏高 66 + 上下间距 28 + 安全区），
+     替代原先写死的 84px（比实际栏体低 10px，最后一行仍会被压住）。 */
+  padding-bottom: calc(var(--tabbar-safe, 94px) + 8px);
 }
 .footer {
   display: none;
@@ -4767,7 +4794,9 @@ html[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
 /* ----- 页面内容区域 ----- */
 .page-content {
   padding-top: calc(var(--header-height) + 32px);
-  padding-bottom: 48px;
+  /* Issue #183：底部为悬浮 Tab 栏预留安全区（--tabbar-safe 见 globals.css），
+     避免最后一行内容/主按钮被 Tab 栏遮挡。 */
+  padding-bottom: calc(48px + var(--tabbar-safe, 94px));
   min-height: calc(100vh - var(--header-height) - 200px);
   max-width: var(--content-max-width);
   margin: 0 auto;
@@ -4923,7 +4952,8 @@ html[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
 @media (max-width: 640px) {
   .page-content {
     padding-top: calc(var(--header-height) + 20px);
-    padding-bottom: 32px;
+    /* Issue #183：移动端同样为底部 Tab 栏留出安全区 */
+    padding-bottom: calc(32px + var(--tabbar-safe, 94px));
   }
   /* 首页 Hero 需与顶栏齐平：否则会被上面的 .page-content 规则顶出 20px 空档，
      首屏顶部多出一条露出页面底色的缝。 */

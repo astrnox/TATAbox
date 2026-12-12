@@ -9,7 +9,7 @@
 // P1-4 修复：CACHE_VERSION 由 scripts/bump-sw.js 基于 git 跟踪的 js/css/data
 // 内容哈希自动生成——修改任何 JS/CSS/data 后运行 `npm run bump:sw` 即可，
 // 不再依赖人肉维护版本号。版本号变化会触发 activate 阶段清理旧缓存并重新预热。
-var CACHE_VERSION = 'bioquest-5a141b33fae1'; // ← bump-sw.js 会自动改写此行
+var CACHE_VERSION = 'bioquest-2332fe0d4c6f'; // ← bump-sw.js 会自动改写此行
 var CACHE_NAME = 'bioquest-cache-' + CACHE_VERSION;
 
 /* ========================================================================
@@ -122,6 +122,12 @@ var WARMUP_PHASE_1 = [
   './js/engagement/badge-motifs.js',
   './js/core/error-recovery.js',
   './js/core/shortcut-panel.js',
+  // Issue #180/#187/#188/#231/#230：新增全局小模块（术语速查 / AI 错误提示 / 题目报错 / 知识库 / 资产基址）
+  './js/core/glossary-panel.js',
+  './js/core/ai-error-ui.js',
+  './js/core/report-issue.js',
+  './js/core/kb-store.js',
+  './js/core/asset-base.js',
   './js/core/sync-tabs.js',
   './js/core/cell-loader.js',
   './js/engagement/countdown.js',

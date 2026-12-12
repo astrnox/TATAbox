@@ -50,7 +50,7 @@ function injectDashboardStyles() {
     '  display: flex;',
     '  align-items: center;',
     '  justify-content: center;',
-    '  color: #fff;',
+    '  color: var(--color-text-inverse);',
     '  font-size: 1.1rem;',
     '  font-weight: 700;',
     '  flex-shrink: 0;',
@@ -117,7 +117,7 @@ function injectDashboardStyles() {
     '  display: inline-block;',
     '  padding: 8px 20px;',
     '  background: var(--color-sage, #5a7d5c);',
-    '  color: #fff;',
+    '  color: var(--color-text-inverse);',
     '  border: none;',
     '  border-radius: 16px;',
     '  font-size: 0.85rem;',
@@ -215,7 +215,7 @@ function injectDashboardStyles() {
     '  font-size: 1.6rem;',
     '  font-weight: 700;',
     '  font-family: var(--font-serif, serif);',
-    '  color: #fff;',
+    '  color: var(--color-text-inverse);',
     '  flex-shrink: 0;',
     '}',
     '.dash-bioscore-info {',
@@ -608,15 +608,47 @@ function _getStreak() {
 }
 
 /**
+ * 今日待复测错题数（Issue #179）
+ * 优先复用 storage.js 的 getDueWrongQuestions（与错题本同一份数据），
+ * 模块未就绪时回退直接读 localStorage，保证仪表盘不因依赖缺失而空白。
+ */
+function _getDueWrongCount() {
+  try {
+    if (typeof window.getDueWrongQuestions === 'function') {
+      var due = window.getDueWrongQuestions();
+      if (Array.isArray(due)) return due.length;
+    }
+  } catch (e) {}
+  try {
+    var raw = localStorage.getItem('tatabox_wrong_questions');
+    if (!raw) return 0;
+    var list = JSON.parse(raw);
+    if (!Array.isArray(list)) return 0;
+    var now = Date.now();
+    var count = 0;
+    for (var i = 0; i < list.length; i++) {
+      var it = list[i];
+      if (!it || typeof it !== 'object' || it.graduated) continue;
+      var itemDue = typeof it.due === 'number' ? it.due : 0;
+      if (itemDue <= now) count++;
+    }
+    return count;
+  } catch (e) {
+    return 0;
+  }
+}
+
+/**
  * 构建 Bio Score 等级颜色
  */
 function _getGradeColor(grade) {
+  // Issue #182：使用主题感知的图表分类色，暗色模式自动提亮
   var colors = {
-    'S+': '#9d2933', 'S': '#c49a4a', 'A+': '#5a7d5c', 'A': '#5a7bc4',
-    'B+': '#6a8ac4', 'B': '#7a9ac4', 'C+': '#8aaac4', 'C': '#9abac4',
-    'D+': '#aaa', 'D': '#bbb'
+    'S+': 'var(--chart-6)', 'S': 'var(--chart-3)', 'A+': 'var(--chart-1)', 'A': 'var(--chart-2)',
+    'B+': 'var(--chart-2)', 'B': 'var(--chart-5)', 'C+': 'var(--chart-5)', 'C': 'var(--chart-4)',
+    'D+': 'var(--color-text-muted)', 'D': 'var(--color-text-muted)'
   };
-  return colors[grade] || '#5a7d5c';
+  return colors[grade] || 'var(--chart-1)';
 }
 
 /**
@@ -640,12 +672,12 @@ function _renderGoalRing(progress, color) {
 function _renderBioScoreBars(components) {
   if (!components) return '';
   var dims = [
-    { key: 'B', label: '基础', color: '#5a7d5c' },
-    { key: 'I', label: '洞察', color: '#c49a4a' },
-    { key: 'O', label: '活跃', color: '#5a7bc4' },
-    { key: 'G', label: '成长', color: '#c47a4a' },
-    { key: 'C', label: '一致', color: '#8a6ac4' },
-    { key: 'D', label: '难度', color: '#4a9c6a' }
+    { key: 'B', label: '基础', color: 'var(--chart-1)' },
+    { key: 'I', label: '洞察', color: 'var(--chart-3)' },
+    { key: 'O', label: '活跃', color: 'var(--chart-2)' },
+    { key: 'G', label: '成长', color: 'var(--chart-6)' },
+    { key: 'C', label: '一致', color: 'var(--chart-4)' },
+    { key: 'D', label: '难度', color: 'var(--chart-5)' }
   ];
   return dims.map(function(d) {
     var val = Math.round(components[d.key] || 0);
@@ -665,6 +697,7 @@ function renderDashboardPage(target) {
   var todayCount = _getTodayCount();
   var streak = _getStreak();
   var trend = _getTrendData(7);
+  var dueWrongCount = _getDueWrongCount();
   var dailyGoal = 20; // 每日目标 20 题
   var goalProgress = Math.min(100, Math.round(todayCount / dailyGoal * 100));
 
@@ -685,10 +718,10 @@ function renderDashboardPage(target) {
 
   // 模块掌握度排名
   var moduleLabels = {
-    'module_1': { name: '生化与细胞', color: '#5a7bc4' },
-    'module_2': { name: '植物与微生物', color: '#5aaa5a' },
-    'module_3': { name: '动物与生态', color: '#c45a7a' },
-    'module_4': { name: '遗传与进化', color: '#c47a4a' }
+    'module_1': { name: '生化与细胞', color: 'var(--chart-2)' },
+    'module_2': { name: '植物与微生物', color: 'var(--chart-1)' },
+    'module_3': { name: '动物与生态', color: 'var(--chart-6)' },
+    'module_4': { name: '遗传与进化', color: 'var(--chart-3)' }
   };
   var weakModules = [];
   Object.keys(moduleLabels).forEach(function(key) {
@@ -743,7 +776,7 @@ function renderDashboardPage(target) {
     '</div>';
 
   // 今日目标圆环
-  var goalColor = goalProgress >= 100 ? '#5a7d5c' : goalProgress >= 50 ? '#c49a4a' : '#c4a4a4';
+  var goalColor = goalProgress >= 100 ? 'var(--state-success)' : goalProgress >= 50 ? 'var(--state-warning)' : 'var(--color-text-muted)';
   html += '<div class="dash-goal-section">' +
     '<div class="dash-goal-ring">' +
     _renderGoalRing(goalProgress, goalColor) +
@@ -797,7 +830,7 @@ function renderDashboardPage(target) {
       '</div>' +
       '<div class="dash-weak-list">';
     topWeak.forEach(function(m) {
-      var accColor = m.acc < 40 ? '#c45a5a' : m.acc < 60 ? '#c49a4a' : '#5a7d5c';
+      var accColor = m.acc < 40 ? 'var(--state-error)' : m.acc < 60 ? 'var(--state-warning)' : 'var(--state-success)';
       html += '<div class="dash-weak-item" data-on=\'["navigateTo","/practice"]\'>' +
         '<div class="dash-weak-info"><div class="dash-weak-name">' + escapeHtml(m.name) + '</div>' +
         '<div class="dash-weak-desc">' + m.total + '题已练 · 建议加强</div></div>' +
@@ -817,12 +850,18 @@ function renderDashboardPage(target) {
     '<div class="dash-plan-info"><div class="dash-plan-title">每日练习</div>' +
     '<div class="dash-plan-desc">完成 ' + Math.max(0, dailyGoal - todayCount) + ' 题达到今日目标</div></div>' +
     '<span class="dash-plan-arrow">›</span></div>' +
+    '<div class="dash-plan-item" data-on=\'["navigateTo","/wrongbook"]\' style="border-left-color:var(--state-warning);">' +
+    '<div class="dash-plan-info"><div class="dash-plan-title">今日待复测 · ' + dueWrongCount + ' 题</div>' +
+    '<div class="dash-plan-desc">' +
+    (dueWrongCount > 0 ? '按遗忘曲线到期的错题，优先复测' : '暂无到期错题，保持节奏') +
+    '</div></div>' +
+    '<span class="dash-plan-arrow">›</span></div>' +
     '<div class="dash-plan-item" data-on=\'["navigateTo","/review"]\'>' +
     '<div class="dash-plan-info"><div class="dash-plan-title">复习错题</div>' +
     '<div class="dash-plan-desc">基于遗忘曲线的复习安排</div></div>' +
     '<span class="dash-plan-arrow">›</span></div>';
   if (topWeak.length > 0) {
-    html += '<div class="dash-plan-item" data-on=\'["navigateTo","/practice"]\' style="border-left-color:#c45a5a;">' +
+    html += '<div class="dash-plan-item" data-on=\'["navigateTo","/practice"]\' style="border-left-color:var(--state-error);">' +
       '<div class="dash-plan-info"><div class="dash-plan-title">专项突破</div>' +
       '<div class="dash-plan-desc">针对「' + escapeHtml(topWeak[0].name) + '」进行强化训练</div></div>' +
       '<span class="dash-plan-arrow">›</span></div>';
@@ -839,7 +878,7 @@ function renderDashboardPage(target) {
       '<div class="dash-trend-chart">';
     trend.forEach(function(t) {
       var h = t.count > 0 ? Math.max(8, Math.round(t.count / trendMax * 72)) : 2;
-      var color = t.accuracy >= 70 ? '#5a7d5c' : t.accuracy >= 50 ? '#c49a4a' : '#c4a4a4';
+      var color = t.accuracy >= 70 ? 'var(--state-success)' : t.accuracy >= 50 ? 'var(--state-warning)' : 'var(--color-text-muted)';
       if (t.count === 0) color = 'var(--border-light, #ece8e1)';
       var label = t.date.toLocaleDateString('zh-CN', { weekday: 'short' }).slice(1);
       html += '<div class="dash-trend-bar" style="height:' + h + 'px;background:' + color + ';" ' +
@@ -849,7 +888,7 @@ function renderDashboardPage(target) {
     html += '</div>' +
       '<div class="dash-trend-summary">' +
       '<span style="font-size:0.82rem;color:var(--text-muted);">平均正确率 <strong style="color:var(--color-deep);">' + avgAcc + '%</strong></span>' +
-      '<span class="dash-trend-trend" style="color:' + (trendDirection === 'up' ? '#5a7d5c' : trendDirection === 'down' ? '#c45a5a' : 'var(--text-muted)') + ';">' +
+      '<span class="dash-trend-trend" style="color:' + (trendDirection === 'up' ? 'var(--state-success)' : trendDirection === 'down' ? 'var(--state-error)' : 'var(--text-muted)') + ';">' +
       (trendDirection === 'up' ? '上升中' : trendDirection === 'down' ? '需加油' : '→ 稳定') + '</span>' +
       '</div></div>';
   } else {

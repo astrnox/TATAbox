@@ -36,6 +36,26 @@ function _ensureLeaderboardService() {
 
 
 /**
+ * Issue #184：排行榜加载失败统一走「错误态」组件（标题陈述状态 + hint 给下一步 + 重试按钮）。
+ * 组件不可用时回退到原来的 bq-empty-note 文本，避免空白。
+ */
+function _renderLbError(listEl, detail, retryFn) {
+  if (!listEl) return;
+  var hint = (detail || '请稍后重试') + '，点「重新加载」再试一次';
+  if (window.BioQuest && typeof window.BioQuest.renderErrorState === 'function') {
+    window.BioQuest.renderErrorState(listEl, {
+      title: '排行榜加载失败',
+      hint: hint,
+      retry: { label: '重新加载', onClick: retryFn }
+    });
+    return;
+  }
+  listEl.innerHTML = '<div class="bq-empty-note">排行榜加载失败<br><span style="font-size:0.78rem;">' +
+    escapeHtml(detail || '请稍后重试') + '</span></div>';
+}
+
+
+/**
  * 加载排行榜数据
  */
 async function loadLbData(tabName) {
@@ -68,11 +88,7 @@ async function loadLbData(tabName) {
       listEl.innerHTML = html;
     } else if (items && items._error) {
       // 查询失败：给出可感知的错误提示而非"暂无排行数据"
-      listEl.innerHTML = '<div style="text-align:center;color:var(--color-error,#c0553a);padding:40px 20px;">' +
-        '<div style="font-size:0.95rem;margin-bottom:8px;">排行榜加载失败</div>' +
-        '<div style="font-size:0.78rem;color:#8a8a8a;">' + escapeHtml(items._error) + '</div>' +
-        '<button data-on=\'["_cspReload"]\' style="margin-top:14px;padding:7px 20px;background:var(--color-sage);color:#fff;border:none;border-radius:16px;font-size:0.82rem;cursor:pointer;">重新加载</button>' +
-        '</div>';
+      _renderLbError(listEl, items._error, function () { loadLbData(tabName); });
     } else {
       // Issue #125：统一「温暖空状态」组件（加载失败时回退原有提示）
       if (window.BioQuest && typeof window.BioQuest.renderEmptyState === 'function') {
@@ -85,9 +101,8 @@ async function loadLbData(tabName) {
       }
     }
   } catch (err) {
-    if (listEl) {
-      listEl.innerHTML = '<div class="bq-empty-note">排行榜数据暂不可用<br><span style="font-size:0.78rem;color:#8a8a8a;">' + (err && err.message ? err.message : '请稍后重试') + '</span></div>';
-    }
+    _renderLbError(listEl, err && err.message ? err.message : '请稍后重试',
+      function () { loadLbData(tabName); });
   }
 }
 
@@ -235,11 +250,7 @@ async function loadLbPageData(tabName) {
       listEl.innerHTML = html;
     } else if (items && items._error) {
       // 查询失败：可感知的错误提示，而非误导性的"暂无排行数据"
-      listEl.innerHTML = '<div style="text-align:center;color:var(--color-error,#c0553a);padding:40px 20px;">' +
-        '<div style="font-size:0.95rem;margin-bottom:8px;">排行榜加载失败</div>' +
-        '<div style="font-size:0.78rem;color:#8a8a8a;">' + escapeHtml(items._error) + '</div>' +
-        '<button data-on=\'["_cspReload"]\' style="margin-top:14px;padding:7px 20px;background:var(--color-sage);color:#fff;border:none;border-radius:16px;font-size:0.82rem;cursor:pointer;">重新加载</button>' +
-        '</div>';
+      _renderLbError(listEl, items._error, function () { loadLbPageData(tabName); });
     } else {
       // Issue #125：统一「温暖空状态」组件（加载失败时回退原有提示）
       if (window.BioQuest && typeof window.BioQuest.renderEmptyState === 'function') {
@@ -252,7 +263,8 @@ async function loadLbPageData(tabName) {
       }
     }
   } catch (err) {
-    listEl.innerHTML = '<div class="bq-empty-note">排行榜数据暂不可用<br><span style="font-size:0.78rem;color:#8a8a8a;">' + (err && err.message ? err.message : '请稍后重试') + '</span></div>';
+    _renderLbError(listEl, err && err.message ? err.message : '请稍后重试',
+      function () { loadLbPageData(tabName); });
   }
 }
 

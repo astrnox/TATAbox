@@ -335,6 +335,11 @@ function _renderQuizImpl() {
   `;
 
   bindQuizEvents();
+
+  // Issue #188：底部操作行挂「题目报错」入口（事件委托在 report-issue.js 内部绑定）
+  if (window.ReportIssue && typeof window.ReportIssue.attach === 'function') {
+    window.ReportIssue.attach(container.querySelector('.practice-actions-left'), q);
+  }
 }
 
 /**

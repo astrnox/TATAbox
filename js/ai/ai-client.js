@@ -63,6 +63,124 @@
   var AI_RETRY_MAX_ATTEMPTS = 3;           // 自动重试最大次数（专门应对 ERR_INCOMPLETE_CHUNKED_ENCODING 等网络断流）
   var AI_RETRY_BASE_DELAY_MS = 800;        // 重试退避基础延迟
 
+  /* ============================================================
+   * Issue #187：AI 调用错误分类与中文标准文案
+   * ------------------------------------------------------------
+   * 错误码：no_key / invalid_key / quota / network / server
+   *   1) 本客户端抛出的错误尽量带上 err.aiCode；
+   *   2) 未带 aiCode 时由 classifyAIError() 依据 HTTP 状态码与文案推断；
+   *   3) 中文文案集中在此处，展示层统一走 js/core/ai-error-ui.js 的
+   *      window.showAIError(err, opts)，不要各页面自己拼提示。
+   * ============================================================ */
+  var AI_ERROR_CODES = {
+    NO_KEY: 'no_key',
+    INVALID_KEY: 'invalid_key',
+    QUOTA: 'quota',
+    NETWORK: 'network',
+    SERVER: 'server'
+  };
+
+  var AI_ERROR_MESSAGES = {
+    no_key: {
+      title: '还没配置 AI Key',
+      reason: 'AI 功能由你自己的大模型 Key 驱动。请前往「我的 → 设置 → AI 模型 API Key」填写（智谱 GLM、DeepSeek 都有免费额度），Key 只保存在本机，不会上传服务器。'
+    },
+    invalid_key: {
+      title: 'AI Key 无效或没有权限',
+      reason: '服务商拒绝了这个 Key（无效、过期，或与所选服务商不匹配）。请前往「我的 → 设置」重新填写 Key，并确认服务商选择与 Key 归属一致。'
+    },
+    quota: {
+      title: '额度用尽或被限流',
+      reason: '服务商限流或今日免费额度已用完。请稍后重试，或在「我的 → 设置」更换服务商 / 填入自己的 Key。'
+    },
+    network: {
+      title: '网络连接异常',
+      reason: '请求没有完成（断网、网络受限或响应中断）。请检查网络后重试。'
+    },
+    server: {
+      title: 'AI 服务暂时不可用',
+      reason: '服务商或接口返回异常。请稍后重试；若持续出现，可在「我的 → 设置」清空「模型名称」使用推荐模型，或更换服务商。'
+    }
+  };
+
+  /** 构造带错误码的 Error，供 classifyAIError 直接识别 */
+  function _makeError(message, code, status) {
+    var e = new Error(message);
+    if (code) e.aiCode = code;
+    if (status) e.status = status;
+    return e;
+  }
+
+  function _codeFromStatus(status) {
+    var s = Number(status) || 0;
+    if (s === 401 || s === 403) return AI_ERROR_CODES.INVALID_KEY;
+    if (s === 429) return AI_ERROR_CODES.QUOTA;
+    if (s >= 500) return AI_ERROR_CODES.SERVER;
+    if (s >= 400) return AI_ERROR_CODES.SERVER; // 400/404/422：模型名、参数或接口缺失
+    return '';
+  }
+
+  function _statusFromMessage(msg) {
+    var m = /HTTP\s*(\d{3})/i.exec(String(msg || ''));
+    return m ? Number(m[1]) : 0;
+  }
+
+  function _codeFromMessage(msg) {
+    var s = String(msg || '');
+    if (!s) return '';
+    if (/未配置|尚未配置|没有配置|no\s*api\s*key|missing\s*api\s*key|not\s*configured/i.test(s)) return AI_ERROR_CODES.NO_KEY;
+    if (/无效|不合法|invalid|unauthor|forbidden|权限|401|403/i.test(s)) return AI_ERROR_CODES.INVALID_KEY;
+    if (/额度|限额|上限|限流|配额|quota|rate\s*limit|too\s*many|429/i.test(s)) return AI_ERROR_CODES.QUOTA;
+    if (/网络|断网|离线|network|failed\s*to\s*fetch|networkerror|timeout|超时|中断|chunk|eof|connection|load\s*failed/i.test(s)) return AI_ERROR_CODES.NETWORK;
+    if (/服务|server|接口|后端|不可用|50\d|返回内容为空|返回数据格式异常/i.test(s)) return AI_ERROR_CODES.SERVER;
+    return '';
+  }
+
+  /** canUse() 失败 → 带错误码的 Error（未配 Key / 额度用尽） */
+  function _canUseError(check) {
+    var reason = (check && check.reason) || 'AI 暂时不可用，请稍后重试。';
+    var code = /上限|额度|限额|限流/.test(reason) ? AI_ERROR_CODES.QUOTA : AI_ERROR_CODES.NO_KEY;
+    return _makeError(reason, code);
+  }
+
+  /**
+   * 归一化任意 AI 错误（Error / 字符串 / { message }）
+   * @returns {{code:string,title:string,reason:string,retriable:boolean,needsKeySetup:boolean,status:number,message:string,raw:*}}
+   */
+  function classifyAIError(err) {
+    var message = '';
+    var status = 0;
+    if (typeof err === 'string') {
+      message = err;
+    } else if (err && typeof err === 'object') {
+      message = String(err.message || err.error || err.reason || '').trim();
+      status = Number(err.status || err.statusCode || 0) || 0;
+    }
+
+    var code = '';
+    // 1) 已标注的错误码优先
+    var explicit = (err && typeof err === 'object') ? (err.aiCode || err.code) : '';
+    if (typeof explicit === 'string' && AI_ERROR_MESSAGES[explicit]) code = explicit;
+    // 2) HTTP 状态码
+    if (!status) status = _statusFromMessage(message);
+    if (!code && status) code = _codeFromStatus(status);
+    // 3) 文案关键词兜底
+    if (!code) code = _codeFromMessage(message);
+    if (!code) code = AI_ERROR_CODES.SERVER;
+
+    var spec = AI_ERROR_MESSAGES[code];
+    return {
+      code: code,
+      title: spec.title,
+      reason: spec.reason,
+      retriable: code === AI_ERROR_CODES.NETWORK || code === AI_ERROR_CODES.SERVER || code === AI_ERROR_CODES.QUOTA,
+      needsKeySetup: code === AI_ERROR_CODES.NO_KEY || code === AI_ERROR_CODES.INVALID_KEY,
+      status: status,
+      message: message,
+      raw: err
+    };
+  }
+
   //   - 对 TypeError (网络层错误、chunked 编码不完整) 自动重试
   //   - 对 HTTP 5xx / 429 (限流/服务器错误) 自动重试
   //   - 4xx (除 429) 不重试，直接抛错
@@ -185,7 +303,10 @@
       }
       // 用完重试次数 → 抛出最终错误（带清晰诊断）
       if (_isRetriableError(err)) {
-        var finalErr = new Error('AI 未返回内容，请重试（网络连接中断，已自动重试 ' + AI_RETRY_MAX_ATTEMPTS + ' 次仍失败）。详细：' + (err.message || err));
+        var finalErr = _makeError(
+          'AI 未返回内容，请重试（网络连接中断，已自动重试 ' + AI_RETRY_MAX_ATTEMPTS + ' 次仍失败）。详细：' + (err.message || err),
+          AI_ERROR_CODES.NETWORK
+        );
         finalErr.cause = err;
         throw finalErr;
       }
@@ -533,8 +654,9 @@
   function streamChat(opts) {
     var check = canUse();
     if (!check.ok) {
-      if (opts.onError) opts.onError(new Error(check.reason));
-      return Promise.reject(new Error(check.reason));
+      var gateErr = _canUseError(check);
+      if (opts.onError) opts.onError(gateErr);
+      return Promise.reject(gateErr);
     }
 
     // 历史上这里会走到 server.py 的 /chat 代理端点，但该端点在 agent sandbox
@@ -574,7 +696,7 @@
       }).then(function (resp) {
         if (!resp.ok) {
           return resp.text().then(function (txt) {
-            throw new Error(_extractApiError(resp.status, txt));
+            throw _makeError(_extractApiError(resp.status, txt), _codeFromStatus(resp.status), resp.status);
           });
         }
         incrementUsage();
@@ -613,18 +735,19 @@
     }).then(function (resp) {
       if (!resp.ok) {
         return resp.text().then(function (txt) {
-          throw new Error(_extractApiError(resp.status, txt));
+          throw _makeError(_extractApiError(resp.status, txt), _codeFromStatus(resp.status), resp.status);
         });
       }
       return resp.json();
     }).then(function (data) {
       // 检查 Metaso 错误格式
       if (data.code && data.code !== 200) {
-        throw new Error(data.message || 'API 返回错误码 ' + data.code);
+        var metasoMsg = data.message || 'API 返回错误码 ' + data.code;
+        throw _makeError(metasoMsg, _codeFromMessage(metasoMsg));
       }
       var content = data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
       if (!content) {
-        throw new Error('API 返回内容为空');
+        throw _makeError('API 返回内容为空', AI_ERROR_CODES.SERVER);
       }
       if (opts.onChunk) opts.onChunk(content);
       if (opts.onDone) opts.onDone();
@@ -643,7 +766,7 @@
    */
   function chat(opts) {
     var check = canUse();
-    if (!check.ok) return Promise.reject(new Error(check.reason));
+    if (!check.ok) return Promise.reject(_canUseError(check));
 
     // 移除 /chat 后端代理（该端点在预览环境返回 501），一律直连 PROVIDER_MAP
     var cfg = check.config;
@@ -680,7 +803,7 @@
         }).then(function (resp) {
           if (!resp.ok) {
             return resp.text().then(function (txt) {
-              throw new Error(_extractApiError(resp.status, txt));
+              throw _makeError(_extractApiError(resp.status, txt), _codeFromStatus(resp.status), resp.status);
             });
           }
           incrementUsage();
@@ -734,7 +857,7 @@
       }).then(function (resp) {
         if (!resp.ok) {
           return resp.text().then(function (txt) {
-            throw new Error(_extractApiError(resp.status, txt));
+            throw _makeError(_extractApiError(resp.status, txt), _codeFromStatus(resp.status), resp.status);
           });
         }
         incrementUsage();
@@ -798,7 +921,7 @@
                 if (!errMsg || /HTTP \d+$/.test(errMsg)) errMsg = rawErrMsg || 'API 返回错误';
                 aborted = true;
                 try { reader.cancel(); } catch (e) {}
-                if (opts.onError) opts.onError(new Error(errMsg));
+                if (opts.onError) opts.onError(_makeError(errMsg, _codeFromMessage(errMsg) || _codeFromStatus(errObj.status || 0)));
                 return;
               }
             } catch (e) { /* 不是完整 JSON，继续 SSE 解析 */ }
@@ -855,7 +978,7 @@
       // 后端不在运行（Python http.server 返回 404 HTML 错误页）
       // 必须检查 resp.ok，否则会把 HTML 错误页当作 SSE 流解析，导致 AI 无声失败
       if (!resp.ok) {
-        var err = new Error('AI 后端不可用（/chat 返回 HTTP ' + resp.status + '）。请前往「我的 → 设置」配置 AI API Key 以使用 AI 功能。');
+        var err = _makeError('AI 后端不可用（/chat 返回 HTTP ' + resp.status + '）。请前往「我的 → 设置」配置 AI API Key 以使用 AI 功能。', AI_ERROR_CODES.SERVER, resp.status);
         err.code = 'BACKEND_UNAVAILABLE';
         if (opts.onError) opts.onError(err);
         return;
@@ -863,7 +986,7 @@
       // 检查 Content-Type 是否为 SSE 流
       var ct = resp.headers.get('content-type') || '';
       if (ct.indexOf('text/event-stream') < 0 && ct.indexOf('application/json') < 0 && ct.indexOf('text/plain') < 0) {
-        var err2 = new Error('AI 后端未正确响应（Content-Type: ' + ct + '）。请前往「我的 → 设置」配置 AI API Key。');
+        var err2 = _makeError('AI 后端未正确响应（Content-Type: ' + ct + '）。请前往「我的 → 设置」配置 AI API Key。', AI_ERROR_CODES.SERVER);
         err2.code = 'BACKEND_UNAVAILABLE';
         if (opts.onError) opts.onError(err2);
         return;
@@ -933,11 +1056,11 @@
       // 后端不在运行（Python http.server 返回 404 HTML 错误页）
       // 必须检查 resp.ok 和 Content-Type，否则 r.json() 解析 HTML 会抛 "Unexpected token '<'"
       if (!r.ok) {
-        throw new Error('AI 后端不可用（/chat 返回 HTTP ' + r.status + '）。请前往「我的 → 设置」配置 AI API Key 以使用 AI 功能。');
+        throw _makeError('AI 后端不可用（/chat 返回 HTTP ' + r.status + '）。请前往「我的 → 设置」配置 AI API Key 以使用 AI 功能。', AI_ERROR_CODES.SERVER, r.status);
       }
       var ct = r.headers.get('content-type') || '';
       if (ct.indexOf('application/json') < 0 && ct.indexOf('text/plain') < 0) {
-        throw new Error('AI 后端未正确响应（Content-Type: ' + ct + '）。请前往「我的 → 设置」配置 AI API Key。');
+        throw _makeError('AI 后端未正确响应（Content-Type: ' + ct + '）。请前往「我的 → 设置」配置 AI API Key。', AI_ERROR_CODES.SERVER);
       }
       incrementUsage();
       return r.json();
@@ -961,8 +1084,8 @@
   function visionRecognize(opts) {
     var cfg = loadConfig();
     if (!_getApiKey()) {
-      if (opts.onError) opts.onError(new Error('未配置 AI API Key，无法使用视觉 OCR'));
-      return Promise.reject(new Error('未配置 AI API Key'));
+      if (opts.onError) opts.onError(_makeError('未配置 AI API Key，无法使用视觉 OCR', AI_ERROR_CODES.NO_KEY));
+      return Promise.reject(_makeError('未配置 AI API Key', AI_ERROR_CODES.NO_KEY));
     }
 
     // 选择视觉模型：优先使用用户当前服务商的视觉模型；若当前服务商不支持视觉，按优先级回退
@@ -1007,7 +1130,7 @@
       }).then(function (resp) {
         if (!resp.ok) {
           return resp.text().then(function (txt) {
-            throw new Error(_extractApiError(resp.status, txt));
+            throw _makeError(_extractApiError(resp.status, txt), _codeFromStatus(resp.status), resp.status);
           });
         }
         incrementUsage();
@@ -1053,7 +1176,7 @@
     opts = opts || {};
     var cfg = loadConfig();
     if (!_getApiKey()) {
-      var err = new Error('未配置 AI API Key，无法使用文生图功能');
+      var err = _makeError('未配置 AI API Key，无法使用文生图功能', AI_ERROR_CODES.NO_KEY);
       if (opts.onError) opts.onError(err);
       return Promise.reject(err);
     }
@@ -1087,7 +1210,7 @@
     }).then(function (resp) {
       if (!resp.ok) {
         return resp.text().then(function (txt) {
-          throw new Error(_extractApiError(resp.status, txt));
+          throw _makeError(_extractApiError(resp.status, txt), _codeFromStatus(resp.status), resp.status);
         });
       }
       incrementUsage();
@@ -1105,7 +1228,7 @@
         }
       } catch (e) {}
       if (!imgUrl) {
-        throw new Error('文生图返回数据格式异常');
+        throw _makeError('文生图返回数据格式异常', AI_ERROR_CODES.SERVER);
       }
       if (opts.onDone) opts.onDone(imgUrl);
       return { url: imgUrl };
@@ -1240,6 +1363,24 @@
     PROVIDER_MAP: PROVIDER_MAP,
     VISION_MODELS: VISION_MODELS,
     IMAGE_MODELS: IMAGE_MODELS,
-    METASO_SUBJECT_ID: _metasoSubjectId()
+    METASO_SUBJECT_ID: _metasoSubjectId(),
+    // Issue #187：错误码 + 分类器（各页面统一用 window.showAIError 展示）
+    classifyError: classifyAIError,
+    ERROR_CODES: AI_ERROR_CODES
+  };
+
+  /* Issue #187：全局错误分类约定
+   *   window.AIError.CODES        → { NO_KEY, INVALID_KEY, QUOTA, NETWORK, SERVER }
+   *   window.AIError.MESSAGES     → code → { title, reason }
+   *   window.AIError.classify(err)→ { code, title, reason, retriable, needsKeySetup, status }
+   */
+  window.AIError = {
+    CODES: AI_ERROR_CODES,
+    MESSAGES: AI_ERROR_MESSAGES,
+    classify: classifyAIError,
+    text: function (code) {
+      var spec = AI_ERROR_MESSAGES[code];
+      return spec ? (spec.title + '：' + spec.reason) : '';
+    }
   };
 })();
