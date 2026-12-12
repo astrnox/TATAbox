@@ -398,7 +398,9 @@ html[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
 /* ----- 页面内容区域 ----- */
 .page-content {
   padding-top: calc(var(--header-height) + 32px);
-  padding-bottom: 48px;
+  /* Issue #183：底部为悬浮 Tab 栏预留安全区（--tabbar-safe 见 globals.css），
+     避免最后一行内容/主按钮被 Tab 栏遮挡。 */
+  padding-bottom: calc(48px + var(--tabbar-safe, 94px));
   min-height: calc(100vh - var(--header-height) - 200px);
   max-width: var(--content-max-width);
   margin: 0 auto;
@@ -554,7 +556,8 @@ html[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
 @media (max-width: 640px) {
   .page-content {
     padding-top: calc(var(--header-height) + 20px);
-    padding-bottom: 32px;
+    /* Issue #183：移动端同样为底部 Tab 栏留出安全区 */
+    padding-bottom: calc(32px + var(--tabbar-safe, 94px));
   }
   /* 首页 Hero 需与顶栏齐平：否则会被上面的 .page-content 规则顶出 20px 空档，
      首屏顶部多出一条露出页面底色的缝。 */

@@ -596,6 +596,13 @@ function renderPaper() {
 
   paperEl.innerHTML = html;
 
+  // Issue #188：每题底部挂「题目报错」入口（事件委托在 report-issue.js 内部绑定）
+  if (window.ReportIssue && typeof window.ReportIssue.attach === 'function') {
+    currentPaper.forEach((q, i) => {
+      window.ReportIssue.attach(document.getElementById('pq-' + i), q);
+    });
+  }
+
   // 打印本卷：A4 分页 + 每页页脚 TATAbox.cc.cd（window.PrintUtils，浏览器原生打印）
   // 「打印试卷」= 仅题目与选项；「打印答案」= 仅正确答案与解析（题目与答案分开出纸）
   const paperPrintBtn = document.getElementById('paperPrintBtn');

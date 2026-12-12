@@ -303,7 +303,7 @@
 
   <!-- 首屏关键 CSS：同步加载 -->
   <!-- Issue #108：首屏同步 CSS 合并为单文件（scripts/build-css-bundle.js 生成，减少 6→1 次串行请求） -->
-  <link rel="stylesheet" href="css/bundle-core.css?v=20261114b">
+  <link rel="stylesheet" href="css/bundle-core.css?v=20261212a">
   <!-- Issue #139：统一加载动画库（DNA 双螺旋 / 原子轨道 / 波浪 / 追点等，纯 CSS） -->
   <link rel="stylesheet" href="css/loaders.css?v=20260912a">
   <!-- 全站统一题图渲染 + 图片查看器（缩放/标注/下载）样式 -->
@@ -408,7 +408,9 @@
             <div class="header-more-label">学习</div>
             <a href="#/study?tab=hub" data-route="/study" role="menuitem">学习管理</a>
             <a href="#/dashboard" data-route="/dashboard" role="menuitem">仪表盘</a>
-            <a href="#/trends" data-route="/trends" role="menuitem">趋势</a>
+            <a href="#/analytics" data-route="/analytics" role="menuitem">学习分析</a>
+            <a href="#/progress" data-route="/progress" role="menuitem">进度地图</a>
+            <a href="#/trends" data-route="/trends" role="menuitem">学情趋势</a>
           </div>
           <div class="header-more-group">
             <div class="header-more-label">题库</div>
@@ -430,9 +432,9 @@
           </div>
           <div class="header-more-group">
             <div class="header-more-label">智能与社区</div>
-            <a href="#/tutor" data-route="/tutor" role="menuitem">AI 对话</a>
+            <a href="#/tutor" data-route="/tutor" role="menuitem">AI 导师</a>
             <a href="#/daily-billion" data-route="/daily-billion" role="menuitem">每日亿题</a>
-            <a href="#" role="menuitem" id="nav-leaderboard-btn-desktop">排行</a>
+            <a href="#" role="menuitem" id="nav-leaderboard-btn-desktop">排行榜</a>
           </div>
           <div class="header-more-group">
             <div class="header-more-label">账户</div>
@@ -477,8 +479,12 @@
         <div class="mn-section-label">学习</div>
         <a href="#/study?tab=hub" data-route="/study">学习管理</a>
         <a href="#/practice" data-route="/practice">练习</a>
-        <a href="#/exam" data-route="/exam">模考</a>
+        <a href="#/exam" data-route="/exam">模拟考试</a>
         <a href="#/wrongbook" data-route="/wrongbook">错题本</a>
+        <a href="#/dashboard" data-route="/dashboard">仪表盘</a>
+        <a href="#/analytics" data-route="/analytics">学习分析</a>
+        <a href="#/progress" data-route="/progress">进度地图</a>
+        <a href="#/trends" data-route="/trends">学情趋势</a>
       </div>
 
       <div class="mn-section">
@@ -503,18 +509,16 @@
 
       <div class="mn-section">
         <div class="mn-section-label">智能与社区</div>
-        <a href="#/tutor" data-route="/tutor">AI 对话</a>
+        <a href="#/tutor" data-route="/tutor">AI 导师</a>
         <a href="#/community" data-route="/community">社区</a>
         <a href="#/daily-billion" data-route="/daily-billion" class="mn-featured amber"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>每日亿题</a>
-        <a href="#" role="button" id="nav-leaderboard-btn">排行</a>
+        <a href="#" role="button" id="nav-leaderboard-btn">排行榜</a>
       </div>
 
       <div class="mn-section">
         <div class="mn-section-label">账户</div>
-        <a href="#/dashboard" data-route="/dashboard">仪表盘</a>
-        <a href="#/trends" data-route="/trends">趋势</a>
-        <a href="#/teacher" data-route="/teacher">教师</a>
         <a href="#/user" data-route="/user">我的</a>
+        <a href="#/teacher" data-route="/teacher">教师</a>
       </div>
     </div>
 
@@ -1216,7 +1220,7 @@
   <!-- ai-key-store.js 先行：提供加密/闭包化的 AI Key 存取（P1-3），供后续脚本使用 -->
   <script src="js/ai/ai-key-store.js?v=20260819a" defer></script>
   <!-- ai-client.js 先加载（纯前端 AI 调用，供 tutor/discussion 复用） -->
-  <script src="js/ai/ai-client.js?v=20260819a" defer></script>
+  <script src="js/ai/ai-client.js?v=20261212a" defer></script>
   <!-- v3.4 基础能力：事件总线 + IRT 引擎 + TTS + 白板 + 多智能体 -->
   <script src="js/core/event-bus.js?v=20260712k" defer></script>
   <!-- 统一会话落盘服务：practice/exam/quiz/每日亿题共用的「刷题→全局体系」入口（纯 typeof 守卫，无加载期依赖） -->
@@ -1236,20 +1240,20 @@
   <script src="js/pages/learning-hub.js?v=20260809f" defer></script>
   <script src="js/engagement/points-ui.js?v=20261206b" defer></script>
   <!-- P1-2 拆分：路由配置表先于 app.js 加载，app.js 通过全局 Routes 引用 -->
-  <script src="js/core/app-routes.js?v=20261206b" defer></script>
+  <script src="js/core/app-routes.js?v=20261212a" defer></script>
   <!-- P1-1 拆分：认证 UI / 搜索 / 排行榜（依赖 utils.js 的 escapeHtml，须在 app.js 前） -->
   <script src="js/core/auth-ui.js?v=20261206b" defer></script>
   <script src="js/core/app-search.js?v=20261009a" defer></script>
-  <script src="js/core/app-leaderboard.js?v=20261009a" defer></script>
+  <script src="js/core/app-leaderboard.js?v=20261212a" defer></script>
   <!-- v= 同时是动态 loadModule（practice/wrongbook/quiz 等 pages）的公共缓存键：
        修改任何 js/pages/* 后须同步 bump，避免部署窗口期旧页新逻辑错配 -->
-  <script src="js/core/app.js?v=20261206b" defer></script>
+  <script src="js/core/app.js?v=20261212a" defer></script>
   <!-- M-01：认证 / 首页辅助 / 路由 / 模块加载自 app.js 拆分（按依赖顺序加载） -->
   <script src="js/core/app-auth.js?v=20261206b" defer></script>
   <script src="js/core/app-home.js?v=20261206b" defer></script>
   <script src="js/pages/home-quiz.js?v=20261114b" defer></script>
-  <script src="js/core/app-router.js?v=20261206b" defer></script>
-  <script src="js/core/app-modules.js?v=20261206b" defer></script>
+  <script src="js/core/app-router.js?v=20261212a" defer></script>
+  <script src="js/core/app-modules.js?v=20261212a" defer></script>
   <script src="js/core/app-pages.js?v=20261031a" defer></script>
   <!-- M-01：隐私政策页/首次提示自 app.js 拆分，保持全局入口并由 app.js 运行时调用 -->
   <script src="js/core/app-privacy.js?v=20261031a" defer></script>
@@ -1271,10 +1275,10 @@
   <!-- Bio 分全局唯一实现（calcBioScore / computeBioDimensions）：预加载保证
        仪表盘/练习/诊断/记录落盘首屏即可算分，不依赖打开分析页才加载 analytic.js -->
   <script src="js/core/score-engine.js?v=20261013a" defer></script>
-  <script src="js/core/question-utils.js?v=20260809c" defer></script>
+  <script src="js/core/question-utils.js?v=20261212a" defer></script>
   <script src="js/core/loader.js?v=20260826a" defer></script>
   <script src="js/core/cell-loader.js?v=20260803a" defer></script>
-  <script src="js/core/shortcut-panel.js?v=20260803a" defer></script>
+  <script src="js/core/shortcut-panel.js?v=20261212a" defer></script>
   <script src="js/pages/onboarding.js?v=20260803a" defer></script>
 </head>  <!-- H-04：OpenMAIC 课堂脚本已随 /classroom 路由下线移除，不再进入首屏加载 -->
   <!-- 首页背景为纯 CSS 静态层次（原随机粒子背景脚本已移除：无脚本、零常驻动画） -->
@@ -1285,7 +1289,17 @@
   <!-- Issue #127：暗色/亮色模式切换过渡动画控制 -->
   <script src="js/core/theme-transition.js?v=20260828p3" defer></script>
   <!-- Issue #125：统一「温暖空状态」组件（错题/收藏/排行/流水等空区域） -->
-  <script src="js/core/empty-state.js?v=20260828p3" defer></script>
+  <script src="js/core/empty-state.js?v=20261212a" defer></script>
+  <!-- Issue #180：全局术语/学名速查面板（Ctrl/Cmd+K） -->
+  <script src="js/core/glossary-panel.js?v=20261212a" defer></script>
+  <!-- Issue #188：做题页「题目报错」直达 GitHub Issue 表单 -->
+  <script src="js/core/report-issue.js?v=20261212a" defer></script>
+  <!-- Issue #187：AI 错误分类统一提示（无 Key / Key 无效 / 额度 / 网络 / 服务端） -->
+  <script src="js/core/ai-error-ui.js?v=20261212a" defer></script>
+  <!-- Issue #231：个人知识库存储（IndexedDB，供 AI 导师检索引用） -->
+  <script src="js/core/kb-store.js?v=20261212a" defer></script>
+  <!-- Issue #230：大资产外链基址（默认空 = 本地路径，行为不变） -->
+  <script src="js/core/asset-base.js?v=20261212a" defer></script>
   <!-- Issue #136：轻量成就/激励引擎（游客与本地场景，登录用户云端徽章不受影响） -->
   <script src="js/engagement/achievements.js?v=20260828p3" defer></script>
 </body>

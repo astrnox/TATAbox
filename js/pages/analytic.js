@@ -331,7 +331,7 @@ function injectAnalyticsStyles() {
       padding-right: 8px;
       font-size: 0.7rem;
       font-weight: 600;
-      color: #fff;
+      color: var(--color-text-inverse);
       transition: width 0.6s ease;
       min-width: 0;
     }
@@ -500,13 +500,14 @@ function renderRadarChart(container, stats) {
   const startAngle = -Math.PI / 2;
 
   const bioScore = calcBioScore(stats);
+  // Issue #182：图表分类色走主题 token，暗色模式自动提亮
   const dims = [
-    { key: 'B', label: '基础力', desc: '正确率', color: '#22c55e' },
-    { key: 'I', label: '洞察力', desc: '全对率', color: '#3b82f6' },
-    { key: 'O', label: '活跃度', desc: '练习量', color: '#f59e0b' },
-    { key: 'G', label: '成长性', desc: '进步趋势', color: '#8b5cf6' },
-    { key: 'C', label: '一致性', desc: '稳定性', color: '#06b6d4' },
-    { key: 'D', label: '突破力', desc: '难度', color: '#ef4444' }
+    { key: 'B', label: '基础力', desc: '正确率', color: 'var(--chart-1)' },
+    { key: 'I', label: '洞察力', desc: '全对率', color: 'var(--chart-2)' },
+    { key: 'O', label: '活跃度', desc: '练习量', color: 'var(--chart-3)' },
+    { key: 'G', label: '成长性', desc: '进步趋势', color: 'var(--chart-4)' },
+    { key: 'C', label: '一致性', desc: '稳定性', color: 'var(--chart-5)' },
+    { key: 'D', label: '突破力', desc: '难度', color: 'var(--chart-6)' }
   ];
 
   let svg = '<svg class="radar-svg" viewBox="0 0 320 340" width="320" height="340">';
@@ -553,7 +554,7 @@ function renderRadarChart(container, stats) {
 
   // 数据点圆
   dataPoints.forEach(function(p, i) {
-    svg += `<circle cx="${p.x}" cy="${p.y}" r="4" fill="${p.dim.color}" stroke="#fff" stroke-width="1.5"/>`;
+    svg += `<circle cx="${p.x}" cy="${p.y}" r="4" fill="${p.dim.color}" stroke="var(--color-surface)" stroke-width="1.5"/>`;
   });
 
   // 标签
@@ -983,7 +984,7 @@ function renderAnalyticsPage(target) {
           <h2 style="font-size:22px;font-weight:600;margin-bottom:8px;color:var(--text-primary);">学习分析需要登录</h2>
           <p style="font-size:14px;color:var(--text-secondary);margin-bottom:24px;line-height:1.6;">登录后即可查看你的学习进度、能力雷达图和错题本</p>
           <button data-on='["_cspShowAuth"]' style="
-            background:var(--color-sage);color:#fff;border:none;padding:12px 32px;border-radius:var(--radius-full);
+            background:var(--color-sage);color:var(--color-text-inverse);border:none;padding:12px 32px;border-radius:var(--radius-full);
             font-size:15px;font-weight:500;cursor:pointer;transition:all 0.2s;
           " data-on-mouseover='["_cspHoverIn","__this"]' data-on-mouseout='["_cspHoverOut","__this"]'>立即登录</button>
         </div>
@@ -1023,7 +1024,7 @@ function renderAnalyticsPage(target) {
       '<div><div style="font-size:24px;font-weight:700;color:var(--color-sage);">' + todayCompleted + '/' + habits.length + '</div><div style="font-size:12px;color:var(--text-muted);">今日完成</div></div>' +
       '<div><div style="font-size:12px;color:var(--text-muted);margin-bottom:4px;">最近徽章</div>' + (badgesHtml || '<span style="font-size:12px;color:var(--text-muted);">暂无</span>') + '</div>' +
       '</div>' +
-      '<a href="#/habits" style="background:var(--color-sage);color:#fff;padding:8px 20px;border-radius:var(--radius-full);font-size:13px;text-decoration:none;">查看详情</a>' +
+      '<a href="#/habits" style="background:var(--color-sage);color:var(--color-text-inverse);padding:8px 20px;border-radius:var(--radius-full);font-size:13px;text-decoration:none;">查看详情</a>' +
       '</div>' +
       '</div>';
   }

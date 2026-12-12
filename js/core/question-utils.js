@@ -12,6 +12,106 @@
   var MIN_ANSWERS_FOR_ADJUST = 5; // 至少5次答题才调整难度
   var ACCURACY_THRESHOLDS = [0, 0.85, 0.7, 0.5, 0.3, 0]; // 正确率阈值：>=85%→1级, >=70%→2级, >=50%→3级, >=30%→4级, <30%→5级
 
+  /* ======================= 真题溯源字段（Issue #177） =======================
+   * source      —— 可空：'league'（联赛真题）| 'gaokao'（高考真题）| 'mock'（模拟题）
+   * source_year —— 可空：整数年份（如 2024）
+   * 约定：两个字段都可缺省；缺省或非法时一律按「未标注」处理（不写回题库、不做批量迁移），
+   *      老题因此天然向后兼容。读取端请用 getQuestionSourceType / getQuestionSourceYear，
+   *      不要直接读 q.source —— 云端/本地题库规范化（loader._normalizeQuestion）会把
+   *      source 覆写为 'supabase' / 'local'，且练习页来源筛选（QuestionModel.getQuestionSourceKey）
+   *      对 source 的语义是自由文本（如「高考|全国卷」），与本字段互不影响。
+   */
+  var QUESTION_SOURCE_TYPE_LABELS = {
+    league: '联赛真题',
+    gaokao: '高考真题',
+    mock: '模拟题'
+  };
+  // 常见别名 → 规范值（便于与既有 competition / tags 词表对接）
+  var QUESTION_SOURCE_TYPE_ALIASES = {
+    competition: 'league',
+    cnbo: 'league',
+    cnbo_league: 'league',
+    ibo: 'league',
+    gk: 'gaokao',
+    gaokao_real: 'gaokao',
+    simulation: 'mock',
+    model: 'mock',
+    mock_exam: 'mock'
+  };
+  var QUESTION_SOURCE_YEAR_UNKNOWN = '未标注';
+
+  /**
+   * 归一 source 取值：非法/空 → ''（视为未标注）
+   * @param {*} value
+   * @returns {''|'league'|'gaokao'|'mock'}
+   */
+  function normalizeQuestionSourceType(value) {
+    if (value === null || value === undefined) return '';
+    var v = String(value).trim().toLowerCase();
+    if (!v) return '';
+    if (QUESTION_SOURCE_TYPE_LABELS[v]) return v;
+    if (QUESTION_SOURCE_TYPE_ALIASES[v]) return QUESTION_SOURCE_TYPE_ALIASES[v];
+    return '';
+  }
+
+  /**
+   * 取题目的真题来源类型（可空）
+   * @param {Object|string} qOrValue 题目对象或原始取值
+   * @returns {''|'league'|'gaokao'|'mock'}
+   */
+  function getQuestionSourceType(qOrValue) {
+    if (qOrValue && typeof qOrValue === 'object') {
+      return normalizeQuestionSourceType(qOrValue.source);
+    }
+    return normalizeQuestionSourceType(qOrValue);
+  }
+
+  /**
+   * 归一 source_year：非法/越界 → null（「未标注」）
+   * @param {*} value
+   * @returns {number|null}
+   */
+  function normalizeQuestionSourceYear(value) {
+    if (value === null || value === undefined || value === '') return null;
+    var n = parseInt(value, 10);
+    if (!isFinite(n) || n < 1900 || n > 2200) return null;
+    return n;
+  }
+
+  /**
+   * 取题目的真题年份（可空）。兼容顺序：source_year → sourceYear → year（历史字段）
+   * @param {Object|string|number} qOrValue
+   * @returns {number|null} null 表示「未标注」
+   */
+  function getQuestionSourceYear(qOrValue) {
+    if (!qOrValue || typeof qOrValue !== 'object') {
+      return normalizeQuestionSourceYear(qOrValue);
+    }
+    if (qOrValue.source_year !== undefined && qOrValue.source_year !== null) {
+      return normalizeQuestionSourceYear(qOrValue.source_year);
+    }
+    if (qOrValue.sourceYear !== undefined && qOrValue.sourceYear !== null) {
+      return normalizeQuestionSourceYear(qOrValue.sourceYear);
+    }
+    return normalizeQuestionSourceYear(qOrValue.year);
+  }
+
+  /**
+   * 透传 source / source_year 到目标对象（规范化题目时调用）。
+   * 字段缺失或非法时不写目标，保持原样，避免给老题塞 null。
+   * @param {Object} target 目标题目对象
+   * @param {Object} q 来源题目对象
+   * @returns {Object} target
+   */
+  function applyQuestionSourceFields(target, q) {
+    if (!target || typeof target !== 'object') return target;
+    var type = getQuestionSourceType(q);
+    var year = getQuestionSourceYear(q);
+    if (type) target.source = type;
+    if (year !== null) target.source_year = year;
+    return target;
+  }
+
   /**
    * 获取题目难度统计
    * 返回 { total: 总答题次数, correct: 正确次数, accuracy: 正确率, baseDifficulty: 原始难度, adjustedDifficulty: 调整后难度 }
@@ -337,6 +437,15 @@
   var escapeHtml = window.escapeHtml;
 
   // 导出到全局
+  // Issue #177：真题溯源字段（source / source_year，均可空）
+  window.QUESTION_SOURCE_TYPE_LABELS = QUESTION_SOURCE_TYPE_LABELS;
+  window.QUESTION_SOURCE_YEAR_UNKNOWN = QUESTION_SOURCE_YEAR_UNKNOWN;
+  window.normalizeQuestionSourceType = normalizeQuestionSourceType;
+  window.normalizeQuestionSourceYear = normalizeQuestionSourceYear;
+  window.getQuestionSourceType = getQuestionSourceType;
+  window.getQuestionSourceYear = getQuestionSourceYear;
+  window.applyQuestionSourceFields = applyQuestionSourceFields;
+
   window.getQuestionDifficultyStats = getQuestionDifficultyStats;
   window.recordQuestionAnswer = recordQuestionAnswer;
   window.getQuestionDifficultyLabel = getQuestionDifficultyLabel;
