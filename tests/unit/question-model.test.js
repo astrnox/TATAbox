@@ -408,6 +408,6 @@ describe('模块映射 / 分值 / 文案兜底', () => {
   });
 
   test('getStatTypeLabel：未知类型回退 MTF 文案', () => {
-    expect(QuestionModel.getStatTypeLabel('unknown_type')).toBe('多重判断题');
+    expect(QuestionModel.getStatTypeLabel('unknown_type')).toBe('配对判断(MTF)');
   });
 });
