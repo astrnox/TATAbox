@@ -1,0 +1,43 @@
+{
+  "category": "gaokao",
+  "concept": "翻译过程与密码子",
+  "difficulty": "high_school",
+  "examType": "gaokao",
+  "explanation": "A【对】依据：核糖体读取 mRNA 的方向是 5′→3′，肽链从 N 端向 C 端延伸。\nB【对】依据：多聚核糖体结构使一条 mRNA 同时被多个核糖体翻译，提高翻译效率，产物肽链相同。\nC【对】依据：tRNA 反密码子按碱基互补配对原则与 mRNA 密码子结合，将对应氨基酸带入核糖体。\nD【错】错因：终止密码子不编码氨基酸，只作为翻译终止信号。",
+  "question": "翻译是在核糖体上以 mRNA 为模板合成蛋白质的过程。下列叙述判断正误。",
+  "references": [],
+  "source": "gaokao",
+  "source_year": 2022,
+  "subQuestions": [
+    {
+      "answer": true,
+      "label": "A",
+      "text": "核糖体沿 mRNA 从 5′ 端向 3′ 端移动"
+    },
+    {
+      "answer": true,
+      "label": "B",
+      "text": "一个 mRNA 分子上可结合多个核糖体，同时合成多条相同的肽链"
+    },
+    {
+      "answer": true,
+      "label": "C",
+      "text": "翻译时 tRNA 的反密码子与 mRNA 的密码子互补配对"
+    },
+    {
+      "answer": false,
+      "label": "D",
+      "text": "终止密码子编码氨基酸并同时终止翻译"
+    }
+  ],
+  "subject": "分子生物学",
+  "tags": [
+    "translation",
+    "module_1",
+    "分子生物学",
+    "翻译过程与密码子"
+  ],
+  "target": "high_school",
+  "type": "mtf",
+  "year": 2022
+}

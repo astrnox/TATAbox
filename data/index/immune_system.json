@@ -17,6 +17,23 @@
     "target": "competition",
     "year": null
   },
+  "M3-01-6d7e12a3": {
+    "diff": "high_school",
+    "difficulty": "high_school",
+    "has_image": false,
+    "len": 28,
+    "module": "module_3",
+    "src": "immune_system",
+    "tag": "immune_system",
+    "tags": [
+      "immune_system",
+      "module_3",
+      "免疫学",
+      "特异性免疫与免疫记忆"
+    ],
+    "target": "high_school",
+    "year": null
+  },
   "M3-01-7c52c506": {
     "diff": "league",
     "difficulty": "league",

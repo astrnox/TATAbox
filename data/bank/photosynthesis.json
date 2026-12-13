@@ -94,5 +94,48 @@
     ],
     "target": "competition",
     "type": "mtf"
+  },
+  "M2-02-e43eef89": {
+    "category": "gaokao",
+    "concept": "光合作用的光反应与暗反应",
+    "difficulty": "high_school",
+    "examType": "gaokao",
+    "explanation": "A【对】依据：叶绿素主要吸收红光和蓝紫光，类胡萝卜素主要吸收蓝紫光。\nB【对】依据：光反应为暗反应提供 ATP 和 NADPH，用于 C3 的还原并再生 C5。\nC【对】依据：停止光照后 ATP、NADPH 减少，C3 还原受阻而积累；C5 因不能再生且仍被固定消耗而减少。\nD【错】错因：同位素标记实验证明光合作用释放的 O2 来自水的光解，而不是 CO2。",
+    "question": "某绿色植物在适宜条件下进行光合作用，突然改变光照强度后测定相关物质含量变化。下列叙述判断正误。",
+    "references": [],
+    "source": "gaokao",
+    "source_year": 2023,
+    "subQuestions": [
+      {
+        "answer": true,
+        "label": "A",
+        "text": "叶绿素主要吸收红光和蓝紫光"
+      },
+      {
+        "answer": true,
+        "label": "B",
+        "text": "光反应产生的 ATP 和 NADPH 用于暗反应中 C3 的还原"
+      },
+      {
+        "answer": true,
+        "label": "C",
+        "text": "突然停止光照，短时间内 C3 含量增多、C5 含量减少"
+      },
+      {
+        "answer": false,
+        "label": "D",
+        "text": "光合作用释放的 O2 全部来自 CO2"
+      }
+    ],
+    "subject": "植物生理学",
+    "tags": [
+      "photosynthesis",
+      "module_2",
+      "植物生理学",
+      "光合作用的光反应与暗反应"
+    ],
+    "target": "high_school",
+    "type": "mtf",
+    "year": 2023
   }
 }

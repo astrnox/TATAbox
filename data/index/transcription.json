@@ -15,5 +15,22 @@
     ],
     "target": "competition",
     "year": null
+  },
+  "M1-01-adccbe58": {
+    "diff": "high_school",
+    "difficulty": "high_school",
+    "has_image": false,
+    "len": 35,
+    "module": "module_1",
+    "src": "transcription",
+    "tag": "transcription",
+    "tags": [
+      "transcription",
+      "module_1",
+      "分子生物学",
+      "转录与翻译的分子基础"
+    ],
+    "target": "high_school",
+    "year": null
   }
 }

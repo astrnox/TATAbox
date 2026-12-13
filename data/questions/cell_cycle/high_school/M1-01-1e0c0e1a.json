@@ -1,0 +1,43 @@
+{
+  "category": "gaokao",
+  "concept": "细胞周期、癌变与细胞分化",
+  "difficulty": "high_school",
+  "examType": "gaokao",
+  "explanation": "A【对】依据：分裂间期完成 DNA 复制和有关蛋白质合成，占细胞周期的绝大部分时间。\nB【对】依据：原癌基因促进细胞增殖、抑癌基因抑制异常增殖，两类基因突变积累可导致细胞失控增殖。\nC【对】依据：癌细胞糖蛋白等物质减少，细胞间黏着性降低，易分散转移。\nD【错】错因：部分细胞分裂后暂不分裂（如神经细胞）或进入分化，并非都立即进入下一个周期。",
+  "question": "细胞增殖、分化与癌变与细胞周期调控密切相关。下列叙述判断正误。",
+  "references": [],
+  "source": "gaokao",
+  "source_year": 2021,
+  "subQuestions": [
+    {
+      "answer": true,
+      "label": "A",
+      "text": "细胞周期中分裂间期持续的时间长于分裂期"
+    },
+    {
+      "answer": true,
+      "label": "B",
+      "text": "原癌基因和抑癌基因发生突变可能导致细胞无限增殖"
+    },
+    {
+      "answer": true,
+      "label": "C",
+      "text": "癌细胞膜表面糖蛋白减少，容易在体内分散和转移"
+    },
+    {
+      "answer": false,
+      "label": "D",
+      "text": "所有细胞分裂后都立即进入下一个细胞周期"
+    }
+  ],
+  "subject": "细胞生物学",
+  "tags": [
+    "cell_cycle",
+    "module_1",
+    "细胞生物学",
+    "细胞周期、癌变与细胞分化"
+  ],
+  "target": "high_school",
+  "type": "mtf",
+  "year": 2021
+}

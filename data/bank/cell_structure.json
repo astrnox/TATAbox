@@ -1,4 +1,47 @@
 {
+  "M1-01-c8e631a5": {
+    "category": "gaokao",
+    "concept": "细胞器的结构与功能",
+    "difficulty": "high_school",
+    "examType": "gaokao",
+    "explanation": "A【对】依据：溶酶体内含多种水解酶，膜破裂后酶释放会水解自身结构，因此溶酶体膜完整性对细胞很重要。\nB【错】错因：线粒体和叶绿体含 DNA 与 RNA，核糖体含 rRNA，均含核酸，“唯一”不成立。\nC【对】依据：分泌蛋白经内质网初步加工后，由高尔基体进一步加工、分类并包装运输。\nD【对】依据：线粒体与叶绿体均为双层膜，含少量 DNA 和核糖体，可合成部分自身蛋白质。",
+    "question": "真核细胞中各种细胞器分工合作完成生命活动。下列关于细胞器结构与功能的叙述，判断正误。",
+    "references": [],
+    "source": "gaokao",
+    "source_year": 2023,
+    "subQuestions": [
+      {
+        "answer": true,
+        "label": "A",
+        "text": "溶酶体膜破裂后释放的水解酶会破坏细胞自身的结构"
+      },
+      {
+        "answer": false,
+        "label": "B",
+        "text": "核糖体是细胞中唯一含有核酸的细胞器"
+      },
+      {
+        "answer": true,
+        "label": "C",
+        "text": "高尔基体参与分泌蛋白的加工、分类和包装"
+      },
+      {
+        "answer": true,
+        "label": "D",
+        "text": "叶绿体和线粒体都是双层膜结构，且都能合成部分自身蛋白质"
+      }
+    ],
+    "subject": "细胞生物学",
+    "tags": [
+      "cell_structure",
+      "module_1",
+      "细胞生物学",
+      "细胞器的结构与功能"
+    ],
+    "target": "high_school",
+    "type": "mtf",
+    "year": 2023
+  },
   "M1-01-e9bacfd5": {
     "concept": "原核细胞与真核细胞的比较",
     "difficulty": "league",

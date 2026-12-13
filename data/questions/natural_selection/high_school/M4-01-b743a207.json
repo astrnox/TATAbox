@@ -1,0 +1,43 @@
+{
+  "category": "gaokao",
+  "concept": "自然选择与生物进化",
+  "difficulty": "high_school",
+  "examType": "gaokao",
+  "explanation": "A【对】依据：自然选择通过保留有利表现型、淘汰不利表现型发挥作用，直接对象是表现型。\nB【对】依据：突变和基因重组产生可遗传变异，为进化提供原材料。\nC【对】依据：生殖隔离是新物种形成的标志，地理隔离可促进生殖隔离的形成。\nD【错】错因：生物进化的实质是种群基因频率的定向改变，而不是基因型频率的改变。",
+  "question": "现代生物进化理论以自然选择学说为核心。下列叙述判断正误。",
+  "references": [],
+  "source": "gaokao",
+  "source_year": 2022,
+  "subQuestions": [
+    {
+      "answer": true,
+      "label": "A",
+      "text": "自然选择直接作用于个体的表现型"
+    },
+    {
+      "answer": true,
+      "label": "B",
+      "text": "突变和基因重组为生物进化提供原材料"
+    },
+    {
+      "answer": true,
+      "label": "C",
+      "text": "隔离是新物种形成的必要条件"
+    },
+    {
+      "answer": false,
+      "label": "D",
+      "text": "生物进化的实质是种群基因型频率的改变"
+    }
+  ],
+  "subject": "进化生物学",
+  "tags": [
+    "natural_selection",
+    "module_4",
+    "进化生物学",
+    "自然选择与生物进化"
+  ],
+  "target": "high_school",
+  "type": "mtf",
+  "year": 2022
+}

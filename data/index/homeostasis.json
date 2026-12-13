@@ -16,6 +16,23 @@
     "target": "competition",
     "year": null
   },
+  "M3-01-24a62bb1": {
+    "diff": "high_school",
+    "difficulty": "high_school",
+    "has_image": false,
+    "len": 28,
+    "module": "module_3",
+    "src": "homeostasis",
+    "tag": "homeostasis",
+    "tags": [
+      "homeostasis",
+      "module_3",
+      "动物生理学",
+      "内环境稳态与激素调节"
+    ],
+    "target": "high_school",
+    "year": null
+  },
   "M3-02-2783ee8e": {
     "diff": "league",
     "difficulty": "league",

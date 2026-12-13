@@ -15,5 +15,22 @@
     ],
     "target": "competition",
     "year": null
+  },
+  "M1-01-fd4415ad": {
+    "diff": "high_school",
+    "difficulty": "high_school",
+    "has_image": false,
+    "len": 36,
+    "module": "module_1",
+    "src": "translation",
+    "tag": "translation",
+    "tags": [
+      "translation",
+      "module_1",
+      "分子生物学",
+      "翻译过程与密码子"
+    ],
+    "target": "high_school",
+    "year": null
   }
 }

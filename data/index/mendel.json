@@ -16,6 +16,23 @@
     "target": "competition",
     "year": null
   },
+  "M4-02-924902d0": {
+    "diff": "high_school",
+    "difficulty": "high_school",
+    "has_image": false,
+    "len": 50,
+    "module": "module_4",
+    "src": "mendel",
+    "tag": "mendel",
+    "tags": [
+      "mendel",
+      "module_4",
+      "遗传学",
+      "分离定律与自由组合定律"
+    ],
+    "target": "high_school",
+    "year": null
+  },
   "M4-02-b7873823": {
     "diff": "league",
     "difficulty": "league",

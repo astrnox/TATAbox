@@ -1,0 +1,43 @@
+{
+  "category": "gaokao",
+  "concept": "基因工程的基本工具与操作流程",
+  "difficulty": "high_school",
+  "examType": "gaokao",
+  "explanation": "A【对】依据：限制性核酸内切酶识别特定序列并在特定位点切割磷酸二酯键。\nB【对】依据：DNA 连接酶催化目的基因与载体间磷酸二酯键的形成，构建重组 DNA。\nC【对】依据：农杆菌的 Ti 质粒可携带目的基因整合到植物细胞染色体上，是常用转化方法。\nD【错】错因：PCR 通过高温使 DNA 双链变性打开，不需要解旋酶。",
+  "question": "基因工程通过体外重组 DNA 实现定向改造生物。下列叙述判断正误。",
+  "references": [],
+  "source": "gaokao",
+  "source_year": 2023,
+  "subQuestions": [
+    {
+      "answer": true,
+      "label": "A",
+      "text": "限制酶能识别特定核苷酸序列并在特定位点切割 DNA"
+    },
+    {
+      "answer": true,
+      "label": "B",
+      "text": "DNA 连接酶能将目的基因与载体连接形成重组 DNA"
+    },
+    {
+      "answer": true,
+      "label": "C",
+      "text": "农杆菌转化法是导入植物细胞目的基因的常用方法"
+    },
+    {
+      "answer": false,
+      "label": "D",
+      "text": "PCR 扩增目的基因时需要解旋酶打开 DNA 双链"
+    }
+  ],
+  "subject": "生物技术",
+  "tags": [
+    "genetic_engineering",
+    "module_4",
+    "生物技术",
+    "基因工程的基本工具与操作流程"
+  ],
+  "target": "high_school",
+  "type": "mtf",
+  "year": 2023
+}

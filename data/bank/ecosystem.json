@@ -37,6 +37,49 @@
     "target": "competition",
     "type": "mtf"
   },
+  "M3-01-398eb5c6": {
+    "category": "gaokao",
+    "concept": "生态系统的能量流动与物质循环",
+    "difficulty": "high_school",
+    "examType": "gaokao",
+    "explanation": "A【对】依据：能量沿食物链单向流动，相邻营养级传递效率约 10%～20%，逐级递减。\nB【对】依据：碳在生物群落与无机环境之间主要以 CO2 形式往复循环。\nC【对】依据：分解者把动植物遗体、排遗物中的有机物分解为无机物，归还无机环境。\nD【错】错因：营养结构越复杂，自我调节能力越强，抵抗力稳定性越高。",
+    "question": "生态系统通过能量流动和物质循环维持正常功能。下列叙述判断正误。",
+    "references": [],
+    "source": "gaokao",
+    "source_year": 2022,
+    "subQuestions": [
+      {
+        "answer": true,
+        "label": "A",
+        "text": "能量流动是单向的、逐级递减的"
+      },
+      {
+        "answer": true,
+        "label": "B",
+        "text": "碳在生物群落与非生物环境之间主要以 CO2 形式循环"
+      },
+      {
+        "answer": true,
+        "label": "C",
+        "text": "分解者能将有机物分解为无机物，促进物质循环"
+      },
+      {
+        "answer": false,
+        "label": "D",
+        "text": "生态系统的抵抗力稳定性与营养结构复杂程度无关"
+      }
+    ],
+    "subject": "生态学",
+    "tags": [
+      "ecosystem",
+      "module_3",
+      "生态学",
+      "生态系统的能量流动与物质循环"
+    ],
+    "target": "high_school",
+    "type": "mtf",
+    "year": 2022
+  },
   "M3-02-66196f77": {
     "category": "ggbo",
     "concept": "营养级联效应",

@@ -38,6 +38,49 @@
     "target": "competition",
     "type": "mtf"
   },
+  "M4-02-924902d0": {
+    "category": "gaokao",
+    "concept": "分离定律与自由组合定律",
+    "difficulty": "high_school",
+    "examType": "gaokao",
+    "explanation": "A【对】依据：两对相对性状独立遗传时，双杂合子自交可出现 9∶3∶3∶1 的性状分离，包含双隐性类型。\nB【对】依据：与隐性纯合子测交，后代表现型及比例可反映显性个体的基因型。\nC【对】依据：两对等位基因独立遗传，减数分裂时自由组合，产生 DR、Dr、dR、dr 四种配子且比例相等。\nD【错】错因：题干描述的是分离定律的实质；自由组合定律的实质是非同源染色体上的非等位基因自由组合。",
+    "question": "豌豆高茎（D）对矮茎（d）为显性，圆粒（R）对皱粒（r）为显性，两对基因独立遗传。下列叙述判断正误。",
+    "references": [],
+    "source": "gaokao",
+    "source_year": 2023,
+    "subQuestions": [
+      {
+        "answer": true,
+        "label": "A",
+        "text": "高茎圆粒豌豆自交后代出现矮茎皱粒，说明两对基因遵循自由组合定律"
+      },
+      {
+        "answer": true,
+        "label": "B",
+        "text": "测交可用于判断显性个体的基因型"
+      },
+      {
+        "answer": true,
+        "label": "C",
+        "text": "基因型为 DdRr 的个体可产生 4 种配子，比例为 1∶1∶1∶1"
+      },
+      {
+        "answer": false,
+        "label": "D",
+        "text": "自由组合定律的实质是等位基因随同源染色体的分开而分离"
+      }
+    ],
+    "subject": "遗传学",
+    "tags": [
+      "mendel",
+      "module_4",
+      "遗传学",
+      "分离定律与自由组合定律"
+    ],
+    "target": "high_school",
+    "type": "mtf",
+    "year": 2023
+  },
   "M4-02-b7873823": {
     "concept": "独立分配与非连锁染色体的关联（染色体间连锁不平衡）",
     "difficulty": "league",

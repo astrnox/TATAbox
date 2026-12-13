@@ -16,6 +16,23 @@
     "target": "competition",
     "year": null
   },
+  "M3-01-c2b300e9": {
+    "diff": "high_school",
+    "difficulty": "high_school",
+    "has_image": false,
+    "len": 31,
+    "module": "module_3",
+    "src": "population_eco",
+    "tag": "population_eco",
+    "tags": [
+      "population_eco",
+      "module_3",
+      "生态学",
+      "种群的数量特征与数量变化"
+    ],
+    "target": "high_school",
+    "year": null
+  },
   "M3-02-44c6010b": {
     "diff": "league",
     "difficulty": "league",

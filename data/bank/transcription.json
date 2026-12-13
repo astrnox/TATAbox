@@ -36,5 +36,48 @@
     ],
     "target": "competition",
     "type": "mtf"
+  },
+  "M1-01-adccbe58": {
+    "category": "gaokao",
+    "concept": "转录与翻译的分子基础",
+    "difficulty": "high_school",
+    "examType": "gaokao",
+    "explanation": "A【对】依据：转录时 RNA 聚合酶识别启动子，以 DNA 的一条链为模板，按碱基互补配对原则合成 RNA。\nB【错】错因：一种 tRNA 只能携带一种氨基酸，但一种氨基酸可由一种或多种 tRNA 携带。\nC【对】依据：多种密码子编码同一种氨基酸，碱基替换后可能仍编码原氨基酸，降低突变对蛋白质的影响。\nD【对】依据：真核细胞 DNA 主要在细胞核，转录在核内；翻译的场所是细胞质中的核糖体。",
+    "question": "基因表达包括转录和翻译两个阶段。下列关于基因表达过程的叙述，判断正误。",
+    "references": [],
+    "source": "gaokao",
+    "source_year": 2020,
+    "subQuestions": [
+      {
+        "answer": true,
+        "label": "A",
+        "text": "转录以 DNA 的一条链为模板，RNA 聚合酶催化核糖核苷酸聚合"
+      },
+      {
+        "answer": false,
+        "label": "B",
+        "text": "一种 tRNA 可以携带多种氨基酸"
+      },
+      {
+        "answer": true,
+        "label": "C",
+        "text": "密码子的简并性有利于减少基因突变对蛋白质结构的影响"
+      },
+      {
+        "answer": true,
+        "label": "D",
+        "text": "真核细胞中转录主要在细胞核内进行，翻译在核糖体上进行"
+      }
+    ],
+    "subject": "分子生物学",
+    "tags": [
+      "transcription",
+      "module_1",
+      "分子生物学",
+      "转录与翻译的分子基础"
+    ],
+    "target": "high_school",
+    "type": "mtf",
+    "year": 2020
   }
 }

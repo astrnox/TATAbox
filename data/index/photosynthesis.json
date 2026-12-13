@@ -33,5 +33,22 @@
     ],
     "target": "competition",
     "year": null
+  },
+  "M2-02-e43eef89": {
+    "diff": "high_school",
+    "difficulty": "high_school",
+    "has_image": false,
+    "len": 47,
+    "module": "module_2",
+    "src": "photosynthesis",
+    "tag": "photosynthesis",
+    "tags": [
+      "photosynthesis",
+      "module_2",
+      "植物生理学",
+      "光合作用的光反应与暗反应"
+    ],
+    "target": "high_school",
+    "year": null
   }
 }

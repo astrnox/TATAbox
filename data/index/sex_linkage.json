@@ -1,4 +1,21 @@
 {
+  "M4-01-7da900c7": {
+    "diff": "high_school",
+    "difficulty": "high_school",
+    "has_image": false,
+    "len": 29,
+    "module": "module_4",
+    "src": "sex_linkage",
+    "tag": "sex_linkage",
+    "tags": [
+      "sex_linkage",
+      "module_4",
+      "遗传学",
+      "伴性遗传的特点"
+    ],
+    "target": "high_school",
+    "year": null
+  },
   "M4-01-9282854c": {
     "diff": "league",
     "difficulty": "league",

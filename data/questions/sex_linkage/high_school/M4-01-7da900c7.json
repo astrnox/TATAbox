@@ -1,0 +1,43 @@
+{
+  "category": "gaokao",
+  "concept": "伴性遗传的特点",
+  "difficulty": "high_school",
+  "examType": "gaokao",
+  "explanation": "A【对】依据：男性只有一条 X 染色体，携带一个隐性致病基因即患病，故男性患者多于女性。\nB【错】错因：男性患者将致病基因传给女儿，但女儿另一条 X 来自母亲；若母亲正常且不携带致病基因，女儿为携带者而不患病。\nC【对】依据：女性色盲的两条 X 均带致病基因，其中一条来自父亲，父亲只有一条 X，故父亲必为色盲。\nD【对】依据：致病基因常由母亲传给儿子、父亲传给女儿，表现交叉遗传。",
+  "question": "红绿色盲由 X 染色体上的隐性基因控制。下列叙述判断正误。",
+  "references": [],
+  "source": "gaokao",
+  "source_year": 2020,
+  "subQuestions": [
+    {
+      "answer": true,
+      "label": "A",
+      "text": "红绿色盲男性患者多于女性患者"
+    },
+    {
+      "answer": false,
+      "label": "B",
+      "text": "男性色盲患者的女儿一定患色盲"
+    },
+    {
+      "answer": true,
+      "label": "C",
+      "text": "女性色盲患者的父亲一定患色盲"
+    },
+    {
+      "answer": true,
+      "label": "D",
+      "text": "伴 X 染色体隐性遗传病常表现出交叉遗传的特点"
+    }
+  ],
+  "subject": "遗传学",
+  "tags": [
+    "sex_linkage",
+    "module_4",
+    "遗传学",
+    "伴性遗传的特点"
+  ],
+  "target": "high_school",
+  "type": "mtf",
+  "year": 2020
+}

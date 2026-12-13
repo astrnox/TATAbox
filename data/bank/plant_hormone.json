@@ -1,4 +1,47 @@
 {
+  "M2-01-abc5375f": {
+    "category": "gaokao",
+    "concept": "生长素的作用特点与植物激素",
+    "difficulty": "high_school",
+    "examType": "gaokao",
+    "explanation": "A【对】依据：低浓度促进生长、高浓度抑制生长，是生长素作用两重性的表现。\nB【错】错因：侧芽对生长素更敏感，顶芽产生的生长素向下运输积累在侧芽，抑制侧芽生长。\nC【对】依据：生长素极性运输需载体和能量，属于主动运输，方向为形态学上端到下端。\nD【对】依据：乙烯促进果实成熟、促进器官脱落，并抑制茎的伸长生长。",
+    "question": "植物激素对植物生长发育起重要调节作用。下列叙述判断正误。",
+    "references": [],
+    "source": "gaokao",
+    "source_year": 2022,
+    "subQuestions": [
+      {
+        "answer": true,
+        "label": "A",
+        "text": "生长素浓度过高时抑制生长，体现生长素作用的两重性"
+      },
+      {
+        "answer": false,
+        "label": "B",
+        "text": "顶端优势现象说明侧芽对生长素的敏感程度低于顶芽"
+      },
+      {
+        "answer": true,
+        "label": "C",
+        "text": "生长素在胚芽鞘中可进行极性运输，该过程属于主动运输"
+      },
+      {
+        "answer": true,
+        "label": "D",
+        "text": "乙烯能促进果实成熟，也能抑制茎的伸长生长"
+      }
+    ],
+    "subject": "植物生理学",
+    "tags": [
+      "plant_hormone",
+      "module_2",
+      "植物生理学",
+      "生长素的作用特点与植物激素"
+    ],
+    "target": "high_school",
+    "type": "mtf",
+    "year": 2022
+  },
   "M2-01-c15afc54": {
     "concept": "生长素的极性运输与生理作用",
     "difficulty": "league",

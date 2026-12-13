@@ -37,6 +37,49 @@
     "target": "competition",
     "type": "mtf"
   },
+  "M2-01-4e3eecd9": {
+    "category": "gaokao",
+    "concept": "细菌的结构与代谢特点",
+    "difficulty": "high_school",
+    "examType": "gaokao",
+    "explanation": "A【对】依据：细菌属于原核生物，无核膜包被的细胞核，但含核糖体，可合成蛋白质。\nB【对】依据：细菌遗传物质为 DNA，集中在拟核，部分细菌还有质粒。\nC【错】错因：硝化细菌、硫细菌等可进行化能合成作用，属于自养生物。\nD【错】错因：抗生素主要作用于细菌等细胞结构，病毒无细胞结构，抗生素对其无效。",
+    "question": "细菌是原核生物，在自然界分布广泛。下列叙述判断正误。",
+    "references": [],
+    "source": "gaokao",
+    "source_year": 2020,
+    "subQuestions": [
+      {
+        "answer": true,
+        "label": "A",
+        "text": "细菌没有核膜包被的细胞核，但有核糖体"
+      },
+      {
+        "answer": true,
+        "label": "B",
+        "text": "细菌的遗传物质是 DNA，主要分布在拟核区域"
+      },
+      {
+        "answer": false,
+        "label": "C",
+        "text": "所有细菌都是异养生物"
+      },
+      {
+        "answer": false,
+        "label": "D",
+        "text": "抗生素可以杀死病毒，因此可用于治疗病毒性感冒"
+      }
+    ],
+    "subject": "微生物学",
+    "tags": [
+      "bacteria",
+      "module_2",
+      "微生物学",
+      "细菌的结构与代谢特点"
+    ],
+    "target": "high_school",
+    "type": "mtf",
+    "year": 2020
+  },
   "M2-02-3ebd9c03": {
     "category": "ggbo",
     "concept": "严紧反应",
