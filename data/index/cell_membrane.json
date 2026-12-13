@@ -16,23 +16,6 @@
     "target": "competition",
     "year": null
   },
-  "M1-01-568d0ef2": {
-    "diff": "high_school",
-    "difficulty": "high_school",
-    "has_image": false,
-    "len": 61,
-    "module": "module_1",
-    "src": "cell_membrane",
-    "tag": "cell_membrane",
-    "tags": [
-      "cell_membrane",
-      "module_1",
-      "细胞生物学",
-      "物质跨膜运输的方式与影响因素"
-    ],
-    "target": "high_school",
-    "year": null
-  },
   "M1-02-5c921383": {
     "diff": "league",
     "difficulty": "league",

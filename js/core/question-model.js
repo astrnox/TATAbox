@@ -195,10 +195,22 @@ var QuestionModel = (function () {
 
   /**
    * 标准单选题（题库对象格式：options 为 {A:'..'} 映射，answer 为字母 'C'）。
+   * 多选题走 isMultipleChoice，避免被当成单选题判卷。
    */
   function isStandardChoice(q) {
     return !!(q && typeof q === 'object' &&
+      normalizeType(q) !== 'multiple' &&
       q.options && typeof q.options === 'object' && !Array.isArray(q.options) && q.answer);
+  }
+
+  /**
+   * 多选题（新高考不定项）：options 为 {A:'..'} 映射，answer 为字母数组 ['A','C']。
+   */
+  function isMultipleChoice(q) {
+    return !!(q && typeof q === 'object' &&
+      normalizeType(q) === 'multiple' &&
+      q.options && typeof q.options === 'object' && !Array.isArray(q.options) &&
+      (Array.isArray(q.answer) ? q.answer.length > 0 : !!q.answer));
   }
 
   /**
@@ -408,6 +420,34 @@ var QuestionModel = (function () {
   function _gradePractice(q, userAnswers) {
     var type = normalizeType(q);
     var r = _empty('practice', type);
+
+    // 多选题（新高考不定项）：全对满分，漏选半分（与山东/湖南卷计分口径一致），错选 0 分
+    if (isMultipleChoice(q)) {
+      var picked = _choiceAnswer(userAnswers);
+      if (!Array.isArray(picked)) picked = picked ? [picked] : [];
+      var correctSet = new Set(Array.isArray(q.answer) ? q.answer : [q.answer]);
+      var pickedSet = new Set(picked);
+      var allCorrect = pickedSet.size === correctSet.size &&
+        Array.from(pickedSet).every(function (v) { return correctSet.has(v); });
+      var hasAnyWrong = Array.from(pickedSet).some(function (v) { return !correctSet.has(v); });
+      var partial = !allCorrect && !hasAnyWrong && pickedSet.size > 0 &&
+        Array.from(pickedSet).every(function (v) { return correctSet.has(v); });
+      r.isChoice = true;
+      r.answered = pickedSet.size > 0;
+      r.correct = allCorrect ? 1 : 0;
+      r.total = 1;
+      r.maxScore = PRACTICE_FULL_SCORE;
+      r.score = allCorrect ? PRACTICE_FULL_SCORE : (partial ? PRACTICE_FULL_SCORE / 2 : 0);
+      r.verdict = allCorrect ? 'full' : (partial ? 'partial' : 'none');
+      r.details = [{
+        label: '答案',
+        userAnswer: picked,
+        correctAnswer: Array.from(correctSet).sort(),
+        answered: r.answered,
+        isCorrect: allCorrect
+      }];
+      return r;
+    }
 
     if (isChoiceQuestion(q)) {
       var ua = _choiceAnswer(userAnswers);
@@ -642,6 +682,7 @@ var QuestionModel = (function () {
     isJudge: isJudge,
     isMtf: isMtf,
     isStandardChoice: isStandardChoice,
+    isMultipleChoice: isMultipleChoice,
     isLogicChoice: isLogicChoice,
     isChoiceQuestion: isChoiceQuestion,
     // 子题与作答

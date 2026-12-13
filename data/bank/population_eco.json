@@ -37,49 +37,6 @@
     "target": "competition",
     "type": "mtf"
   },
-  "M3-01-c2b300e9": {
-    "category": "gaokao",
-    "concept": "种群的数量特征与数量变化",
-    "difficulty": "high_school",
-    "examType": "gaokao",
-    "explanation": "A【对】依据：理想条件下资源无限、无天敌，种群数量呈指数式“J”形增长。\nB【对】依据：种群密度直接反映种群大小，是最基本的数量特征。\nC【对】依据：年龄结构影响出生率和死亡率，可预测种群数量变化趋势。\nD【错】错因：标记物脱落使重捕中标记个体比例偏小，按公式估算出的种群数量会偏大。",
-    "question": "种群数量特征及增长规律是研究种群生态的基础。下列叙述判断正误。",
-    "references": [],
-    "source": "gaokao",
-    "source_year": 2023,
-    "subQuestions": [
-      {
-        "answer": true,
-        "label": "A",
-        "text": "食物和空间充裕、气候适宜且没有天敌时，种群可能呈“J”形增长"
-      },
-      {
-        "answer": true,
-        "label": "B",
-        "text": "种群密度是种群最基本的数量特征"
-      },
-      {
-        "answer": true,
-        "label": "C",
-        "text": "年龄结构可以预测种群数量的变化趋势"
-      },
-      {
-        "answer": false,
-        "label": "D",
-        "text": "用标志重捕法调查时，标记物脱落会使估算值偏小"
-      }
-    ],
-    "subject": "生态学",
-    "tags": [
-      "population_eco",
-      "module_3",
-      "生态学",
-      "种群的数量特征与数量变化"
-    ],
-    "target": "high_school",
-    "type": "mtf",
-    "year": 2023
-  },
   "M3-02-44c6010b": {
     "category": "ggbo",
     "concept": "岛屿种群与遗传漂变",

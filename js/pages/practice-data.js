@@ -35,7 +35,16 @@ async function loadPracticeQuestions() {
       // 保留清洗后的全量副本，供分享深链按 ID/文本兜底定位（被回收/过滤的题仍可打开）
       PracticeState.allQuestionsRaw = itemsClean;
       PracticeState.allQuestions = itemsClean.filter(
-        function (q) { return Array.isArray(q.subQuestions) && q.subQuestions.length >= 4 && !_isRecycledQuestion(q); }
+        function (q) {
+          if (_isRecycledQuestion(q)) return false;
+          // MTF：至少 4 条有效子题（原有口径）
+          if (Array.isArray(q.subQuestions) && q.subQuestions.length >= 4) return true;
+          // Issue #231 高考真题：单选/多选题（options + answer），练习页已支持判卷与渲染
+          var t = (typeof QuestionModel !== 'undefined' && QuestionModel.normalizeType)
+            ? QuestionModel.normalizeType(q) : '';
+          return (t === 'single' || t === 'multiple' || t === 'judge') &&
+            q.options && (q.answer !== undefined && q.answer !== null);
+        }
       );
     } else {
       // 从 Supabase 直连获取

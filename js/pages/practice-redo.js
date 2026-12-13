@@ -132,6 +132,8 @@ function ensureMinSubQuestions(q) {
   // 标准单选题（options+字母答案，如联赛真题 single）走单选渲染分支，
   // 无需 subQuestions；灌入占位判断项反而会被误当作 MTF 判卷
   if (QuestionModel.isStandardChoice(q)) return q;
+  // 多选题（新高考不定项）同样直接走选项渲染分支，不灌占位子题
+  if (typeof QuestionModel.isMultipleChoice === 'function' && QuestionModel.isMultipleChoice(q)) return q;
   if (!Array.isArray(q.subQuestions) || q.subQuestions.length < 4) {
     var existing = q.subQuestions || [];
     var baseText = q.question || '';

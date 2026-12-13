@@ -45,7 +45,7 @@ ASSETS_Q = ROOT / "assets" / "questions"
 
 VALID_DIFF = {"high_school", "league"}
 PLACEHOLDER_RE = re.compile(r"正确答案\s*[：:]\s*[A-D][A-D,，、]*\s*。?\s*详细解析请参见相关教材")
-REQUIRED_FIELDS = ("type", "question", "subQuestions", "explanation", "difficulty", "target", "tags")
+REQUIRED_FIELDS = ("type", "question", "explanation", "difficulty", "target", "tags")
 
 
 # ---------------------------------------------------------------- 基础工具
@@ -143,23 +143,51 @@ def normalize_question(qid, q, tag):
             errors.append(f"缺字段 {f}")
     if q.get("difficulty") not in VALID_DIFF:
         errors.append(f"difficulty 非法: {q.get('difficulty')}")
-    sq = q.get("subQuestions")
-    if not isinstance(sq, list) or len(sq) < 4:
-        errors.append("subQuestions 不足 4 项")
+    qtype = str(q.get("type") or "mtf").strip().lower()
+    if qtype in ("single", "multiple"):
+        # 高考单选/多选题：options 为 {A:..} 映射，answer 为字母（多选为字母数组）
+        opts = q.get("options")
+        if not isinstance(opts, dict) or len(opts) < 4:
+            errors.append("options 不足 4 项或不是对象映射")
+        else:
+            keys = {str(k).strip().upper() for k in opts.keys()}
+            if not {"A", "B", "C", "D"}.issubset(keys):
+                errors.append(f"options 缺少 A-D: {sorted(keys)}")
+            for k, v in opts.items():
+                if not str(v or "").strip():
+                    errors.append(f"选项文本为空: {k}")
+            ans = q.get("answer")
+            if qtype == "single":
+                if not isinstance(ans, str) or ans.strip().upper() not in keys:
+                    errors.append(f"单选 answer 非法: {ans}")
+            else:
+                if not isinstance(ans, list) or not ans:
+                    errors.append(f"多选 answer 必须为非空数组: {ans}")
+                else:
+                    bad = [a for a in ans if str(a).strip().upper() not in keys]
+                    if bad:
+                        errors.append(f"多选 answer 含非法选项: {bad}")
+        if q.get("subQuestions") not in (None, [], ()):
+            # 单选/多选不应携带 subQuestions，避免渲染端误判为 MTF
+            errors.append("单选/多选题不应携带 subQuestions")
     else:
-        labels = [s.get("label") for s in sq]
-        if labels != ["A", "B", "C", "D"]:
-            errors.append(f"label 不连续: {labels}")
-        n_true = sum(1 for s in sq if s.get("answer") in (True, "true"))
-        # GGBO 真题按原卷答案导入，存在全错（0 个正确项）的题组，
-        # 这类整卷录入不受「1~3 个正确项」的原创质量约束。
-        if q.get("category") != "ggbo" and (n_true < 1 or n_true > 3):
-            errors.append(f"正确答案数 {n_true} 越界(应为1-3)")
-        for s in sq:
-            if not isinstance(s.get("answer"), bool):
-                errors.append(f"answer 非布尔: {s.get('label')}")
-            if not s.get("text"):
-                errors.append(f"选项文本为空: {s.get('label')}")
+        sq = q.get("subQuestions")
+        if not isinstance(sq, list) or len(sq) < 4:
+            errors.append("subQuestions 不足 4 项")
+        else:
+            labels = [s.get("label") for s in sq]
+            if labels != ["A", "B", "C", "D"]:
+                errors.append(f"label 不连续: {labels}")
+            n_true = sum(1 for s in sq if s.get("answer") in (True, "true"))
+            # GGBO 真题按原卷答案导入，存在全错（0 个正确项）的题组，
+            # 这类整卷录入不受「1~3 个正确项」的原创质量约束。
+            if q.get("category") != "ggbo" and (n_true < 1 or n_true > 3):
+                errors.append(f"正确答案数 {n_true} 越界(应为1-3)")
+            for s in sq:
+                if not isinstance(s.get("answer"), bool):
+                    errors.append(f"answer 非布尔: {s.get('label')}")
+                if not s.get("text"):
+                    errors.append(f"选项文本为空: {s.get('label')}")
     return not bool(errors), errors, q
 
 

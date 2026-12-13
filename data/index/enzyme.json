@@ -1,9 +1,9 @@
 {
-  "M1-01-970bcf88": {
+  "M1-01-51b9def7": {
     "diff": "high_school",
     "difficulty": "high_school",
     "has_image": false,
-    "len": 48,
+    "len": 51,
     "module": "module_1",
     "src": "enzyme",
     "tag": "enzyme",
@@ -11,7 +11,7 @@
       "enzyme",
       "module_1",
       "生物化学",
-      "酶的特性及其影响因素"
+      "生物大分子的组成与功能"
     ],
     "target": "high_school",
     "year": null

@@ -16,23 +16,6 @@
     "target": "competition",
     "year": null
   },
-  "M4-01-c1f45409": {
-    "diff": "high_school",
-    "difficulty": "high_school",
-    "has_image": false,
-    "len": 33,
-    "module": "module_4",
-    "src": "genetic_engineering",
-    "tag": "genetic_engineering",
-    "tags": [
-      "genetic_engineering",
-      "module_4",
-      "生物技术",
-      "基因工程的基本工具与操作流程"
-    ],
-    "target": "high_school",
-    "year": null
-  },
   "M4-02-748f0f99": {
     "diff": "league",
     "difficulty": "league",

@@ -2,20 +2,9 @@
   "_meta": {
     "generated_at": "2026-12-13",
     "schema_version": 1,
-    "total": 201
+    "total": 198
   },
   "questions": {
-    "M1-01-1e0c0e1a": {
-      "concept": "细胞周期、癌变与细胞分化",
-      "difficulty": "high_school",
-      "file": "cell_cycle/high_school/M1-01-1e0c0e1a.json",
-      "has_image": false,
-      "len": 31,
-      "subject": "细胞生物学",
-      "tag": "cell_cycle",
-      "target": "high_school",
-      "type": "mtf"
-    },
     "M1-01-212edebf": {
       "concept": "真核生物转录与启动子",
       "difficulty": "league",
@@ -93,6 +82,17 @@
       "target": "competition",
       "type": "mtf"
     },
+    "M1-01-51b9def7": {
+      "concept": "生物大分子的组成与功能",
+      "difficulty": "high_school",
+      "file": "enzyme/high_school/M1-01-51b9def7.json",
+      "has_image": false,
+      "len": 51,
+      "subject": "生物化学",
+      "tag": "enzyme",
+      "target": "high_school",
+      "type": "single"
+    },
     "M1-01-5516890d": {
       "concept": "蛋白质结构预测与序列-结构-功能关系",
       "difficulty": "league",
@@ -102,17 +102,6 @@
       "subject": "生物化学",
       "tag": "amino_acid_metab",
       "target": "competition",
-      "type": "mtf"
-    },
-    "M1-01-568d0ef2": {
-      "concept": "物质跨膜运输的方式与影响因素",
-      "difficulty": "high_school",
-      "file": "cell_membrane/high_school/M1-01-568d0ef2.json",
-      "has_image": false,
-      "len": 61,
-      "subject": "细胞生物学",
-      "tag": "cell_membrane",
-      "target": "high_school",
       "type": "mtf"
     },
     "M1-01-8d54d522": {
@@ -137,17 +126,6 @@
       "target": "competition",
       "type": "mtf"
     },
-    "M1-01-970bcf88": {
-      "concept": "酶的特性及其影响因素",
-      "difficulty": "high_school",
-      "file": "enzyme/high_school/M1-01-970bcf88.json",
-      "has_image": false,
-      "len": 48,
-      "subject": "生物化学",
-      "tag": "enzyme",
-      "target": "high_school",
-      "type": "mtf"
-    },
     "M1-01-a436d0ef": {
       "concept": "DNA 半保留复制",
       "difficulty": "league",
@@ -170,27 +148,27 @@
       "target": "competition",
       "type": "mtf"
     },
-    "M1-01-adccbe58": {
-      "concept": "转录与翻译的分子基础",
+    "M1-01-b94d14b8": {
+      "concept": "细胞是生物体结构和功能的基本单位",
       "difficulty": "high_school",
-      "file": "transcription/high_school/M1-01-adccbe58.json",
+      "file": "cell_structure/high_school/M1-01-b94d14b8.json",
       "has_image": false,
-      "len": 35,
-      "subject": "分子生物学",
-      "tag": "transcription",
-      "target": "high_school",
-      "type": "mtf"
-    },
-    "M1-01-c8e631a5": {
-      "concept": "细胞器的结构与功能",
-      "difficulty": "high_school",
-      "file": "cell_structure/high_school/M1-01-c8e631a5.json",
-      "has_image": false,
-      "len": 42,
+      "len": 29,
       "subject": "细胞生物学",
       "tag": "cell_structure",
       "target": "high_school",
-      "type": "mtf"
+      "type": "single"
+    },
+    "M1-01-d2e52122": {
+      "concept": "葡萄糖的运输与代谢",
+      "difficulty": "high_school",
+      "file": "bioenergetics/high_school/M1-01-d2e52122.json",
+      "has_image": false,
+      "len": 36,
+      "subject": "生物化学",
+      "tag": "bioenergetics",
+      "target": "high_school",
+      "type": "single"
     },
     "M1-01-dabbd60f": {
       "concept": "电子传递链与氧化磷酸化",
@@ -258,16 +236,16 @@
       "target": "competition",
       "type": "mtf"
     },
-    "M1-01-fd4415ad": {
-      "concept": "翻译过程与密码子",
+    "M1-01-f84f5f74": {
+      "concept": "减数分裂与交叉互换",
       "difficulty": "high_school",
-      "file": "translation/high_school/M1-01-fd4415ad.json",
+      "file": "meiosis/high_school/M1-01-f84f5f74.json",
       "has_image": false,
-      "len": 36,
-      "subject": "分子生物学",
-      "tag": "translation",
+      "len": 121,
+      "subject": "细胞生物学",
+      "tag": "meiosis",
       "target": "high_school",
-      "type": "mtf"
+      "type": "single"
     },
     "M1-02-30bbc833": {
       "concept": "m6A RNA 修饰的写入、读取与擦除",
@@ -610,17 +588,6 @@
       "target": "competition",
       "type": "mtf"
     },
-    "M2-01-14542e46": {
-      "concept": "植物对水分和矿质元素的吸收与运输",
-      "difficulty": "high_school",
-      "file": "plant_water_mineral/high_school/M2-01-14542e46.json",
-      "has_image": false,
-      "len": 40,
-      "subject": "植物生理学",
-      "tag": "plant_water_mineral",
-      "target": "high_school",
-      "type": "mtf"
-    },
     "M2-01-29df4a1b": {
       "concept": "噬菌体侵染实验",
       "difficulty": "league",
@@ -654,17 +621,6 @@
       "target": "competition",
       "type": "mtf"
     },
-    "M2-01-4e3eecd9": {
-      "concept": "细菌的结构与代谢特点",
-      "difficulty": "high_school",
-      "file": "bacteria/high_school/M2-01-4e3eecd9.json",
-      "has_image": false,
-      "len": 26,
-      "subject": "微生物学",
-      "tag": "bacteria",
-      "target": "high_school",
-      "type": "mtf"
-    },
     "M2-01-626295d7": {
       "concept": "被子植物双受精",
       "difficulty": "league",
@@ -686,6 +642,28 @@
       "tag": "plant_stress",
       "target": "competition",
       "type": "mtf"
+    },
+    "M2-01-70b450f3": {
+      "concept": "植物激素的合成、运输与作用",
+      "difficulty": "high_school",
+      "file": "plant_hormone/high_school/M2-01-70b450f3.json",
+      "has_image": false,
+      "len": 27,
+      "subject": "植物生理学",
+      "tag": "plant_hormone",
+      "target": "high_school",
+      "type": "single"
+    },
+    "M2-01-74fcbb23": {
+      "concept": "传统发酵与啤酒工业化生产",
+      "difficulty": "high_school",
+      "file": "microbial_metabolism/high_school/M2-01-74fcbb23.json",
+      "has_image": false,
+      "len": 61,
+      "subject": "微生物学",
+      "tag": "microbial_metabolism",
+      "target": "high_school",
+      "type": "multiple"
     },
     "M2-01-7788eb8c": {
       "concept": "植物必需元素与缺素症",
@@ -720,6 +698,17 @@
       "target": "competition",
       "type": "mtf"
     },
+    "M2-01-94d73840": {
+      "concept": "生长素的生理作用与敏感性",
+      "difficulty": "high_school",
+      "file": "plant_hormone/high_school/M2-01-94d73840.json",
+      "has_image": false,
+      "len": 39,
+      "subject": "植物生理学",
+      "tag": "plant_hormone",
+      "target": "high_school",
+      "type": "single"
+    },
     "M2-01-a4d77382": {
       "concept": "韧皮部运输的压力流动学说",
       "difficulty": "league",
@@ -729,17 +718,6 @@
       "subject": "植物生理学",
       "tag": "assimilate_transport",
       "target": "competition",
-      "type": "mtf"
-    },
-    "M2-01-abc5375f": {
-      "concept": "生长素的作用特点与植物激素",
-      "difficulty": "high_school",
-      "file": "plant_hormone/high_school/M2-01-abc5375f.json",
-      "has_image": false,
-      "len": 28,
-      "subject": "植物生理学",
-      "tag": "plant_hormone",
-      "target": "high_school",
       "type": "mtf"
     },
     "M2-01-c15afc54": {
@@ -763,6 +741,28 @@
       "tag": "microbial_metabolism",
       "target": "competition",
       "type": "mtf"
+    },
+    "M2-01-d3cbb021": {
+      "concept": "酵母菌的代谢类型与产物",
+      "difficulty": "high_school",
+      "file": "bacteria/high_school/M2-01-d3cbb021.json",
+      "has_image": false,
+      "len": 35,
+      "subject": "微生物学",
+      "tag": "bacteria",
+      "target": "high_school",
+      "type": "single"
+    },
+    "M2-01-efc6fbcd": {
+      "concept": "植物激素与农业生产措施",
+      "difficulty": "high_school",
+      "file": "plant_hormone/high_school/M2-01-efc6fbcd.json",
+      "has_image": false,
+      "len": 251,
+      "subject": "植物生理学",
+      "tag": "plant_hormone",
+      "target": "high_school",
+      "type": "single"
     },
     "M2-01-f05ce501": {
       "concept": "Stereo-seq 空间转录组学的原理与分辨率",
@@ -796,6 +796,17 @@
       "tag": "plant_water_mineral",
       "target": "competition",
       "type": "mtf"
+    },
+    "M2-02-0152951b": {
+      "concept": "光合作用与呼吸作用的关系",
+      "difficulty": "high_school",
+      "file": "photosynthesis/high_school/M2-02-0152951b.json",
+      "has_image": false,
+      "len": 88,
+      "subject": "植物生理学",
+      "tag": "photosynthesis",
+      "target": "high_school",
+      "type": "single"
     },
     "M2-02-0c8f10b6": {
       "concept": "单细胞C4途径",
@@ -918,17 +929,6 @@
       "target": "competition",
       "type": "mtf"
     },
-    "M2-02-e43eef89": {
-      "concept": "光合作用的光反应与暗反应",
-      "difficulty": "high_school",
-      "file": "photosynthesis/high_school/M2-02-e43eef89.json",
-      "has_image": false,
-      "len": 47,
-      "subject": "植物生理学",
-      "tag": "photosynthesis",
-      "target": "high_school",
-      "type": "mtf"
-    },
     "M2-02-f0b25458": {
       "concept": "凯氏带与木栓质",
       "difficulty": "league",
@@ -1006,6 +1006,17 @@
       "target": "competition",
       "type": "mtf"
     },
+    "M3-01-0d799a04": {
+      "concept": "甲状腺激素的功能与分级调节",
+      "difficulty": "high_school",
+      "file": "endocrine/high_school/M3-01-0d799a04.json",
+      "has_image": false,
+      "len": 35,
+      "subject": "动物生理学",
+      "tag": "endocrine",
+      "target": "high_school",
+      "type": "single"
+    },
     "M3-01-2166787e": {
       "concept": "内环境稳态与负反馈调节",
       "difficulty": "league",
@@ -1017,17 +1028,6 @@
       "target": "competition",
       "type": "mtf"
     },
-    "M3-01-24a62bb1": {
-      "concept": "内环境稳态与激素调节",
-      "difficulty": "high_school",
-      "file": "homeostasis/high_school/M3-01-24a62bb1.json",
-      "has_image": false,
-      "len": 28,
-      "subject": "动物生理学",
-      "tag": "homeostasis",
-      "target": "high_school",
-      "type": "mtf"
-    },
     "M3-01-370aad72": {
       "concept": "生态系统的能量流动",
       "difficulty": "league",
@@ -1037,17 +1037,6 @@
       "subject": "生态学",
       "tag": "ecosystem",
       "target": "competition",
-      "type": "mtf"
-    },
-    "M3-01-398eb5c6": {
-      "concept": "生态系统的能量流动与物质循环",
-      "difficulty": "high_school",
-      "file": "ecosystem/high_school/M3-01-398eb5c6.json",
-      "has_image": false,
-      "len": 31,
-      "subject": "生态学",
-      "tag": "ecosystem",
-      "target": "high_school",
       "type": "mtf"
     },
     "M3-01-3d4873ff": {
@@ -1083,17 +1072,6 @@
       "target": "competition",
       "type": "mtf"
     },
-    "M3-01-5a784b40": {
-      "concept": "神经冲动的产生、传导与传递",
-      "difficulty": "high_school",
-      "file": "nervous_sys/high_school/M3-01-5a784b40.json",
-      "has_image": false,
-      "len": 35,
-      "subject": "动物生理学",
-      "tag": "nervous_sys",
-      "target": "high_school",
-      "type": "mtf"
-    },
     "M3-01-64989b6d": {
       "concept": "TCA 代谢物对免疫细胞极化的信号调控",
       "difficulty": "league",
@@ -1104,6 +1082,17 @@
       "tag": "immune_system",
       "target": "competition",
       "type": "mtf"
+    },
+    "M3-01-65045fbc": {
+      "concept": "下丘脑的内分泌与调节功能",
+      "difficulty": "high_school",
+      "file": "homeostasis/high_school/M3-01-65045fbc.json",
+      "has_image": false,
+      "len": 46,
+      "subject": "动物生理学",
+      "tag": "homeostasis",
+      "target": "high_school",
+      "type": "single"
     },
     "M3-01-670b2911": {
       "concept": "动物四大基本组织的特征",
@@ -1127,6 +1116,17 @@
       "target": "competition",
       "type": "mtf"
     },
+    "M3-01-6d39adda": {
+      "concept": "兴奋在突触处的传递",
+      "difficulty": "high_school",
+      "file": "nervous_sys/high_school/M3-01-6d39adda.json",
+      "has_image": false,
+      "len": 50,
+      "subject": "动物生理学",
+      "tag": "nervous_sys",
+      "target": "high_school",
+      "type": "single"
+    },
     "M3-01-6d7a5bee": {
       "concept": "动作电位的产生与传导",
       "difficulty": "league",
@@ -1136,17 +1136,6 @@
       "subject": "动物生理学",
       "tag": "nervous_sys",
       "target": "competition",
-      "type": "mtf"
-    },
-    "M3-01-6d7e12a3": {
-      "concept": "特异性免疫与免疫记忆",
-      "difficulty": "high_school",
-      "file": "immune_system/high_school/M3-01-6d7e12a3.json",
-      "has_image": false,
-      "len": 28,
-      "subject": "免疫学",
-      "tag": "immune_system",
-      "target": "high_school",
       "type": "mtf"
     },
     "M3-01-783bf831": {
@@ -1182,6 +1171,17 @@
       "target": "competition",
       "type": "mtf"
     },
+    "M3-01-86db16da": {
+      "concept": "免疫细胞与特异性免疫",
+      "difficulty": "high_school",
+      "file": "immune_system/high_school/M3-01-86db16da.json",
+      "has_image": false,
+      "len": 181,
+      "subject": "免疫学",
+      "tag": "immune_system",
+      "target": "high_school",
+      "type": "single"
+    },
     "M3-01-960fdd44": {
       "concept": "血糖的激素调节",
       "difficulty": "league",
@@ -1193,6 +1193,17 @@
       "target": "competition",
       "type": "mtf"
     },
+    "M3-01-9a4c4b69": {
+      "concept": "群落的垂直结构与分层现象",
+      "difficulty": "high_school",
+      "file": "community_eco/high_school/M3-01-9a4c4b69.json",
+      "has_image": false,
+      "len": 180,
+      "subject": "生态学",
+      "tag": "community_eco",
+      "target": "high_school",
+      "type": "single"
+    },
     "M3-01-a0b22f32": {
       "concept": "碳循环与温室效应",
       "difficulty": "league",
@@ -1202,17 +1213,6 @@
       "subject": "生态学",
       "tag": "biogeochemical",
       "target": "competition",
-      "type": "mtf"
-    },
-    "M3-01-c2b300e9": {
-      "concept": "种群的数量特征与数量变化",
-      "difficulty": "high_school",
-      "file": "population_eco/high_school/M3-01-c2b300e9.json",
-      "has_image": false,
-      "len": 31,
-      "subject": "生态学",
-      "tag": "population_eco",
-      "target": "high_school",
       "type": "mtf"
     },
     "M3-01-ca89e827": {
@@ -1258,6 +1258,17 @@
       "tag": "animal_behavior",
       "target": "competition",
       "type": "mtf"
+    },
+    "M3-01-e6158713": {
+      "concept": "群落演替的类型与过程",
+      "difficulty": "high_school",
+      "file": "community_eco/high_school/M3-01-e6158713.json",
+      "has_image": false,
+      "len": 49,
+      "subject": "生态学",
+      "tag": "community_eco",
+      "target": "high_school",
+      "type": "single"
     },
     "M3-01-ea78b366": {
       "concept": "生物多样性的层次与保护",
@@ -1534,16 +1545,16 @@
       "target": "competition",
       "type": "mtf"
     },
-    "M4-01-45639e63": {
-      "concept": "基因突变与染色体变异",
+    "M4-01-4b8a2092": {
+      "concept": "伴性遗传与正反交",
       "difficulty": "high_school",
-      "file": "gene_mutation/high_school/M4-01-45639e63.json",
+      "file": "sex_linkage/high_school/M4-01-4b8a2092.json",
       "has_image": false,
-      "len": 25,
+      "len": 113,
       "subject": "遗传学",
-      "tag": "gene_mutation",
+      "tag": "sex_linkage",
       "target": "high_school",
-      "type": "mtf"
+      "type": "single"
     },
     "M4-01-4f8cb76e": {
       "concept": "自然选择与适应性进化",
@@ -1644,17 +1655,6 @@
       "target": "competition",
       "type": "mtf"
     },
-    "M4-01-7da900c7": {
-      "concept": "伴性遗传的特点",
-      "difficulty": "high_school",
-      "file": "sex_linkage/high_school/M4-01-7da900c7.json",
-      "has_image": false,
-      "len": 29,
-      "subject": "遗传学",
-      "tag": "sex_linkage",
-      "target": "high_school",
-      "type": "mtf"
-    },
     "M4-01-9282854c": {
       "concept": "伴性遗传的特点",
       "difficulty": "league",
@@ -1721,17 +1721,6 @@
       "target": "competition",
       "type": "mtf"
     },
-    "M4-01-b743a207": {
-      "concept": "自然选择与生物进化",
-      "difficulty": "high_school",
-      "file": "natural_selection/high_school/M4-01-b743a207.json",
-      "has_image": false,
-      "len": 28,
-      "subject": "进化生物学",
-      "tag": "natural_selection",
-      "target": "high_school",
-      "type": "mtf"
-    },
     "M4-01-b83b8e9e": {
       "concept": "基因突变的类型与特征",
       "difficulty": "league",
@@ -1741,17 +1730,6 @@
       "subject": "遗传学",
       "tag": "gene_mutation",
       "target": "competition",
-      "type": "mtf"
-    },
-    "M4-01-c1f45409": {
-      "concept": "基因工程的基本工具与操作流程",
-      "difficulty": "high_school",
-      "file": "genetic_engineering/high_school/M4-01-c1f45409.json",
-      "has_image": false,
-      "len": 33,
-      "subject": "生物技术",
-      "tag": "genetic_engineering",
-      "target": "high_school",
       "type": "mtf"
     },
     "M4-01-d42c014c": {
@@ -1873,17 +1851,6 @@
       "subject": "遗传学",
       "tag": "genetic_engineering",
       "target": "competition",
-      "type": "mtf"
-    },
-    "M4-02-924902d0": {
-      "concept": "分离定律与自由组合定律",
-      "difficulty": "high_school",
-      "file": "mendel/high_school/M4-02-924902d0.json",
-      "has_image": false,
-      "len": 50,
-      "subject": "遗传学",
-      "tag": "mendel",
-      "target": "high_school",
       "type": "mtf"
     },
     "M4-02-96dc4acb": {

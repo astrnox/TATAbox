@@ -1,9 +1,9 @@
 {
-  "M3-01-5a784b40": {
+  "M3-01-6d39adda": {
     "diff": "high_school",
     "difficulty": "high_school",
     "has_image": false,
-    "len": 35,
+    "len": 50,
     "module": "module_3",
     "src": "nervous_sys",
     "tag": "nervous_sys",
@@ -11,7 +11,7 @@
       "nervous_sys",
       "module_3",
       "动物生理学",
-      "神经冲动的产生、传导与传递"
+      "兴奋在突触处的传递"
     ],
     "target": "high_school",
     "year": null

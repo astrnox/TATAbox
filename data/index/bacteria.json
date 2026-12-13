@@ -16,11 +16,11 @@
     "target": "competition",
     "year": null
   },
-  "M2-01-4e3eecd9": {
+  "M2-01-d3cbb021": {
     "diff": "high_school",
     "difficulty": "high_school",
     "has_image": false,
-    "len": 26,
+    "len": 35,
     "module": "module_2",
     "src": "bacteria",
     "tag": "bacteria",
@@ -28,7 +28,7 @@
       "bacteria",
       "module_2",
       "微生物学",
-      "细菌的结构与代谢特点"
+      "酵母菌的代谢类型与产物"
     ],
     "target": "high_school",
     "year": null

@@ -1,47 +1,4 @@
 {
-  "M2-01-14542e46": {
-    "category": "gaokao",
-    "concept": "植物对水分和矿质元素的吸收与运输",
-    "difficulty": "high_school",
-    "examType": "gaokao",
-    "explanation": "A【对】依据：根细胞液浓度高于土壤溶液，水分主要通过渗透作用进入根细胞。\nB【对】依据：矿质元素以离子形式溶于水后才能被根细胞吸收和运输。\nC【对】依据：蒸腾拉力是水分沿导管向上运输的主要动力，根压只起辅助作用。\nD【错】错因：Mg 是可再利用元素，缺乏时老叶中的 Mg 可转移到幼叶，故老叶先表现黄化，而非幼叶先黄化。",
-    "question": "植物通过根系吸收水分和矿质元素，并通过蒸腾作用运输到地上部分。下列叙述判断正误。",
-    "references": [],
-    "source": "gaokao",
-    "source_year": 2021,
-    "subQuestions": [
-      {
-        "answer": true,
-        "label": "A",
-        "text": "植物根细胞吸收水分的主要方式是渗透作用"
-      },
-      {
-        "answer": true,
-        "label": "B",
-        "text": "矿质元素必须溶解在水中才能被根细胞吸收"
-      },
-      {
-        "answer": true,
-        "label": "C",
-        "text": "蒸腾作用产生的拉力是水分在植物体内向上运输的主要动力"
-      },
-      {
-        "answer": false,
-        "label": "D",
-        "text": "植物缺 Mg 时，幼叶比老叶先表现出黄化症状"
-      }
-    ],
-    "subject": "植物生理学",
-    "tags": [
-      "plant_water_mineral",
-      "module_2",
-      "植物生理学",
-      "植物对水分和矿质元素的吸收与运输"
-    ],
-    "target": "high_school",
-    "type": "mtf",
-    "year": 2021
-  },
   "M2-01-f7ede15b": {
     "concept": "植物对矿质元素的吸收",
     "difficulty": "league",

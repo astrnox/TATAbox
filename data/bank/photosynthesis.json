@@ -1,4 +1,33 @@
 {
+  "M2-02-0152951b": {
+    "answer": "D",
+    "category": "gaokao",
+    "concept": "光合作用与呼吸作用的关系",
+    "difficulty": "high_school",
+    "examType": "gaokao",
+    "explanation": "密闭容器中 CO₂ 初期下降，说明植物净吸收 CO₂，即光合速率大于呼吸速率；随着 CO₂ 浓度降低、O₂ 浓度升高，光合速率逐渐下降、呼吸速率相对稳定，最终两者相等，CO₂ 含量保持相对稳定。",
+    "options": {
+      "A": "初期光合速率逐渐升高，之后光合速率等于呼吸速率",
+      "B": "初期光合速率和呼吸速率均降低，之后呼吸速率保持稳定",
+      "C": "初期呼吸速率大于光合速率，之后呼吸速率等于光合速率",
+      "D": "初期光合速率大于呼吸速率，之后光合速率等于呼吸速率"
+    },
+    "question": "某同学将一株生长正常的小麦置于密闭容器中，在适宜且恒定的温度和光照条件下培养，发现容器内 CO₂ 含量初期逐渐降低，之后保持相对稳定。关于这一实验现象，下列解释合理的是（　　）",
+    "references": [],
+    "source": "gaokao",
+    "source_detail": "2022 年普通高等学校招生全国统一考试（全国乙卷）理科综合",
+    "source_year": 2022,
+    "subject": "植物生理学",
+    "tags": [
+      "photosynthesis",
+      "module_2",
+      "植物生理学",
+      "光合作用与呼吸作用的关系"
+    ],
+    "target": "high_school",
+    "type": "single",
+    "year": 2022
+  },
   "M2-02-358991fe": {
     "concept": "光合电子传递的线性与环式途径",
     "difficulty": "league",
@@ -94,48 +123,5 @@
     ],
     "target": "competition",
     "type": "mtf"
-  },
-  "M2-02-e43eef89": {
-    "category": "gaokao",
-    "concept": "光合作用的光反应与暗反应",
-    "difficulty": "high_school",
-    "examType": "gaokao",
-    "explanation": "A【对】依据：叶绿素主要吸收红光和蓝紫光，类胡萝卜素主要吸收蓝紫光。\nB【对】依据：光反应为暗反应提供 ATP 和 NADPH，用于 C3 的还原并再生 C5。\nC【对】依据：停止光照后 ATP、NADPH 减少，C3 还原受阻而积累；C5 因不能再生且仍被固定消耗而减少。\nD【错】错因：同位素标记实验证明光合作用释放的 O2 来自水的光解，而不是 CO2。",
-    "question": "某绿色植物在适宜条件下进行光合作用，突然改变光照强度后测定相关物质含量变化。下列叙述判断正误。",
-    "references": [],
-    "source": "gaokao",
-    "source_year": 2023,
-    "subQuestions": [
-      {
-        "answer": true,
-        "label": "A",
-        "text": "叶绿素主要吸收红光和蓝紫光"
-      },
-      {
-        "answer": true,
-        "label": "B",
-        "text": "光反应产生的 ATP 和 NADPH 用于暗反应中 C3 的还原"
-      },
-      {
-        "answer": true,
-        "label": "C",
-        "text": "突然停止光照，短时间内 C3 含量增多、C5 含量减少"
-      },
-      {
-        "answer": false,
-        "label": "D",
-        "text": "光合作用释放的 O2 全部来自 CO2"
-      }
-    ],
-    "subject": "植物生理学",
-    "tags": [
-      "photosynthesis",
-      "module_2",
-      "植物生理学",
-      "光合作用的光反应与暗反应"
-    ],
-    "target": "high_school",
-    "type": "mtf",
-    "year": 2023
   }
 }

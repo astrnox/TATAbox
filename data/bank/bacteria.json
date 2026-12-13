@@ -37,48 +37,34 @@
     "target": "competition",
     "type": "mtf"
   },
-  "M2-01-4e3eecd9": {
+  "M2-01-d3cbb021": {
+    "answer": "B",
     "category": "gaokao",
-    "concept": "细菌的结构与代谢特点",
+    "concept": "酵母菌的代谢类型与产物",
     "difficulty": "high_school",
     "examType": "gaokao",
-    "explanation": "A【对】依据：细菌属于原核生物，无核膜包被的细胞核，但含核糖体，可合成蛋白质。\nB【对】依据：细菌遗传物质为 DNA，集中在拟核，部分细菌还有质粒。\nC【错】错因：硝化细菌、硫细菌等可进行化能合成作用，属于自养生物。\nD【错】错因：抗生素主要作用于细菌等细胞结构，病毒无细胞结构，抗生素对其无效。",
-    "question": "细菌是原核生物，在自然界分布广泛。下列叙述判断正误。",
+    "explanation": "A 可能：酵母菌在有氧条件下大量繁殖。B 不可能：无氧呼吸第一阶段（糖酵解）仍产生丙酮酸，随后丙酮酸被还原为乙醇和 CO₂。C 可能：无氧条件下酵母菌进行酒精发酵产生乙醇。D 可能：有氧呼吸和无氧呼吸均产生 CO₂。",
+    "options": {
+      "A": "该菌在有氧条件下能够繁殖",
+      "B": "该菌在无氧呼吸的过程中无丙酮酸产生",
+      "C": "该菌在无氧条件下能够产生乙醇",
+      "D": "该菌在有氧和无氧条件下都能产生 CO₂"
+    },
+    "question": "某同学将酵母菌接种在马铃薯培养液中进行实验，不可能得到的结果是（　　）",
     "references": [],
     "source": "gaokao",
-    "source_year": 2020,
-    "subQuestions": [
-      {
-        "answer": true,
-        "label": "A",
-        "text": "细菌没有核膜包被的细胞核，但有核糖体"
-      },
-      {
-        "answer": true,
-        "label": "B",
-        "text": "细菌的遗传物质是 DNA，主要分布在拟核区域"
-      },
-      {
-        "answer": false,
-        "label": "C",
-        "text": "所有细菌都是异养生物"
-      },
-      {
-        "answer": false,
-        "label": "D",
-        "text": "抗生素可以杀死病毒，因此可用于治疗病毒性感冒"
-      }
-    ],
+    "source_detail": "2021 年普通高等学校招生全国统一考试（甲卷）理科综合",
+    "source_year": 2021,
     "subject": "微生物学",
     "tags": [
       "bacteria",
       "module_2",
       "微生物学",
-      "细菌的结构与代谢特点"
+      "酵母菌的代谢类型与产物"
     ],
     "target": "high_school",
-    "type": "mtf",
-    "year": 2020
+    "type": "single",
+    "year": 2021
   },
   "M2-02-3ebd9c03": {
     "category": "ggbo",

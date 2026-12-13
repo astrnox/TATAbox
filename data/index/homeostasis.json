@@ -16,11 +16,11 @@
     "target": "competition",
     "year": null
   },
-  "M3-01-24a62bb1": {
+  "M3-01-65045fbc": {
     "diff": "high_school",
     "difficulty": "high_school",
     "has_image": false,
-    "len": 28,
+    "len": 46,
     "module": "module_3",
     "src": "homeostasis",
     "tag": "homeostasis",
@@ -28,7 +28,7 @@
       "homeostasis",
       "module_3",
       "动物生理学",
-      "内环境稳态与激素调节"
+      "下丘脑的内分泌与调节功能"
     ],
     "target": "high_school",
     "year": null

@@ -25,6 +25,8 @@ function _renderQuizImpl() {
 
   const isLogicQuestion = QuestionModel.isLogicChoice(q);
   const isStandardChoice = QuestionModel.isStandardChoice(q);
+  const isMultiple = (typeof QuestionModel.isMultipleChoice === 'function')
+    ? QuestionModel.isMultipleChoice(q) : false;
   const userAnswers = PracticeState.userAnswers[PracticeState.currentIndex] || {};
 
   let subQuestionsHtml = '';
@@ -37,7 +39,7 @@ function _renderQuizImpl() {
     score = result.score;
   } else {
     // 未提交：只展示计分项数（MTF 按有效子题展开，含逻辑题 mtf 化的 4 条）
-    total = (isLogicQuestion || isStandardChoice) ? 1 : getEffectiveSubQuestions(q).length;
+    total = (isLogicQuestion || isStandardChoice || isMultiple) ? 1 : getEffectiveSubQuestions(q).length;
   }
 
   const moduleGroup = getModuleGroupBySubject(q.subject);
@@ -106,6 +108,42 @@ function _renderQuizImpl() {
           ${isCorrect
             ? '<span class="bq-hint--success">正确！</span>'
             : `<span class="bq-text-error">错误，正确答案是 ${q.answer}</span>`
+          }
+        </div>
+      `;
+    }
+  } else if (isMultiple) {
+    // 多选题（新高考不定项）：options 为 {A:'..'} 映射，answer 为字母数组
+    const userAns = Array.isArray(userAnswers[0]) ? userAnswers[0] : [];
+    const optionKeys = Object.keys(q.options).sort();
+    const answerSet = new Set(Array.isArray(q.answer) ? q.answer : [q.answer]);
+
+    subQuestionsHtml = optionKeys.map(key => {
+      const isSelected = userAns.indexOf(key) >= 0;
+      const isCorrectOption = answerSet.has(key);
+      let optClass = 'practice-logic-option practice-multi-option';
+      if (isSelected && !PracticeState.submitted) optClass += ' practice-logic-selected';
+      if (PracticeState.submitted && isCorrectOption) optClass += ' practice-logic-correct';
+      if (PracticeState.submitted && isSelected && !isCorrectOption) optClass += ' practice-logic-wrong';
+
+      return `
+        <div class="${optClass}" data-multi-key="${key}">
+          <div class="practice-logic-marker">${key}</div>
+          <span class="practice-logic-text">${escapeHtml(q.options[key])}</span>
+        </div>
+      `;
+    }).join('');
+
+    if (PracticeState.submitted) {
+      const allCorrect = userAns.length === answerSet.size &&
+        userAns.every(k => answerSet.has(k));
+      const isPartial = !allCorrect && userAns.length > 0 &&
+        userAns.every(k => answerSet.has(k));
+      subQuestionsHtml += `
+        <div class="practice-option-result bq-mt-12" >
+          ${allCorrect
+            ? '<span class="bq-hint--success">正确！</span>'
+            : `<span class="bq-text-error">${isPartial ? '漏选' : '错误'}，正确答案是 ${Array.from(answerSet).sort().join('')}</span>`
           }
         </div>
       `;
@@ -321,7 +359,7 @@ function _renderQuizImpl() {
       </div>
 
       <div class="practice-shortcut-hint" aria-label="键盘快捷键提示">
-        ${(isLogicQuestion || isStandardChoice)
+        ${(isLogicQuestion || isStandardChoice || isMultiple)
           ? '<span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd> 选答案</span>'
           : ''
         }
@@ -388,7 +426,18 @@ function bindQuizEvents() {
       if (!PracticeState.userAnswers[qIdx]) {
         PracticeState.userAnswers[qIdx] = {};
       }
-      // 标准单选题：存 'A'/'B'/'C'/'D'；逻辑推理题：存索引 0-4
+      // 标准单选/多选：存 'A'/'B'/'C'/'D'；逻辑推理题：存索引 0-4
+      if (opt.dataset.multiKey) {
+        const key = opt.dataset.multiKey;
+        const cur = Array.isArray(PracticeState.userAnswers[qIdx][0])
+          ? PracticeState.userAnswers[qIdx][0].slice() : [];
+        const at = cur.indexOf(key);
+        if (at >= 0) cur.splice(at, 1);
+        else cur.push(key);
+        PracticeState.userAnswers[qIdx][0] = cur.sort();
+        opt.classList.toggle('practice-logic-selected');
+        return;
+      }
       if (opt.dataset.choiceKey) {
         PracticeState.userAnswers[qIdx][0] = opt.dataset.choiceKey;
       } else {

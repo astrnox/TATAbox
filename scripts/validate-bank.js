@@ -173,13 +173,31 @@ for (const name of listJsonFiles(BANK_DIR)) {
       }
     }
 
-    // 答案载体：subQuestions（判断型） 或 options（单选型）
+    // 答案载体：subQuestions（判断型）或 options（单选/多选型）
     const hasSubQuestions = Array.isArray(q.subQuestions) && q.subQuestions.length > 0;
-    const hasOptions = Array.isArray(q.options) && q.options.length > 0;
+    const hasOptions = Array.isArray(q.options)
+      ? q.options.length > 0
+      : !!(q.options && typeof q.options === 'object' && Object.keys(q.options).length > 0);
     if (hasSubQuestions) stats.shapes.subQuestions++;
     else if (hasOptions) stats.shapes.options++;
     if (!hasSubQuestions && !hasOptions) {
-      add('error', file, id, 'subQuestions/options', '缺少答案载体（两者至少一个为非空数组）');
+      add('error', file, id, 'subQuestions/options', '缺少答案载体（subQuestions 或 options 至少一个非空）');
+    }
+
+    // 单选/多选：answer 必须落在 options 的键内（多选为字母数组）
+    const qType = String(q.type || '').toLowerCase();
+    if (hasOptions && (qType === 'single' || qType === 'multiple')) {
+      const keys = Array.isArray(q.options)
+        ? q.options.map((_, i) => String.fromCharCode(65 + i))
+        : Object.keys(q.options).map((k) => String(k).toUpperCase());
+      const badAnswer = (val) => !keys.includes(String(val).trim().toUpperCase());
+      if (qType === 'single') {
+        if (typeof q.answer !== 'string' || badAnswer(q.answer)) {
+          add('error', file, id, 'answer', '单选题 answer 必须是 options 中的字母，实际为 ' + JSON.stringify(q.answer));
+        }
+      } else if (!Array.isArray(q.answer) || q.answer.length === 0 || q.answer.some(badAnswer)) {
+        add('error', file, id, 'answer', '多选题 answer 必须是 options 键的非空数组，实际为 ' + JSON.stringify(q.answer));
+      }
     }
 
     // 年份口径（source_year；null 视为未填）
