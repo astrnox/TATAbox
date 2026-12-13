@@ -64,7 +64,9 @@
 
     var card = document.createElement('div');
     card.style.cssText = [
-      'background:#fff',
+      'background:var(--color-surface)',
+      'color:var(--color-text)',
+      'border:1px solid var(--color-border)',
       'border-radius:16px',
       'padding:28px 32px',
       'max-width:480px',
@@ -75,22 +77,22 @@
     ].join(';');
 
     var html = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">' +
-      '<h2 style="font-size:1.2rem;font-weight:700;color:#1a1a1a;margin:0;">快捷键</h2>' +
-      '<span style="font-size:0.8rem;color:#999;">按 <kbd style="background:#f0f0f0;padding:2px 8px;border-radius:4px;font-size:0.8rem;">?</kbd> 关闭</span>' +
+      '<h2 style="font-size:1.2rem;font-weight:700;color:var(--color-text);margin:0;">快捷键</h2>' +
+      '<span style="font-size:0.8rem;color:var(--color-text-muted);">按 <kbd style="background:var(--color-surface-sunken);color:var(--color-text);border:1px solid var(--color-border);padding:2px 8px;border-radius:4px;font-size:0.8rem;">?</kbd> 关闭</span>' +
       '</div>';
 
     SHORTCUTS.forEach(function (group) {
       html += '<div class="bq-mb-16">';
-      html += '<h3 style="font-size:0.85rem;font-weight:600;color:#666;margin:0 0 8px 0;text-transform:uppercase;letter-spacing:0.5px;">' + group.section + '</h3>';
+      html += '<h3 style="font-size:0.85rem;font-weight:600;color:var(--color-text-secondary);margin:0 0 8px 0;text-transform:uppercase;letter-spacing:0.5px;">' + group.section + '</h3>';
       html += '<div style="display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center;">';
       group.keys.forEach(function (item) {
-        html += '<kbd style="background:#f0f0f0;padding:3px 10px;border-radius:8px;font-size:0.85rem;font-family:monospace;border:1px solid #ddd;text-align:center;white-space:nowrap;">' + item.key + '</kbd>';
-        html += '<span style="font-size:0.9rem;color:#444;">' + item.desc + '</span>';
+        html += '<kbd style="background:var(--color-surface-sunken);color:var(--color-text);padding:3px 10px;border-radius:8px;font-size:0.85rem;font-family:monospace;border:1px solid var(--color-border);text-align:center;white-space:nowrap;">' + item.key + '</kbd>';
+        html += '<span style="font-size:0.9rem;color:var(--color-text-secondary);">' + item.desc + '</span>';
       });
       html += '</div></div>';
     });
 
-    html += '<div style="margin-top:16px;padding-top:12px;border-top:1px solid #eee;font-size:0.8rem;color:#999;text-align:center;">' +
+    html += '<div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--color-border-light);font-size:0.8rem;color:var(--color-text-muted);text-align:center;">' +
       'TATABOX 支持键盘快捷键操作，提升刷题效率' +
       '</div>';
 

@@ -148,14 +148,25 @@ function _practiceSelectChoice(numKey) {
   if (!q) return;
   var isLogic = QuestionModel.isLogicChoice(q);
   var isStd = QuestionModel.isStandardChoice(q);
-  if (!isLogic && !isStd) return; // MTF 题型不适用数字键选 A/B/C/D
+  var isMulti = (typeof QuestionModel.isMultipleChoice === 'function')
+    ? QuestionModel.isMultipleChoice(q) : false;
+  if (!isLogic && !isStd && !isMulti) return; // MTF 题型不适用数字键选 A/B/C/D
   var idx = parseInt(numKey, 10) - 1; // 1..4 → 0..3
   if (idx < 0) return;
   var qIdx = PracticeState.currentIndex;
   if (!PracticeState.userAnswers[qIdx]) {
     PracticeState.userAnswers[qIdx] = {};
   }
-  if (isStd) {
+  if (isMulti) {
+    var keys = Object.keys(q.options).sort();
+    if (idx >= keys.length) return;
+    var cur = Array.isArray(PracticeState.userAnswers[qIdx][0])
+      ? PracticeState.userAnswers[qIdx][0].slice() : [];
+    var at = cur.indexOf(keys[idx]);
+    if (at >= 0) cur.splice(at, 1);
+    else cur.push(keys[idx]);
+    PracticeState.userAnswers[qIdx][0] = cur.sort();
+  } else if (isStd) {
     var keys = Object.keys(q.options).sort();
     if (idx >= keys.length) return;
     PracticeState.userAnswers[qIdx][0] = keys[idx]; // 'A'/'B'/'C'/'D'

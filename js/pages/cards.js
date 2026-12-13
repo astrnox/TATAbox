@@ -290,6 +290,76 @@
         });
       }
       selectDeck(matchedIdx >= 0 ? matchedIdx : 0);
+      applyGlossarySelect();
+    }
+  }
+
+  /**
+   * Issue #180：响应术语速查面板的跳转。
+   * #/cards 不支持 ?search= 深链（app-router 会丢弃 hash 查询串），
+   * 因此术语面板跳到卡片页后广播 glossary:select，这里按需选中牌组并定位卡片。
+   */
+  var pendingGlossarySelect = null;
+
+  window.addEventListener('glossary:select', function (e) {
+    var detail = (e && e.detail) || {};
+    var term = String(detail.term || '').trim();
+    if (!term) return;
+    pendingGlossarySelect = { term: term, topic: String(detail.topic || '').trim() };
+    applyGlossarySelect();
+  });
+
+  function _deckCardsText(card) {
+    return String((card && (card.title || '')) + ' ' + ((card && card.question) || '')).toLowerCase();
+  }
+
+  function applyGlossarySelect() {
+    if (!pendingGlossarySelect) return;
+    var decks = KData && KData.分类;
+    if (!Array.isArray(decks) || !decks.length) return;          // 数据未就绪，等 initApp 再消费
+    if (!document.getElementById('anki-card-area')) return;      // 卡片页未渲染，保留请求
+
+    var req = pendingGlossarySelect;
+    pendingGlossarySelect = null;
+    var term = req.term.toLowerCase();
+    var deckIdx = -1;
+
+    if (req.topic) {
+      decks.forEach(function (cat, idx) {
+        if (deckIdx >= 0 || !cat || !cat.name) return;
+        if (cat.name === req.topic ||
+            cat.name.indexOf(req.topic) !== -1 ||
+            req.topic.indexOf(cat.name) !== -1) {
+          deckIdx = idx;
+        }
+      });
+    }
+    if (deckIdx < 0) {
+      decks.forEach(function (cat, idx) {
+        if (deckIdx >= 0) return;
+        var cards = (cat && cat.cards) || [];
+        for (var i = 0; i < cards.length; i++) {
+          if (_deckCardsText(cards[i]).indexOf(term) !== -1) { deckIdx = idx; return; }
+        }
+      });
+    }
+    if (deckIdx < 0) return; // 未匹配到牌组：只停在卡片页，不改动当前选择
+
+    selectDeck(deckIdx);
+
+    // 命中卡片已在本轮复习队列里时直接定位到它，否则停留在该牌组第一张
+    var deckCards = (decks[deckIdx] && decks[deckIdx].cards) || [];
+    for (var ci = 0; ci < deckCards.length; ci++) {
+      if (_deckCardsText(deckCards[ci]).indexOf(term) === -1) continue;
+      if (!sessionState || !Array.isArray(sessionState.reviewQueue)) return;
+      for (var qi = 0; qi < sessionState.reviewQueue.length; qi++) {
+        if (sessionState.reviewQueue[qi].cardIndex === ci) {
+          sessionState.queuePosition = qi;
+          renderCurrentCard(true);
+          return;
+        }
+      }
+      return;
     }
   }
 
@@ -705,30 +775,50 @@
   }
 
   /**
-   * 显示空状态提示
+   * 显示空状态提示（Issue #184：改用统一空状态组件）
    * @param {string} message
    */
   function showEmpty(message) {
     var area = document.getElementById('anki-card-area');
     if (!area) return;
+    var title = message || '该分类暂无卡片';
+    if (window.BioQuest && typeof window.BioQuest.renderEmptyState === 'function') {
+      window.BioQuest.renderEmptyState(area, {
+        title: title,
+        hint: '换一个牌组，或到错题本把错题生成卡片'
+      });
+      return;
+    }
     area.innerHTML =
       '<div class="anki-empty">' +
       '<div class="anki-empty-icon">&#128218;</div>' +
-      '<p class="anki-empty-text">' + escapeHtml(message) + '</p>' +
+      '<p class="anki-empty-text">' + escapeHtml(title) + '</p>' +
       '</div>';
   }
 
   /**
-   * 显示错误状态
+   * 显示错误状态（Issue #184：改用统一错误态组件，带「重新加载」）
    * @param {string} message
    */
   function showError(message) {
     var area = document.getElementById('anki-card-area');
     if (!area) return;
+    var detail = message || '请检查网络连接';
+    if (window.BioQuest && typeof window.BioQuest.renderErrorState === 'function') {
+      window.BioQuest.renderErrorState(area, {
+        title: '卡片数据加载失败',
+        hint: detail + '。点「重新加载」再试一次',
+        retry: {
+          label: '重新加载',
+          onClick: function () { loadData(); }
+        }
+      });
+      return;
+    }
     area.innerHTML =
       '<div class="anki-empty">' +
       '<div class="anki-empty-icon">&#9888;</div>' +
-      '<p class="anki-empty-text" style="color:var(--color-error)">' + escapeHtml(message) + '</p>' +
+      '<p class="anki-empty-text" style="color:var(--color-error)">' + escapeHtml(detail) + '</p>' +
       '</div>';
   }
 

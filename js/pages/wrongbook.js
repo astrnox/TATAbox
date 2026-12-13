@@ -4,8 +4,21 @@
 
   var _currentList = [];
   var _currentDetail = null;
-  var _filter = { concept: '', errorReason: '' };
+  var _filter = { concept: '', errorReason: '', queue: '' };
   var _wbFocusTrap = null;
+
+  // Issue #178：标准错因枚举。历史自由文本不在枚举内的一律归入「其他 / 未归类」，
+  // 但原始值仍保留显示（不迁移、不改写旧数据）。
+  var ERROR_REASONS = ['概念不清', '审题失误', '计算错误', '记忆遗忘', '混淆相似概念', '表达不规范', '其他'];
+  var CUSTOM_REASON_VALUE = '__custom__';
+  var UNCLASSIFIED_REASON = '其他 / 未归类';
+  var REASON_CHART_COLORS = [
+    'var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)',
+    'var(--chart-4)', 'var(--chart-5)', 'var(--chart-6)'
+  ];
+
+  // Issue #179：连续答对 N 次 → 自动标记「已掌握」并移出错题常规列表
+  var GRADUATE_CORRECT_STREAK = 3;
 
   // 错题 → 卡片：写进本地「我的错题卡」牌组，由 js/pages/cards.js 合并展示
   var USER_CARD_KEY = 'tatabox_user_cards_v1';
@@ -53,32 +66,52 @@
     style.id = 'wrongbook-styles';
     style.textContent = `
       .wb-container { max-width: 900px; margin: 0 auto; padding: 20px; }
-      .wb-card { background: var(--card-bg, #fff); border-radius: 12px; padding: 16px; margin-bottom: 12px; box-shadow: var(--shadow-sm); }
+      .wb-card { background: var(--color-surface); border-radius: 12px; padding: 16px; margin-bottom: 12px; box-shadow: var(--shadow-sm); }
       .wb-card:hover { box-shadow: var(--shadow-md); }
       .wb-card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
-      .wb-title { font-weight: 600; color: var(--color-deep, #2c4a3b); margin: 0 0 6px; line-height: 1.4; }
-      .wb-meta { font-size: 0.85rem; color: var(--text-muted, #888); }
+      .wb-title { font-weight: 600; color: var(--color-deep); margin: 0 0 6px; line-height: 1.4; }
+      .wb-meta { font-size: 0.85rem; color: var(--color-text-muted); }
       .wb-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-      .wb-tag { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 0.75rem; background: var(--color-sage, #5a7d5c); color: #fff; }
-      .wb-tag--reason { background: #d97706; }
+      .wb-tag { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 0.75rem; background: var(--color-sage); color: var(--color-text-inverse); }
+      .wb-tag--reason { background: var(--color-warm); }
       .wb-actions { display: flex; gap: 8px; margin-top: 12px; }
-      .wb-btn { padding: 6px 14px; border-radius: 8px; border: none; cursor: pointer; font-size: 0.85rem; background: var(--color-sage, #5a7d5c); color: #fff; }
-      .wb-btn--secondary { background: #e5e7eb; color: #374151; }
-      .wb-btn--danger { background: #ef4444; color: #fff; }
-      .wb-empty { text-align: center; padding: 60px 20px; color: var(--text-muted, #888); }
+      .wb-btn { padding: 6px 14px; border-radius: 8px; border: none; cursor: pointer; font-size: 0.85rem; background: var(--color-sage); color: var(--color-text-inverse); }
+      .wb-btn--secondary { background: var(--color-surface-sunken); color: var(--color-text); }
+      .wb-btn--danger { background: var(--state-error); color: var(--color-text-inverse); }
+      .wb-empty { text-align: center; padding: 60px 20px; color: var(--color-text-muted); }
       .wb-form-group { margin-bottom: 14px; }
-      .wb-form-group label { display: block; margin-bottom: 5px; font-size: 0.9rem; color: var(--text-secondary, #555); }
-      .wb-form-group input, .wb-form-group textarea, .wb-form-group select { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; font-size: 0.95rem; background: var(--input-bg, #fff); color: var(--text-primary, #222); }
+      .wb-form-group label { display: block; margin-bottom: 5px; font-size: 0.9rem; color: var(--color-text-secondary); }
+      .wb-form-group input, .wb-form-group textarea, .wb-form-group select { width: 100%; padding: 10px; border: 1px solid var(--color-border); border-radius: 8px; font-size: 0.95rem; background: var(--color-surface); color: var(--color-text); }
       .wb-form-group textarea { min-height: 80px; resize: vertical; }
       .wb-modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 2000; display: flex; align-items: center; justify-content: center; padding: 20px; }
-      .wb-modal { background: var(--card-bg, #fff); border-radius: 16px; width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto; padding: 24px; }
-      .wb-modal h3 { margin: 0 0 16px; color: var(--color-deep, #2c4a3b); }
-      .wb-analysis-box { background: #f0fdf4; border-left: 4px solid var(--color-sage, #5a7d5c); padding: 12px 16px; border-radius: 8px; margin: 12px 0; }
+      .wb-modal { background: var(--color-surface); border-radius: 16px; width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto; padding: 24px; }
+      .wb-modal h3 { margin: 0 0 16px; color: var(--color-deep); }
+      .wb-analysis-box { background: var(--color-primary-50); border-left: 4px solid var(--color-sage); padding: 12px 16px; border-radius: 8px; margin: 12px 0; }
       .wb-related-list { margin-top: 16px; }
-      .wb-related-item { padding: 12px; border: 1px solid #e5e7eb; border-radius: 8px; margin-bottom: 8px; cursor: pointer; }
-      .wb-related-item:hover { background: #f9fafb; }
+      .wb-related-item { padding: 12px; border: 1px solid var(--color-border); border-radius: 8px; margin-bottom: 8px; cursor: pointer; }
+      .wb-related-item:hover { background: var(--color-surface-sunken); }
       .wb-toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
-      .wb-toolbar select, .wb-toolbar input { padding: 8px 12px; border-radius: 8px; border: 1px solid #ddd; }
+      .wb-toolbar select, .wb-toolbar input { padding: 8px 12px; border-radius: 8px; border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-text); }
+      /* Issue #178：按错因统计区块（条形图颜色走 --chart-* 主题 token，不写死 hex） */
+      .wb-reason-stats { background: var(--color-surface); border-radius: 12px; padding: 16px; margin-bottom: 16px; box-shadow: var(--shadow-sm); }
+      .wb-reason-title { font-weight: 600; color: var(--color-deep); margin-bottom: 10px; }
+      .wb-reason-sub { font-weight: 400; font-size: 0.78rem; color: var(--color-text-muted); }
+      .wb-reason-row { padding: 10px 0; border-top: 1px solid var(--color-border); }
+      .wb-reason-row:first-of-type { border-top: none; padding-top: 0; }
+      .wb-reason-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.88rem; }
+      .wb-reason-name { font-weight: 600; color: var(--color-text); }
+      .wb-reason-count { font-size: 0.78rem; color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
+      .wb-reason-bar { height: 8px; border-radius: 4px; background: var(--color-surface-sunken); overflow: hidden; margin: 6px 0; }
+      .wb-reason-fill { height: 100%; border-radius: 4px; transition: width 0.3s ease; }
+      .wb-reason-legacy { font-size: 0.72rem; color: var(--color-text-muted); margin-bottom: 6px; line-height: 1.5; }
+      .wb-reason-actions { display: flex; justify-content: flex-end; }
+      /* Issue #179：复测相关 */
+      .wb-btn--ok { background: var(--state-success); color: var(--color-text-inverse); }
+      .wb-btn--warn { background: var(--state-warning); color: var(--color-text-inverse); }
+      .wb-btn--sm { padding: 4px 10px; font-size: 0.78rem; }
+      .wb-due { color: var(--state-warning); }
+      .wb-due--graduated { color: var(--state-success); }
+      .wb-modal-hint { font-size: 0.76rem; color: var(--color-text-muted); margin-top: 4px; }
       @media (max-width: 640px) {
         .wb-card-header { flex-direction: column; }
         .wb-actions { flex-wrap: wrap; }
@@ -98,6 +131,57 @@
     return s.length > n ? s.substring(0, n) + '...' : s;
   }
 
+  function _esc(s) {
+    if (typeof window !== 'undefined' && typeof window.escapeHtml === 'function') {
+      return window.escapeHtml(String(s == null ? '' : s));
+    }
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function _escAttr(s) {
+    return _esc(s).replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  /** 错因归类：枚举内原样返回，其余（含历史自由文本 / 空值）归入「其他 / 未归类」 */
+  function _reasonBucket(raw) {
+    var v = String(raw == null ? '' : raw).trim();
+    return ERROR_REASONS.indexOf(v) >= 0 ? v : UNCLASSIFIED_REASON;
+  }
+
+  /** 错题到期时间（兼容云端行 due_date） */
+  function _wrongDue(q) {
+    if (!q) return 0;
+    if (typeof q.due === 'number' && isFinite(q.due)) return q.due;
+    if (q.due_date) {
+      var t = Date.parse(q.due_date);
+      if (isFinite(t)) return t;
+    }
+    return 0;
+  }
+
+  function _isGraduated(q) {
+    return !!(q && q.graduated);
+  }
+
+  /** 列表里的「下次复测」文案 */
+  function _formatNextReview(due) {
+    if (!due) return '待复测';
+    var diff = due - Date.now();
+    var dayMs = 24 * 60 * 60 * 1000;
+    if (diff <= 0) {
+      var overdue = Math.max(1, Math.ceil(-diff / dayMs));
+      return '待复测（逾期 ' + overdue + ' 天）';
+    }
+    if (diff < 60 * 60 * 1000) return '下次复测 ' + Math.max(1, Math.round(diff / 60000)) + ' 分钟后';
+    var d = new Date(due);
+    var now = new Date();
+    if (d.toDateString() === now.toDateString()) {
+      return '下次复测 今天 ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    }
+    return '下次复测 ' + _formatDate(d.toISOString());
+  }
+
   async function _loadList() {
     if (typeof window.getWrongQuestions !== 'function') return [];
     try {
@@ -114,45 +198,75 @@
   }
 
   function _renderList(container) {
+    var now = Date.now();
     var items = _currentList.filter(function(q) {
       if (_filter.concept && q.concept !== _filter.concept) return false;
       if (_filter.errorReason && q.error_reason !== _filter.errorReason) return false;
+      // Issue #179：已掌握默认移出常规列表，仅「已掌握」筛选可见
+      if (_filter.queue === 'graduated') return _isGraduated(q);
+      if (_isGraduated(q)) return false;
+      if (_filter.queue === 'due') return _wrongDue(q) <= now;
       return true;
     });
+    // 待复测队列按到期时间升序：逾期最久的排前面
+    if (_filter.queue === 'due') {
+      items = items.slice().sort(function(a, b) { return _wrongDue(a) - _wrongDue(b); });
+    }
 
     if (items.length === 0) {
+      var emptyTitle = '暂无错题记录';
+      var emptyHint = '练习时答错的题目会自动收录到这里，也可以点击右上角添加';
+      if (_filter.queue === 'due') {
+        emptyTitle = '暂无待复测错题';
+        emptyHint = '当前没有到期的错题，切回「未掌握错题」继续整理吧';
+      } else if (_filter.queue === 'graduated') {
+        emptyTitle = '还没有已掌握的错题';
+        emptyHint = '同一道错题连续答对 ' + GRADUATE_CORRECT_STREAK + ' 次后会自动标记为已掌握';
+      }
       // Issue #125：统一「温暖空状态」组件（加载失败时回退原有提示）
       if (window.BioQuest && typeof window.BioQuest.renderEmptyState === 'function') {
         window.BioQuest.renderEmptyState(container, {
-          title: '暂无错题记录',
-          hint: '练习时答错的题目会自动收录到这里，也可以点击右上角添加',
+          title: emptyTitle,
+          hint: emptyHint,
           action: { label: '去练习', onClick: function () { window.location.hash = '#/practice'; } }
         });
       } else {
-        container.innerHTML = '<div class="wb-empty">暂无错题记录。练习时答错的题目会自动收录，也可以点击右上角添加。</div>';
+        container.innerHTML = '<div class="wb-empty">' + emptyTitle + '。' + emptyHint + '</div>';
       }
       return;
     }
 
     var html = items.map(function(q) {
-      return '<div class="wb-card" data-id="' + q.id + '">' +
+      var graduated = _isGraduated(q);
+      var streak = q.consecutiveCorrect || 0;
+      var due = _wrongDue(q);
+      var dueText = graduated ? '已掌握' : _formatNextReview(due);
+      var dueClass = graduated ? 'wb-due wb-due--graduated' : 'wb-due';
+      return '<div class="wb-card" data-id="' + _escAttr(q.id) + '">' +
         '<div class="wb-card-header">' +
           '<div>' +
             '<p class="wb-title">' + _truncate(q.question_text, 120) + '</p>' +
-            '<div class="wb-meta">' + (q.subject || '未分类') + ' · ' + (q.concept || '未定位概念') + ' · ' + _formatDate(q.created_at) + '</div>' +
+            '<div class="wb-meta">' + (q.subject || '未分类') + ' · ' + (q.concept || '未定位概念') + ' · ' + _formatDate(q.created_at) +
+              ' · <span class="' + dueClass + '">' + dueText + '</span>' +
+              (streak > 0 ? ' · 连对 ' + streak + ' 次' : '') +
+            '</div>' +
           '</div>' +
         '</div>' +
         '<div class="wb-tags">' +
-          (q.error_reason ? '<span class="wb-tag wb-tag--reason">' + q.error_reason + '</span>' : '') +
-          (q.textbook_chapter ? '<span class="wb-tag">' + q.textbook_chapter + '</span>' : '') +
-          (q.difficulty ? '<span class="wb-tag">' + q.difficulty + '</span>' : '') +
+          (q.error_reason ? '<span class="wb-tag wb-tag--reason">' + _esc(q.error_reason) + '</span>' : '') +
+          (q.textbook_chapter ? '<span class="wb-tag">' + _esc(q.textbook_chapter) + '</span>' : '') +
+          (q.difficulty ? '<span class="wb-tag">' + _esc(q.difficulty) + '</span>' : '') +
         '</div>' +
         '<div class="wb-actions">' +
-          '<button class="wb-btn wb-detail-btn" data-id="' + q.id + '">查看/编辑</button>' +
-          '<button class="wb-btn wb-analyze-btn" data-id="' + q.id + '">AI 分析</button>' +
-          '<button class="wb-btn wb-kg-btn" data-concept="' + (q.concept || q.subject || '') + '">知识图谱</button>' +
-          '<button class="wb-btn wb-card-btn" data-id="' + q.id + '">生成卡片</button>' +
-          '<button class="wb-btn wb-btn--danger wb-delete-btn" data-id="' + q.id + '">删除</button>' +
+          '<button class="wb-btn wb-detail-btn" data-id="' + _escAttr(q.id) + '">查看/编辑</button>' +
+          (graduated
+            ? '<button class="wb-btn wb-btn--secondary wb-ungraduate-btn" data-id="' + _escAttr(q.id) + '">取消已掌握</button>'
+            : '<button class="wb-btn wb-btn--ok wb-pass-btn" data-id="' + _escAttr(q.id) + '">复测答对</button>' +
+              '<button class="wb-btn wb-btn--warn wb-fail-btn" data-id="' + _escAttr(q.id) + '">复测答错</button>') +
+          '<button class="wb-btn wb-analyze-btn" data-id="' + _escAttr(q.id) + '">AI 分析</button>' +
+          '<button class="wb-btn wb-kg-btn" data-concept="' + _escAttr(q.concept || q.subject || '') + '">知识图谱</button>' +
+          '<button class="wb-btn wb-card-btn" data-id="' + _escAttr(q.id) + '">生成卡片</button>' +
+          '<button class="wb-btn wb-btn--danger wb-delete-btn" data-id="' + _escAttr(q.id) + '">删除</button>' +
         '</div>' +
       '</div>';
     }).join('');
@@ -167,6 +281,16 @@
     });
     container.querySelectorAll('.wb-delete-btn').forEach(function(btn) {
       btn.addEventListener('click', function() { _deleteQuestion(btn.dataset.id); });
+    });
+    // Issue #179：复测结果记录 / 取消已掌握
+    container.querySelectorAll('.wb-pass-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() { _recordReview(btn.getAttribute('data-id'), true); });
+    });
+    container.querySelectorAll('.wb-fail-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() { _recordReview(btn.getAttribute('data-id'), false); });
+    });
+    container.querySelectorAll('.wb-ungraduate-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() { _setGraduated(btn.getAttribute('data-id'), false); });
     });
     // v4.0 四向联动：错题 → 知识图谱 / 卡片
     container.querySelectorAll('.wb-kg-btn').forEach(function(btn) {
@@ -212,13 +336,27 @@
     });
 
     var conceptOpts = '<option value="">全部概念</option>' +
-      Object.keys(concepts).sort().map(function(c) { return '<option value="' + c + '" ' + (_filter.concept === c ? 'selected' : '') + '>' + c + '</option>'; }).join('');
+      Object.keys(concepts).sort().map(function(c) { return '<option value="' + _escAttr(c) + '" ' + (_filter.concept === c ? 'selected' : '') + '>' + _esc(c) + '</option>'; }).join('');
     var reasonOpts = '<option value="">全部错误原因</option>' +
-      Object.keys(reasons).sort().map(function(r) { return '<option value="' + r + '" ' + (_filter.errorReason === r ? 'selected' : '') + '>' + r + '</option>'; }).join('');
+      Object.keys(reasons).sort().map(function(r) { return '<option value="' + _escAttr(r) + '" ' + (_filter.errorReason === r ? 'selected' : '') + '>' + _esc(r) + '</option>'; }).join('');
+    var queueOpts = [
+      { v: '', label: '未掌握错题' },
+      { v: 'due', label: '待复测' },
+      { v: 'graduated', label: '已掌握' }
+    ].map(function(o) {
+      return '<option value="' + o.v + '"' + (_filter.queue === o.v ? ' selected' : '') + '>' + o.label + '</option>';
+    }).join('');
+    // Issue #179：待复测队列入口（due <= now 且未掌握），逾期最久的先练
+    var now = Date.now();
+    var dueList = _currentList.filter(function(q) {
+      return q && !_isGraduated(q) && _wrongDue(q) <= now;
+    }).sort(function(a, b) { return _wrongDue(a) - _wrongDue(b); });
 
     container.innerHTML = '<div class="wb-toolbar">' +
+      '<select id="wb-filter-queue" aria-label="按复测状态筛选错题">' + queueOpts + '</select>' +
       '<select id="wb-filter-concept" aria-label="按概念筛选错题">' + conceptOpts + '</select>' +
       '<select id="wb-filter-reason" aria-label="按错误原因筛选错题">' + reasonOpts + '</select>' +
+      '<button class="wb-btn" id="wb-due-practice-btn"' + (dueList.length ? '' : ' disabled') + '>待复测练习（' + dueList.length + '）</button>' +
       '<button class="wb-btn" id="wb-add-btn">+ 添加错题</button>' +
       '<button class="wb-btn" id="wb-ocr-btn">拍照/OCR</button>' +
       '<input type="file" id="wb-ocr-input" accept="image/*" capture="environment" style="display:none;">' +
@@ -231,6 +369,13 @@
     document.getElementById('wb-filter-reason').addEventListener('change', function(e) {
       _filter.errorReason = e.target.value;
       _renderList(document.getElementById('wb-list'));
+    });
+    document.getElementById('wb-filter-queue').addEventListener('change', function(e) {
+      _filter.queue = e.target.value;
+      _renderList(document.getElementById('wb-list'));
+    });
+    document.getElementById('wb-due-practice-btn').addEventListener('click', function() {
+      _launchRedoPractice(dueList, '待复测');
     });
     document.getElementById('wb-add-btn').addEventListener('click', function() { _openAddModal(); });
     document.getElementById('wb-ocr-btn').addEventListener('click', function() {
@@ -249,7 +394,198 @@
     });
   }
 
+  /* ============== Issue #178：按错因统计 + 定向练习 ============== */
+
+  /** 同一错因桶下的错题（未掌握，按到期时间升序） */
+  function _listByReasonBucket(bucket) {
+    return _currentList.filter(function(q) {
+      return q && !_isGraduated(q) && _reasonBucket(q.error_reason) === bucket;
+    }).sort(function(a, b) { return _wrongDue(a) - _wrongDue(b); });
+  }
+
+  function _renderReasonStats(container) {
+    if (!container) return;
+    var counts = {};
+    var legacy = {};
+    var total = 0;
+    _currentList.forEach(function(q) {
+      // 统计口径：仅未掌握错题（已掌握已毕业，不再计入当前错因分布）
+      if (!q || _isGraduated(q)) return;
+      total++;
+      var bucket = _reasonBucket(q.error_reason);
+      counts[bucket] = (counts[bucket] || 0) + 1;
+      if (bucket === UNCLASSIFIED_REASON) {
+        var raw = String(q.error_reason == null ? '' : q.error_reason).trim() || '未填写';
+        legacy[raw] = (legacy[raw] || 0) + 1;
+      }
+    });
+
+    var buckets = Object.keys(counts).sort(function(a, b) { return counts[b] - counts[a]; });
+    var rows = buckets.map(function(bucket, idx) {
+      var count = counts[bucket];
+      var pct = total > 0 ? Math.round(count / total * 100) : 0;
+      var color = REASON_CHART_COLORS[idx % REASON_CHART_COLORS.length];
+      var legacyText = '';
+      if (bucket === UNCLASSIFIED_REASON) {
+        var rawList = Object.keys(legacy).map(function(raw) {
+          return _esc(raw) + '×' + legacy[raw];
+        });
+        if (rawList.length > 0) legacyText = '历史自由文本：' + rawList.join('、');
+      }
+      return '<div class="wb-reason-row">' +
+        '<div class="wb-reason-head">' +
+          '<span class="wb-reason-name">' + _esc(bucket) + '</span>' +
+          '<span class="wb-reason-count">' + count + ' 题 · ' + pct + '%</span>' +
+        '</div>' +
+        '<div class="wb-reason-bar"><div class="wb-reason-fill" style="width:' + pct + '%;background:' + color + ';"></div></div>' +
+        (legacyText ? '<div class="wb-reason-legacy">' + legacyText + '</div>' : '') +
+        '<div class="wb-reason-actions">' +
+          '<button class="wb-btn wb-btn--secondary wb-btn--sm wb-reason-practice-btn" data-reason="' + _escAttr(bucket) + '">定向练习（' + count + '）</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+
+    container.innerHTML = '<div class="wb-reason-stats">' +
+      '<div class="wb-reason-title">按错因统计 <span class="wb-reason-sub">（未掌握错题 ' + total + ' 道）</span></div>' +
+      (total > 0 ? rows : '<div class="wb-meta">暂无错题数据，无法统计错因分布。</div>') +
+    '</div>';
+
+    container.querySelectorAll('.wb-reason-practice-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var bucket = btn.getAttribute('data-reason') || '';
+        _launchRedoPractice(_listByReasonBucket(bucket), bucket);
+      });
+    });
+  }
+
+  /* ============== 错题重练入口（复用练习页既有重练机制） ============== */
+
+  /** 从错题构造可练题目：仅使用原始完整题目，缺失时交给重练流程的最小题干兜底 */
+  function _buildPracticeQuestion(q) {
+    var fq = q && q.fullQuestion;
+    if (!fq || typeof fq !== 'object') return null;
+    if (!fq.question && !fq.stem) return null;
+    try { return JSON.parse(JSON.stringify(fq)); } catch (e) { return null; }
+  }
+
+  /**
+   * 进入错题重练：
+   *  1) 与 practice-redo / analytic 相同的入口——sessionStorage + /practice（单题必达）；
+   *  2) 该组存在多道带完整题干的错题时，在练习页复用同一套题目集合机制
+   *     （window.startRedoSession）升级为多题连刷，失败则保留单题会话。
+   */
+  function _launchRedoPractice(items, label) {
+    var list = (items || []).filter(function(q) { return !!q; });
+    if (list.length === 0) {
+      showToast('该分组下暂无可练习的错题');
+      return;
+    }
+    try { sessionStorage.setItem('tatabox_redo_question', JSON.stringify(list[0])); } catch (e) {}
+
+    var set = [];
+    for (var i = 0; i < list.length; i++) {
+      var q = _buildPracticeQuestion(list[i]);
+      if (q) set.push(q);
+    }
+    if (set.length > 1) _upgradeRedoSession(set);
+
+    if (typeof navigateTo === 'function') {
+      navigateTo('/practice');
+    } else {
+      window.location.hash = '#/practice';
+    }
+    showToast('已进入「' + label + '」练习（' + list.length + ' 题）');
+  }
+
+  function _upgradeRedoSession(set) {
+    var tries = 0;
+    var timer = setInterval(function() {
+      tries++;
+      var ready = false;
+      try {
+        ready = typeof window.startRedoSession === 'function' &&
+          typeof window.renderQuiz === 'function' &&
+          !!document.getElementById('practice-root');
+      } catch (e) {
+        ready = false;
+      }
+      if (ready) {
+        clearInterval(timer);
+        try { window.startRedoSession(set); } catch (e) { /* 保留单题兜底会话 */ }
+      } else if (tries >= 40) {
+        clearInterval(timer);
+      }
+    }, 150);
+  }
+
+  /* ============== Issue #179：复测记录 / 已掌握 ============== */
+
+  function _recordReview(id, correct) {
+    if (typeof window.updateWrongQuestionFSRS !== 'function') {
+      showToast('复测记录功能未就绪，请刷新页面重试');
+      return;
+    }
+    var res = window.updateWrongQuestionFSRS(id, correct, { threshold: GRADUATE_CORRECT_STREAK });
+    if (!res || !res.ok) {
+      showToast('记录失败：' + errText(res && res.error));
+      return;
+    }
+    if (res.graduated) {
+      showToast('连续答对 ' + GRADUATE_CORRECT_STREAK + ' 次，已标记为「已掌握」');
+    } else if (correct) {
+      showToast('已记录答对（连对 ' + res.streak + ' 次），' + _formatNextReview(res.fsrs && res.fsrs.due));
+    } else {
+      showToast('已记录答错，已重新排入待复测');
+    }
+    _refreshList();
+  }
+
+  function _setGraduated(id, graduated) {
+    if (typeof window.setWrongQuestionGraduated !== 'function') {
+      showToast('操作失败：存储模块未就绪');
+      return;
+    }
+    var ok = window.setWrongQuestionGraduated(id, graduated);
+    if (!ok) {
+      showToast('操作失败：未找到该错题');
+      return;
+    }
+    showToast(graduated ? '已标记为已掌握' : '已取消已掌握，回到待复测队列');
+    _refreshList();
+  }
+
+  /** 列表 / 统计 / 工具栏就地刷新（保存与复测后即时生效） */
+  async function _refreshList() {
+    _currentList = await _loadList();
+    var toolbar = document.getElementById('wb-toolbar');
+    if (toolbar) _renderToolbar(toolbar);
+    var statsHost = document.getElementById('wb-reason-stats');
+    if (statsHost) _renderReasonStats(statsHost);
+    var listHost = document.getElementById('wb-list');
+    if (listHost) _renderList(listHost);
+  }
+
+  /** 更新错题：本地错题表（storage.js）写回 + 云端 updateWrongQuestion 尽力而为 */
+  async function _applyWrongUpdates(id, updates) {
+    var localOk = false;
+    if (typeof window.updateWrongQuestionLocal === 'function') {
+      try { localOk = window.updateWrongQuestionLocal(id, updates); } catch (e) { localOk = false; }
+    }
+    var cloudRes = { ok: true };
+    if (typeof window.updateWrongQuestion === 'function') {
+      try {
+        cloudRes = await window.updateWrongQuestion(id, updates);
+      } catch (e) {
+        cloudRes = { ok: false, error: e };
+      }
+    }
+    if (localOk) return { ok: true };
+    if (cloudRes && cloudRes.ok) return { ok: true };
+    return { ok: false, error: (cloudRes && cloudRes.error) || '未找到该错题' };
+  }
+
   /* ============== 摄像头拍照模态 ============== */
+
   function _openCameraModal() {
     _releaseWbModal();
     // 移除已有模态
@@ -263,7 +599,7 @@
     overlay.setAttribute('aria-label', '拍照识别错题');
     overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:10020;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;';
     overlay.innerHTML =
-      '<div style="width:100%;max-width:560px;background:#fff;border-radius:12px;overflow:hidden;">' +
+      '<div style="width:100%;max-width:560px;background:var(--color-surface);border-radius:12px;overflow:hidden;">' +
         '<div style="padding:14px 18px;border-bottom:1px solid var(--border-light,#ece8e1);display:flex;justify-content:space-between;align-items:center;">' +
           '<strong style="color:var(--color-deep,#1a3a2a);">拍照识别错题</strong>' +
           '<button id="wb-cam-close" style="background:none;border:none;font-size:22px;cursor:pointer;color:var(--text-muted,#8a8a8a);">×</button>' +
@@ -274,9 +610,9 @@
           '<canvas id="wb-cam-canvas" style="display:none;"></canvas>' +
           '<img id="wb-cam-shot" style="width:100%;border-radius:8px;display:none;" />' +
           '<div style="display:flex;gap:8px;margin-top:12px;justify-content:center;">' +
-            '<button id="wb-cam-capture" class="wb-btn" style="background:var(--color-sage,#5a7d5c);color:#fff;">拍照</button>' +
+            '<button id="wb-cam-capture" class="wb-btn" style="background:var(--color-sage,#5a7d5c);color:var(--color-text-inverse);">拍照</button>' +
             '<button id="wb-cam-retake" class="wb-btn" style="display:none;">重拍</button>' +
-            '<button id="wb-cam-confirm" class="wb-btn" style="background:var(--color-amber,#c4956a);color:#fff;display:none;">识别</button>' +
+            '<button id="wb-cam-confirm" class="wb-btn" style="background:var(--color-warm,#c4956a);color:var(--color-text-inverse);display:none;">识别</button>' +
             '<button id="wb-cam-upload" class="wb-btn">从相册选择</button>' +
           '</div>' +
           '<p style="font-size:0.76rem;color:var(--text-muted,#8a8a8a);text-align:center;margin-top:8px;">提示：拍摄清晰、光线充足的题目图片，识别效果更好</p>' +
@@ -709,21 +1045,45 @@
     overlay.setAttribute('role', 'dialog');
     overlay.setAttribute('aria-modal', 'true');
     overlay.setAttribute('aria-label', '错题详情');
+    var reasonRaw = String(q.error_reason == null ? '' : q.error_reason).trim();
+    var isEnumReason = ERROR_REASONS.indexOf(reasonRaw) >= 0;
+    // 历史自由文本 → 选中「自定义…」并把原值填进文本框（不丢原始值）
+    var reasonSelectValue = !reasonRaw ? '' : (isEnumReason ? reasonRaw : CUSTOM_REASON_VALUE);
+    var reasonCustomValue = (!reasonRaw || isEnumReason) ? '' : reasonRaw;
+    var reasonOptions = '<option value="">未选择</option>' +
+      ERROR_REASONS.map(function(r) {
+        return '<option value="' + _escAttr(r) + '"' + (reasonSelectValue === r ? ' selected' : '') + '>' + _esc(r) + '</option>';
+      }).join('') +
+      '<option value="' + CUSTOM_REASON_VALUE + '"' + (reasonSelectValue === CUSTOM_REASON_VALUE ? ' selected' : '') + '>自定义…</option>';
+
     overlay.innerHTML = '<div class="wb-modal">' +
       '<h3>错题详情</h3>' +
-      '<div class="wb-form-group"><label>题目内容</label><textarea id="wb-edit-question">' + (q.question_text || '') + '</textarea></div>' +
-      '<div class="wb-form-group"><label>你的答案</label><input type="text" id="wb-edit-user-answer" value="' + (q.user_answer || '') + '"></div>' +
-      '<div class="wb-form-group"><label>正确答案</label><input type="text" id="wb-edit-correct-answer" value="' + (q.correct_answer || '') + '"></div>' +
-      '<div class="wb-form-group"><label>核心概念</label><input type="text" id="wb-edit-concept" value="' + (q.concept || '') + '"></div>' +
-      '<div class="wb-form-group"><label>错误原因</label><input type="text" id="wb-edit-error-reason" value="' + (q.error_reason || '') + '" placeholder="概念理解错误/审题错误/计算错误/记忆遗忘/混淆相似概念"></div>' +
-      '<div class="wb-form-group"><label>教材章节</label><input type="text" id="wb-edit-chapter" value="' + (q.textbook_chapter || '') + '"></div>' +
-      '<div class="wb-form-group"><label>解析</label><textarea id="wb-edit-analysis">' + (q.analysis || '') + '</textarea></div>' +
+      '<div class="wb-form-group"><label>题目内容</label><textarea id="wb-edit-question">' + _esc(q.question_text) + '</textarea></div>' +
+      '<div class="wb-form-group"><label>你的答案</label><input type="text" id="wb-edit-user-answer" value="' + _escAttr(q.user_answer) + '"></div>' +
+      '<div class="wb-form-group"><label>正确答案</label><input type="text" id="wb-edit-correct-answer" value="' + _escAttr(q.correct_answer) + '"></div>' +
+      '<div class="wb-form-group"><label>核心概念</label><input type="text" id="wb-edit-concept" value="' + _escAttr(q.concept) + '"></div>' +
+      '<div class="wb-form-group"><label for="wb-edit-error-reason">错误原因</label>' +
+        '<select id="wb-edit-error-reason">' + reasonOptions + '</select>' +
+        '<input type="text" id="wb-edit-error-reason-custom" value="' + _escAttr(reasonCustomValue) + '" placeholder="自定义错因，选择「自定义…」时生效" style="margin-top:8px;' + (reasonSelectValue === CUSTOM_REASON_VALUE ? '' : 'display:none;') + '">' +
+        '<div class="wb-modal-hint">历史自由文本会保留显示；选择枚举项保存后按标准错因统计。</div>' +
+      '</div>' +
+      '<div class="wb-form-group"><label>教材章节</label><input type="text" id="wb-edit-chapter" value="' + _escAttr(q.textbook_chapter) + '"></div>' +
+      '<div class="wb-form-group"><label>解析</label><textarea id="wb-edit-analysis">' + _esc(q.analysis) + '</textarea></div>' +
       '<div class="wb-actions">' +
         '<button class="wb-btn" id="wb-update-btn">更新</button>' +
         '<button class="wb-btn wb-btn--secondary" id="wb-cancel-btn">关闭</button>' +
       '</div>' +
     '</div>';
     document.body.appendChild(overlay);
+
+    // 错因下拉：选「自定义…」时展开文本框
+    var reasonSelect = document.getElementById('wb-edit-error-reason');
+    var reasonCustomInput = document.getElementById('wb-edit-error-reason-custom');
+    reasonSelect.addEventListener('change', function() {
+      var custom = reasonSelect.value === CUSTOM_REASON_VALUE;
+      reasonCustomInput.style.display = custom ? '' : 'none';
+      if (custom) reasonCustomInput.focus();
+    });
 
     // 焦点陷阱：ESC 关闭、初始聚焦到题目输入
     if (window.BioQuestA11y && typeof window.BioQuestA11y.trapFocus === 'function') {
@@ -735,20 +1095,25 @@
 
     document.getElementById('wb-cancel-btn').addEventListener('click', _closeModal);
     document.getElementById('wb-update-btn').addEventListener('click', async function() {
+      // 结构化错因为空时回退到原始值（避免编辑其它字段时把错因清空）
+      var reasonValue = reasonSelect.value === CUSTOM_REASON_VALUE
+        ? reasonCustomInput.value.trim()
+        : reasonSelect.value;
+      if (!reasonValue) reasonValue = reasonRaw;
       var updates = {
         question_text: document.getElementById('wb-edit-question').value.trim(),
         user_answer: document.getElementById('wb-edit-user-answer').value.trim(),
         correct_answer: document.getElementById('wb-edit-correct-answer').value.trim(),
         concept: document.getElementById('wb-edit-concept').value.trim(),
-        error_reason: document.getElementById('wb-edit-error-reason').value.trim(),
+        error_reason: reasonValue,
         textbook_chapter: document.getElementById('wb-edit-chapter').value.trim(),
         analysis: document.getElementById('wb-edit-analysis').value.trim()
       };
-      var res = await window.updateWrongQuestion(id, updates);
+      var res = await _applyWrongUpdates(id, updates);
       if (!res.ok) { showToast('更新失败：' + errText(res.error)); return; }
       showToast('已更新');
       _closeModal();
-      await initWrongbook();
+      await _refreshList();
     });
   }
 
@@ -926,10 +1291,12 @@
     if (!host) return;
     host.innerHTML = '<div class="wb-container">' +
       '<div id="wb-toolbar"></div>' +
+      '<div id="wb-reason-stats"></div>' +
       '<div id="wb-list"><div class="wb-empty">加载中...</div></div>' +
     '</div>';
     _currentList = await _loadList();
     _renderToolbar(document.getElementById('wb-toolbar'));
+    _renderReasonStats(document.getElementById('wb-reason-stats'));
     _renderList(document.getElementById('wb-list'));
   }
 

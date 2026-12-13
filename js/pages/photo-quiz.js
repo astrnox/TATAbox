@@ -171,6 +171,17 @@
     return text.trim();
   }
 
+  // Issue #187：视觉 OCR 失败时的统一提示
+  // 只有 Key 类问题（未配置 / 无效）才弹统一提示，其余错误静默回退本地 OCR，避免打断流程
+  function _notifyAiKeyError(err) {
+    if (typeof window.showAIError !== 'function') return;
+    var info = (window.AIError && typeof window.AIError.classify === 'function')
+      ? window.AIError.classify(err)
+      : null;
+    if (!info || !info.needsKeySetup) return;
+    window.showAIError(err, { hideSettings: false });
+  }
+
   // 拍照录题 OCR 主入口
   // imgData: dataURL；ui: { statusEl, progressFill, statusEl } 用于更新 UI
   // 【最小侵入】优先走 OcrEngine（4级降级流水线），不可用时回退原有 Vision+Tesseract 两级
@@ -243,11 +254,13 @@
         },
         onError: function(err) {
           console.warn('[photo-quiz] 视觉 OCR 失败，回退 Tesseract:', err && err.message);
+          _notifyAiKeyError(err);
           setText('视觉 OCR 失败，回退本地 OCR...', COLOR_WARN);
           _ocrTesseract(imgData, ui, onDone);
         }
       }).catch(function(err) {
         console.warn('[photo-quiz] 视觉 OCR 异常，回退 Tesseract:', err);
+        _notifyAiKeyError(err);
         _ocrTesseract(imgData, ui, onDone);
       });
     } else {
@@ -721,8 +734,8 @@
     // 清除照片
     clearPhotoBtn.addEventListener('click', showVideo);
 
-    // AI 解析
-    analyzeBtn.addEventListener('click', function () {
+    // AI 解析（抽成 runAnalyze 便于「重试」复用）
+    function runAnalyze() {
       var q = questionInput.value.trim();
       if (!q) {
         if (typeof window.showToast === 'function') window.showToast('请先输入题目文字');
@@ -745,12 +758,22 @@
         saveHistory(historyItems);
         refreshHistory();
       }).catch(function (err) {
-        resultEl.innerHTML = '<div class="pq-empty">解析失败：' + escapeHtml(err.message || err) + '</div>';
+        // Issue #187：失败原因统一走 AI 错误分类文案，并用统一提示给出「去设置 / 重试」
+        var info = (window.AIError && typeof window.AIError.classify === 'function')
+          ? window.AIError.classify(err)
+          : null;
+        var reason = info ? info.reason : (err && err.message ? err.message : String(err));
+        resultEl.innerHTML = '<div class="pq-empty">解析失败：' + escapeHtml(reason) + '</div>';
+        if (typeof window.showAIError === 'function') {
+          window.showAIError(err, { onRetry: runAnalyze });
+        }
       }).then(function () {
         analyzeBtn.disabled = false;
         analyzeBtn.textContent = 'AI 解析';
       });
-    });
+    }
+
+    analyzeBtn.addEventListener('click', runAnalyze);
 
     // 历史折叠
     histToggle.addEventListener('click', function (e) {

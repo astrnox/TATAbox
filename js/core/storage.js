@@ -1068,6 +1068,16 @@ function getWrongQuestions(options) {
     norm.created_at = item.created_at || (ts ? new Date(ts).toISOString() : '');
     norm.timestamp = ts;
     norm.module = item.module || norm.subject || 'general';
+    // Issue #179：复测（FSRS）字段读取时补齐缺省值，不写回、不破坏旧数据结构
+    var fsrs = _wrongFSRSDefaults(item, ts);
+    norm.stability = fsrs.stability;
+    norm.fsrs_difficulty = fsrs.fsrs_difficulty;
+    norm.due = fsrs.due;
+    norm.lastReview = fsrs.lastReview;
+    norm.reps = fsrs.reps;
+    norm.lapses = fsrs.lapses;
+    norm.consecutiveCorrect = fsrs.consecutiveCorrect;
+    norm.graduated = fsrs.graduated;
     return norm;
   });
 
@@ -1079,6 +1089,239 @@ function getWrongQuestions(options) {
 
   return wrongQuestions;
 }
+
+/* ============================================================
+ * 错题复测闭环（Issue #179）——FSRS 排期 + 已掌握毕业
+ * 数据口径（错题条目内的扁平字段，旧数据读取时补齐缺省值）：
+ *   stability / fsrs_difficulty / due / lastReview / reps / lapses /
+ *   consecutiveCorrect / graduated
+ * 注意：历史字段 difficulty 表示题目难度（easy|medium|hard，错题本徽标在用），
+ *       与 FSRS 数值难度重名，故 FSRS 难度统一存 fsrs_difficulty（与云端
+ *       review_cards.fsrs_difficulty 列名一致）。
+ * ============================================================ */
+
+var WRONG_FSRS_DEFAULT_DIFFICULTY = 5;       // FSRS 难度中点（新卡缺省）
+var WRONG_FSRS_GRADUATE_STREAK = 3;          // 连续答对 N 次 → 已掌握
+var WRONG_FSRS_RELEARN_MS = 10 * 60 * 1000;  // 降级策略：答错后 10 分钟再复测
+var WRONG_FSRS_FALLBACK_DAYS = [1, 2, 4, 7, 15, 30, 60, 120];
+
+function _wrongNum(v, fallback) {
+  var n = typeof v === 'number' ? v : parseFloat(v);
+  return (typeof n === 'number' && isFinite(n)) ? n : fallback;
+}
+
+/**
+ * 错题复测字段的缺省初始化（向后兼容：老数据无这些字段也能正常读出）
+ * @param {Object} item - 原始错题条目
+ * @param {number} ts - 该条目的创建时间戳（缺省 due 的来源）
+ */
+function _wrongFSRSDefaults(item, ts) {
+  var src = (item && typeof item === 'object') ? item : {};
+  var due = _wrongNum(src.due, NaN);
+  if (!isFinite(due) || due <= 0) {
+    var fromDate = src.due_date ? Date.parse(src.due_date) : NaN;
+    due = isFinite(fromDate) && fromDate > 0 ? fromDate : 0;
+  }
+  // 从没排过期的错题 = 新卡，立即可复测（due 取创建时间，保证每次读取稳定）
+  if (!due) due = _wrongNum(ts, 0) || Date.now();
+  var reps = _wrongNum(src.reps, NaN);
+  if (!isFinite(reps)) reps = _wrongNum(src.repetitions, 0);   // 兼容 FSRS 旧命名
+  return {
+    stability: _wrongNum(src.stability, 0),
+    fsrs_difficulty: _wrongNum(src.fsrs_difficulty, WRONG_FSRS_DEFAULT_DIFFICULTY),
+    due: due,
+    lastReview: _wrongNum(src.lastReview, 0),
+    reps: reps,
+    lapses: _wrongNum(src.lapses, 0),
+    consecutiveCorrect: _wrongNum(src.consecutiveCorrect, 0),
+    graduated: !!src.graduated
+  };
+}
+
+function _readWrongList() {
+  var list = safeGetJSON(KEYS.WRONG_QUESTIONS, []);
+  return Array.isArray(list) ? list : [];
+}
+
+function _broadcastWrongChanged() {
+  try {
+    if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function') {
+      window.dispatchEvent(new CustomEvent('bq:wrong-question-changed'));
+    }
+  } catch (e) {}
+}
+
+/** 按 id / qId 定位错题（返回原始数组与下标，便于就地写回） */
+function _findWrongEntry(qId) {
+  var list = _readWrongList();
+  var id = String(qId);
+  for (var i = 0; i < list.length; i++) {
+    var it = list[i];
+    if (!it || typeof it !== 'object') continue;
+    if (String(it.id || '') === id || String(it.qId || '') === id) {
+      return { index: i, item: it, list: list };
+    }
+  }
+  return { index: -1, item: null, list: list };
+}
+
+/**
+ * 本地错题表写回（错题本列表的真实数据源，与 getWrongQuestions 同一份存储）
+ * @returns {boolean} 是否命中并写入
+ */
+function updateWrongQuestionLocal(qId, updates) {
+  if (!qId || !updates) return false;
+  var found = _findWrongEntry(qId);
+  if (found.index === -1) return false;
+  var target = found.item;
+  Object.keys(updates).forEach(function (k) {
+    if (k === 'id' || k === 'qId') return;   // 主键不覆盖
+    target[k] = updates[k];
+  });
+  // 展示字段成对同步，避免 questionText / question_text 出现新旧不一致
+  if (Object.prototype.hasOwnProperty.call(updates, 'question_text')) {
+    target.questionText = updates.question_text;
+  }
+  if (Object.prototype.hasOwnProperty.call(updates, 'questionText')) {
+    target.question_text = updates.questionText;
+  }
+  safeSetJSON(KEYS.WRONG_QUESTIONS, found.list);
+  _broadcastWrongChanged();
+  return true;
+}
+window.updateWrongQuestionLocal = updateWrongQuestionLocal;
+
+/**
+ * 计算下一次复测排期：优先 ts-fsrs（window.FSRS），库不可用/异常时降级为固定间隔递增
+ */
+function _wrongFSRSSchedule(prev, correct, now) {
+  var FSRS = (typeof window !== 'undefined') ? window.FSRS : null;
+  if (FSRS && typeof FSRS.schedule === 'function' && FSRS.RATING) {
+    try {
+      var rating = correct ? FSRS.RATING.GOOD : FSRS.RATING.AGAIN;
+      var next = FSRS.schedule({
+        stability: prev.stability,
+        difficulty: prev.fsrs_difficulty,
+        lastReview: prev.lastReview,
+        repetitions: prev.reps,
+        lapses: prev.lapses,
+        dueDate: prev.due
+      }, rating, now);
+      if (next && isFinite(next.dueDate) && next.dueDate > 0) {
+        return {
+          stability: _wrongNum(next.stability, prev.stability),
+          fsrs_difficulty: _wrongNum(next.difficulty, prev.fsrs_difficulty),
+          due: next.dueDate,
+          lastReview: _wrongNum(next.lastReview, now),
+          reps: _wrongNum(next.repetitions, prev.reps + 1),
+          lapses: _wrongNum(next.lapses, prev.lapses)
+        };
+      }
+    } catch (e) {
+      _storageLog.warn('[TATABOX Storage] 错题 FSRS 计算失败，降级为固定间隔:', e && e.message);
+    }
+  }
+  // 降级路径：保证任何情况下都不抛错（页面不白屏），间隔按连对次数递增
+  var DAY = 24 * 60 * 60 * 1000;
+  if (!correct) {
+    return {
+      stability: 1,
+      fsrs_difficulty: Math.min(10, prev.fsrs_difficulty + 0.8),
+      due: now + WRONG_FSRS_RELEARN_MS,
+      lastReview: now,
+      reps: prev.reps + 1,
+      lapses: prev.lapses + 1
+    };
+  }
+  var idx = Math.min(Math.max(prev.reps, 0), WRONG_FSRS_FALLBACK_DAYS.length - 1);
+  var days = WRONG_FSRS_FALLBACK_DAYS[idx];
+  return {
+    stability: days,
+    fsrs_difficulty: Math.max(1, prev.fsrs_difficulty - 0.3),
+    due: now + days * DAY,
+    lastReview: now,
+    reps: prev.reps + 1,
+    lapses: prev.lapses
+  };
+}
+
+/**
+ * 记录一次错题复测结果（唯一写入口，写回 getWrongQuestions 同一份错题数据）
+ * @param {string} qId - 错题 id / qId
+ * @param {boolean} correct - 本次是否答对
+ * @param {{threshold?:number}} [options] - threshold：连续答对多少次判为已掌握
+ * @returns {{ok:boolean, fsrs?:Object, streak?:number, graduated?:boolean, error?:string}}
+ */
+function updateWrongQuestionFSRS(qId, correct, options) {
+  options = options || {};
+  var found = _findWrongEntry(qId);
+  if (found.index === -1) return { ok: false, error: '未找到该错题' };
+  var now = Date.now();
+  var threshold = _wrongNum(options.threshold, WRONG_FSRS_GRADUATE_STREAK);
+  if (threshold < 1) threshold = WRONG_FSRS_GRADUATE_STREAK;
+
+  var prev = _wrongFSRSDefaults(found.item, found.item.timestamp);
+  var next = _wrongFSRSSchedule(prev, !!correct, now);
+  var streak = correct ? prev.consecutiveCorrect + 1 : 0;
+
+  var patch = {
+    stability: next.stability,
+    fsrs_difficulty: next.fsrs_difficulty,
+    due: next.due,
+    lastReview: next.lastReview,
+    reps: next.reps,
+    lapses: next.lapses,
+    consecutiveCorrect: streak,
+    graduated: streak >= threshold
+  };
+  Object.keys(patch).forEach(function (k) { found.item[k] = patch[k]; });
+  safeSetJSON(KEYS.WRONG_QUESTIONS, found.list);
+  _broadcastWrongChanged();
+
+  return {
+    ok: true,
+    fsrs: {
+      id: found.item.id || found.item.qId || qId,
+      stability: patch.stability,
+      fsrs_difficulty: patch.fsrs_difficulty,
+      due: patch.due,
+      lastReview: patch.lastReview,
+      reps: patch.reps,
+      lapses: patch.lapses,
+      consecutiveCorrect: patch.consecutiveCorrect,
+      graduated: patch.graduated
+    },
+    streak: streak,
+    graduated: patch.graduated
+  };
+}
+window.updateWrongQuestionFSRS = updateWrongQuestionFSRS;
+
+/** 手动标记 / 取消「已掌握」（取消时清零连对计数并立即回到待复测队列） */
+function setWrongQuestionGraduated(qId, graduated) {
+  var found = _findWrongEntry(qId);
+  if (found.index === -1) return false;
+  found.item.graduated = !!graduated;
+  if (!graduated) {
+    found.item.consecutiveCorrect = 0;
+    found.item.due = Date.now();
+  }
+  safeSetJSON(KEYS.WRONG_QUESTIONS, found.list);
+  _broadcastWrongChanged();
+  return true;
+}
+window.setWrongQuestionGraduated = setWrongQuestionGraduated;
+
+/**
+ * 到期（due <= now）且未掌握的错题，按到期时间升序 —— 供「待复测」队列 / 仪表盘计数
+ */
+function getDueWrongQuestions(nowTimestamp) {
+  var now = _wrongNum(nowTimestamp, Date.now());
+  return getWrongQuestions().filter(function (q) {
+    return q && !q.graduated && _wrongNum(q.due, 0) <= now;
+  }).sort(function (a, b) { return _wrongNum(a.due, 0) - _wrongNum(b.due, 0); });
+}
+window.getDueWrongQuestions = getDueWrongQuestions;
 
 function removeWrongQuestion(qId) {
   if (!qId) return false;

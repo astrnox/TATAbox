@@ -37,6 +37,35 @@
     "target": "competition",
     "type": "mtf"
   },
+  "M2-01-d3cbb021": {
+    "answer": "B",
+    "category": "gaokao",
+    "concept": "酵母菌的代谢类型与产物",
+    "difficulty": "high_school",
+    "examType": "gaokao",
+    "explanation": "A 可能：酵母菌在有氧条件下大量繁殖。B 不可能：无氧呼吸第一阶段（糖酵解）仍产生丙酮酸，随后丙酮酸被还原为乙醇和 CO₂。C 可能：无氧条件下酵母菌进行酒精发酵产生乙醇。D 可能：有氧呼吸和无氧呼吸均产生 CO₂。",
+    "options": {
+      "A": "该菌在有氧条件下能够繁殖",
+      "B": "该菌在无氧呼吸的过程中无丙酮酸产生",
+      "C": "该菌在无氧条件下能够产生乙醇",
+      "D": "该菌在有氧和无氧条件下都能产生 CO₂"
+    },
+    "question": "某同学将酵母菌接种在马铃薯培养液中进行实验，不可能得到的结果是（　　）",
+    "references": [],
+    "source": "gaokao",
+    "source_detail": "2021 年普通高等学校招生全国统一考试（甲卷）理科综合",
+    "source_year": 2021,
+    "subject": "微生物学",
+    "tags": [
+      "bacteria",
+      "module_2",
+      "微生物学",
+      "酵母菌的代谢类型与产物"
+    ],
+    "target": "high_school",
+    "type": "single",
+    "year": 2021
+  },
   "M2-02-3ebd9c03": {
     "category": "ggbo",
     "concept": "严紧反应",

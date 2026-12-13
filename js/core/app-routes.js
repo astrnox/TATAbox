@@ -29,6 +29,12 @@ const Routes = {
     module: 'analytics',
     waitAuth: true
   },
+  // Issue #176：逐主题进度地图（主题覆盖 + 逐年进度），游客也可查看本机记录
+  '/progress': {
+    title: '进度地图',
+    render: 'renderProgressMapPage',
+    module: 'progress-map'
+  },
   '/user': {
     title: '用户中心',
     render: 'renderUserPage',
@@ -106,17 +112,17 @@ const Routes = {
     redirect: '/study'
   },
   '/review': {
-    title: '错题与复盘',
+    title: '错题本',
     redirect: '/wrongbook'
   },
   '/wrongbook': {
-    title: '错题与复盘',
+    title: '错题本',
     render: 'renderWrongbookPage',
     module: 'wrongbook',
     waitAuth: true
   },
   '/review-deep': {
-    title: '错题与复盘',
+    title: '错题本',
     redirect: '/wrongbook'
   },
   '/study': {
@@ -141,7 +147,7 @@ const Routes = {
     auth: true
   },
   '/tutor': {
-    title: 'AI 生物导师',
+    title: 'AI 导师',
     render: 'renderTutorPage',
     module: 'tutor'
   },
@@ -173,7 +179,7 @@ const Routes = {
     redirect: '/practice'
   },
   '/learning-hub': {
-    title: '学习管理中心',
+    title: '学习管理',
     redirect: '/study',
     redirectFlag: 'lmc'
   },

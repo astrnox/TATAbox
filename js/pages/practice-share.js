@@ -159,9 +159,11 @@ function startSharePreviewSession(q) {
   // 自动填入正确答案，使渲染直接呈现"已作答满分"状态 + 解析
   var isLogic = QuestionModel.isLogicChoice(q);
   var isStd = QuestionModel.isStandardChoice(q);
+  var isMulti = (typeof QuestionModel.isMultipleChoice === 'function')
+    ? QuestionModel.isMultipleChoice(q) : false;
   var y = {};
-  if (isLogic || isStd) {
-    y[0] = q.answer;
+  if (isLogic || isStd || isMulti) {
+    y[0] = isMulti ? (Array.isArray(q.answer) ? q.answer.slice() : [q.answer]) : q.answer;
   } else {
     (getEffectiveSubQuestions(q) || []).forEach(function (sq, idx) {
       y[idx] = !!sq.answer;

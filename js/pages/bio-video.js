@@ -20,6 +20,14 @@
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
 
+  /** Issue #230：本地资产路径统一经 TATABoxAssets.url() 解析（可切到专用资产 repo/CDN）。
+      未引入 js/core/asset-base.js 时退回原路径，本地默认行为与改造前完全一致。 */
+  function _assetUrl(p) {
+    var assets = typeof window !== 'undefined' ? window.TATABoxAssets : null;
+    if (assets && typeof assets.url === 'function') return assets.url(p);
+    return p == null ? '' : String(p);
+  }
+
   function _formatSize(bytes) {
     if (typeof bytes !== 'number' || !isFinite(bytes) || bytes <= 0) return '';
     if (bytes >= 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
@@ -74,7 +82,7 @@
     return '<article class="bv-card" role="button" tabindex="0" data-video-id="' + esc(v.id) + '"' +
       ' aria-label="播放视频：' + esc(v.title) + '">' +
       '<div class="bv-thumb">' +
-        '<img src="' + esc(v.poster) + '" alt="' + esc(v.title) + ' 封面" loading="lazy" decoding="async">' +
+        '<img src="' + esc(_assetUrl(v.poster)) + '" alt="' + esc(v.title) + ' 封面" loading="lazy" decoding="async">' +
         (dur ? '<span class="bv-badge bv-badge--dur">' + esc(dur) + '</span>' : '') +
         '<span class="bv-playmark" aria-hidden="true"></span>' +
       '</div>' +
@@ -128,11 +136,14 @@
       '</p>' +
       '<div class="bv-video-wrap">' +
         '<video class="bv-video" controls playsinline preload="metadata"' +
-          ' poster="' + esc(v.poster) + '"' +
+          ' poster="' + esc(_assetUrl(v.poster)) + '"' +
           (v.title ? ' aria-label="' + esc(v.title) + '"' : '') +
-          ' src="' + esc(v.file) + '">' +
-          (captions ? '<track kind="subtitles" src="' + esc(captions) + '" srclang="zh" label="中文字幕" default>' : '') +
-          '您的浏览器不支持内嵌视频，请<a href="' + esc(v.file) + '" download>下载观看</a>。' +
+          ' src="' + esc(_assetUrl(v.file)) + '">' +
+          (captions
+            ? '<track kind="subtitles" src="' + esc(_assetUrl(captions)) +
+              '" srclang="zh" label="中文字幕" default>'
+            : '') +
+          '您的浏览器不支持内嵌视频，请<a href="' + esc(_assetUrl(v.file)) + '" download>下载观看</a>。' +
         '</video>' +
         '<p class="bv-error" hidden></p>' +
       '</div>' +

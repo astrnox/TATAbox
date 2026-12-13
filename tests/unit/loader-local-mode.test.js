@@ -112,10 +112,16 @@ describe('本地题库模式（PREFER_LOCAL）', () => {
     expect(items.length).toBe(manifest.total_questions);
     expect(items.length).toBeGreaterThanOrEqual(11);
 
-    // 每道题至少 4 个选项
+    // 每题至少 4 个判断项（MTF）；高考单选/多选则为 options + answer
     items.forEach((q) => {
-      expect(Array.isArray(q.subQuestions)).toBe(true);
-      expect(q.subQuestions.length).toBeGreaterThanOrEqual(4);
+      if (q.type === 'single' || q.type === 'multiple') {
+        expect(q.options && typeof q.options === 'object').toBe(true);
+        expect(Object.keys(q.options).length).toBeGreaterThanOrEqual(4);
+        expect(q.answer !== undefined && q.answer !== null).toBe(true);
+      } else {
+        expect(Array.isArray(q.subQuestions)).toBe(true);
+        expect(q.subQuestions.length).toBeGreaterThanOrEqual(4);
+      }
     });
   });
 

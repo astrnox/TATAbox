@@ -97,6 +97,12 @@ jobs:
         # bioid-map 迁移映射校验因 #150 更换数据体系 / 删除 bioid-map 而移除。）
         run: node scripts/verify-bio-shards.js
 
+      - name: 题库数据校验（Issue #189）
+        # 校验 data/bank、data/index、data/questions/id-all.json：
+        # bioId 必填字段 / 编号格式 / 跨文件全局去重 / source_year / source 枚举。
+        # 与上方「题库分片一致性」互补：那条管 SHA 与四件套对齐，这条管单题字段质量。
+        run: npm run verify:bank
+
       - name: 数据/版本口径一致性（H-06）
         # 题库/内容变更后必须重跑 npm run build:stats；同时校验
         # data/_version.json、package.json、README 徽章与题量宣称一致。

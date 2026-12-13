@@ -245,6 +245,24 @@ function injectTutorStyles() {
     '  justify-content: center;',
     '  flex-shrink: 0;',
     '}',
+    '/* 知识库入口 —— 开启时用主题主色高亮（Issue #231） */',
+    '.tutor-kb-entry.tutor-kb-on { color: var(--color-primary); }',
+    '.tutor-kb-entry.tutor-kb-on::after {',
+    '  content: ""; position: absolute; top: 4px; right: 4px;',
+    '  width: 6px; height: 6px; border-radius: 50%; background: var(--color-primary);',
+    '}',
+    '.tutor-kb-entry { position: relative; }',
+    '/* 未配置 Key / 额度用尽时的操作按钮（Issue #187） */',
+    '.tutor-gate-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }',
+    '.tutor-gate-btn {',
+    '  padding: 9px 18px; border: none; border-radius: var(--radius-full, 9999px);',
+    '  background: var(--color-primary); color: var(--color-text-inverse, #fff);',
+    '  font-size: 0.84rem; font-weight: 600; font-family: inherit; cursor: pointer;',
+    '}',
+    '.tutor-gate-btn--ghost {',
+    '  background: transparent; color: var(--color-primary);',
+    '  border: 1px solid var(--color-primary);',
+    '}',
     '/* 流式控制按钮（暂停/停止）——默认圆形禁用灰，启用时主题色 */',
     '.tutor-ctrl {',
     '  width: 36px;',
@@ -666,21 +684,24 @@ function _sendTutorMessage(text) {
     ? window.AiClient.canUse()
     : { ok: true, useBackend: true };
   if (!aiCheck.ok) {
-    _finishTutorStream(aiMsg, aiCheck.reason || '今日 AI 调用已达上限，请明日再试。');
+    // Issue #187：门禁失败（未配 Key / 额度用尽）也走统一错误提示，并保留气泡内的引导文案
+    var gateReason = aiCheck.reason || '今日 AI 调用已达上限，请明日再试。';
+    if (typeof window.showAIError === 'function') {
+      var gateIsQuota = /上限|额度|限额|限流/.test(gateReason);
+      window.showAIError(
+        { aiCode: gateIsQuota ? 'quota' : 'no_key', message: gateReason },
+        // 未配 Key 时重试没有意义，只有额度类问题才给「重试」
+        gateIsQuota ? { onRetry: function () { _retryLastTutorMessage(aiMsg); } } : undefined
+      );
+    }
+    _finishTutorStream(aiMsg, gateReason);
     return;
   }
 
-  var sysPrompt = (typeof TUTOR_SYSTEM_PROMPTS !== 'undefined')
+  var baseSysPrompt = (typeof TUTOR_SYSTEM_PROMPTS !== 'undefined')
     ? (TUTOR_SYSTEM_PROMPTS.general || '你是一位生物学导师，请耐心解答学生的生物学问题。')
     : '你是一位生物学导师，请耐心解答学生的生物学问题。';
-  sysPrompt += ' 不要输出 [[ANIM:xxx]] 标记，不要生成 SVG 代码块，用文字说明即可。';
-  var aiMessages = [{ role: 'system', content: sysPrompt }];
-  for (var i = 0; i < history.length; i++) {
-    var h = history[i];
-    if (h.role && h.content) aiMessages.push({ role: h.role, content: h.content });
-  }
-  // 发给 AI 的请求体仍用用户原始输入（保证语义不被脱敏搞坏），但展示/持久化用 userRedacted
-  aiMessages.push({ role: 'user', content: userRaw });
+  baseSysPrompt += ' 不要输出 [[ANIM:xxx]] 标记，不要生成 SVG 代码块，用文字说明即可。';
 
   var fullText = '';
   var pendingRender = false;
@@ -745,33 +766,62 @@ function _sendTutorMessage(text) {
     }, 60);
   }
 
-  window.AiClient.streamChat({
-    messages: aiMessages,
-    temperature: 0.7,
-    maxTokens: 2048,
-    signal: _tutorState.abortController.signal,
-    onChunk: function (chunk) {
-      if (_tutorState.streamPhase === 'stopping' || _tutorState.streamPhase === 'idle') return;
-      fullText += chunk;
-      scheduleRender();
-    },
-    onDone: function () {
-      // 停止 → 保留已经输出的部分；空内容才提示
-      if (!fullText.trim() && _tutorState.streamPhase !== 'stopping') {
-        _finishTutorStream(aiMsg, '（AI 未返回内容，请重试）');
-      } else {
-        _finishTutorStream(aiMsg, fullText, _tutorState.streamPhase === 'stopping');
-      }
-    },
-    onError: function (err) {
-      // 用户手动 abort 不弹错误
-      if (err && err.name === 'AbortError') {
-        _finishTutorStream(aiMsg, fullText, true);
-      } else {
-        _finishTutorStream(aiMsg, '注意：' + (err && err.message ? err.message : String(err || '网络异常')));
-      }
+  function startStream(kbPrefix) {
+    var sysPrompt = kbPrefix ? (baseSysPrompt + '\n\n' + kbPrefix) : baseSysPrompt;
+    var aiMessages = [{ role: 'system', content: sysPrompt }];
+    for (var i = 0; i < history.length; i++) {
+      var h = history[i];
+      if (h.role && h.content) aiMessages.push({ role: h.role, content: h.content });
     }
-  });
+    // 发给 AI 的请求体仍用用户原始输入（保证语义不被脱敏搞坏），但展示/持久化用 userRedacted
+    aiMessages.push({ role: 'user', content: userRaw });
+
+    window.AiClient.streamChat({
+      messages: aiMessages,
+      temperature: 0.7,
+      maxTokens: 2048,
+      signal: _tutorState.abortController.signal,
+      onChunk: function (chunk) {
+        if (_tutorState.streamPhase === 'stopping' || _tutorState.streamPhase === 'idle') return;
+        fullText += chunk;
+        scheduleRender();
+      },
+      onDone: function () {
+        // 停止 → 保留已经输出的部分；空内容才提示
+        if (!fullText.trim() && _tutorState.streamPhase !== 'stopping') {
+          _finishTutorStream(aiMsg, '（AI 未返回内容，请重试）');
+        } else {
+          _finishTutorStream(aiMsg, fullText, _tutorState.streamPhase === 'stopping');
+        }
+      },
+      onError: function (err) {
+        // 用户手动 abort 不弹错误
+        if (err && err.name === 'AbortError') {
+          _finishTutorStream(aiMsg, fullText, true);
+          return;
+        }
+        // Issue #187：统一错误提示（标题 + 原因 + 去设置 / 重试）
+        var info = (window.AIError && typeof window.AIError.classify === 'function')
+          ? window.AIError.classify(err)
+          : null;
+        var text = info
+          ? (info.title + '：' + info.reason)
+          : ('注意：' + (err && err.message ? err.message : String(err || '网络异常')));
+        if (typeof window.showAIError === 'function') {
+          window.showAIError(err, { onRetry: function () { _retryLastTutorMessage(aiMsg); } });
+        }
+        _finishTutorStream(aiMsg, text);
+      }
+    });
+  }
+
+  // Issue #231：开启「使用我的知识库」且有命中时，把 top 片段拼进 system 前缀；
+  // 检索失败 / 超时 / 无命中都传空串，不影响正常问答。
+  if (window.TutorKB && typeof window.TutorKB.buildContextPrefix === 'function') {
+    window.TutorKB.buildContextPrefix(userRaw).then(startStream, function () { startStream(''); });
+  } else {
+    startStream('');
+  }
 }
 
 /**
@@ -804,6 +854,28 @@ function _finishTutorStream(aiMsg, fullText, stopped) {
   _persistCurrentSession();
 }
 
+/**
+ * Issue #187：重试上一条失败的提问
+ *  - 移除失败的 AI 占位气泡，再取出最后一条用户消息重新发送（不产生重复气泡）
+ */
+function _retryLastTutorMessage(aiMsg) {
+  if (_tutorState.streamPhase !== 'idle') return;
+  var msgs = _tutorState.messages;
+  for (var i = msgs.length - 1; i >= 0; i--) {
+    if (msgs[i] === aiMsg) { msgs.splice(i, 1); break; }
+  }
+  var lastUser = null;
+  for (var j = msgs.length - 1; j >= 0; j--) {
+    if (msgs[j].role === 'user') { lastUser = msgs.splice(j, 1)[0]; break; }
+  }
+  if (!lastUser) {
+    var container = document.getElementById('tutor-messages');
+    if (container) _renderTutorMessages(container);
+    return;
+  }
+  _sendTutorMessage(lastUser.content);
+}
+
 /* 未配置 AI Key / 额度用尽时的前置引导 —— 避免用户进入对话页后无处可去 */
 function _tutorAiGate(target) {
   if (!window.AiClient || typeof window.AiClient.canUse !== 'function') return false;
@@ -818,11 +890,29 @@ function _tutorAiGate(target) {
   } catch (e) { hasKey = false; }
 
   if (hasKey) {
-    // 已配置 Key 但仍不可用（多为当日额度用尽）→ 只给提示，不再展示表单
+    // 已配置 Key 但仍不可用（多为当日额度用尽）→ 给提示 + 可操作出口（Issue #187）
     target.innerHTML = '<div class="tutor-page"><div class="tutor-welcome">' +
       '<div class="tutor-welcome-title">AI 暂时不可用</div>' +
       '<div class="tutor-welcome-desc">' + escapeHtml(check.reason || '请稍后再试。') + '</div>' +
+      '<div class="tutor-gate-actions">' +
+      '<button type="button" class="tutor-gate-btn" id="tutor-gate-settings">去设置检查 Key</button>' +
+      '<button type="button" class="tutor-gate-btn tutor-gate-btn--ghost" id="tutor-gate-retry">重试</button>' +
+      '</div>' +
       '</div></div>';
+    var gateSettings = document.getElementById('tutor-gate-settings');
+    if (gateSettings) {
+      gateSettings.addEventListener('click', function () {
+        if (window.AIErrorUI && typeof window.AIErrorUI.goToKeySettings === 'function') {
+          window.AIErrorUI.goToKeySettings();
+        } else {
+          window.location.hash = '#/user';
+        }
+      });
+    }
+    var gateRetry = document.getElementById('tutor-gate-retry');
+    if (gateRetry) {
+      gateRetry.addEventListener('click', function () { renderTutorPage(target); });
+    }
   } else {
     _renderTutorSetup(target);
   }
@@ -915,6 +1005,9 @@ function renderTutorPage(target) {
   html += '<div class="tutor-input-bar">' +
     '<button class="tutor-export" id="tutor-export" title="导出对话">' +
     '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>' +
+    '</button>' +
+    '<button class="tutor-export tutor-kb-entry" id="tutor-kb-btn" title="我的知识库" aria-pressed="false" aria-label="我的知识库">' +
+    '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>' +
     '</button>' +
     '<button class="tutor-ctrl tutor-pause" id="tutor-pause" disabled title="" aria-hidden="true">' +
     '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>' +
@@ -1027,6 +1120,37 @@ function renderTutorPage(target) {
       a.download = 'bioquest-tutor-' + Date.now() + '.md';
       a.click();
       URL.revokeObjectURL(url);
+    });
+  }
+
+  // 我的知识库入口（Issue #231；面板由 js/pages/tutor-kb.js 负责）
+  var kbBtn = document.getElementById('tutor-kb-btn');
+  if (kbBtn) {
+    if (window.TutorKB && typeof window.TutorKB.isEnabled === 'function' && window.TutorKB.isEnabled()) {
+      kbBtn.classList.add('tutor-kb-on');
+      kbBtn.setAttribute('aria-pressed', 'true');
+      kbBtn.title = '我的知识库（已开启）';
+    }
+    kbBtn.addEventListener('click', function() {
+      if (window.TutorKB && typeof window.TutorKB.open === 'function') {
+        window.TutorKB.open();
+        return;
+      }
+      // 未预加载时用站点统一的按需模块加载器拉起；再不行给出明确提示
+      if (typeof window.loadModule === 'function') {
+        kbBtn.disabled = true;
+        window.loadModule('tutor-kb').then(function () {
+          kbBtn.disabled = false;
+          if (window.TutorKB && typeof window.TutorKB.open === 'function') window.TutorKB.open();
+        }).catch(function () {
+          kbBtn.disabled = false;
+          if (typeof window.showToast === 'function') window.showToast('知识库模块加载失败，刷新页面后重试');
+        });
+        return;
+      }
+      if (typeof window.showToast === 'function') {
+        window.showToast('知识库模块未加载，刷新页面后重试');
+      }
     });
   }
 }

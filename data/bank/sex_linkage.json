@@ -1,4 +1,33 @@
 {
+  "M4-01-4b8a2092": {
+    "answer": "C",
+    "category": "gaokao",
+    "concept": "伴性遗传与正反交",
+    "difficulty": "high_school",
+    "examType": "gaokao",
+    "explanation": "由正反交结果不同可知基因位于 Z 染色体上，芦花为显性。正交：Z^aZ^a（非芦花雄）×Z^AW（芦花雌）→Z^AZ^a、Z^aW；反交：Z^AZ^A（芦花雄）×Z^aW（非芦花雌）→Z^AZ^a、Z^AW。反交子代芦花鸡相互交配 Z^AZ^a×Z^AW，所产雌鸡有 Z^AW（芦花）和 Z^aW（非芦花），并非全为芦花，C 错误。",
+    "options": {
+      "A": "正交亲本中雌鸡为芦花鸡，雄鸡为非芦花鸡",
+      "B": "正交子代和反交子代中的芦花雄鸡均为杂合体",
+      "C": "反交子代芦花鸡相互交配，所产雌鸡均为芦花鸡",
+      "D": "仅根据羽毛性状芦花和非芦花即可区分正交子代性别"
+    },
+    "question": "依据鸡的某些遗传性状可以在早期区分雌雄，提高养鸡场的经济效益。已知鸡的羽毛性状芦花和非芦花受 1 对等位基因控制。芦花鸡和非芦花鸡进行杂交，正交子代中芦花鸡和非芦花鸡数目相同，反交子代均为芦花鸡。下列分析及推断错误的是（　　）",
+    "references": [],
+    "source": "gaokao",
+    "source_detail": "2022 年普通高等学校招生全国统一考试（全国乙卷）理科综合",
+    "source_year": 2022,
+    "subject": "遗传学",
+    "tags": [
+      "sex_linkage",
+      "module_4",
+      "遗传学",
+      "伴性遗传与正反交"
+    ],
+    "target": "high_school",
+    "type": "single",
+    "year": 2022
+  },
   "M4-01-9282854c": {
     "concept": "伴性遗传的特点",
     "difficulty": "league",

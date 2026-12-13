@@ -1,4 +1,33 @@
 {
+  "M3-01-6d39adda": {
+    "answer": "B",
+    "category": "gaokao",
+    "concept": "兴奋在突触处的传递",
+    "difficulty": "high_school",
+    "examType": "gaokao",
+    "explanation": "肌肉痉挛由兴奋传递过度引起，治疗应减弱兴奋传递。A、C、D 均会增强或延长神经递质的作用，加重痉挛；B 阻止神经递质与突触后膜受体结合，可减弱兴奋传递，缓解痉挛。",
+    "options": {
+      "A": "通过药物加快神经递质经突触前膜释放到突触间隙中",
+      "B": "通过药物阻止神经递质与突触后膜上特异性受体结合",
+      "C": "通过药物抑制突触间隙中可降解神经递质的酶的活性",
+      "D": "通过药物增加突触后膜上神经递质特异性受体的数量"
+    },
+    "question": "运动神经元与骨骼肌之间的兴奋传递过度会引起肌肉痉挛，严重时会危及生命。下列治疗方法中合理的是（　　）",
+    "references": [],
+    "source": "gaokao",
+    "source_detail": "2022 年普通高等学校招生全国统一考试（全国乙卷）理科综合",
+    "source_year": 2022,
+    "subject": "动物生理学",
+    "tags": [
+      "nervous_sys",
+      "module_3",
+      "动物生理学",
+      "兴奋在突触处的传递"
+    ],
+    "target": "high_school",
+    "type": "single",
+    "year": 2022
+  },
   "M3-01-6d7a5bee": {
     "concept": "动作电位的产生与传导",
     "difficulty": "league",

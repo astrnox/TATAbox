@@ -15,5 +15,22 @@
     ],
     "target": "competition",
     "year": null
+  },
+  "M1-01-f84f5f74": {
+    "diff": "high_school",
+    "difficulty": "high_school",
+    "has_image": false,
+    "len": 121,
+    "module": "module_1",
+    "src": "meiosis",
+    "tag": "meiosis",
+    "tags": [
+      "meiosis",
+      "module_1",
+      "细胞生物学",
+      "减数分裂与交叉互换"
+    ],
+    "target": "high_school",
+    "year": null
   }
 }

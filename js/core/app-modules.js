@@ -81,7 +81,9 @@ var _moduleDeps = {
   'analytics': ['score-engine'],
   // 键必须与 app-routes.js '/analytics' 的 module:'analytic' 一致（同 diagnosis 死键教训）
   'analytic': ['score-engine'],
-  'bio-calc': ['score-engine']
+  'bio-calc': ['score-engine'],
+  // Issue #231：AI 导师页的个人知识库面板（window.TutorKB）先行加载
+  'tutor': ['tutor-kb']
 };
 
 // 模块名 → 初始化函数名（用于检测 head 中预加载的脚本是否已注册 init）
@@ -409,6 +411,12 @@ function doRouteRender(route, target) {
         break;
       case '/videos':
         _safeInit('initBioVideo', route, target);
+        break;
+      case '/progress':
+        // Issue #176：逐主题进度地图（页面模块自渲染，无独立 init）
+        if (typeof window.renderProgressMapPage === 'function') {
+          window.renderProgressMapPage(target);
+        }
         break;
       case '/dashboard':
         _safeInit('initDashboard', route, target);

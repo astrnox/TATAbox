@@ -15,5 +15,22 @@
     ],
     "target": "competition",
     "year": null
+  },
+  "M1-01-d2e52122": {
+    "diff": "high_school",
+    "difficulty": "high_school",
+    "has_image": false,
+    "len": 36,
+    "module": "module_1",
+    "src": "bioenergetics",
+    "tag": "bioenergetics",
+    "tags": [
+      "bioenergetics",
+      "module_1",
+      "生物化学",
+      "葡萄糖的运输与代谢"
+    ],
+    "target": "high_school",
+    "year": null
   }
 }

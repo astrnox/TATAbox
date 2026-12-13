@@ -330,6 +330,7 @@ function handleRoute(route) {
     '/photo-quiz': 'photo-quiz',
     '/exam': 'exam',
     '/analytics': 'analytic',
+    '/progress': 'progress-map',
     '/user': 'user',
     '/admin': 'admin',
     '/community': 'community',
@@ -383,6 +384,10 @@ function handleRoute(route) {
     // 不走 doRouteRender，它没有针对该模块的 render 分支，会静默渲染出空壳
     if (route === '/bio-calc' && typeof window.renderBioCalcPage === 'function') {
       window.renderBioCalcPage(target);
+    } else if (route === '/progress' && typeof window.renderProgressMapPage === 'function') {
+      // Issue #176：进度地图同样不走 doRouteRender —— 其 switch 没有 /progress 分支，
+      // 会落到 default 渲染首页；此处按 Routes[route].render 的约定直接调用页面入口。
+      window.renderProgressMapPage(target);
     } else {
       doRouteRender(route, target);
     }

@@ -113,6 +113,35 @@
     "target": "competition",
     "type": "mtf"
   },
+  "M3-01-86db16da": {
+    "answer": "B",
+    "category": "gaokao",
+    "concept": "免疫细胞与特异性免疫",
+    "difficulty": "high_school",
+    "examType": "gaokao",
+    "explanation": "①正确：免疫细胞表面受体可识别病原体。②错误：B 细胞等淋巴细胞也能呈递抗原。③错误：辅助性 T 细胞既参与体液免疫，也参与细胞免疫。④正确：体液免疫产生记忆 B 细胞，细胞免疫产生记忆 T 细胞。⑤正确：胞内寄生菌可同时引发体液免疫和细胞免疫。",
+    "options": {
+      "A": "①②④",
+      "B": "①④⑤",
+      "C": "②③⑤",
+      "D": "③④⑤"
+    },
+    "question": "人体内的免疫细胞是体液免疫和细胞免疫过程的重要参与者。下列叙述正确的是（　　）\n①免疫细胞表面的受体可识别细菌、病毒等入侵机体的病原体\n②树突状细胞能够处理和呈递抗原，淋巴细胞不能呈递抗原\n③辅助性 T 细胞参与体液免疫过程而不参与细胞免疫过程\n④体液免疫可产生记忆 B 细胞，细胞免疫可产生记忆 T 细胞\n⑤某些致病细菌感染人体既可引发体液免疫又可引发细胞免疫",
+    "references": [],
+    "source": "gaokao",
+    "source_detail": "2023 年普通高等学校招生全国统一考试（新课标卷）理科综合",
+    "source_year": 2023,
+    "subject": "免疫学",
+    "tags": [
+      "immune_system",
+      "module_3",
+      "免疫学",
+      "免疫细胞与特异性免疫"
+    ],
+    "target": "high_school",
+    "type": "single",
+    "year": 2023
+  },
   "M3-02-c2773aee": {
     "concept": "克隆选择学说与特异性免疫",
     "difficulty": "league",

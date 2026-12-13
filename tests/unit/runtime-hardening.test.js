@@ -123,6 +123,8 @@ describe('M-13 倒计时与底部安全区', () => {
 
   test('主内容底部留出安全区', () => {
     const css = read('css/globals.css');
-    expect(css).toMatch(/#page-content \{[\s\S]*?padding-bottom: calc\(84px \+ env\(safe-area-inset-bottom, 0px\)\)/);
+    // Issue #183：安全区收敛为 --tabbar-safe 变量（栏高 + 上下间距 + env 安全区）
+    expect(css).toMatch(/--tabbar-safe:\s*calc\(/);
+    expect(css).toMatch(/#page-content \{[\s\S]*?padding-bottom: calc\(var\(--tabbar-safe, 94px\) \+ 8px\)/);
   });
 });

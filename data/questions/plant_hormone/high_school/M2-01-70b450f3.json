@@ -1,0 +1,29 @@
+{
+  "answer": "B",
+  "category": "gaokao",
+  "concept": "植物激素的合成、运输与作用",
+  "difficulty": "high_school",
+  "examType": "gaokao",
+  "explanation": "A 正确：赤霉素诱导 α-淀粉酶等合成，促进种子萌发。B 错误：生长素的极性运输是主动运输，需要载体蛋白并消耗能量。C 正确：植物激素与特异性受体结合后可调节基因表达。D 正确：激素间可相互诱导，如乙烯可诱导其他激素合成。",
+  "options": {
+    "A": "赤霉素可以诱导某些酶的合成促进种子萌发",
+    "B": "单侧光下生长素的极性运输不需要载体蛋白",
+    "C": "植物激素可与特异性受体结合调节基因表达",
+    "D": "一种激素可通过诱导其他激素的合成发挥作用"
+  },
+  "question": "植物生长发育受植物激素的调控。下列叙述错误的是（　　）",
+  "references": [],
+  "source": "gaokao",
+  "source_detail": "2024 年普通高等学校招生全国统一考试（全国甲卷）理科综合",
+  "source_year": 2024,
+  "subject": "植物生理学",
+  "tags": [
+    "plant_hormone",
+    "module_2",
+    "植物生理学",
+    "植物激素的合成、运输与作用"
+  ],
+  "target": "high_school",
+  "type": "single",
+  "year": 2024
+}
