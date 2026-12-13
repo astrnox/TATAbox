@@ -85,6 +85,18 @@ describe('isStandardChoice / isLogicChoice / isChoiceQuestion', () => {
   test('daily 页判断题（type=judge + options 数组）算单选类', () => {
     expect(QuestionModel.isChoiceQuestion(judgeQ)).toBe(true);
   });
+
+  test('多选题（options 映射 + 字母数组 answer）不算标准单选', () => {
+    const multipleQ = {
+      type: 'multiple',
+      options: { A: '甲', B: '乙', C: '丙', D: '丁' },
+      answer: ['A', 'C']
+    };
+    expect(QuestionModel.isMultipleChoice(multipleQ)).toBe(true);
+    expect(QuestionModel.isStandardChoice(multipleQ)).toBe(false);
+    expect(QuestionModel.isChoiceQuestion(multipleQ)).toBe(false);
+    expect(QuestionModel.isMultipleChoice(choiceQ)).toBe(false);
+  });
 });
 
 describe('getEffectiveSubQuestions（MTF 子题展开 · 唯一权威）', () => {
@@ -149,6 +161,21 @@ describe('gradeQuestion · practice 档（2.0 分制 + 联赛阶梯）', () => {
     expect(ok).toMatchObject({ correct: 1, total: 1, score: 2, maxScore: 2, verdict: 'full' });
     const bad = QuestionModel.gradeQuestion(choiceQ, { 0: 'A' }, 'practice');
     expect(bad).toMatchObject({ correct: 0, score: 0, verdict: 'none' });
+  });
+
+  test('多选：全对 2.0、漏选 1.0、错选 0、未答 0', () => {
+    const multipleQ = {
+      type: 'multiple',
+      options: { A: '甲', B: '乙', C: '丙', D: '丁' },
+      answer: ['A', 'C']
+    };
+    expect(QuestionModel.gradeQuestion(multipleQ, { 0: ['A', 'C'] }, 'practice'))
+      .toMatchObject({ correct: 1, total: 1, score: 2, verdict: 'full' });
+    expect(QuestionModel.gradeQuestion(multipleQ, { 0: ['A'] }, 'practice'))
+      .toMatchObject({ correct: 0, score: 1, verdict: 'partial' });
+    expect(QuestionModel.gradeQuestion(multipleQ, { 0: ['A', 'B'] }, 'practice'))
+      .toMatchObject({ correct: 0, score: 0, verdict: 'none' });
+    expect(QuestionModel.gradeQuestion(multipleQ, { 0: [] }, 'practice').answered).toBe(false);
   });
 
   test('4 子题 MTF 走联赛阶梯 0/0/0.2/1/2', () => {
@@ -358,5 +385,29 @@ describe('文案口径（标签 / 选项 / 分值 / 统计桶）', () => {
     expect(QuestionModel.LEAGUE_SCORE_TABLE).toEqual({ 0: 0, 1: 0, 2: 0.2, 3: 1, 4: 2 });
     expect(QuestionModel.QUIZ_SCORES).toMatchObject({ single: 3, judge: 3, multiple: 5, multiplePartial: 2 });
     expect(QuestionModel.PRACTICE_FULL_SCORE).toBe(2);
+  });
+});
+
+describe('模块映射 / 分值 / 文案兜底', () => {
+  test('getStatModuleKey：已知学科 / 题目模块兜底 / 未知回退 general', () => {
+    expect(QuestionModel.getStatModuleKey('细胞生物学')).toBe('module_1');
+    expect(QuestionModel.getStatModuleKey({ subject: '未收录学科', module: 'module_3' })).toBe('module_3');
+    expect(QuestionModel.getStatModuleKey({ subject: '未收录学科' })).toBe('general');
+    expect(QuestionModel.getStatModuleKey(null)).toBe('general');
+  });
+
+  test('IBO 分值兜底：子题数非 4/5 时返回 null', () => {
+    expect(QuestionModel.iboScore(3, 2)).toBeNull();
+    expect(QuestionModel.iboScore(4, 4)).toBe(1);
+  });
+
+  test('getQuestionMaxScore：daily 单选 1 分、MTF 按子题数', () => {
+    expect(QuestionModel.getQuestionMaxScore(choiceQ, 'daily')).toBe(1);
+    const q = mtf4();
+    expect(QuestionModel.getQuestionMaxScore(q, 'daily')).toBe(4);
+  });
+
+  test('getStatTypeLabel：未知类型回退 MTF 文案', () => {
+    expect(QuestionModel.getStatTypeLabel('unknown_type')).toBe('多重判断题');
   });
 });
