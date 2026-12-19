@@ -1,0 +1,39 @@
+{
+  "answer": "B",
+  "category": "gaokao",
+  "concept": "物质跨膜运输与转运蛋白",
+  "difficulty": "high_school",
+  "examType": "gaokao",
+  "explanation": "A【错误】图示组氨酸是顺着浓度梯度经转运蛋白W进入细胞的，并非逆着梯度。\nB【正确】图中组胺由低浓度一侧被运往高浓度一侧，且依赖转运蛋白W，属于主动运输，需要消耗能量。\nC【错误】转运蛋白W虽可偶联运输两种物质，但对底物仍具选择性，不能据此认为它没有特异性。\nD【错误】CO₂是脂溶性小分子，能以自由扩散方式双向跨膜，方向由膜两侧浓度差决定。\n故选B。",
+  "image": {
+    "caption": "细菌中组氨酸脱羧生成组胺与CO₂，并经转运蛋白W跨膜排出组胺、摄入组氨酸的示意图",
+    "credit": "据《2025年普通高等学校招生全国统一考试（四川卷）生物》第4题图重绘",
+    "doi": "",
+    "figure": "",
+    "file": "assets/questions/M1-03-c8eed512/fig1.svg",
+    "license": "本仓库 MPL-2.0 / CC BY-NC-SA 4.0",
+    "pmcId": "",
+    "source": "original"
+  },
+  "options": {
+    "A": "转运蛋白W能驱动组氨酸逆着浓度差进入细胞",
+    "B": "胞内生成的组胺被运出细胞的过程要消耗能量",
+    "C": "转运蛋白W可同时搬运两种物质，说明它没有特异性",
+    "D": "CO₂只能以自由扩散方式从胞内单向运往胞外"
+  },
+  "question": "某种细菌能借助脱羧酶把组氨酸变成组胺和CO₂。该菌通过转运蛋白W将组胺泵出胞外，同时把胞外的组氨酸运入胞内，具体过程见图。下列说法的正确项是（　　）",
+  "references": [],
+  "source": "gaokao",
+  "source_detail": "2025年普通高等学校招生全国统一考试（四川卷）生物",
+  "source_year": 2025,
+  "subject": "细胞生物学",
+  "tags": [
+    "cell_membrane",
+    "module_1",
+    "细胞生物学",
+    "物质跨膜运输与转运蛋白"
+  ],
+  "target": "high_school",
+  "type": "single",
+  "year": 2025
+}

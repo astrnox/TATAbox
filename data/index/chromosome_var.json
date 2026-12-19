@@ -15,5 +15,22 @@
     ],
     "target": "competition",
     "year": null
+  },
+  "M4-02-7423a6e7": {
+    "diff": "high_school",
+    "difficulty": "high_school",
+    "has_image": false,
+    "len": 100,
+    "module": "module_4",
+    "src": "chromosome_var",
+    "tag": "chromosome_var",
+    "tags": [
+      "chromosome_var",
+      "module_4",
+      "遗传学",
+      "植物体细胞杂交与染色体组成"
+    ],
+    "target": "high_school",
+    "year": null
   }
 }

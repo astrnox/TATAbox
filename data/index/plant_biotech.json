@@ -15,5 +15,22 @@
     ],
     "target": "competition",
     "year": null
+  },
+  "M4-02-5f59da1e": {
+    "diff": "high_school",
+    "difficulty": "high_school",
+    "has_image": true,
+    "len": 63,
+    "module": "module_4",
+    "src": "plant_biotech",
+    "tag": "plant_biotech",
+    "tags": [
+      "plant_biotech",
+      "module_4",
+      "生物技术",
+      "植物体细胞杂交与原生质体融合"
+    ],
+    "target": "high_school",
+    "year": null
   }
 }

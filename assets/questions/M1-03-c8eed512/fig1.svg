@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="435" viewBox="0 0 760 435">
+<defs>
+  <marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#1f2937"/></marker>
+  <marker id="arrBlue" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#2563eb"/></marker>
+  <style>
+    text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;fill:#111827;font-size:15px}
+    .t{font-size:15px} .s{font-size:13px;fill:#374151} .b{font-weight:600}
+    .axis{stroke:#111827;stroke-width:1.6;fill:none}
+    .grid{stroke:#d1d5db;stroke-width:1;fill:none}
+    .ln{fill:none;stroke:#111827;stroke-width:2.4}
+    .box{fill:#f8fafc;stroke:#1f2937;stroke-width:2}
+  </style>
+  
+</defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+
+<rect x="80" y="55" width="600" height="285" rx="90" fill="#f8fafc" stroke="#1f2937" stroke-width="3"/>
+<rect x="92" y="67" width="576" height="261" rx="80" fill="none" stroke="#6b7280" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="112" y="92" class="s">细菌细胞</text>
+
+<circle cx="185" cy="170" r="5" fill="#1f2937"/><circle cx="205" cy="182" r="5" fill="#1f2937"/><circle cx="175" cy="190" r="5" fill="#1f2937"/>
+<text x="220" y="184" class="t b">组氨酸</text>
+<line x1="285" y1="174" x2="410" y2="174" class="axis" marker-end="url(#arr)"/>
+<text x="325" y="156" class="s">脱羧酶</text>
+<circle cx="460" cy="160" r="5" fill="#1f2937"/><circle cx="478" cy="172" r="5" fill="#1f2937"/>
+<text x="492" y="176" class="t b">组胺</text>
+<text x="492" y="222" class="t b">CO₂</text>
+<line x1="520" y1="208" x2="520" y2="26" class="axis" marker-end="url(#arr)"/>
+<text x="540" y="46" class="t b">CO₂</text>
+
+<rect x="268" y="316" width="52" height="46" rx="8" fill="#fff" stroke="#1f2937" stroke-width="2.2"/>
+<rect x="396" y="316" width="52" height="46" rx="8" fill="#fff" stroke="#1f2937" stroke-width="2.2"/>
+<text x="358" y="392" class="t b" text-anchor="middle">转运蛋白W</text>
+
+<line x1="294" y1="286" x2="294" y2="398" class="axis" marker-end="url(#arr)"/>
+<text x="220" y="296" class="t">组胺</text>
+<text x="220" y="412" class="t">组胺</text>
+
+<line x1="422" y1="398" x2="422" y2="286" class="axis" marker-end="url(#arr)"/>
+<text x="492" y="296" class="t">组氨酸</text>
+<text x="492" y="412" class="t">组氨酸</text>
+
+</svg>

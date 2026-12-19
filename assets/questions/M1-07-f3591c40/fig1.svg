@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="350" viewBox="0 0 740 350">
+<defs>
+  <marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#1f2937"/></marker>
+  <marker id="arrBlue" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#2563eb"/></marker>
+  <style>
+    text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;fill:#111827;font-size:15px}
+    .t{font-size:15px} .s{font-size:13px;fill:#374151} .b{font-weight:600}
+    .axis{stroke:#111827;stroke-width:1.6;fill:none}
+    .grid{stroke:#d1d5db;stroke-width:1;fill:none}
+    .ln{fill:none;stroke:#111827;stroke-width:2.4}
+    .box{fill:#f8fafc;stroke:#1f2937;stroke-width:2}
+  </style>
+  
+</defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="70" y="45" width="150" height="42" rx="8" class="box"/>
+<text x="145" y="72" class="s" text-anchor="middle">miRNA-195基因</text>
+<line x1="145" y1="87" x2="145" y2="135" class="axis" marker-end="url(#arr)"/>
+<rect x="80" y="137" width="130" height="40" rx="8" class="box"/>
+<text x="145" y="163" class="s" text-anchor="middle">miRNA-195</text>
+<rect x="420" y="45" width="150" height="42" rx="8" class="box"/>
+<text x="495" y="72" class="s" text-anchor="middle">BDNF基因</text>
+<line x1="495" y1="87" x2="495" y2="132" class="axis" marker-end="url(#arr)"/>
+<text x="512" y="115" class="t b">甲</text>
+<rect x="390" y="135" width="270" height="40" rx="20" fill="#eff6ff" stroke="#1f2937" stroke-width="2"/>
+<text x="525" y="161" class="s" text-anchor="middle">A（mRNA）</text>
+<line x1="210" y1="157" x2="385" y2="157" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+<text x="280" y="145" class="t b" fill="#dc2626">丙</text>
+<text x="280" y="185" class="s" fill="#dc2626" text-anchor="middle">碱基互补配对，阻断核糖体结合</text>
+<line x1="525" y1="175" x2="525" y2="265" class="axis" marker-end="url(#arr)"/>
+<text x="542" y="225" class="t b">乙</text>
+<circle cx="470" cy="205" r="15" fill="#fde68a" stroke="#1f2937" stroke-width="2"/><circle cx="500" cy="205" r="15" fill="#fde68a" stroke="#1f2937" stroke-width="2"/>
+<path d="M486,218 C470,240 460,245 448,258" fill="none" stroke="#1f2937" stroke-width="2.4"/>
+<path d="M516,218 C500,240 490,245 478,258" fill="none" stroke="#1f2937" stroke-width="2.4"/>
+<text x="438" y="272" class="t b">B</text>
+<text x="525" y="315" class="t" text-anchor="middle">BDNF（两条肽链）</text>
+</svg>

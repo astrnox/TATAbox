@@ -120,5 +120,22 @@
     ],
     "target": "competition",
     "year": null
+  },
+  "M1-08-51225455": {
+    "diff": "high_school",
+    "difficulty": "high_school",
+    "has_image": false,
+    "len": 119,
+    "module": "module_1",
+    "src": "rna_biology",
+    "tag": "rna_biology",
+    "tags": [
+      "rna_biology",
+      "module_1",
+      "分子生物学",
+      "RNA干扰与siRNA"
+    ],
+    "target": "high_school",
+    "year": null
   }
 }

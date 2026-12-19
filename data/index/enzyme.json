@@ -49,5 +49,22 @@
     ],
     "target": "competition",
     "year": null
+  },
+  "M1-04-a2b800b2": {
+    "diff": "high_school",
+    "difficulty": "high_school",
+    "has_image": true,
+    "len": 146,
+    "module": "module_1",
+    "src": "enzyme",
+    "tag": "enzyme",
+    "tags": [
+      "enzyme",
+      "module_1",
+      "生物化学",
+      "酶促反应速率与转化率"
+    ],
+    "target": "high_school",
+    "year": null
   }
 }

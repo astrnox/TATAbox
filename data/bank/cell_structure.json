@@ -65,5 +65,34 @@
     ],
     "target": "competition",
     "type": "mtf"
+  },
+  "M1-03-1431d100": {
+    "answer": "C",
+    "category": "gaokao",
+    "concept": "核孔蛋白多样性的结构基础",
+    "difficulty": "high_school",
+    "examType": "gaokao",
+    "explanation": "A【错误】核孔蛋白同属蛋白质，主要元素均为C、H、O、N（有的还含S），元素种类并无本质差异。\nB【错误】组成这些蛋白的氨基酸都靠肽键相连，连接方式并无区别。\nC【正确】不同核孔蛋白的氨基酸种类、数量及排列次序不同，肽链折叠盘曲形成的空间构象也不同，这正是功能差异的结构基础。\nD【错误】它们均在核糖体合成、经相似途径加工，合成加工部位不能作为主要差别。\n故选C。",
+    "options": {
+      "A": "元素组成存在差异",
+      "B": "氨基酸的连接方式有区别",
+      "C": "肽链折叠盘曲后形成的空间构象不同",
+      "D": "合成和加工的细胞场所不一样"
+    },
+    "question": "真核细胞的核孔由多种蛋白组装而成。这些核孔蛋白之间最主要的差别体现在（　　）",
+    "references": [],
+    "source": "gaokao",
+    "source_detail": "2025年普通高等学校招生全国统一考试（四川卷）生物",
+    "source_year": 2025,
+    "subject": "细胞生物学",
+    "tags": [
+      "cell_structure",
+      "module_1",
+      "细胞生物学",
+      "核孔蛋白多样性的结构基础"
+    ],
+    "target": "high_school",
+    "type": "single",
+    "year": 2025
   }
 }

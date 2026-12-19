@@ -66,5 +66,22 @@
     ],
     "target": "competition",
     "year": null
+  },
+  "M4-05-a68d814f": {
+    "diff": "high_school",
+    "difficulty": "high_school",
+    "has_image": true,
+    "len": 39,
+    "module": "module_4",
+    "src": "animal_biotech",
+    "tag": "animal_biotech",
+    "tags": [
+      "animal_biotech",
+      "module_4",
+      "生物技术",
+      "胚胎工程与嵌合体幼鼠"
+    ],
+    "target": "high_school",
+    "year": null
   }
 }

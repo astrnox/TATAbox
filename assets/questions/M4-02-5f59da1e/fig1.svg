@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="340" viewBox="0 0 850 340">
+<defs>
+  <marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#1f2937"/></marker>
+  <marker id="arrBlue" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#2563eb"/></marker>
+  <style>
+    text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;fill:#111827;font-size:15px}
+    .t{font-size:15px} .s{font-size:13px;fill:#374151} .b{font-weight:600}
+    .axis{stroke:#111827;stroke-width:1.6;fill:none}
+    .grid{stroke:#d1d5db;stroke-width:1;fill:none}
+    .ln{fill:none;stroke:#111827;stroke-width:2.4}
+    .box{fill:#f8fafc;stroke:#1f2937;stroke-width:2}
+  </style>
+  
+</defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="35" y="140" width="85" height="54" rx="8" class="box"/>
+<text x="77.5" y="172.0" class="s" text-anchor="middle">柑橘 (2N)</text>
+<rect x="150" y="60" width="125" height="44" rx="8" class="box"/>
+<text x="212.5" y="87.0" class="s" text-anchor="middle">柑橘甲细胞(N)</text>
+<rect x="150" y="240" width="125" height="44" rx="8" class="box"/>
+<text x="212.5" y="267.0" class="s" text-anchor="middle">柑橘乙细胞(2N)</text>
+<line x1="120" y1="167" x2="148" y2="105" class="axis" marker-end="url(#arr)"/>
+<line x1="120" y1="167" x2="148" y2="240" class="axis" marker-end="url(#arr)"/>
+<ellipse cx="345" cy="82" rx="46" ry="30" class="box"/><circle cx="345" cy="82" r="7" fill="#111827"/>
+<ellipse cx="345" cy="262" rx="46" ry="30" class="box"/><circle cx="345" cy="262" r="7" fill="#111827"/>
+<text x="345" y="138" class="s" text-anchor="middle">甲原生质体</text>
+<text x="345" y="318" class="s" text-anchor="middle">乙原生质体</text>
+<line x1="275" y1="75" x2="297" y2="82" class="axis" marker-end="url(#arr)"/>
+<line x1="275" y1="250" x2="297" y2="262" class="axis" marker-end="url(#arr)"/>
+<path d="M425,130 C470,110 530,130 530,172 C530,214 470,234 425,214 C392,200 392,144 425,130 Z" class="box"/>
+<circle cx="455" cy="172" r="9" fill="#111827"/><circle cx="495" cy="172" r="9" fill="#111827"/>
+<text x="478" y="98" class="s" text-anchor="middle">正在融合的原生质体</text>
+<line x1="393" y1="118" x2="438" y2="148" class="axis" marker-end="url(#arr)"/>
+<line x1="393" y1="292" x2="438" y2="220" class="axis" marker-end="url(#arr)"/>
+<polygon points="560,110 610,110 630,172 610,234 560,234 540,172" class="box"/>
+<circle cx="585" cy="172" r="10" fill="#111827"/>
+<text x="585" y="268" class="s" text-anchor="middle">再生出细胞壁</text>
+<line x1="530" y1="172" x2="540" y2="172" class="axis" marker-end="url(#arr)"/>
+<rect x="665" y="110" width="36" height="124" rx="8" fill="#f8fafc" stroke="#1f2937" stroke-width="2"/>
+<path d="M683,130 C670,150 695,162 683,180 C672,196 692,208 683,224" fill="none" stroke="#16a34a" stroke-width="3"/>
+<text x="683" y="262" class="s" text-anchor="middle">试管苗</text>
+<line x1="630" y1="172" x2="663" y2="172" class="axis" marker-end="url(#arr)"/>
+<path d="M760,230 L760,130" stroke="#1f2937" stroke-width="4"/>
+<path d="M760,170 C735,140 720,150 715,168 C735,180 750,180 760,170 Z" fill="#86efac" stroke="#1f2937" stroke-width="2"/>
+<path d="M760,150 C785,120 800,130 805,148 C785,160 770,160 760,150 Z" fill="#86efac" stroke="#1f2937" stroke-width="2"/>
+<text x="760" y="262" class="s" text-anchor="middle">无籽柑橘</text>
+<line x1="701" y1="172" x2="730" y2="172" class="axis" marker-end="url(#arr)"/>
+</svg>

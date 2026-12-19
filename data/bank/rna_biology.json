@@ -328,5 +328,34 @@
     ],
     "target": "competition",
     "type": "mtf"
+  },
+  "M1-08-51225455": {
+    "answer": "A",
+    "category": "gaokao",
+    "concept": "RNA干扰与siRNA",
+    "difficulty": "high_school",
+    "examType": "gaokao",
+    "explanation": "A【正确】dsRNA及由其切割得到的siRNA都是双链核酸，依碱基互补配对规律，嘌呤总数与嘧啶总数相等，二者比值均为1。\nB【错误】把dsRNA剪切成siRNA时，断开的是核苷酸之间的磷酸二酯键，而不是碱基对间的氢键。\nC【错误】siRNA与靶基因mRNA结合并促使mRNA降解，受阻的是翻译环节，并非转录环节。\nD【错误】利用改造过的微生物及其产生的RNA干扰瓦螨，属于生物防治，而非化学防治。\n故选A。",
+    "options": {
+      "A": "siRNA内部嘌呤与嘧啶的比例和dsRNA一致",
+      "B": "dsRNA加工形成siRNA时发生断裂的是氢键",
+      "C": "瓦螨死亡是因为其靶基因的转录遭到阻断",
+      "D": "改造S菌以防治瓦螨，应归入化学防治范畴"
+    },
+    "question": "为防治蜜蜂的寄生螨瓦螨，科研人员对蜜蜂肠道里的S菌进行基因改造，让它释放双链RNA分子（dsRNA）。瓦螨摄入dsRNA后将其加工为siRNA，后者与瓦螨某个靶基因的mRNA互补配对并促使其降解，最终使瓦螨死亡。下列说法的正确项是（　　）",
+    "references": [],
+    "source": "gaokao",
+    "source_detail": "2025年普通高等学校招生全国统一考试（四川卷）生物",
+    "source_year": 2025,
+    "subject": "分子生物学",
+    "tags": [
+      "rna_biology",
+      "module_1",
+      "分子生物学",
+      "RNA干扰与siRNA"
+    ],
+    "target": "high_school",
+    "type": "single",
+    "year": 2025
   }
 }

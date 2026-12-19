@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="910" height="370" viewBox="0 0 910 370">
+<defs>
+  <marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#1f2937"/></marker>
+  <marker id="arrBlue" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#2563eb"/></marker>
+  <style>
+    text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;fill:#111827;font-size:15px}
+    .t{font-size:15px} .s{font-size:13px;fill:#374151} .b{font-weight:600}
+    .axis{stroke:#111827;stroke-width:1.6;fill:none}
+    .grid{stroke:#d1d5db;stroke-width:1;fill:none}
+    .ln{fill:none;stroke:#111827;stroke-width:2.4}
+    .box{fill:#f8fafc;stroke:#1f2937;stroke-width:2}
+  </style>
+  <pattern id="pH" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#fff"/><path d="M0,3 H6" stroke="#1f2937" stroke-width="1.5"/></pattern>
+</defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="40" y="36" class="t b">图1</text>
+<text x="28" y="86" class="s b">Ⅰ</text>
+<text x="28" y="196" class="s b">Ⅱ</text>
+<text x="28" y="306" class="s b">Ⅲ</text>
+<rect x="97" y="65" width="26" height="26" fill="#ffffff" stroke="#1f2937" stroke-width="2"/>
+<text x="110" y="112" class="s" text-anchor="middle">Ⅰ1</text>
+<circle cx="190" cy="78" r="13" fill="#ffffff" stroke="#1f2937" stroke-width="2"/>
+<text x="190" y="112" class="s" text-anchor="middle">Ⅰ2</text>
+<line x1="123" y1="78" x2="177" y2="78" stroke="#1f2937" stroke-width="2"/>
+<line x1="150" y1="78" x2="150" y2="146" stroke="#1f2937" stroke-width="2"/>
+<line x1="55" y1="146" x2="310" y2="146" stroke="#1f2937" stroke-width="2"/>
+<line x1="55" y1="146" x2="55" y2="180" stroke="#1f2937" stroke-width="2"/>
+<rect x="42" y="175" width="26" height="26" fill="#ffffff" stroke="#1f2937" stroke-width="2"/>
+<text x="55" y="222" class="s" text-anchor="middle">Ⅱ1</text>
+<line x1="140" y1="146" x2="140" y2="180" stroke="#1f2937" stroke-width="2"/>
+<rect x="127" y="175" width="26" height="26" fill="#111827" stroke="#1f2937" stroke-width="2"/>
+<text x="140" y="222" class="s" text-anchor="middle">Ⅱ2</text>
+<line x1="225" y1="146" x2="225" y2="180" stroke="#1f2937" stroke-width="2"/>
+<circle cx="225" cy="188" r="13" fill="#ffffff" stroke="#1f2937" stroke-width="2"/>
+<text x="225" y="222" class="s" text-anchor="middle">Ⅱ3</text>
+<line x1="310" y1="146" x2="310" y2="180" stroke="#1f2937" stroke-width="2"/>
+<circle cx="310" cy="188" r="13" fill="#ffffff" stroke="#1f2937" stroke-width="2"/>
+<text x="310" y="222" class="s" text-anchor="middle">Ⅱ4</text>
+<line x1="153" y1="188" x2="212" y2="188" stroke="#1f2937" stroke-width="2"/>
+<line x1="182" y1="188" x2="182" y2="252" stroke="#1f2937" stroke-width="2"/>
+<line x1="140" y1="252" x2="260" y2="252" stroke="#1f2937" stroke-width="2"/>
+<line x1="140" y1="252" x2="140" y2="286" stroke="#1f2937" stroke-width="2"/>
+<rect x="127" y="281" width="26" height="26" fill="#ffffff" stroke="#1f2937" stroke-width="2"/>
+<text x="140" y="328" class="s" text-anchor="middle">Ⅲ1</text>
+<line x1="260" y1="252" x2="260" y2="286" stroke="#1f2937" stroke-width="2"/>
+<circle cx="260" cy="294" r="13" fill="#111827" stroke="#1f2937" stroke-width="2"/>
+<text x="260" y="328" class="s" text-anchor="middle">Ⅲ2</text>
+<text x="545" y="36" class="t b">图2</text>
+<text x="520" y="76" class="s" text-anchor="middle">Ⅱ-1</text>
+<line x1="473" y1="130" x2="473" y2="300" stroke="#1f2937" stroke-width="1.6"/>
+<line x1="473" y1="300" x2="565" y2="300" stroke="#1f2937" stroke-width="1.6"/>
+<text x="473" y="316" class="s">0</text>
+<text x="519.0" y="332" class="s" text-anchor="middle">循环数</text>
+<text x="459" y="215.0" class="s" text-anchor="middle" transform="rotate(-90 459 215.0)">信号强度</text>
+<path d="M481,292 C503,290 511,165 539,154 C551,150 557,150 561,150" fill="none" stroke="#16a34a" stroke-width="2.2" stroke-dasharray="4 3"/>
+<path d="M481,292 L561,294" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="4 3"/>
+<text x="503" y="270" class="s" fill="#16a34a">绿色荧光</text>
+<text x="503" y="286" class="s" fill="#dc2626">红色荧光</text>
+<text x="675" y="76" class="s" text-anchor="middle">Ⅱ-2</text>
+<line x1="628" y1="130" x2="628" y2="300" stroke="#1f2937" stroke-width="1.6"/>
+<line x1="628" y1="300" x2="720" y2="300" stroke="#1f2937" stroke-width="1.6"/>
+<text x="628" y="316" class="s">0</text>
+<text x="674.0" y="332" class="s" text-anchor="middle">循环数</text>
+<text x="614" y="215.0" class="s" text-anchor="middle" transform="rotate(-90 614 215.0)">信号强度</text>
+<path d="M636,292 L716,294" fill="none" stroke="#16a34a" stroke-width="2.2" stroke-dasharray="4 3"/>
+<path d="M636,292 C658,290 666,165 694,154 C706,150 712,150 716,150" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="4 3"/>
+<text x="658" y="270" class="s" fill="#16a34a">绿色荧光</text>
+<text x="658" y="286" class="s" fill="#dc2626">红色荧光</text>
+<text x="830" y="76" class="s" text-anchor="middle">Ⅰ-1</text>
+<line x1="783" y1="130" x2="783" y2="300" stroke="#1f2937" stroke-width="1.6"/>
+<line x1="783" y1="300" x2="875" y2="300" stroke="#1f2937" stroke-width="1.6"/>
+<text x="783" y="316" class="s">0</text>
+<text x="829.0" y="332" class="s" text-anchor="middle">循环数</text>
+<text x="769" y="215.0" class="s" text-anchor="middle" transform="rotate(-90 769 215.0)">信号强度</text>
+<path d="M791,292 C813,290 821,165 849,154 C861,150 867,150 871,150" fill="none" stroke="#16a34a" stroke-width="2.2" stroke-dasharray="4 3"/>
+<path d="M797,292 C819,290 827,183 855,172 C867,168 873,168 871,168" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="4 3"/>
+<text x="813" y="270" class="s" fill="#16a34a">绿色荧光</text>
+<text x="813" y="286" class="s" fill="#dc2626">红色荧光</text>
+</svg>

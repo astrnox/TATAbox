@@ -67,5 +67,22 @@
     ],
     "target": "competition",
     "year": null
+  },
+  "M1-05-d4284cd4": {
+    "diff": "high_school",
+    "difficulty": "high_school",
+    "has_image": false,
+    "len": 24,
+    "module": "module_1",
+    "src": "molecular_tech",
+    "tag": "molecular_tech",
+    "tags": [
+      "molecular_tech",
+      "module_1",
+      "分子生物学",
+      "生物实验中材料与试剂的应用"
+    ],
+    "target": "high_school",
+    "year": null
   }
 }
