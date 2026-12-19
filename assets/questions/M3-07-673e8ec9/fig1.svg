@@ -48,7 +48,7 @@
 <text x="46" y="440" class="t" text-anchor="middle" transform="rotate(-90 46 440)">收缩频率（次·min⁻¹）</text>
 <rect x="145" y="522.5" width="80" height="22.5" fill="#93c5fd" stroke="#1f2937" stroke-width="1.6"/>
 <text x="185" y="571" class="s" text-anchor="middle">①肌</text>
-<rect x="305" y="522.5" width="80" height="22.5" fill="#93c5fd" stroke="#1f2937" stroke-width="1.6"/>
+<rect x="305" y="520.25" width="80" height="24.75" fill="#93c5fd" stroke="#1f2937" stroke-width="1.6"/>
 <text x="345" y="571" class="s" text-anchor="middle">②X+肌</text>
 <rect x="465" y="365.0" width="80" height="180.0" fill="#93c5fd" stroke="#1f2937" stroke-width="1.6"/>
 <text x="505" y="571" class="s" text-anchor="middle">③Y+肌</text>
