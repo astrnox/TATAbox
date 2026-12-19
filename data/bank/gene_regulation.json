@@ -84,6 +84,45 @@
     "target": "competition",
     "type": "mtf"
   },
+  "M1-07-f3591c40": {
+    "answer": "B",
+    "category": "mock",
+    "concept": "BDNF基因表达与miRNA调控",
+    "difficulty": "high_school",
+    "examType": "mock",
+    "explanation": "A【正确】甲是转录过程，需RNA聚合酶识别启动子并催化RNA链合成。\nB【错误】乙为翻译过程，结合在同一条mRNA上的多个核糖体合成的多肽链完全相同，并非分别合成两条不同的链。\nC【正确】丙是miRNA与mRNA之间的碱基互补配对，氢键可自发形成，不需酶催化。\nD【正确】A由基因转录而来且能被核糖体读取，是mRNA；B是核糖体合成的多肽链。\n故选B。",
+    "image": {
+      "caption": "BDNF基因表达及miRNA-195调控过程的示意图（原卷图扫描）",
+      "credit": "扫描自《浙江强基联盟2025年2月高三联考 生物学》第14题图",
+      "doi": "",
+      "figure": "",
+      "file": "assets/questions/M1-07-f3591c40/fig1.png",
+      "license": "本仓库 MPL-2.0 / CC BY-NC-SA 4.0",
+      "pmcId": "",
+      "source": "original"
+    },
+    "options": {
+      "A": "甲过程需要由RNA聚合酶催化完成",
+      "B": "乙过程中两个核糖体各自合成了BDNF的一条不同肽链",
+      "C": "丙过程中碱基互补配对形成氢键无需酶参与",
+      "D": "图中A为mRNA，B为多肽链"
+    },
+    "question": "BDNF（一种神经营养因子）由两条肽链组成，对中枢神经系统的发育与维持十分关键，其表达受阻可能与精神分裂症相关。下图展示miRNA-195对BDNF表达过程的调节，下列说法有误的是（　　）",
+    "references": [],
+    "source": "mock",
+    "source_detail": "浙江强基联盟2025年2月高三联考 生物学",
+    "source_year": 2025,
+    "subject": "分子生物学",
+    "tags": [
+      "gene_regulation",
+      "module_1",
+      "分子生物学",
+      "BDNF基因表达与miRNA调控"
+    ],
+    "target": "high_school",
+    "type": "single",
+    "year": 2025
+  },
   "M4-02-df81db11": {
     "concept": "增强子的作用机制",
     "difficulty": "league",

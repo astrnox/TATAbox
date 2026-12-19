@@ -1,0 +1,39 @@
+{
+  "answer": "D",
+  "category": "mock",
+  "concept": "胚胎工程与嵌合体幼鼠",
+  "difficulty": "high_school",
+  "examType": "mock",
+  "explanation": "A【正确】敲除大鼠胚胎中主管胰腺发育的基因，可为人源iPS细胞发育成胰腺留出位置。\nB【正确】a是滋养层，将来形成胎盘等胚外结构；b是内细胞团，将来发育为胚胎本身。\nC【正确】胚胎移植前须让受体大鼠与供体生理状态一致，即做同期发情处理。\nD【错误】该幼鼠是由大鼠细胞与人源iPS细胞拼接成的嵌合体，不同细胞来源不同，单个细胞内不会同时具有人、鼠两套基因组。\n故选D。",
+  "image": {
+    "caption": "通过基因编辑和囊胚嵌合培育人源胰腺幼鼠的流程示意图（原卷图扫描）",
+    "credit": "扫描自《浙江强基联盟2025年2月高三联考 生物学》第13题图",
+    "doi": "",
+    "figure": "",
+    "file": "assets/questions/M4-05-a68d814f/fig1.png",
+    "license": "本仓库 MPL-2.0 / CC BY-NC-SA 4.0",
+    "pmcId": "",
+    "source": "original"
+  },
+  "options": {
+    "A": "步骤①做基因编辑，目的或许是破坏了受精卵里调控胰腺形成的基因",
+    "B": "a将来形成胚外结构，b将来发育成胚胎本身",
+    "C": "进行步骤③之前，要先让受体大鼠经历同期发情处理",
+    "D": "这只幼鼠的同一个细胞内同时带有人和大鼠的遗传物质"
+  },
+  "question": "科研人员想按下图路线培育一只胰腺由人类细胞构成的幼鼠。下列说法有误的是（　　）",
+  "references": [],
+  "source": "mock",
+  "source_detail": "浙江强基联盟2025年2月高三联考 生物学",
+  "source_year": 2025,
+  "subject": "生物技术",
+  "tags": [
+    "animal_biotech",
+    "module_4",
+    "生物技术",
+    "胚胎工程与嵌合体幼鼠"
+  ],
+  "target": "high_school",
+  "type": "single",
+  "year": 2025
+}

@@ -49,5 +49,22 @@
     ],
     "target": "competition",
     "year": null
+  },
+  "M2-04-b59b6d04": {
+    "diff": "high_school",
+    "difficulty": "high_school",
+    "has_image": true,
+    "len": 46,
+    "module": "module_2",
+    "src": "microbial_metabolism",
+    "tag": "microbial_metabolism",
+    "tags": [
+      "microbial_metabolism",
+      "module_2",
+      "微生物学",
+      "蓝莓酒与蓝莓醋的发酵流程"
+    ],
+    "target": "high_school",
+    "year": null
   }
 }

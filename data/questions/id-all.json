@@ -1,8 +1,8 @@
 {
   "_meta": {
-    "generated_at": "2026-12-13",
+    "generated_at": "2026-12-19",
     "schema_version": 1,
-    "total": 198
+    "total": 218
   },
   "questions": {
     "M1-01-212edebf": {
@@ -390,6 +390,17 @@
       "target": "competition",
       "type": "mtf"
     },
+    "M1-03-1431d100": {
+      "concept": "核孔蛋白多样性的结构基础",
+      "difficulty": "high_school",
+      "file": "cell_structure/high_school/M1-03-1431d100.json",
+      "has_image": false,
+      "len": 38,
+      "subject": "细胞生物学",
+      "tag": "cell_structure",
+      "target": "high_school",
+      "type": "single"
+    },
     "M1-03-4b20cbef": {
       "concept": "细胞死亡方式",
       "difficulty": "league",
@@ -401,6 +412,17 @@
       "target": "competition",
       "type": "mtf"
     },
+    "M1-03-b600caa3": {
+      "concept": "细胞自噬的生理意义",
+      "difficulty": "high_school",
+      "file": "organelle/high_school/M1-03-b600caa3.json",
+      "has_image": false,
+      "len": 72,
+      "subject": "细胞生物学",
+      "tag": "organelle",
+      "target": "high_school",
+      "type": "single"
+    },
     "M1-03-bd29dd31": {
       "concept": "糖原代谢调控",
       "difficulty": "league",
@@ -411,6 +433,17 @@
       "tag": "glycolysis",
       "target": "competition",
       "type": "mtf"
+    },
+    "M1-03-c8eed512": {
+      "concept": "物质跨膜运输与转运蛋白",
+      "difficulty": "high_school",
+      "file": "cell_membrane/high_school/M1-03-c8eed512.json",
+      "has_image": true,
+      "len": 74,
+      "subject": "细胞生物学",
+      "tag": "cell_membrane",
+      "target": "high_school",
+      "type": "single"
     },
     "M1-03-d47a7e44": {
       "concept": "真菌动作电位与适应",
@@ -489,6 +522,17 @@
       "target": "competition",
       "type": "mtf"
     },
+    "M1-04-a2b800b2": {
+      "concept": "酶促反应速率与转化率",
+      "difficulty": "high_school",
+      "file": "enzyme/high_school/M1-04-a2b800b2.json",
+      "has_image": true,
+      "len": 146,
+      "subject": "生物化学",
+      "tag": "enzyme",
+      "target": "high_school",
+      "type": "single"
+    },
     "M1-04-c9c314fc": {
       "concept": "磷酸化质谱",
       "difficulty": "league",
@@ -521,6 +565,17 @@
       "tag": "gene_regulation",
       "target": "competition",
       "type": "mtf"
+    },
+    "M1-05-d4284cd4": {
+      "concept": "生物实验中材料与试剂的应用",
+      "difficulty": "high_school",
+      "file": "molecular_tech/high_school/M1-05-d4284cd4.json",
+      "has_image": false,
+      "len": 24,
+      "subject": "分子生物学",
+      "tag": "molecular_tech",
+      "target": "high_school",
+      "type": "single"
     },
     "M1-05-e136b55a": {
       "concept": "RNase H",
@@ -565,6 +620,28 @@
       "tag": "rna_biology",
       "target": "competition",
       "type": "mtf"
+    },
+    "M1-07-f3591c40": {
+      "concept": "BDNF基因表达与miRNA调控",
+      "difficulty": "high_school",
+      "file": "gene_regulation/high_school/M1-07-f3591c40.json",
+      "has_image": true,
+      "len": 94,
+      "subject": "分子生物学",
+      "tag": "gene_regulation",
+      "target": "high_school",
+      "type": "single"
+    },
+    "M1-08-51225455": {
+      "concept": "RNA干扰与siRNA",
+      "difficulty": "high_school",
+      "file": "rna_biology/high_school/M1-08-51225455.json",
+      "has_image": false,
+      "len": 119,
+      "subject": "分子生物学",
+      "tag": "rna_biology",
+      "target": "high_school",
+      "type": "single"
     },
     "M2-01-01b80cd5": {
       "concept": "种子萌发与呼吸类型",
@@ -973,6 +1050,17 @@
       "target": "competition",
       "type": "mtf"
     },
+    "M2-03-8f0c959d": {
+      "concept": "微生物对微塑料的降解",
+      "difficulty": "high_school",
+      "file": "microbial_eco/high_school/M2-03-8f0c959d.json",
+      "has_image": true,
+      "len": 148,
+      "subject": "微生物学",
+      "tag": "microbial_eco",
+      "target": "high_school",
+      "type": "single"
+    },
     "M2-03-ce672917": {
       "concept": "MRSA细胞壁与中介体",
       "difficulty": "league",
@@ -984,6 +1072,17 @@
       "target": "competition",
       "type": "mtf"
     },
+    "M2-04-b59b6d04": {
+      "concept": "蓝莓酒与蓝莓醋的发酵流程",
+      "difficulty": "high_school",
+      "file": "microbial_metabolism/high_school/M2-04-b59b6d04.json",
+      "has_image": true,
+      "len": 46,
+      "subject": "微生物学",
+      "tag": "microbial_metabolism",
+      "target": "high_school",
+      "type": "single"
+    },
     "M2-04-be06ba01": {
       "concept": "细胞壁组分鉴定",
       "difficulty": "league",
@@ -994,6 +1093,17 @@
       "tag": "plant_tissue",
       "target": "competition",
       "type": "mtf"
+    },
+    "M2-06-ad2e55d2": {
+      "concept": "生长素与过氧化氢调控中胚轴伸长",
+      "difficulty": "high_school",
+      "file": "plant_hormone/high_school/M2-06-ad2e55d2.json",
+      "has_image": true,
+      "len": 105,
+      "subject": "植物生理学",
+      "tag": "plant_hormone",
+      "target": "high_school",
+      "type": "single"
     },
     "M3-01-0cf8ec28": {
       "concept": "种群增长的 S 型曲线",
@@ -1446,6 +1556,17 @@
       "target": "competition",
       "type": "mtf"
     },
+    "M3-03-529b6c20": {
+      "concept": "遗传多样性保护措施",
+      "difficulty": "high_school",
+      "file": "biodiversity/high_school/M3-03-529b6c20.json",
+      "has_image": false,
+      "len": 62,
+      "subject": "生态学",
+      "tag": "biodiversity",
+      "target": "high_school",
+      "type": "single"
+    },
     "M3-03-8007ad0f": {
       "concept": "树突棘",
       "difficulty": "league",
@@ -1490,6 +1611,17 @@
       "target": "competition",
       "type": "mtf"
     },
+    "M3-04-896a5845": {
+      "concept": "动物活动节律与时间生态位分化",
+      "difficulty": "high_school",
+      "file": "behavioral_eco/high_school/M3-04-896a5845.json",
+      "has_image": true,
+      "len": 64,
+      "subject": "生态学",
+      "tag": "behavioral_eco",
+      "target": "high_school",
+      "type": "single"
+    },
     "M3-05-722cf786": {
       "concept": "眼肌的脑神经支配",
       "difficulty": "league",
@@ -1500,6 +1632,28 @@
       "tag": "nervous_sys",
       "target": "competition",
       "type": "mtf"
+    },
+    "M3-06-c6a7947a": {
+      "concept": "自身免疫病与CAR-T细胞治疗",
+      "difficulty": "high_school",
+      "file": "immune_system/high_school/M3-06-c6a7947a.json",
+      "has_image": false,
+      "len": 132,
+      "subject": "免疫学",
+      "tag": "immune_system",
+      "target": "high_school",
+      "type": "single"
+    },
+    "M3-07-673e8ec9": {
+      "concept": "神经—肌肉接头与兴奋传递",
+      "difficulty": "high_school",
+      "file": "nervous_sys/high_school/M3-07-673e8ec9.json",
+      "has_image": true,
+      "len": 130,
+      "subject": "动物生理学",
+      "tag": "nervous_sys",
+      "target": "high_school",
+      "type": "single"
     },
     "M4-01-028c38ed": {
       "concept": "基因工程的基本工具与流程",
@@ -1820,6 +1974,17 @@
       "target": "competition",
       "type": "mtf"
     },
+    "M4-02-3487b7b0": {
+      "concept": "自然选择与适应性性状的进化",
+      "difficulty": "high_school",
+      "file": "natural_selection/high_school/M4-02-3487b7b0.json",
+      "has_image": true,
+      "len": 142,
+      "subject": "演化生物学",
+      "tag": "natural_selection",
+      "target": "high_school",
+      "type": "single"
+    },
     "M4-02-5d2f5336": {
       "concept": "非随机交配的基因型频率",
       "difficulty": "league",
@@ -1841,6 +2006,28 @@
       "tag": "linkage",
       "target": "competition",
       "type": "mtf"
+    },
+    "M4-02-5f59da1e": {
+      "concept": "植物体细胞杂交与原生质体融合",
+      "difficulty": "high_school",
+      "file": "plant_biotech/high_school/M4-02-5f59da1e.json",
+      "has_image": true,
+      "len": 63,
+      "subject": "生物技术",
+      "tag": "plant_biotech",
+      "target": "high_school",
+      "type": "single"
+    },
+    "M4-02-7423a6e7": {
+      "concept": "植物体细胞杂交与染色体组成",
+      "difficulty": "high_school",
+      "file": "chromosome_var/high_school/M4-02-7423a6e7.json",
+      "has_image": false,
+      "len": 100,
+      "subject": "遗传学",
+      "tag": "chromosome_var",
+      "target": "high_school",
+      "type": "single"
     },
     "M4-02-748f0f99": {
       "concept": "Cre重组酶的细胞毒性",
@@ -1985,6 +2172,17 @@
       "target": "competition",
       "type": "mtf"
     },
+    "M4-03-2729edb9": {
+      "concept": "遗传系谱分析与伴性遗传判断",
+      "difficulty": "high_school",
+      "file": "sex_linkage/high_school/M4-03-2729edb9.json",
+      "has_image": true,
+      "len": 52,
+      "subject": "遗传学",
+      "tag": "sex_linkage",
+      "target": "high_school",
+      "type": "single"
+    },
     "M4-03-39ef3567": {
       "concept": "鲸偶蹄目性状演化",
       "difficulty": "league",
@@ -2117,6 +2315,17 @@
       "target": "competition",
       "type": "mtf"
     },
+    "M4-04-cad3b919": {
+      "concept": "单基因遗传病系谱分析与基因检测",
+      "difficulty": "high_school",
+      "file": "gene_mutation/high_school/M4-04-cad3b919.json",
+      "has_image": true,
+      "len": 105,
+      "subject": "遗传学",
+      "tag": "gene_mutation",
+      "target": "high_school",
+      "type": "single"
+    },
     "M4-04-d6ceba7e": {
       "concept": "虫媒传粉特征",
       "difficulty": "league",
@@ -2149,6 +2358,17 @@
       "tag": "molecular_evo",
       "target": "competition",
       "type": "mtf"
+    },
+    "M4-05-a68d814f": {
+      "concept": "胚胎工程与嵌合体幼鼠",
+      "difficulty": "high_school",
+      "file": "animal_biotech/high_school/M4-05-a68d814f.json",
+      "has_image": true,
+      "len": 39,
+      "subject": "生物技术",
+      "tag": "animal_biotech",
+      "target": "high_school",
+      "type": "single"
     },
     "M4-06-57d9ff78": {
       "concept": "姜目系统演化",

@@ -1,0 +1,29 @@
+{
+  "answer": "A",
+  "category": "gaokao",
+  "concept": "生物实验中材料与试剂的应用",
+  "difficulty": "high_school",
+  "examType": "gaokao",
+  "explanation": "A【错误】DNA难溶于冷酒精，可被酒精沉淀析出；二苯胺与DNA反应需沸水浴加热才显蓝色，常温下直接混合不会显色。\nB【正确】马铃薯块茎含大量淀粉，遇碘会呈蓝色。\nC【正确】马铃薯匀浆含糖类、无机盐等养分，可配成培养基供酵母菌繁殖。\nD【正确】该提取液含过氧化氢酶，环境pH会改变其催化效率，可用H₂O₂分解快慢作为检测指标。\n故选A。",
+  "options": {
+    "A": "马铃薯DNA被酒精析出以后，直接与二苯胺混合就会显蓝色",
+    "B": "在马铃薯匀浆里滴入碘液，液体将变成蓝色",
+    "C": "以马铃薯匀浆配成的培养基能够用来培养酵母菌",
+    "D": "马铃薯提取液富含过氧化氢酶，可用来检验pH变化对其催化效率的影响"
+  },
+  "question": "下面有关用马铃薯做实验的表述，不恰当的是（　　）",
+  "references": [],
+  "source": "gaokao",
+  "source_detail": "高考-四川",
+  "source_year": 2025,
+  "subject": "分子生物学",
+  "tags": [
+    "molecular_tech",
+    "module_1",
+    "分子生物学",
+    "生物实验中材料与试剂的应用"
+  ],
+  "target": "high_school",
+  "type": "single",
+  "year": 2025
+}

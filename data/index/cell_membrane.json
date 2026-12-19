@@ -32,5 +32,22 @@
     ],
     "target": "competition",
     "year": null
+  },
+  "M1-03-c8eed512": {
+    "diff": "high_school",
+    "difficulty": "high_school",
+    "has_image": true,
+    "len": 74,
+    "module": "module_1",
+    "src": "cell_membrane",
+    "tag": "cell_membrane",
+    "tags": [
+      "cell_membrane",
+      "module_1",
+      "细胞生物学",
+      "物质跨膜运输与转运蛋白"
+    ],
+    "target": "high_school",
+    "year": null
   }
 }

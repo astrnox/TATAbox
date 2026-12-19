@@ -83,5 +83,22 @@
     ],
     "target": "competition",
     "year": null
+  },
+  "M2-06-ad2e55d2": {
+    "diff": "high_school",
+    "difficulty": "high_school",
+    "has_image": true,
+    "len": 105,
+    "module": "module_2",
+    "src": "plant_hormone",
+    "tag": "plant_hormone",
+    "tags": [
+      "plant_hormone",
+      "module_2",
+      "植物生理学",
+      "生长素与过氧化氢调控中胚轴伸长"
+    ],
+    "target": "high_school",
+    "year": null
   }
 }

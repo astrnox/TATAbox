@@ -33,6 +33,23 @@
     "target": "competition",
     "year": null
   },
+  "M1-07-f3591c40": {
+    "diff": "high_school",
+    "difficulty": "high_school",
+    "has_image": true,
+    "len": 94,
+    "module": "module_1",
+    "src": "gene_regulation",
+    "tag": "gene_regulation",
+    "tags": [
+      "gene_regulation",
+      "module_1",
+      "分子生物学",
+      "BDNF基因表达与miRNA调控"
+    ],
+    "target": "high_school",
+    "year": null
+  },
   "M4-02-df81db11": {
     "diff": "league",
     "difficulty": "league",

@@ -49,5 +49,22 @@
     ],
     "target": "competition",
     "year": null
+  },
+  "M3-04-896a5845": {
+    "diff": "high_school",
+    "difficulty": "high_school",
+    "has_image": true,
+    "len": 64,
+    "module": "module_3",
+    "src": "behavioral_eco",
+    "tag": "behavioral_eco",
+    "tags": [
+      "behavioral_eco",
+      "module_3",
+      "生态学",
+      "动物活动节律与时间生态位分化"
+    ],
+    "target": "high_school",
+    "year": null
   }
 }

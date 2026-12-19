@@ -108,5 +108,44 @@
     ],
     "target": "competition",
     "type": "mtf"
+  },
+  "M2-04-b59b6d04": {
+    "answer": "C",
+    "category": "mock",
+    "concept": "蓝莓酒与蓝莓醋的发酵流程",
+    "difficulty": "high_school",
+    "examType": "mock",
+    "explanation": "A【正确】整果先清洗再去梗，可避免去梗伤口暴露而加重杂菌污染。\nB【正确】③、⑤均属醋酸发酵，需醋酸菌在有氧条件下完成，故要不断通入无菌空气。\nC【错误】④为酒精发酵，前期酵母菌繁殖并快速产酒；后期底物减少、酒精积累抑制酵母菌，产酒速率先升后降直至停止，不会保持不变。\nD【正确】真空条件下挥发产物更易从液相逸出，便于酒精蒸出与分离。\n故选C。",
+    "image": {
+      "caption": "蓝莓酒与蓝莓醋制作的基本工艺流程示意图（原卷图扫描）",
+      "credit": "扫描自《浙江强基联盟2025年2月高三联考 生物学》第7题图",
+      "doi": "",
+      "figure": "",
+      "file": "assets/questions/M2-04-b59b6d04/fig1.png",
+      "license": "本仓库 MPL-2.0 / CC BY-NC-SA 4.0",
+      "pmcId": "",
+      "source": "original"
+    },
+    "options": {
+      "A": "①环节应先洗净蓝莓再去果梗，以降低杂菌污染的风险",
+      "B": "③和⑤环节都要持续向发酵容器通入无菌空气",
+      "C": "④环节随时间推移，产酒精速率先升后维持不变",
+      "D": "④环节采用真空发酵，便于酒精等产物分离出来"
+    },
+    "question": "某课外探究小组用蓝莓作原料，试着酿制蓝莓酒和蓝莓醋，主要步骤见下图。下列说法有误的是（　　）",
+    "references": [],
+    "source": "mock",
+    "source_detail": "浙江强基联盟2025年2月高三联考 生物学",
+    "source_year": 2025,
+    "subject": "微生物学",
+    "tags": [
+      "microbial_metabolism",
+      "module_2",
+      "微生物学",
+      "蓝莓酒与蓝莓醋的发酵流程"
+    ],
+    "target": "high_school",
+    "type": "single",
+    "year": 2025
   }
 }

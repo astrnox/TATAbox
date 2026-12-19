@@ -32,5 +32,22 @@
     ],
     "target": "competition",
     "year": null
+  },
+  "M3-03-529b6c20": {
+    "diff": "high_school",
+    "difficulty": "high_school",
+    "has_image": false,
+    "len": 62,
+    "module": "module_3",
+    "src": "biodiversity",
+    "tag": "biodiversity",
+    "tags": [
+      "biodiversity",
+      "module_3",
+      "生态学",
+      "遗传多样性保护措施"
+    ],
+    "target": "high_school",
+    "year": null
   }
 }

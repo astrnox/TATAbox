@@ -15,5 +15,22 @@
     ],
     "target": "competition",
     "year": null
+  },
+  "M4-02-3487b7b0": {
+    "diff": "high_school",
+    "difficulty": "high_school",
+    "has_image": true,
+    "len": 142,
+    "module": "module_4",
+    "src": "natural_selection",
+    "tag": "natural_selection",
+    "tags": [
+      "natural_selection",
+      "module_4",
+      "演化生物学",
+      "自然选择与适应性性状的进化"
+    ],
+    "target": "high_school",
+    "year": null
   }
 }

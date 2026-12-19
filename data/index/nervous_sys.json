@@ -100,5 +100,22 @@
     ],
     "target": "competition",
     "year": null
+  },
+  "M3-07-673e8ec9": {
+    "diff": "high_school",
+    "difficulty": "high_school",
+    "has_image": true,
+    "len": 130,
+    "module": "module_3",
+    "src": "nervous_sys",
+    "tag": "nervous_sys",
+    "tags": [
+      "nervous_sys",
+      "module_3",
+      "动物生理学",
+      "神经—肌肉接头与兴奋传递"
+    ],
+    "target": "high_school",
+    "year": null
   }
 }

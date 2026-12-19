@@ -49,5 +49,22 @@
     ],
     "target": "competition",
     "year": null
+  },
+  "M4-04-cad3b919": {
+    "diff": "high_school",
+    "difficulty": "high_school",
+    "has_image": true,
+    "len": 105,
+    "module": "module_4",
+    "src": "gene_mutation",
+    "tag": "gene_mutation",
+    "tags": [
+      "gene_mutation",
+      "module_4",
+      "遗传学",
+      "单基因遗传病系谱分析与基因检测"
+    ],
+    "target": "high_school",
+    "year": null
   }
 }
