@@ -201,7 +201,11 @@ function _moduleMatches(q, activeSubjects, selectedModules) {
   return activeSubjects.indexOf(q && q.subject) >= 0;
 }
 
-function applyFilters() {
+/**
+ * 构建当前筛选条件（不含「题目来源」）的匹配上下文。
+ * applyFilters 与 computePracticeSourceCounts 共用，保证来源计数与实际可刷题数一致。
+ */
+function _buildPracticeFilterContext() {
   const activeSubjects = PracticeState.kgCategory
     ? [PracticeState.kgCategory]  // When from knowledge graph, only include the specific subject
     : PracticeModuleGroups
@@ -248,7 +252,12 @@ function applyFilters() {
   // 根据题目信息推断目标（题目没有 target 字段时的回退策略）
   const inferTarget = function(q) {
     if (q.target) return q.target;
-    const d = String(q.difficulty || '').toLowerCase();
+    const raw = q.difficulty;
+    // 逻辑推理题等使用数字难度（3 中等 / 4-5 竞赛），按难度映射目标群体
+    if (typeof raw === 'number' || /^\d+$/.test(String(raw || ''))) {
+      return Number(raw) >= 4 ? 'competition' : 'both';
+    }
+    const d = String(raw || '').toLowerCase();
     if (d === 'basic' || d === 'easy') return 'high_school';
     if (d === 'national' || d === 'league' || d === 'hard') return 'competition';
     return 'both';
@@ -271,8 +280,8 @@ function applyFilters() {
     return Array.isArray(q.tags) && q.tags.some(function (t) { return tagsFilter.indexOf(t) >= 0; });
   };
 
-  // 公共筛选条件（模块 / 难度 / 目标 / 考点 / 来源 / 专题标签）
-  const matchesBaseFilters = function (q) {
+  // 公共筛选条件（模块 / 难度 / 目标 / 考点 / 专题标签；不含来源）
+  const matchesNonSource = function (q) {
     const subjectMatch = allModulesSelected || _moduleMatches(q, activeSubjects, PracticeState.selectedModules);
     const qDiff = diffNormalize(q.difficulty);
     const diffMatch = allDiffsSelected || selectedDiffsNorm.includes(qDiff);
@@ -299,7 +308,49 @@ function applyFilters() {
     if (PracticeState.kgCategory) {
       kgCategoryMatch = q.subject === PracticeState.kgCategory;
     }
-    return subjectMatch && diffMatch && targetMatch && conceptMatch && kgCategoryMatch && sourceMatch(q) && tagsMatch(q);
+    return subjectMatch && diffMatch && targetMatch && conceptMatch && kgCategoryMatch && tagsMatch(q);
+  };
+
+  return { matchesNonSource: matchesNonSource, sourceMatch: sourceMatch };
+}
+
+/**
+ * 统计「当前筛选条件（模式/模块/难度/类别等）」下各来源可用题数，
+ * 忽略已勾选的来源，用于筛选面板展示与禁用不可用来源。
+ */
+function computePracticeSourceCounts() {
+  const ctx = _buildPracticeFilterContext();
+  const counts = { all: 0 };
+  const classify = (typeof QuestionModel !== 'undefined' && QuestionModel.getQuestionSourceKey)
+    ? QuestionModel.getQuestionSourceKey
+    : function () { return 'original'; };
+  const add = function (q) {
+    if (!ctx.matchesNonSource(q)) return;
+    counts.all++;
+    const key = classify(q);
+    counts[key] = (counts[key] || 0) + 1;
+  };
+  const category = PracticeState.selectedCategory;
+  (PracticeState.allQuestions || []).forEach(function (q) {
+    if (q && q.category === 'ggbo') {
+      if (category === 'all' || category === 'ggbo') add(q);
+    } else {
+      add(q);
+    }
+  });
+  if (category === 'all' || category === 'logic') {
+    (PracticeState.logicData || []).forEach(add);
+  }
+  if (category === 'all') {
+    (PracticeState.leagueData || []).forEach(add);
+  }
+  return counts;
+}
+
+function applyFilters() {
+  const ctx = _buildPracticeFilterContext();
+  const matchesBaseFilters = function (q) {
+    return ctx.matchesNonSource(q) && ctx.sourceMatch(q);
   };
 
   // 基础知识题（MTF 格式；GGBO 真题单独归入「其他」，避免在「基础知识」中重复出现）
@@ -318,38 +369,14 @@ function applyFilters() {
   // 逻辑推理题（单选格式）
   let logicQuestions = [];
   if (PracticeState.selectedCategory === 'all' || PracticeState.selectedCategory === 'logic') {
-    logicQuestions = PracticeState.logicData.filter((q) => {
-      const subjectMatch = allModulesSelected || _moduleMatches(q, activeSubjects, PracticeState.selectedModules);
-      const qDiff = diffNormalize(q.difficulty);
-      const diffMatch = allDiffsSelected || selectedDiffsNorm.includes(qDiff);
-      return subjectMatch && diffMatch && sourceMatch(q) && tagsMatch(q);
-    });
+    logicQuestions = PracticeState.logicData.filter(matchesBaseFilters);
   }
 
   // 联赛真题（single 单选 / multiple、mtf 对错子题；difficulty=league 归 medium）
   // 仅并入「全部」类别；subject 可能为大类「生物学」，模块匹配优先用 q.module 字段
   let leagueQuestions = [];
   if (PracticeState.selectedCategory === 'all') {
-    leagueQuestions = PracticeState.leagueData.filter((q) => {
-      const subjectMatch = allModulesSelected || _moduleMatches(q, activeSubjects, PracticeState.selectedModules);
-      const qDiff = diffNormalize(q.difficulty);
-      const diffMatch = allDiffsSelected || selectedDiffsNorm.includes(qDiff);
-      const qTarget = inferTarget(q);
-      const targetMatch = allTargetsSelected || validTargets.includes(qTarget);
-      let conceptMatch = true;
-      if (conceptFilter) {
-        const exactConcept = q.concept === conceptFilter;
-        const inTags = q.tags && q.tags.indexOf(conceptFilter) >= 0;
-        const inQuestion = q.question && q.question.indexOf(conceptFilter) >= 0;
-        const inExplanation = q.explanation && q.explanation.indexOf(conceptFilter) >= 0;
-        conceptMatch = exactConcept || inTags || inQuestion || inExplanation;
-      }
-      let kgCategoryMatch = true;
-      if (PracticeState.kgCategory) {
-        kgCategoryMatch = q.subject === PracticeState.kgCategory;
-      }
-      return subjectMatch && diffMatch && targetMatch && conceptMatch && kgCategoryMatch && sourceMatch(q) && tagsMatch(q);
-    });
+    leagueQuestions = PracticeState.leagueData.filter(matchesBaseFilters);
   }
 
   // 根据类别选择组合
@@ -554,11 +581,12 @@ window.loadPracticeQuestions = loadPracticeQuestions;
 window.loadLeagueQuestions = loadLeagueQuestions;
 window.loadLogicQuestions = loadLogicQuestions;
 window.applyFilters = applyFilters;
+window.computePracticeSourceCounts = computePracticeSourceCounts;
 window.generateQuestionSet = generateQuestionSet;
 
 // 注册到全站唯一命名空间（window.BioQuest；旧全局别名保留）
 (function () {
   var BQ = (typeof window !== 'undefined') ? (window.BioQuest = window.BioQuest || {}) : {};
   BQ.practice = BQ.practice || {};
-  BQ.practice.data = { loadPracticeQuestions: loadPracticeQuestions, loadLeagueQuestions: loadLeagueQuestions, loadLogicQuestions: loadLogicQuestions, applyFilters: applyFilters, generateQuestionSet: generateQuestionSet };
+  BQ.practice.data = { loadPracticeQuestions: loadPracticeQuestions, loadLeagueQuestions: loadLeagueQuestions, loadLogicQuestions: loadLogicQuestions, applyFilters: applyFilters, computePracticeSourceCounts: computePracticeSourceCounts, generateQuestionSet: generateQuestionSet };
 })();
