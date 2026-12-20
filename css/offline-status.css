@@ -49,3 +49,11 @@ body.bq-offline-active {
     padding-top: 52px;
   }
 }
+
+/* 移动端底部有悬浮 Tab 栏：存储状态提示上移，避免遮住导航按钮 */
+@media (max-width: 768px) {
+  #storage-status {
+    bottom: calc(var(--tabbar-safe, 94px) + 8px) !important;
+    right: 12px !important;
+  }
+}
