@@ -700,6 +700,8 @@ html[data-theme="dark"] .wiki-source-badge.src-seed { background: rgba(74,124,89
 /* ===== 响应式 ===== */
 @media (max-width: 768px) {
   .wiki-toolbar { flex-direction: column; align-items: stretch; }
+  /* 纵向排列时重置 flex-basis，避免搜索框被拉成 320px 高的空白区域 */
+  .wiki-search-wrap { flex: 0 0 auto; min-width: 0; }
   .wiki-toolbar-actions { justify-content: stretch; }
   .wiki-toolbar-actions .wiki-btn { flex: 1; }
   .wiki-editor-split { grid-template-columns: 1fr; }

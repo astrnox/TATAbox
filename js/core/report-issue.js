@@ -27,7 +27,7 @@
     var style = document.createElement('style');
     style.id = STYLE_ID;
     style.textContent = [
-      '.bq-report-issue{display:inline-flex;align-items:center;gap:4px;margin:8px 0 0;padding:0;',
+      '.bq-report-issue{display:inline-flex;align-items:center;gap:4px;margin:8px 0 0;padding:0;white-space:nowrap;flex-shrink:0;',
       '  border:none;background:none;cursor:pointer;font-family:inherit;font-size:0.76rem;',
       '  line-height:1.6;color:var(--color-text-muted);text-decoration:underline dotted;',
       '  text-underline-offset:2px;transition:color 0.15s ease;}',

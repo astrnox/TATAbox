@@ -1147,6 +1147,11 @@
 }
 
 @media (max-width: 480px) {
+  .ebook-toolbar {
+    padding: 8px 12px;
+    gap: 6px;
+  }
+
   .ebook-toolbar-btn span {
     display: none;
   }
@@ -1157,5 +1162,28 @@
 
   .ebook-font-size-label {
     display: none;
+  }
+
+  /* 窄屏工具栏：操作区允许换行，搜索框自适应剩余宽度，避免右侧按钮被裁掉 */
+  .ebook-toolbar-actions {
+    flex: 1 1 0;
+    flex-wrap: wrap;
+    min-width: 0;
+    gap: 4px;
+  }
+
+  .ebook-search-wrapper {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .ebook-search-input,
+  .ebook-search-input:focus {
+    width: 100%;
+  }
+
+  .ebook-search-results {
+    min-width: 0;
+    width: 100%;
   }
 }

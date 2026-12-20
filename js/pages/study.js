@@ -149,13 +149,26 @@
       .st-tool-desc { font-size: 0.82rem; color: var(--text-muted, #8a8a8a); line-height: 1.5; }
       .st-tool-flow { font-size: 0.72rem; color: var(--color-amber, #c4956a); font-family: var(--font-mono, monospace); margin-top: 4px; }
 
-      @media (max-width: 640px) {
+      @media (max-width: 768px) {
         .st-pomodoro-time { font-size: 3.2rem; }
         .st-schedule-table { font-size: 0.78rem; }
-        .st-rhythm-inner { grid-template-columns: repeat(4, 1fr); gap: 4px; }
+        /* Tab 栏改为单行横向滑动，减少吸顶占用高度 */
+        .st-tabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+        .st-tabs::-webkit-scrollbar { display: none; }
+        .st-tab { flex-shrink: 0; white-space: nowrap; padding: 8px 14px; }
+        /* 底部节奏卡改为文档流内，避免与全局底部 Tab 栏重叠遮挡内容 */
+        .st-rhythm {
+          position: static;
+          margin: 0 20px 16px;
+          padding: 12px 8px;
+          border: 1px solid var(--border-light, #eee);
+          border-radius: 12px;
+          box-shadow: none;
+        }
+        .st-rhythm-inner { grid-template-columns: repeat(5, 1fr); gap: 4px; }
         .st-rhythm-value { font-size: 1.2rem; }
         .st-rhythm-label { font-size: 0.65rem; }
-        .st-container { padding-bottom: 110px; }
+        .st-container { padding-bottom: 16px; }
       }
     `;
     document.head.appendChild(style);
