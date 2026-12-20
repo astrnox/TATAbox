@@ -554,6 +554,7 @@
 
 .practice-score-display {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
   margin-top: 20px;
@@ -605,6 +606,8 @@
   font-size: 0.875rem;
   color: var(--text-secondary);
   line-height: 1.7;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 /* ============================================================
@@ -622,12 +625,29 @@
 
 .practice-actions-left {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
+  min-width: 0;
+}
+
+.practice-actions-left .btn {
+  height: 38px;
+  padding: 8px 14px;
+  font-size: 0.84rem;
+}
+
+.practice-actions-left .bq-report-issue {
+  margin: 0;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .practice-actions-right {
   display: flex;
   gap: 8px;
+  flex-shrink: 0;
+  min-width: 0;
 }
 
 .practice-fav-btn,
@@ -985,21 +1005,44 @@
   .practice-actions {
     flex-direction: column;
     align-items: stretch;
-    gap: 8px;
+    gap: 12px;
   }
 
-  .practice-actions-left,
+  .practice-actions-left {
+    justify-content: flex-start;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .practice-actions-left .btn,
+  .practice-actions-left .practice-vote-btn {
+    height: 42px;
+    padding: 8px 12px;
+    font-size: 0.8rem;
+  }
+
+  .practice-actions-left .bq-report-issue {
+    align-self: center;
+    margin: 0 0 0 2px;
+  }
+
   .practice-actions-right {
-    justify-content: center;
+    width: 100%;
+    min-width: 0;
   }
 
   .practice-actions-right .btn {
     width: 100%;
+    min-height: 44px;
   }
 
   .practice-cumulative {
     justify-content: center;
     gap: 16px;
+  }
+
+  .practice-explanation {
+    padding: 14px 16px;
   }
 
   .practice-summary-card {

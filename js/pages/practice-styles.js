@@ -216,10 +216,10 @@ function injectPracticeStyles() {
     .practice-shortcut-hint .sh-sep {
       color: var(--border-light, #d0ccc4);
     }
-    @media (max-width: 640px) {
+    @media (max-width: 768px) {
+      /* 移动端无实体键盘，隐藏快捷键提示，避免占用首屏空间 */
       .practice-shortcut-hint {
-        font-size: 0.72rem;
-        gap: 4px 10px;
+        display: none;
       }
     }
   `;
