@@ -861,7 +861,7 @@ def build_system_prompt(target="competition"):
 """ + competition_rules + """
 输出要求：单题精雕，严格输出以下 JSON（无其他内容）：
 {"stem":"...","options":{"A":"...","B":"...","C":"...","D":"..."},"answer":{"A":true,"B":false,"C":true,"D":false},"analysis":"...(≥120字)","knowledge":["学科名","具体概念"],"intent":"命题意图","misconceptions":"干扰项针对的常见错误"}
-难度控制：覆盖CBO大纲，可涉及大学普通生物学；answer 为对象格式；正确选项2-3个；各选项独立不互相提示。
+难度控制：覆盖CBO大纲，可涉及大学普通生物学；answer 为对象格式；正确选项可为0-4个（含全T/全F）；各选项独立不互相提示。
 """
         else:
             base_rules = """你是全国中学生生物学联赛命题专家，命制题目需达到出版级质量。
@@ -1271,7 +1271,8 @@ def gen_one(module, difficulty, target, recent_stems=None, concept=None, chart=F
             for label in ["A", "B", "C", "D"]:
                 multi_answer[label] = label in q["answer"]
             true_count = sum(1 for v in multi_answer.values() if v)
-            if 2 <= true_count <= 3:
+            # v1.3：四选项 MTF 允许 0–4 个正确项，全T/全F合法。
+            if 0 <= true_count <= 4:
                 q["answer"] = multi_answer
                 is_multi = True
                 log.info(f"多选答案自动转换 -> {multi_answer}")
@@ -1281,8 +1282,8 @@ def gen_one(module, difficulty, target, recent_stems=None, concept=None, chart=F
             if not isinstance(q["answer"], dict) or len(q["answer"]) != 4:
                 raise ValueError(f"多重判断答案格式无效:{q['answer']}")
             true_count = sum(1 for v in q["answer"].values() if v is True)
-            if true_count < 2 or true_count > 3:
-                raise ValueError(f"多重判断正确选项数应为2-3个，实际{true_count}")
+            if not 0 <= true_count <= 4:
+                raise ValueError(f"多重判断正确选项数应为0-4个，实际{true_count}")
         else:
             if q["answer"] not in "ABCD":
                 raise ValueError(f"答案无效:{q['answer']}")
