@@ -9,12 +9,51 @@
  */
 'use strict';
 
+const PRACTICE_MODE_PRESETS = {
+  all: {
+    targets: ['high_school', 'competition', 'both'],
+    difficulties: ['easy', 'medium', 'hard'],
+    modules: ['module1', 'module2', 'module3', 'module4'],
+    questionCount: 10,
+    desc: '全部题目：不限目标群体与难度，适合自由刷题'
+  },
+  gaokao: {
+    targets: ['high_school'],
+    difficulties: ['easy', 'medium'],
+    modules: ['module1', 'module2', 'module3', 'module4'],
+    questionCount: 20,
+    desc: '高考模式专为普通高中生设计，严格限定高中生物课标范围（基础 + 进阶，默认 20 题）'
+  },
+  competition: {
+    targets: ['competition'],
+    difficulties: ['medium', 'hard'],
+    modules: ['module1', 'module2', 'module3', 'module4'],
+    questionCount: 20,
+    desc: '竞赛模式面向生物竞赛：覆盖联赛 / IBO 难度与大学基础生物学内容（进阶 + 挑战，默认 20 题）'
+  }
+};
+
+function _currentPracticeMode() {
+  const targets = PracticeState.selectedTargets || [];
+  if (targets.length === 1 && targets[0] === 'high_school') return 'gaokao';
+  if (targets.length === 1 && targets[0] === 'competition') return 'competition';
+  return 'all';
+}
+
+function _practiceModeDesc(mode) {
+  const preset = PRACTICE_MODE_PRESETS[mode] || PRACTICE_MODE_PRESETS.all;
+  return preset.desc;
+}
+
 /**
- * 统计当前已加载题库（基础题 + 逻辑题 + 联赛/IBO 真题）各来源题目数。
+ * 统计当前筛选条件（模式/模块/难度/类别等）下各来源可用题目数。
  * 来源分类由 QuestionModel.getQuestionSourceKey 唯一实现。
  * @returns {Object} { all:number, cnbo:number, ibo:number, original:number, gaokao:number, school:number, other:number }
  */
 function _practiceSourceCounts() {
+  if (typeof window.computePracticeSourceCounts === 'function') {
+    try { return window.computePracticeSourceCounts(); } catch (e) {}
+  }
   const counts = { all: 0 };
   const pools = [
     PracticeState.allQuestions || [],
@@ -34,6 +73,42 @@ function _practiceSourceCounts() {
   return counts;
 }
 
+/** 计算三种练习模式预设下的可用题量，并同步按钮计数/高亮/说明文案 */
+function _updateModeCounts() {
+  if (typeof window.computePracticeSourceCounts !== 'function') return;
+  const saved = {
+    targets: PracticeState.selectedTargets,
+    diffs: PracticeState.selectedDifficulties,
+    modules: PracticeState.selectedModules
+  };
+  const countsByMode = {};
+  Object.keys(PRACTICE_MODE_PRESETS).forEach(function (mode) {
+    const preset = PRACTICE_MODE_PRESETS[mode];
+    PracticeState.selectedTargets = preset.targets.slice();
+    PracticeState.selectedDifficulties = preset.difficulties.slice();
+    PracticeState.selectedModules = preset.modules.slice();
+    try {
+      countsByMode[mode] = window.computePracticeSourceCounts().all || 0;
+    } catch (e) {
+      countsByMode[mode] = 0;
+    }
+  });
+  PracticeState.selectedTargets = saved.targets;
+  PracticeState.selectedDifficulties = saved.diffs;
+  PracticeState.selectedModules = saved.modules;
+
+  const activeMode = _currentPracticeMode();
+  document.querySelectorAll('[data-mode-count]').forEach(function (el) {
+    const mode = el.getAttribute('data-mode-count');
+    el.textContent = countsByMode[mode] != null ? countsByMode[mode] : 0;
+  });
+  document.querySelectorAll('.practice-mode-btn').forEach(function (btn) {
+    btn.classList.toggle('active', btn.dataset.mode === activeMode);
+  });
+  const hintEl = document.getElementById('practice-mode-hint');
+  if (hintEl) hintEl.textContent = _practiceModeDesc(activeMode);
+}
+
 /** 把来源题数写入筛选面板（题库异步加载完成后也能刷新，无需重渲染面板） */
 function _updateSourceCounts() {
   if (typeof document === 'undefined' || !document.querySelectorAll) return;
@@ -42,6 +117,14 @@ function _updateSourceCounts() {
     const key = el.getAttribute('data-source-count');
     el.textContent = counts[key] || 0;
   });
+  document.querySelectorAll('[data-source-check]').forEach(function (input) {
+    const key = input.value;
+    const empty = key !== 'all' && !(counts[key] > 0);
+    const label = input.closest ? input.closest('.practice-filter-check') : null;
+    if (label) label.classList.toggle('is-empty', empty);
+    input.disabled = empty && !input.checked;
+  });
+  _updateModeCounts();
 }
 
 function renderFilterPanel() {
@@ -162,17 +245,17 @@ function renderFilterPanel() {
           <h3 class="practice-filter-title">练习模式</h3>
           <div class="practice-mode-selector" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
             <button class="practice-mode-btn ${PracticeState.selectedTargets.length === 3 && PracticeState.selectedDifficulties.length === 3 ? 'active' : ''}" data-mode="all" title="全部题目，不限目标群体">
-              全部
+              全部<span class="practice-mode-count" data-mode-count="all">0</span>
             </button>
             <button class="practice-mode-btn ${PracticeState.selectedTargets.length === 1 && PracticeState.selectedTargets[0] === 'high_school' ? 'active' : ''}" data-mode="gaokao" title="高考模式：仅高中课标题目，难度基础~进阶">
-              高考模式
+              高考模式<span class="practice-mode-count" data-mode-count="gaokao">0</span>
             </button>
             <button class="practice-mode-btn ${PracticeState.selectedTargets.length === 1 && PracticeState.selectedTargets[0] === 'competition' ? 'active' : ''}" data-mode="competition" title="竞赛模式：竞赛难度题目">
-              竞赛模式
+              竞赛模式<span class="practice-mode-count" data-mode-count="competition">0</span>
             </button>
           </div>
-          <div class="bq-hint--xs">
-            高考模式专为普通高中生设计，严格限定高中生物课标范围
+          <div class="bq-hint--xs" id="practice-mode-hint">
+            ${_practiceModeDesc(_currentPracticeMode())}
           </div>
         </div>
 
@@ -182,7 +265,7 @@ function renderFilterPanel() {
             ${sourceChecks}
           </div>
           <div class="bq-hint--xs bq-hint--mt">
-            可多选；不勾选任何来源，等同「全部来源」。括号内为当前题库中该来源的题目数。
+            可多选；不勾选任何来源，等同「全部来源」。数字为当前模式与筛选条件下该来源可用题数，为 0 的来源不可选。
           </div>
         </div>
 
@@ -313,25 +396,15 @@ showToast(val === 'local' ? '已切换为本地题库，正在重新加载题目
   // 练习模式快捷切换（带动画过渡）
   modeBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      modeBtns.forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
       const mode = btn.dataset.mode;
-      if (mode === 'gaokao') {
-        PracticeState.selectedTargets = ['high_school'];
-        PracticeState.selectedDifficulties = ['easy', 'medium'];
-        PracticeState.selectedModules = ['module1', 'module2', 'module3', 'module4'];
-        PracticeState.questionCount = 20;
-      } else if (mode === 'competition') {
-        PracticeState.selectedTargets = ['competition'];
-        PracticeState.selectedDifficulties = ['medium', 'hard'];
-        PracticeState.selectedModules = ['module1', 'module2', 'module3', 'module4'];
-        PracticeState.questionCount = 20;
-      } else {
-        PracticeState.selectedTargets = ['high_school', 'competition', 'both'];
-        PracticeState.selectedDifficulties = ['easy', 'medium', 'hard'];
-        PracticeState.selectedModules = ['module1', 'module2', 'module3', 'module4'];
-        PracticeState.questionCount = 10;
-      }
+      const preset = PRACTICE_MODE_PRESETS[mode] || PRACTICE_MODE_PRESETS.all;
+      PracticeState.selectedTargets = preset.targets.slice();
+      PracticeState.selectedDifficulties = preset.difficulties.slice();
+      PracticeState.selectedModules = preset.modules.slice();
+      PracticeState.questionCount = preset.questionCount;
+      // 切换模式时回到「全部来源」与「全部类别」，避免残留与当前模式不兼容的筛选
+      PracticeState.selectedSources = [];
+      PracticeState.selectedCategory = 'all';
       // 同步更新各复选框和选择器状态（带动画）
       animateFilterTransition(function() {
         renderFilterPanel();

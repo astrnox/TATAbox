@@ -78,6 +78,9 @@ function injectPracticeStyles() {
       flex-wrap: wrap;
     }
     .practice-mode-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       padding: 8px 18px;
       border: 1.5px solid var(--border-default, #e0dcd5);
       border-radius: 8px;
@@ -87,6 +90,31 @@ function injectPracticeStyles() {
       transition: all 0.2s;
       background: var(--surface-primary, #ffffff);
       color: var(--text-secondary, #4a4a4a);
+    }
+    .practice-mode-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      padding: 1px 6px;
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.06);
+      font-size: 0.72rem;
+      font-weight: 600;
+      line-height: 1.4;
+      color: inherit;
+      opacity: 0.85;
+    }
+    .practice-mode-btn.active .practice-mode-count {
+      background: rgba(255, 255, 255, 0.22);
+      opacity: 1;
+    }
+    .practice-filter-check.is-empty {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .practice-filter-check.is-empty input {
+      cursor: not-allowed;
     }
     .practice-mode-btn:hover {
       border-color: var(--color-sage, #5a7d5c);
