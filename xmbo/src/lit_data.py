@@ -1,0 +1,358 @@
+# -*- coding: utf-8 -*-
+# 24 道文献题：8 篇 CC BY 4.0 开放获取论文，每篇 1 图 3 题。
+# 图片均下载自 PLOS 期刊的 figure image 接口，未重绘；M3a 仅裁去下方未用的 H–S 面板。
+
+CLUSTERS = [
+    {
+        "id": "L1",
+        "module": 1,
+        "title": "文献一｜海鞘的 Agrin 剪接开关",
+        "paper": "Hossain MF, et al. (2025) PLoS Biology",
+        "doi": "10.1371/journal.pbio.3003392",
+        "pmcid": "PMC12445529",
+        "figure": "Fig 3",
+        "image": "assets/lit/M1a_agrin_fig3.png",
+        "caption": "Ciona Agrin minigene 的 Z 外显子纳入实验；Nova 的 KH 结构域与 N 端缺失突变体分析。",
+        "credit": "图源：Hossain et al., PLoS Biology 2025, Fig 3；CC BY 4.0；DOI: 10.1371/journal.pbio.3003392",
+        "questions": [
+            {
+                "story": "小明把海鞘 Agrin 基因剪成“拼图”塞进 HEK293T 细胞，想靠可变剪接赚第一桶金。",
+                "stem": "关于图 3A—C 的 minigene 实验，判断：",
+                "opts": [
+                    ("该 minigene 在 HEK293T 细胞中检测 Agrin Z 外显子纳入，属于剪接报告实验。", True, "在 HEK293T 中转染 minigene，用 RT-PCR 检测 Z 外显子纳入，属于剪接报告实验。"),
+                    ("Ciona Nova（MLN 异构体）可促进 Ciona Agrin minigene 的 Z 外显子纳入。", True, "Ciona Nova MLN 可提高含 Z 外显子转录本比例，促进 Z 外显子纳入。"),
+                    ("小鼠 Nova1/2 不能促进 Ciona Agrin minigene 的 Z 外显子纳入。", True, "小鼠 Nova1/2 在 Ciona Agrin minigene 中未见促进 Z 外显子纳入。"),
+                    ("该 minigene 实验检测到了 Z6 异构体。", False, "该 minigene 实验未检测到 Z6 异构体，检测到 Z11、Z5 和 Z−。"),
+                ],
+            },
+            {
+                "story": "小明给 Nova 的三个 KH 结构域分别贴上“封条”，想看看哪一把钥匙还能开锁。",
+                "stem": "关于图 3D—F 的突变体，判断：",
+                "opts": [
+                    ("KH1 或 KH2 的 GDDG 突变会破坏 RNA 结合并降低 Z 外显子纳入。", True, "KH1 或 KH2 的 GDDG 突变破坏 RNA 结合，Z 外显子纳入促进作用消失。"),
+                    ("KH3 的 GDDG 突变仍保留促进 Z 外显子纳入的能力。", True, "KH3 的 GDDG 突变后，Ciona Nova 仍能促进 Z 外显子纳入。"),
+                    ("缺失 N 端会增强 Ciona Nova 促进 Z 外显子纳入的能力。", False, "缺失 N 端使 Ciona Nova 失去促进 Z 外显子纳入的能力。"),
+                    ("同时缺失 N 端和 KH3 可消除 N 端缺失造成的促进作用丧失。", True, "N 端缺失同时删除 KH3 后促进作用恢复，说明 KH3 介导了该抑制。"),
+                ],
+            },
+            {
+                "story": "小明拿着 RT-PCR 胶图去夜市卖“分子尺”，还号称能一眼看穿海鞘幼虫在干什么。",
+                "stem": "关于实验解释与对照，判断：",
+                "opts": [
+                    ("RT-PCR 中的“no RT”对照用于排除基因组 DNA 污染。", True, "no RT 对照不加逆转录酶，可排除基因组 DNA 扩增造成的假阳性。"),
+                    ("该 minigene 实验直接证明 Ciona Nova 在幼虫体内结合 Agrin 前体 mRNA。", False, "minigene 实验在 HEK293T 细胞中完成，不能直接证明幼虫体内结合。"),
+                    ("小鼠 Nova1/2 能促进小鼠 Agrin minigene 的 Z 外显子纳入，说明该调控在脊椎动物中不存在。", False, "小鼠 Nova1/2 可促进小鼠 Agrin minigene 的 Z 外显子纳入，说明该调控在脊椎动物中存在。"),
+                    ("Nova 蛋白含 KH 结构域，属于 RNA 结合蛋白。", True, "Nova 含 KH 结构域，是参与可变剪接调控的 RNA 结合蛋白。"),
+                ],
+            },
+        ],
+    },
+    {
+        "id": "L2",
+        "module": 1,
+        "title": "文献二｜凋亡小胞里的 Mif 与巨噬细胞",
+        "paper": "Essien SA, et al. (2024) PLoS Biology",
+        "doi": "10.1371/journal.pbio.3002194",
+        "pmcid": "PMC11578469",
+        "figure": "Fig 6",
+        "image": "assets/lit/M1b_evs_fig6.png",
+        "caption": "斑马鱼上皮损伤后巨噬细胞追踪、Mif 抑制剂、地塞米松与氯膦酸盐脂质体处理；巨噬细胞参与 esAEV 诱导的增殖。",
+        "credit": "图源：Essien et al., PLoS Biology 2024, Fig 6；CC BY 4.0；DOI: 10.1371/journal.pbio.3002194",
+        "questions": [
+            {
+                "story": "小明在斑马鱼缸里开“巨噬细胞网约车”，拿荧光笔给司机编号，想测它们多久赶到伤口。",
+                "stem": "关于图 6A—D 与 F，判断：",
+                "opts": [
+                    ("图 A 用荧光标记巨噬细胞并追踪 8 小时，观察其向损伤区域迁移。", True, "图 A 为 8 小时巨噬细胞运动轨迹追踪，四组处理并列比较。"),
+                    ("MTZ 处理使巨噬细胞数量增加，Mif 抑制剂 4-IPP 和 ISO-1 可降低这一增加。", True, "MTZ 组循环巨噬细胞增多；4-IPP 与 ISO-1 可抑制这一增加。"),
+                    ("地塞米松处理可抑制巨噬细胞向凋亡细胞区域聚集。", True, "地塞米松抑制巨噬细胞活动，减少其向凋亡细胞区域聚集。"),
+                    ("氯膦酸盐脂质体可减少巨噬细胞数量。", True, "氯膦酸盐脂质体清除巨噬细胞，PBS 脂质体为对照。"),
+                ],
+            },
+            {
+                "story": "小明给鱼卵办“增殖派对”，用 BrdU 当入场手环，想数清到底谁在偷偷分裂。",
+                "stem": "关于图 6E 与 G 的增殖实验，判断：",
+                "opts": [
+                    ("MTZ 处理提高 BrdU⁺ 增殖细胞数，地塞米松可降低这一效应。", True, "图 E 中 MTZ 提高 BrdU⁺ 细胞数，MTZ+Dex 组明显低于 MTZ 组。"),
+                    ("用氯膦酸盐脂质体耗竭巨噬细胞后，MTZ 诱导的增殖下降。", True, "图 G 中 clodronate 组 MTZ 诱导的 BrdU⁺ 细胞显著减少。"),
+                    ("巨噬细胞耗竭不影响 esAEV 诱导的补偿性增殖。", False, "巨噬细胞耗竭后 MTZ 诱导的增殖下降，说明巨噬细胞参与。"),
+                    ("PBS 脂质体处理会特异性耗竭巨噬细胞。", False, "PBS 脂质体是对照，不特异性耗竭巨噬细胞；氯膦酸盐脂质体才耗竭。"),
+                ],
+            },
+            {
+                "story": "小明听人说“巨噬细胞只会看热闹”，于是故意把每句结论都反着写，看能不能蒙对。",
+                "stem": "关于图 6 的结论，判断：",
+                "opts": [
+                    ("抑制 Mif 会增强巨噬细胞向损伤区域募集。", False, "抑制 Mif 会降低巨噬细胞募集，不是增强。"),
+                    ("地塞米松会增强巨噬细胞巡查凋亡细胞区域的能力。", False, "地塞米松抑制巨噬细胞活动，减少其巡查凋亡区域。"),
+                    ("氯膦酸盐脂质体主要清除上皮干细胞而不是巨噬细胞。", False, "氯膦酸盐脂质体主要清除巨噬细胞，不是上皮干细胞。"),
+                    ("esAEV 诱导的增殖完全不需要巨噬细胞。", False, "巨噬细胞耗竭后 esAEV 诱导的增殖下降，说明其需要巨噬细胞。"),
+                ],
+            },
+        ],
+    },
+    {
+        "id": "L3",
+        "module": 2,
+        "title": "文献三｜高 CO₂ 下的气孔闭合网络",
+        "paper": "Gan X, et al. (2024) PLoS Biology",
+        "doi": "10.1371/journal.pbio.3002592",
+        "pmcid": "PMC11090369",
+        "figure": "Fig 6",
+        "image": "assets/lit/M2a_stomata_fig6.png",
+        "caption": "保卫细胞高 CO₂ 响应网络的系统扰动模拟、响应类型、环境 CO₂ 下可诱导闭合的干预及逻辑图。",
+        "credit": "图源：Gan et al., PLoS Biology 2024, Fig 6；CC BY 4.0；DOI: 10.1371/journal.pbio.3002592",
+        "questions": [
+            {
+                "story": "小明把保卫细胞当成一台会自动关门的冰箱，给模型每个节点都装了一个“拔插头”按钮。",
+                "stem": "关于图 6A—B 的扰动模拟，判断：",
+                "opts": [
+                    ("该模型将扰动后的响应分为正常闭合、超敏、低敏、闭合减弱和无闭合等类型。", True, "图 A 将响应分为正常、超敏、低敏、闭合减弱和无闭合五类。"),
+                    ("野生型在模拟中的 CPC 为 20.6，最终闭合程度为 1。", True, "图 B 与图 A 显示 WT CPC=20.6，Final closure=1。"),
+                    ("外源 Ca²⁺（CaIM CA）的 CPC=24.4，属于超敏。", True, "图 B 蓝线 Exogenous Ca²⁺ CPC=24.4，闭合更快，属超敏。"),
+                    ("H⁺-ATPase KO 与野生型一样，最终完全闭合且 CPC 不变。", False, "H⁺-ATPase KO 的 CPC=8.5，最终闭合介于 0 与 1，属闭合减弱。"),
+                ],
+            },
+            {
+                "story": "小明把拟南芥放进高 CO₂ 温室，分别给 MPK、CaIM 和 H⁺-ATPase 拆台，想看谁先罢工。",
+                "stem": "关于图 6B 的曲线，判断：",
+                "opts": [
+                    ("MPKs KO 的 CPC=0，CO₂ 诱导的闭合消失。", True, "图 B 橙线 MPKs KO CPC=0，闭合曲线为零。"),
+                    ("CaIM KO 的 CPC=18.4，属于低敏但最终仍能闭合。", True, "图 B 黄线 CaIM KO CPC=18.4，最终闭合为 1。"),
+                    ("H⁺-ATPase KO 的 CPC=8.5，属于低敏且最终完全闭合。", False, "H⁺-ATPase KO CPC=8.5，最终闭合介于 0 与 1，不是完全闭合。"),
+                    ("外源 Ca²⁺使 CPC 升高，提示 Ca²⁺内流增强闭合。", True, "外源 Ca²⁺组 CPC=24.4，高于 WT，提示 Ca²⁺内流促进闭合。"),
+                ],
+            },
+            {
+                "story": "小明打印了一份《环境 CO₂ 下让气孔关门的外挂清单》，拿去夜市兜售，还声称 18 种全都经过临床验证。",
+                "stem": "关于图 6C—D，判断：",
+                "opts": [
+                    ("模型预测在环境 CO₂ 下，CaIM CA、HCO₃⁻ CA、HT1 KO、ROS CA 等可诱导闭合。", True, "图 C 第一行列出 CaIM CA、HCO₃⁻ CA、HT1 KO、ROS CA 等已验证干预。"),
+                    ("NO 可通过 Ca²⁺振荡、MPK 激活、HT1 失活、MSM 激活导致闭合。", True, "图 D 逻辑图显示 NO→Ca²⁺振荡→MPK→抑制 HT1→MSM→闭合。"),
+                    ("MPKs KO 仍保留对 CO₂ 的闭合响应。", False, "MPKs KO 的 CPC=0，CO₂ 诱导闭合消失。"),
+                    ("模型预测的 18 种干预都已得到实验验证。", False, "图 C 将干预分为已验证、有文献支持、无证据预测三类。"),
+                ],
+            },
+        ],
+    },
+    {
+        "id": "L4",
+        "module": 2,
+        "title": "文献四｜噬菌体给抗生素当“助攻”",
+        "paper": "Kraus S, et al. (2024) PLoS Pathogens",
+        "doi": "10.1371/journal.ppat.1012361",
+        "pmcid": "PMC11239113",
+        "figure": "Fig 6",
+        "image": "assets/lit/M2b_phage_fig6.png",
+        "caption": "噬菌体与环丙沙星联合处理对 B. thailandensis 膜转运等通路的转录影响，以及单菌水平药物/染料积累。",
+        "credit": "图源：Kraus et al., PLoS Pathogens 2024, Fig 6；CC BY 4.0；DOI: 10.1371/journal.ppat.1012361",
+        "questions": [
+            {
+                "story": "小明在微流控夜市摆摊，把细菌的 GO 条形图当菜单，非要给“膜转运”点一份加大份。",
+                "stem": "关于图 6A—B 的 GO 富集，判断：",
+                "opts": [
+                    ("图 A、B 比较了 4 小时单药与联合处理后差异表达基因的生物学过程富集。", True, "图 A、B 为 4 h 处理后的 GO 富集，分别对应单药与联合治疗。"),
+                    ("噬菌体与环丙沙星联合处理下调膜转运相关基因。", True, "图 B 中 membrane transport 为负富集，联合处理下调膜转运。"),
+                    ("联合处理上调能量生成和呼吸相关过程。", False, "图 B 中 energy generation、respiration 为负富集，不是上调。"),
+                    ("单药与联合治疗的生物学过程富集模式完全相同。", False, "图 A 与图 B 的富集条目和方向明显不同。"),
+                ],
+            },
+            {
+                "story": "小明给每个细菌发一支荧光笔，想数数环丙沙星和 Syto9 到底进了多少，结果被单个细菌的“花式分布”整懵。",
+                "stem": "关于图 6C—D 的微流控实验，判断：",
+                "opts": [
+                    ("微流控装置可检测单个细菌内环丙沙星-NBD 的荧光。", True, "图 C 为单个细菌的 ciprofloxacin-NBD 荧光分布，N=100。"),
+                    ("联合处理组的环丙沙星-NBD 荧光中位数高于单药组。", True, "图 C 中联合组蓝色分布整体上移，中位数高于单药组。"),
+                    ("联合处理组的 Syto9 荧光中位数高于单药组。", True, "图 D 中联合组 Syto9 荧光中位数高于单药组。"),
+                    ("荧光升高说明噬菌体直接把环丙沙星降解了。", False, "荧光升高反映胞内药物/染料积累增加，不能说明噬菌体降解环丙沙星。"),
+                ],
+            },
+            {
+                "story": "小明给噬菌体封了个“膜转运拆迁队长”，还想让它当抗生素的搬运工。",
+                "stem": "关于该研究的机制解释，判断：",
+                "opts": [
+                    ("噬菌体诱导膜转运下调，可能减少药物外排，增加胞内环丙沙星。", True, "膜转运下调可减少外排，使胞内环丙沙星积累增加。"),
+                    ("Syto9 信号升高可直接证明细菌被完全裂解。", False, "Syto9 信号升高不等于完全裂解，需结合存活/杀菌实验判断。"),
+                    ("噬菌体与环丙沙星联合具有协同杀菌作用。", True, "论文标题与图 6 结论均为 phage 与 ciprofloxacin 的协同杀菌。"),
+                    ("该研究说明噬菌体与抗生素只能简单相加。", False, "联合处理显示协同作用，不是简单相加。"),
+                ],
+            },
+        ],
+    },
+    {
+        "id": "L5",
+        "module": 3,
+        "title": "文献五｜果蝇脑里的温度—睡眠回路",
+        "paper": "Yuan X, et al. (2024) PLoS Biology",
+        "doi": "10.1371/journal.pbio.3002918",
+        "pmcid": "PMC11611155",
+        "figure": "Fig 4A—G",
+        "image": "assets/lit/M3a_lpn_fig4_AG.png",
+        "caption": "LPN 与部分 LNd 形成突触；光遗传激活 LPN 增加 LNd 钙信号但不增加 sLNv；AstCR1/2 与 LNd 共定位。",
+        "credit": "图源：Yuan et al., PLoS Biology 2024, Fig 4A—G（裁去未用面板）；CC BY 4.0；DOI: 10.1371/journal.pbio.3002918",
+        "questions": [
+            {
+                "story": "小明把 FlyWire 当“果蝇地铁线路图”，蹲在 LPN 站台查它到底跟哪些 LNd 有换乘。",
+                "stem": "关于图 4A—C 的环路解剖，判断：",
+                "opts": [
+                    ("图 A 显示 LPN 与部分而不是全部 LNd 形成突触连接。", True, "图 A 连接图显示 LPN 与部分 LNd 形成突触，并非全部。"),
+                    ("图 B 的 EM 重建中，LPN 为红色，LPN 下游 LNd 为蓝色，全部 LNd 为绿色。", True, "图 B 重建图用红、蓝、绿分别标 LPN、下游 LNd、全部 LNd。"),
+                    ("图 C 预测的 LPN 突触前位点与部分 LNd 突触后位点重合。", True, "图 C 在 FlyWire 中预测 LPN 突触前位点与部分 LNd 突触后位点重合。"),
+                    ("所有 LNd 都接收 LPN 的突触输入。", False, "图 A 与图 C 均显示只有部分 LNd 接收 LPN 输入。"),
+                ],
+            },
+            {
+                "story": "小明给果蝇装了个红光遥控器，想遥控它晚上早点睡，结果先被钙成像曲线绕晕。",
+                "stem": "关于图 4D—E 的光遗传激活，判断：",
+                "opts": [
+                    ("光遗传激活 LPN（CsChrimson）可增强 LNd 的钙信号变化。", True, "图 D 红线 LNd 在红光期间 ΔF/F0 明显下降，E 图 ΔF/Fmin 更负，活性增强。"),
+                    ("同一刺激不改变 sLNv 的钙信号。", True, "图 D 蓝线 sLNv 在红光期间基本不变，E 图无显著变化。"),
+                    ("光遗传激活 LPN 会降低 LNd 的活性。", False, "光遗传激活 LPN 增强 LNd 活性，不是降低。"),
+                    ("该实验在体外培养细胞中完成，不是在活体果蝇中。", False, "图 D 为 in vivo 钙成像，在活体果蝇中完成。"),
+                ],
+            },
+            {
+                "story": "小明给 AstCR1 和 AstCR2 贴上荧光工牌，跑到 LNd 门口查岗，非说它们跟 sLNv 更熟。",
+                "stem": "关于图 4F—G 的受体表达，判断：",
+                "opts": [
+                    ("AstCR1-Gal4 标记的神经元与 LNd 共定位。", True, "图 F 中 AstCR1 标记的绿色信号与 LNd 红色信号共定位。"),
+                    ("AstCR2-LexA 标记的神经元不与 LNd 共定位。", False, "图 G 中 AstCR2 标记的绿色信号与 LNd 红色信号共定位。"),
+                    ("AstCR1/2 是 AstC 的受体，参与 LPN→LNd 信号。", True, "图题与通路说明 AstCR1/2 是 AstC 受体，参与 LPN—LNd 信号。"),
+                    ("图 F、G 说明 sLNv 高表达 AstCR2。", False, "图 F、G 显示 AstCR1/2 与 LNd 共定位，未显示 sLNv 高表达 AstCR2。"),
+                ],
+            },
+        ],
+    },
+    {
+        "id": "L6",
+        "module": 3,
+        "title": "文献六｜给崩掉的传粉网络做“单点复活”",
+        "paper": "Baruah G, Wittmann MJ (2024) PLoS Biology",
+        "doi": "10.1371/journal.pbio.3002826",
+        "pmcid": "PMC11482677",
+        "figure": "Fig 2",
+        "image": "assets/lit/M3b_network_fig2.png",
+        "caption": "两个不同结构植物—传粉者网络在低互利强度下崩溃；只强制最高连接度物种可恢复网络。",
+        "credit": "图源：Baruah & Wittmann, PLoS Biology 2024, Fig 2；CC BY 4.0；DOI: 10.1371/journal.pbio.3002826",
+        "questions": [
+            {
+                "story": "小明在植物园看见传粉网络塌成一锅粥，拍胸脯说只救一个“关系户”就能全员复活。",
+                "stem": "关于图 2A—F，判断：",
+                "opts": [
+                    ("图 A 网络有 34 个物种，图 D 网络有 49 个物种。", True, "图题写明 A 网络 34 种、D 网络 49 种。"),
+                    ("在 γ₀=1.15 且无强制时，两个网络都从密度 1 跌到低功能状态。", True, "图 B、E 显示 γ₀=1.15 无强制时，两网络密度均降至接近 0。"),
+                    ("只强制最高连接度物种（强度 0.5、持续 500 时间点）可使两网络恢复。", True, "图 C、F 显示对最高连接度物种强制后，所有 Ni>0.5，网络恢复。"),
+                    ("无强制时两个网络都能维持高密度稳定状态。", False, "图 B、E 显示无强制时两网络均跌至低密度，不能维持高密度。"),
+                ],
+            },
+            {
+                "story": "小明给模型里的物种发“复活红包”，还偷偷把红包对象随机替换成路人甲。",
+                "stem": "关于图 2C、F 的复活实验设置，判断：",
+                "opts": [
+                    ("图 C、F 的初始状态是 Ni<0.005、σi=0.02。", True, "图题说明 C、F 初始 Ni<0.005，性状变异 σi=0.02。"),
+                    ("低性状变异 σi=0.005 比高变异 σi=0.02 更容易恢复。", False, "图 4 表明高变异更利于恢复，低变异时恢复更困难。"),
+                    ("强迫对象是随机选取的物种。", False, "强迫对象是各网络中连接度最高的物种，不是随机选取。"),
+                    ("图题把恢复判据定义为 Ni>0.5。", True, "图题明确 species considered recovered when Ni>0.5。"),
+                ],
+            },
+            {
+                "story": "小明把网络大小、嵌套度和连接度当成三个“颜值指标”，想给它们排个复活潜力榜。",
+                "stem": "关于网络结构对恢复的影响，判断：",
+                "opts": [
+                    ("网络恢复只由物种数量决定，与嵌套度和连接度无关。", False, "图 4 表明恢复同时受网络大小、嵌套度和连接度影响。"),
+                    ("网络大小与恢复呈负相关。", True, "图 4A 显示网络越大，恢复越差。"),
+                    ("嵌套度和连接度与恢复呈正相关。", True, "图 4B、C 显示嵌套度和连接度越高，恢复越好。"),
+                    ("低性状变异时，网络结构对恢复的影响比高变异时更强。", False, "图题指出高性状变异时网络结构的影响更明显。"),
+                ],
+            },
+        ],
+    },
+    {
+        "id": "L7",
+        "module": 4,
+        "title": "文献七｜粗线期 DNA 合成带与 I 类交叉",
+        "paper": "Hernández Sánchez-Rebato M, et al. (2024) PLoS Genetics",
+        "doi": "10.1371/journal.pgen.1011197",
+        "pmcid": "PMC11280534",
+        "figure": "Fig 6",
+        "image": "assets/lit/M4a_meiosis_fig6.png",
+        "caption": "野生型拟南芥粗线期细胞中 EdU 标记的 DNA 合成带与 MLH1 标记的 I 类交叉共定位；柱状图显示 95.6% 共定位。",
+        "credit": "图源：Hernández Sánchez-Rebato et al., PLoS Genetics 2024, Fig 6；CC BY 4.0；DOI: 10.1371/journal.pgen.1011197",
+        "questions": [
+            {
+                "story": "小明把拟南芥花粉母细胞当成 DNA 维修工地，拿 EdU 当施工记录仪，拿 MLH1 当验收章。",
+                "stem": "关于图 6a 的标记，判断：",
+                "opts": [
+                    ("图 a 是野生型粗线期细胞，DAPI 染 DNA，EdU 标 DNA 合成带，MLH1 标 I 类交叉。", True, "图 a 为野生型粗线期细胞，DAPI/EdU/MLH1 三色标记如题。"),
+                    ("图 b 显示 MLH1 与 EdU 灶可以共定位或相邻。", True, "图 b 展示共定位和相邻两类例子。"),
+                    ("定量显示 95.6% 的 MLH1 灶与 EdU 带共定位。", True, "图 b 柱状图显示 MLH1-EdU 共定位占 95.6%。"),
+                    ("约一半 MLH1 灶不与 EdU 带共定位。", False, "共定位占 95.6%，不是约一半。"),
+                ],
+            },
+            {
+                "story": "小明在荧光图里数绿点，非说剩下那 4.4% 的 MLH1 都跑到染色体外旅游去了。",
+                "stem": "关于图 6b 的定量与解释，判断：",
+                "opts": [
+                    ("EdU 标记的是 DNA 合成，不是 RNA 合成。", True, "EdU 掺入新合成 DNA，不标记 RNA。"),
+                    ("MLH1 是 I 类交叉的标记蛋白。", True, "MLH1 是拟南芥 I 类交叉的标记。"),
+                    ("剩余 4.4% 的 MLH1 灶完全远离 EdU 信号，不属于相邻。", False, "图题说明剩余灶与 EdU 带相邻，不是完全远离。"),
+                    ("I 类交叉与粗线期 DNA 合成带无关。", False, "95.6% MLH1 灶与 EdU 带共定位，说明二者相关。"),
+                ],
+            },
+            {
+                "story": "小明想用“DAPI＋EdU＋MLH1”三色套餐给每个交叉发证，结果发现还有 4.4% 只能办“邻居证”。",
+                "stem": "关于结论与对照，判断：",
+                "opts": [
+                    ("该实验支持 I 类交叉形成伴随修复性 DNA 合成。", True, "MLH1 与 EdU 带高度共定位，支持交叉与修复性 DNA 合成相关。"),
+                    ("EdU 只在 S 期掺入，粗线期细胞不会掺入 EdU。", False, "粗线期可发生修复性 DNA 合成，EdU 可掺入粗线期细胞。"),
+                    ("MLH1 抗体检测的是蛋白质定位。", True, "MLH1 免疫荧光检测的是 MLH1 蛋白在染色体上的定位。"),
+                    ("每个 MLH1 灶都精确对应一个 EdU 灶。", False, "95.6% 共定位，其余相邻，并非每个都精确对应一个 EdU 灶。"),
+                ],
+            },
+        ],
+    },
+    {
+        "id": "L8",
+        "module": 4,
+        "title": "文献八｜仙人掌酵母的“果胶酶黑市”",
+        "paper": "Gonçalves C, et al. (2024) PLoS Biology",
+        "doi": "10.1371/journal.pbio.3002832",
+        "pmcid": "PMC11449361",
+        "figure": "Fig 4",
+        "image": "assets/lit/M4b_yeast_fig4.png",
+        "caption": "仙人掌相关酵母果胶酶/鼠李半乳糖醛酸酶的基因复制与水平基因转移；信号肽预测显示细胞外定位。",
+        "credit": "图源：Gonçalves et al., PLoS Biology 2024, Fig 4；CC BY 4.0；DOI: 10.1371/journal.pbio.3002832",
+        "questions": [
+            {
+                "story": "小明把酵母的“果胶酶家谱”和细菌家谱叠在一起，惊呼：这俩肯定有地下交易！",
+                "stem": "关于图 4A 的果胶裂解酶系统树，判断：",
+                "opts": [
+                    ("图 A 展示 P. eremophila/P. kluyveri 果胶裂解酶与最近缘序列的系统树。", True, "图 A 为 P. eremophila/P. kluyveri 果胶裂解酶及最近缘序列的系统树。"),
+                    ("Pichia 果胶裂解酶序列与细菌序列聚在一起，提示水平基因转移。", True, "图 A 中橙色 Pichia 分支嵌在绿色细菌分支中，提示 HGT。"),
+                    ("图 A 右侧显示 P. eremophila 果胶裂解酶预测有信号肽、定位细胞外。", True, "图 A 下方 SignalP 曲线和 localization 预测为 extracellular。"),
+                    ("图 A 说明所有 Pichia 果胶裂解酶都来自垂直遗传。", False, "图 A 提示部分 Pichia 果胶裂解酶与细菌序列聚类，存在水平转移。"),
+                ],
+            },
+            {
+                "story": "小明给 1154 个酵母基因组发“仙人掌居民证”，查谁偷偷带了鼠李半乳糖醛酸酶。",
+                "stem": "关于图 4B 的分布与定位，判断：",
+                "opts": [
+                    ("图 B 统计了 1,154 个酵母基因组中鼠李半乳糖醛酸内切酶的分布。", True, "图题说明统计 1,154 个酵母基因组中该酶的有无。"),
+                    ("Phaffomyces 物种存在鼠李半乳糖醛酸内切酶的重复事件。", True, "图 B 右侧系统树显示 Phaffomyces 分支存在重复事件。"),
+                    ("该酶只存在于所有非仙人掌酵母中。", False, "图 B 显示该酶在部分酵母中存在，并非只存在于非仙人掌酵母。"),
+                    ("P. opuntiae 的鼠李半乳糖醛酸酶预测为细胞内定位。", False, "图 B 下方预测显示 P. opuntiae 该酶为 extracellular，概率 0.864。"),
+                ],
+            },
+            {
+                "story": "小明写《酵母如何啃仙人掌》剧本，非说所有酵母都走同一条“细菌快递”路线。",
+                "stem": "关于该文献的进化结论，判断：",
+                "opts": [
+                    ("P. eremophila 的果胶裂解酶最可能来自真菌垂直遗传。", False, "图 A 提示其与细菌序列聚类，更符合水平基因转移。"),
+                    ("水平基因转移可让酵母获得植物细胞壁降解酶。", True, "图 A 的细菌—酵母聚类支持 HGT 获得植物细胞壁降解酶。"),
+                    ("仙人掌相关酵母的趋同进化不只有一种遗传路径。", True, "文献显示既有 HGT，也有基因复制等不同路径。"),
+                    ("所有仙人掌相关酵母都通过同一水平转移事件获得相同酶。", False, "不同物种/酶的系统树与复制事件显示路径不唯一。"),
+                ],
+            },
+        ],
+    },
+]

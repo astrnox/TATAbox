@@ -1,0 +1,3242 @@
+[
+  {
+    "n": 1,
+    "module": 1,
+    "source": "literature",
+    "cluster_id": "L1",
+    "story": "小明把海鞘 Agrin 基因剪成“拼图”塞进 HEK293T 细胞，想靠可变剪接赚第一桶金。",
+    "question": "小明把海鞘 Agrin 基因剪成“拼图”塞进 HEK293T 细胞，想靠可变剪接赚第一桶金。 关于图 3A—C 的 minigene 实验，判断：",
+    "opts": [
+      "该 minigene 在 HEK293T 细胞中检测 Agrin Z 外显子纳入，属于剪接报告实验。",
+      "Ciona Nova（MLN 异构体）可促进 Ciona Agrin minigene 的 Z 外显子纳入。",
+      "该 minigene 实验检测到了 Z6 异构体。",
+      "小鼠 Nova1/2 不能促进 Ciona Agrin minigene 的 Z 外显子纳入。"
+    ],
+    "ans": "TTFT",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "该 minigene 在 HEK293T 细胞中检测 Agrin Z 外显子纳入，属于剪接报告实验。",
+        "answer": true
+      },
+      {
+        "label": "B",
+        "text": "Ciona Nova（MLN 异构体）可促进 Ciona Agrin minigene 的 Z 外显子纳入。",
+        "answer": true
+      },
+      {
+        "label": "C",
+        "text": "该 minigene 实验检测到了 Z6 异构体。",
+        "answer": false
+      },
+      {
+        "label": "D",
+        "text": "小鼠 Nova1/2 不能促进 Ciona Agrin minigene 的 Z 外显子纳入。",
+        "answer": true
+      }
+    ],
+    "explanation": "A【对】在 HEK293T 中转染 minigene，用 RT-PCR 检测 Z 外显子纳入，属于剪接报告实验\nB【对】Ciona Nova MLN 可提高含 Z 外显子转录本比例，促进 Z 外显子纳入\nC【错】该 minigene 实验未检测到 Z6 异构体，检测到 Z11、Z5 和 Z−\nD【对】小鼠 Nova1/2 在 Ciona Agrin minigene 中未见促进 Z 外显子纳入",
+    "explanation_parts": [
+      "A【对】在 HEK293T 中转染 minigene，用 RT-PCR 检测 Z 外显子纳入，属于剪接报告实验",
+      "B【对】Ciona Nova MLN 可提高含 Z 外显子转录本比例，促进 Z 外显子纳入",
+      "C【错】该 minigene 实验未检测到 Z6 异构体，检测到 Z11、Z5 和 Z−",
+      "D【对】小鼠 Nova1/2 在 Ciona Agrin minigene 中未见促进 Z 外显子纳入"
+    ],
+    "paper": "Hossain MF, et al. (2025) PLoS Biology",
+    "doi": "10.1371/journal.pbio.3003392",
+    "pmcid": "PMC12445529",
+    "fig_ref": "Fig 3",
+    "image": "assets/lit/M1a_agrin_fig3.png",
+    "caption": "Ciona Agrin minigene 的 Z 外显子纳入实验；Nova 的 KH 结构域与 N 端缺失突变体分析。",
+    "credit": "图源：Hossain et al., PLoS Biology 2025, Fig 3；CC BY 4.0；DOI: 10.1371/journal.pbio.3003392"
+  },
+  {
+    "n": 2,
+    "module": 1,
+    "source": "literature",
+    "cluster_id": "L1",
+    "story": "小明给 Nova 的三个 KH 结构域分别贴上“封条”，想看看哪一把钥匙还能开锁。",
+    "question": "小明给 Nova 的三个 KH 结构域分别贴上“封条”，想看看哪一把钥匙还能开锁。 关于图 3D—F 的突变体，判断：",
+    "opts": [
+      "同时缺失 N 端和 KH3 可消除 N 端缺失造成的促进作用丧失。",
+      "KH3 的 GDDG 突变仍保留促进 Z 外显子纳入的能力。",
+      "缺失 N 端会增强 Ciona Nova 促进 Z 外显子纳入的能力。",
+      "KH1 或 KH2 的 GDDG 突变会破坏 RNA 结合并降低 Z 外显子纳入。"
+    ],
+    "ans": "TTFT",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "同时缺失 N 端和 KH3 可消除 N 端缺失造成的促进作用丧失。",
+        "answer": true
+      },
+      {
+        "label": "B",
+        "text": "KH3 的 GDDG 突变仍保留促进 Z 外显子纳入的能力。",
+        "answer": true
+      },
+      {
+        "label": "C",
+        "text": "缺失 N 端会增强 Ciona Nova 促进 Z 外显子纳入的能力。",
+        "answer": false
+      },
+      {
+        "label": "D",
+        "text": "KH1 或 KH2 的 GDDG 突变会破坏 RNA 结合并降低 Z 外显子纳入。",
+        "answer": true
+      }
+    ],
+    "explanation": "A【对】N 端缺失同时删除 KH3 后促进作用恢复，说明 KH3 介导了该抑制\nB【对】KH3 的 GDDG 突变后，Ciona Nova 仍能促进 Z 外显子纳入\nC【错】缺失 N 端使 Ciona Nova 失去促进 Z 外显子纳入的能力\nD【对】KH1 或 KH2 的 GDDG 突变破坏 RNA 结合，Z 外显子纳入促进作用消失",
+    "explanation_parts": [
+      "A【对】N 端缺失同时删除 KH3 后促进作用恢复，说明 KH3 介导了该抑制",
+      "B【对】KH3 的 GDDG 突变后，Ciona Nova 仍能促进 Z 外显子纳入",
+      "C【错】缺失 N 端使 Ciona Nova 失去促进 Z 外显子纳入的能力",
+      "D【对】KH1 或 KH2 的 GDDG 突变破坏 RNA 结合，Z 外显子纳入促进作用消失"
+    ],
+    "paper": "Hossain MF, et al. (2025) PLoS Biology",
+    "doi": "10.1371/journal.pbio.3003392",
+    "pmcid": "PMC12445529",
+    "fig_ref": "Fig 3",
+    "image": "assets/lit/M1a_agrin_fig3.png",
+    "caption": "Ciona Agrin minigene 的 Z 外显子纳入实验；Nova 的 KH 结构域与 N 端缺失突变体分析。",
+    "credit": "图源：Hossain et al., PLoS Biology 2025, Fig 3；CC BY 4.0；DOI: 10.1371/journal.pbio.3003392"
+  },
+  {
+    "n": 3,
+    "module": 1,
+    "source": "literature",
+    "cluster_id": "L1",
+    "story": "小明拿着 RT-PCR 胶图去夜市卖“分子尺”，还号称能一眼看穿海鞘幼虫在干什么。",
+    "question": "小明拿着 RT-PCR 胶图去夜市卖“分子尺”，还号称能一眼看穿海鞘幼虫在干什么。 关于实验解释与对照，判断：",
+    "opts": [
+      "RT-PCR 中的“no RT”对照用于排除基因组 DNA 污染。",
+      "小鼠 Nova1/2 能促进小鼠 Agrin minigene 的 Z 外显子纳入，说明该调控在脊椎动物中不存在。",
+      "Nova 蛋白含 KH 结构域，属于 RNA 结合蛋白。",
+      "该 minigene 实验直接证明 Ciona Nova 在幼虫体内结合 Agrin 前体 mRNA。"
+    ],
+    "ans": "TFTF",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "RT-PCR 中的“no RT”对照用于排除基因组 DNA 污染。",
+        "answer": true
+      },
+      {
+        "label": "B",
+        "text": "小鼠 Nova1/2 能促进小鼠 Agrin minigene 的 Z 外显子纳入，说明该调控在脊椎动物中不存在。",
+        "answer": false
+      },
+      {
+        "label": "C",
+        "text": "Nova 蛋白含 KH 结构域，属于 RNA 结合蛋白。",
+        "answer": true
+      },
+      {
+        "label": "D",
+        "text": "该 minigene 实验直接证明 Ciona Nova 在幼虫体内结合 Agrin 前体 mRNA。",
+        "answer": false
+      }
+    ],
+    "explanation": "A【对】no RT 对照不加逆转录酶，可排除基因组 DNA 扩增造成的假阳性\nB【错】小鼠 Nova1/2 可促进小鼠 Agrin minigene 的 Z 外显子纳入，说明该调控在脊椎动物中存在\nC【对】Nova 含 KH 结构域，是参与可变剪接调控的 RNA 结合蛋白\nD【错】minigene 实验在 HEK293T 细胞中完成，不能直接证明幼虫体内结合",
+    "explanation_parts": [
+      "A【对】no RT 对照不加逆转录酶，可排除基因组 DNA 扩增造成的假阳性",
+      "B【错】小鼠 Nova1/2 可促进小鼠 Agrin minigene 的 Z 外显子纳入，说明该调控在脊椎动物中存在",
+      "C【对】Nova 含 KH 结构域，是参与可变剪接调控的 RNA 结合蛋白",
+      "D【错】minigene 实验在 HEK293T 细胞中完成，不能直接证明幼虫体内结合"
+    ],
+    "paper": "Hossain MF, et al. (2025) PLoS Biology",
+    "doi": "10.1371/journal.pbio.3003392",
+    "pmcid": "PMC12445529",
+    "fig_ref": "Fig 3",
+    "image": "assets/lit/M1a_agrin_fig3.png",
+    "caption": "Ciona Agrin minigene 的 Z 外显子纳入实验；Nova 的 KH 结构域与 N 端缺失突变体分析。",
+    "credit": "图源：Hossain et al., PLoS Biology 2025, Fig 3；CC BY 4.0；DOI: 10.1371/journal.pbio.3003392"
+  },
+  {
+    "n": 4,
+    "module": 1,
+    "source": "bank",
+    "cluster_id": null,
+    "story": "小明把PCR仪当微波炉热牛奶，被烫得改练扩增。",
+    "question": "小明把PCR仪当微波炉热牛奶，被烫得改练扩增。 研究人员利用 PCR 从基因组 DNA 模板中扩增某目的基因片段。根据以上信息，判断以下陈述的正误。",
+    "opts": [
+      "PCR 不需要模板 DNA，可凭空合成任意序列",
+      "扩增产物量随循环数指数增长，第 n 轮理论可达 2ⁿ 拷贝",
+      "引物决定扩增片段的边界，Taq 酶从引物 3' 端开始延伸",
+      "PCR 依据 DNA 半保留复制原理，每循环含变性、退火、延伸三步"
+    ],
+    "ans": "FTTT",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "PCR 不需要模板 DNA，可凭空合成任意序列",
+        "answer": false
+      },
+      {
+        "label": "B",
+        "text": "扩增产物量随循环数指数增长，第 n 轮理论可达 2ⁿ 拷贝",
+        "answer": true
+      },
+      {
+        "label": "C",
+        "text": "引物决定扩增片段的边界，Taq 酶从引物 3' 端开始延伸",
+        "answer": true
+      },
+      {
+        "label": "D",
+        "text": "PCR 依据 DNA 半保留复制原理，每循环含变性、退火、延伸三步",
+        "answer": true
+      }
+    ],
+    "explanation": "A【错】错因：PCR 必须以模板 DNA 为复制对象，无模板则无扩增产物。\nB【对】依据：理想条件下产物以 2ⁿ 指数增长，这是 PCR 高灵敏度的基础。\nC【对】依据：两条引物与模板两端互补，界定扩增区间，DNA 聚合酶只能从引物 3'-OH 延伸。\nD【对】依据：高温变性解链、降温退火引物结合、72℃ 左右延伸，三步循环实现体外扩增。\n【通法】PCR 三步循环：高温变性解链→低温退火引物结合→中温（约72℃）延伸。两条引物界定扩增区间、聚合酶只能从引物 3′-OH 延伸；产物按 2ⁿ 指数增长，无模板则无产物。",
+    "explanation_parts": [],
+    "bank_id": null,
+    "paper": null,
+    "doi": null
+  },
+  {
+    "n": 5,
+    "module": 1,
+    "source": "bank",
+    "cluster_id": null,
+    "story": "小明在食堂把尿素循环听成“尿床循环”，决定查清氨的去向。",
+    "question": "小明在食堂把尿素循环听成“尿床循环”，决定查清氨的去向。 氨基酸分解产生的氨主要在肝脏转化为尿素后经肾排出。根据以上信息，判断以下陈述的正误。",
+    "opts": [
+      "尿素在肾脏合成并随尿液排出体外",
+      "尿素循环只发生在线粒体基质内即可完成",
+      "尿素循环不消耗 ATP，是能量中性过程",
+      "一分子尿素含两个氮原子，一个来自游离氨、另一个来自天冬氨酸"
+    ],
+    "ans": "FFFT",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "尿素在肾脏合成并随尿液排出体外",
+        "answer": false
+      },
+      {
+        "label": "B",
+        "text": "尿素循环只发生在线粒体基质内即可完成",
+        "answer": false
+      },
+      {
+        "label": "C",
+        "text": "尿素循环不消耗 ATP，是能量中性过程",
+        "answer": false
+      },
+      {
+        "label": "D",
+        "text": "一分子尿素含两个氮原子，一个来自游离氨、另一个来自天冬氨酸",
+        "answer": true
+      }
+    ],
+    "explanation": "A【错】错因：尿素仅在肝脏经尿素循环合成，肾脏只负责将其滤过排出。\nB【错】错因：尿素循环前两步在线粒体，其余步骤在胞质溶胶，需两个区室协作完成。\nC【错】错因：氨基甲酰磷酸合成与精氨酸代琥珀酸合成共消耗相当于 4 个高能磷酸键的 ATP。\nD【对】依据：氨基甲酰磷酸提供游离氨来源的氮，精氨酸代琥珀酸带入天冬氨酸的氮，共同构成尿素。",
+    "explanation_parts": [],
+    "bank_id": null,
+    "paper": null,
+    "doi": null
+  },
+  {
+    "n": 6,
+    "module": 1,
+    "source": "bank",
+    "cluster_id": null,
+    "story": "小明拿细胞周期表当作息表，结果G1/S检查点先亮了红灯。",
+    "question": "小明拿细胞周期表当作息表，结果G1/S检查点先亮了红灯。 真核细胞周期受细胞周期蛋白与细胞周期蛋白依赖性激酶（CDK）的精密调控。根据以上信息，判断以下陈述的正误。",
+    "opts": [
+      "CDK 活性在整个细胞周期中恒定不变，不受调控",
+      "细胞周期蛋白的含量在细胞周期中周期性升降",
+      "G2/M 检查点可阻止 DNA 损伤的细胞进入分裂期",
+      "CDK 需与细胞周期蛋白结合后才表现出激酶活性"
+    ],
+    "ans": "FTTT",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "CDK 活性在整个细胞周期中恒定不变，不受调控",
+        "answer": false
+      },
+      {
+        "label": "B",
+        "text": "细胞周期蛋白的含量在细胞周期中周期性升降",
+        "answer": true
+      },
+      {
+        "label": "C",
+        "text": "G2/M 检查点可阻止 DNA 损伤的细胞进入分裂期",
+        "answer": true
+      },
+      {
+        "label": "D",
+        "text": "CDK 需与细胞周期蛋白结合后才表现出激酶活性",
+        "answer": true
+      }
+    ],
+    "explanation": "A【错】错因：CDK 活性受周期蛋白结合、磷酸化状态与抑制蛋白（如 p21）多重调控，并非恒定。\n【相关知识点】三大检查点各司其职：G1/S 查损伤与条件、G2/M 查复制完整性、M 中期查着丝粒连接。周期蛋白周期性合成降解 + CDK 磷酸化激活，构成细胞周期的“分子钟”。\nB【对】依据：周期蛋白周期性合成与降解（如 cyclin B 在 M 期末被 APC/C 降解），驱动周期运转。\nC【对】依据：G2/M 检查点检测 DNA 复制完整性与损伤，激活抑制通路阻滞细胞进入 M 期。\nD【对】依据：CDK 单独无活性，与周期蛋白结合并磷酸化后才具激酶活性。",
+    "explanation_parts": [],
+    "bank_id": null,
+    "paper": null,
+    "doi": null
+  },
+  {
+    "n": 7,
+    "module": 1,
+    "source": "bank",
+    "cluster_id": null,
+    "story": "小明把15N离心管当奶昔摇，想尝出半保留复制的味道。",
+    "question": "小明把15N离心管当奶昔摇，想尝出半保留复制的味道。 Meselson 和 Stahl 用 ¹⁵N 标记结合密度梯度离心，证明了 DNA 的半保留复制。根据以上信息，判断以下陈述的正误。",
+    "opts": [
+      "前导链连续合成，后随链先合成冈崎片段再连接",
+      "解旋酶解开氢键，DNA 聚合酶沿 5'→3' 方向合成新链",
+      "¹⁵N-DNA 在 ¹⁴N 培养基中复制一代后，子代 DNA 全为杂合密度",
+      "DNA 复制只发生在细胞核中，线粒体 DNA 不能复制"
+    ],
+    "ans": "TTTF",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "前导链连续合成，后随链先合成冈崎片段再连接",
+        "answer": true
+      },
+      {
+        "label": "B",
+        "text": "解旋酶解开氢键，DNA 聚合酶沿 5'→3' 方向合成新链",
+        "answer": true
+      },
+      {
+        "label": "C",
+        "text": "¹⁵N-DNA 在 ¹⁴N 培养基中复制一代后，子代 DNA 全为杂合密度",
+        "answer": true
+      },
+      {
+        "label": "D",
+        "text": "DNA 复制只发生在细胞核中，线粒体 DNA 不能复制",
+        "answer": false
+      }
+    ],
+    "explanation": "A【对】依据：后随链模板方向与复制叉移动相反，只能不连续合成冈崎片段后由连接酶连接。\nB【对】依据：解旋酶解开双链，DNA 聚合酶只能将核苷酸加到新链 3' 端，即沿 5'→3' 方向合成。\nC【对】依据：半保留复制下每个子代分子含一条 ¹⁵N 旧链与一条 ¹⁴N 新链，密度居中。\nD【错】错因：线粒体（及叶绿体）DNA 能半自主复制，原核生物则在拟核复制。",
+    "explanation_parts": [],
+    "bank_id": null,
+    "paper": null,
+    "doi": null
+  },
+  {
+    "n": 8,
+    "module": 1,
+    "source": "bank",
+    "cluster_id": null,
+    "story": "小明用13C给葡萄糖的3号碳贴标签，追着它满实验室跑。",
+    "question": "小明用13C给葡萄糖的3号碳贴标签，追着它满实验室跑。 我们用13C 标记葡萄糖的3 号碳原子，探究在不同生化反应中碳原子的踪迹。请根据所学知识，判断下列说法正确的是：",
+    "opts": [
+      "将C 选项的丙酮酸由丙酮酸脱氢酶催化，放出的二氧化碳均不带有标记",
+      "如果B 选项中所述的两个六碳和一个三碳产物进入糖酵解，则产生的丙酮酸中有2/5 是带有标记的",
+      "假设该葡萄糖分子进入糖酵解，则产物中有一半的丙酮酸羧基带有13C 标记",
+      "三分子带标记的葡萄糖完成一轮磷酸戊糖途径，则产生的两分子果糖-6-磷酸和一分子甘油醛-3-磷酸均有标记"
+    ],
+    "ans": "FTTF",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "将C 选项的丙酮酸由丙酮酸脱氢酶催化，放出的二氧化碳均不带有标记",
+        "answer": false
+      },
+      {
+        "label": "B",
+        "text": "如果B 选项中所述的两个六碳和一个三碳产物进入糖酵解，则产生的丙酮酸中有2/5 是带有标记的",
+        "answer": true
+      },
+      {
+        "label": "C",
+        "text": "假设该葡萄糖分子进入糖酵解，则产物中有一半的丙酮酸羧基带有13C 标记",
+        "answer": true
+      },
+      {
+        "label": "D",
+        "text": "三分子带标记的葡萄糖完成一轮磷酸戊糖途径，则产生的两分子果糖-6-磷酸和一分子甘油醛-3-磷酸均有标记",
+        "answer": false
+      }
+    ],
+    "explanation": "A【错】错因：带标记的丙酮酸经脱氢酶催化可放出带标记的二氧化碳，并非均不带标记。\nB【对】依据：两个六碳产物产生 4 分子带标记丙酮酸，加上三碳产物 1 分子，共 2/5。\nC【对】依据：葡萄糖 3、4 号碳分别成为两分子丙酮酸的羧基碳，故一半丙酮酸羧基带标记。\nD【错】错因：磷酸戊糖途径中甘油醛-3-磷酸不带标记，选项称三者均有标记错误。",
+    "explanation_parts": [],
+    "bank_id": null,
+    "paper": null,
+    "doi": null
+  },
+  {
+    "n": 9,
+    "module": 1,
+    "source": "bank",
+    "cluster_id": null,
+    "story": "小明把酶当员工，给抑制剂发“竞争上岗”通知。",
+    "question": "小明把酶当员工，给抑制剂发“竞争上岗”通知。 研究者测定某酶在不同底物浓度下的活性，发现底物浓度达到一定值后反应速率不再上升。根据以上信息，判断以下陈述的正误。",
+    "opts": [
+      "竞争性抑制剂会改变 Vmax，但不改变表观 Km",
+      "此时酶活性中心基本被底物饱和，反应速率接近 Vmax",
+      "提高底物浓度可克服竞争性抑制剂的抑制作用",
+      "此时增加酶量可进一步提高反应速率"
+    ],
+    "ans": "FTTT",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "竞争性抑制剂会改变 Vmax，但不改变表观 Km",
+        "answer": false
+      },
+      {
+        "label": "B",
+        "text": "此时酶活性中心基本被底物饱和，反应速率接近 Vmax",
+        "answer": true
+      },
+      {
+        "label": "C",
+        "text": "提高底物浓度可克服竞争性抑制剂的抑制作用",
+        "answer": true
+      },
+      {
+        "label": "D",
+        "text": "此时增加酶量可进一步提高反应速率",
+        "answer": true
+      }
+    ],
+    "explanation": "A【错】错因：竞争性抑制剂与底物争夺活性中心，Vmax 不变而表观 Km 增大，选项说反了。\nB【对】依据：底物饱和后所有酶分子处于 ES 复合物状态，速率达到最大反应速度 Vmax。\nC【对】依据：竞争性抑制可被高浓度底物通过竞争结合位点而逆转，抑制程度随底物浓度下降。\nD【对】依据：Vmax 与酶浓度成正比，底物饱和时增加酶量可提高总反应速率。",
+    "explanation_parts": [],
+    "bank_id": null,
+    "paper": null,
+    "doi": null
+  },
+  {
+    "n": 10,
+    "module": 1,
+    "source": "literature",
+    "cluster_id": "L2",
+    "story": "小明在斑马鱼缸里开“巨噬细胞网约车”，拿荧光笔给司机编号，想测它们多久赶到伤口。",
+    "question": "小明在斑马鱼缸里开“巨噬细胞网约车”，拿荧光笔给司机编号，想测它们多久赶到伤口。 关于图 6A—D 与 F，判断：",
+    "opts": [
+      "地塞米松处理可抑制巨噬细胞向凋亡细胞区域聚集。",
+      "图 A 用荧光标记巨噬细胞并追踪 8 小时，观察其向损伤区域迁移。",
+      "MTZ 处理使巨噬细胞数量增加，Mif 抑制剂 4-IPP 和 ISO-1 可降低这一增加。",
+      "氯膦酸盐脂质体可减少巨噬细胞数量。"
+    ],
+    "ans": "TTTT",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "地塞米松处理可抑制巨噬细胞向凋亡细胞区域聚集。",
+        "answer": true
+      },
+      {
+        "label": "B",
+        "text": "图 A 用荧光标记巨噬细胞并追踪 8 小时，观察其向损伤区域迁移。",
+        "answer": true
+      },
+      {
+        "label": "C",
+        "text": "MTZ 处理使巨噬细胞数量增加，Mif 抑制剂 4-IPP 和 ISO-1 可降低这一增加。",
+        "answer": true
+      },
+      {
+        "label": "D",
+        "text": "氯膦酸盐脂质体可减少巨噬细胞数量。",
+        "answer": true
+      }
+    ],
+    "explanation": "A【对】地塞米松抑制巨噬细胞活动，减少其向凋亡细胞区域聚集\nB【对】图 A 为 8 小时巨噬细胞运动轨迹追踪，四组处理并列比较\nC【对】MTZ 组循环巨噬细胞增多；4-IPP 与 ISO-1 可抑制这一增加\nD【对】氯膦酸盐脂质体清除巨噬细胞，PBS 脂质体为对照",
+    "explanation_parts": [
+      "A【对】地塞米松抑制巨噬细胞活动，减少其向凋亡细胞区域聚集",
+      "B【对】图 A 为 8 小时巨噬细胞运动轨迹追踪，四组处理并列比较",
+      "C【对】MTZ 组循环巨噬细胞增多；4-IPP 与 ISO-1 可抑制这一增加",
+      "D【对】氯膦酸盐脂质体清除巨噬细胞，PBS 脂质体为对照"
+    ],
+    "paper": "Essien SA, et al. (2024) PLoS Biology",
+    "doi": "10.1371/journal.pbio.3002194",
+    "pmcid": "PMC11578469",
+    "fig_ref": "Fig 6",
+    "image": "assets/lit/M1b_evs_fig6.png",
+    "caption": "斑马鱼上皮损伤后巨噬细胞追踪、Mif 抑制剂、地塞米松与氯膦酸盐脂质体处理；巨噬细胞参与 esAEV 诱导的增殖。",
+    "credit": "图源：Essien et al., PLoS Biology 2024, Fig 6；CC BY 4.0；DOI: 10.1371/journal.pbio.3002194"
+  },
+  {
+    "n": 11,
+    "module": 1,
+    "source": "literature",
+    "cluster_id": "L2",
+    "story": "小明给鱼卵办“增殖派对”，用 BrdU 当入场手环，想数清到底谁在偷偷分裂。",
+    "question": "小明给鱼卵办“增殖派对”，用 BrdU 当入场手环，想数清到底谁在偷偷分裂。 关于图 6E 与 G 的增殖实验，判断：",
+    "opts": [
+      "PBS 脂质体处理会特异性耗竭巨噬细胞。",
+      "MTZ 处理提高 BrdU⁺ 增殖细胞数，地塞米松可降低这一效应。",
+      "用氯膦酸盐脂质体耗竭巨噬细胞后，MTZ 诱导的增殖下降。",
+      "巨噬细胞耗竭不影响 esAEV 诱导的补偿性增殖。"
+    ],
+    "ans": "FTTF",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "PBS 脂质体处理会特异性耗竭巨噬细胞。",
+        "answer": false
+      },
+      {
+        "label": "B",
+        "text": "MTZ 处理提高 BrdU⁺ 增殖细胞数，地塞米松可降低这一效应。",
+        "answer": true
+      },
+      {
+        "label": "C",
+        "text": "用氯膦酸盐脂质体耗竭巨噬细胞后，MTZ 诱导的增殖下降。",
+        "answer": true
+      },
+      {
+        "label": "D",
+        "text": "巨噬细胞耗竭不影响 esAEV 诱导的补偿性增殖。",
+        "answer": false
+      }
+    ],
+    "explanation": "A【错】PBS 脂质体是对照，不特异性耗竭巨噬细胞；氯膦酸盐脂质体才耗竭\nB【对】图 E 中 MTZ 提高 BrdU⁺ 细胞数，MTZ+Dex 组明显低于 MTZ 组\nC【对】图 G 中 clodronate 组 MTZ 诱导的 BrdU⁺ 细胞显著减少\nD【错】巨噬细胞耗竭后 MTZ 诱导的增殖下降，说明巨噬细胞参与",
+    "explanation_parts": [
+      "A【错】PBS 脂质体是对照，不特异性耗竭巨噬细胞；氯膦酸盐脂质体才耗竭",
+      "B【对】图 E 中 MTZ 提高 BrdU⁺ 细胞数，MTZ+Dex 组明显低于 MTZ 组",
+      "C【对】图 G 中 clodronate 组 MTZ 诱导的 BrdU⁺ 细胞显著减少",
+      "D【错】巨噬细胞耗竭后 MTZ 诱导的增殖下降，说明巨噬细胞参与"
+    ],
+    "paper": "Essien SA, et al. (2024) PLoS Biology",
+    "doi": "10.1371/journal.pbio.3002194",
+    "pmcid": "PMC11578469",
+    "fig_ref": "Fig 6",
+    "image": "assets/lit/M1b_evs_fig6.png",
+    "caption": "斑马鱼上皮损伤后巨噬细胞追踪、Mif 抑制剂、地塞米松与氯膦酸盐脂质体处理；巨噬细胞参与 esAEV 诱导的增殖。",
+    "credit": "图源：Essien et al., PLoS Biology 2024, Fig 6；CC BY 4.0；DOI: 10.1371/journal.pbio.3002194"
+  },
+  {
+    "n": 12,
+    "module": 1,
+    "source": "literature",
+    "cluster_id": "L2",
+    "story": "小明听人说“巨噬细胞只会看热闹”，于是故意把每句结论都反着写，看能不能蒙对。",
+    "question": "小明听人说“巨噬细胞只会看热闹”，于是故意把每句结论都反着写，看能不能蒙对。 关于图 6 的结论，判断：",
+    "opts": [
+      "地塞米松会增强巨噬细胞巡查凋亡细胞区域的能力。",
+      "esAEV 诱导的增殖完全不需要巨噬细胞。",
+      "抑制 Mif 会增强巨噬细胞向损伤区域募集。",
+      "氯膦酸盐脂质体主要清除上皮干细胞而不是巨噬细胞。"
+    ],
+    "ans": "FFFF",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "地塞米松会增强巨噬细胞巡查凋亡细胞区域的能力。",
+        "answer": false
+      },
+      {
+        "label": "B",
+        "text": "esAEV 诱导的增殖完全不需要巨噬细胞。",
+        "answer": false
+      },
+      {
+        "label": "C",
+        "text": "抑制 Mif 会增强巨噬细胞向损伤区域募集。",
+        "answer": false
+      },
+      {
+        "label": "D",
+        "text": "氯膦酸盐脂质体主要清除上皮干细胞而不是巨噬细胞。",
+        "answer": false
+      }
+    ],
+    "explanation": "A【错】地塞米松抑制巨噬细胞活动，减少其巡查凋亡区域，A项这一判断错误。\nB【错】巨噬细胞耗竭后 esAEV 诱导的增殖下降，说明其需要巨噬细胞\nC【错】抑制 Mif 会降低巨噬细胞募集，不是增强\nD【错】氯膦酸盐脂质体主要清除巨噬细胞，不是上皮干细胞",
+    "explanation_parts": [
+      "A【错】地塞米松抑制巨噬细胞活动，减少其巡查凋亡区域，A项这一判断错误。",
+      "B【错】巨噬细胞耗竭后 esAEV 诱导的增殖下降，说明其需要巨噬细胞",
+      "C【错】抑制 Mif 会降低巨噬细胞募集，不是增强",
+      "D【错】氯膦酸盐脂质体主要清除巨噬细胞，不是上皮干细胞"
+    ],
+    "paper": "Essien SA, et al. (2024) PLoS Biology",
+    "doi": "10.1371/journal.pbio.3002194",
+    "pmcid": "PMC11578469",
+    "fig_ref": "Fig 6",
+    "image": "assets/lit/M1b_evs_fig6.png",
+    "caption": "斑马鱼上皮损伤后巨噬细胞追踪、Mif 抑制剂、地塞米松与氯膦酸盐脂质体处理；巨噬细胞参与 esAEV 诱导的增殖。",
+    "credit": "图源：Essien et al., PLoS Biology 2024, Fig 6；CC BY 4.0；DOI: 10.1371/journal.pbio.3002194"
+  },
+  {
+    "n": 13,
+    "module": 1,
+    "source": "bank",
+    "cluster_id": null,
+    "story": "小明把Na⁺-K⁺泵当三班倒收费站，数着3出2入。",
+    "question": "小明把Na⁺-K⁺泵当三班倒收费站，数着3出2入。 动物细胞膜上的 Na⁺/K⁺-ATP 酶通过水解 ATP 逆浓度梯度转运离子。根据以上信息，判断以下陈述的正误。",
+    "opts": [
+      "钠钾泵转运方向顺浓度梯度，属于协助扩散",
+      "钠钾泵每循环一次泵出 2 个 Na⁺、泵入 3 个 K⁺",
+      "该转运属于主动运输，需 ATP 直接水解供能",
+      "抑制钠钾泵活性对神经细胞静息电位无影响"
+    ],
+    "ans": "FFTF",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "钠钾泵转运方向顺浓度梯度，属于协助扩散",
+        "answer": false
+      },
+      {
+        "label": "B",
+        "text": "钠钾泵每循环一次泵出 2 个 Na⁺、泵入 3 个 K⁺",
+        "answer": false
+      },
+      {
+        "label": "C",
+        "text": "该转运属于主动运输，需 ATP 直接水解供能",
+        "answer": true
+      },
+      {
+        "label": "D",
+        "text": "抑制钠钾泵活性对神经细胞静息电位无影响",
+        "answer": false
+      }
+    ],
+    "explanation": "A【错】错因：钠钾泵逆浓度梯度工作，顺浓度梯度的通道转运才属于协助扩散。\nB【错】错因：钠钾泵每循环一次泵出 3 个 Na⁺、泵入 2 个 K⁺，选项将数目颠倒。\nC【对】依据：钠钾泵逆浓度梯度转运离子，直接水解 ATP 供能，是典型的主动运输。\nD【错】错因：静息电位依赖泵建立的胞内高 K⁺、胞外高 Na⁺分布，抑制泵会使其逐渐消失。\n【易错易混】钠钾泵每循环泵出 3 个 Na⁺、泵入 2 个 K⁺（方向与数目都要记牢），逆浓度梯度直耗 ATP，属主动运输；它与通道蛋白不同，通道是顺浓度梯度的被动转运。",
+    "explanation_parts": [],
+    "bank_id": null,
+    "paper": null,
+    "doi": null
+  },
+  {
+    "n": 14,
+    "module": 1,
+    "source": "bank",
+    "cluster_id": null,
+    "story": "小明把核糖体当翻译官，拿密码子词典查岗。",
+    "question": "小明把核糖体当翻译官，拿密码子词典查岗。 核糖体沿 mRNA 移动，tRNA 按密码子转运氨基酸合成多肽链。根据以上信息，判断以下陈述的正误。",
+    "opts": [
+      "核糖体沿 mRNA 5'→3' 移动，肽链从 N 端向 C 端延伸",
+      "tRNA 进入核糖体后始终停留在 A 位直至肽链完成",
+      "一种 tRNA 能识别并转运所有同义密码子",
+      "起始密码子 AUG 只编码甲硫氨酸，没有起始功能"
+    ],
+    "ans": "TFFF",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "核糖体沿 mRNA 5'→3' 移动，肽链从 N 端向 C 端延伸",
+        "answer": true
+      },
+      {
+        "label": "B",
+        "text": "tRNA 进入核糖体后始终停留在 A 位直至肽链完成",
+        "answer": false
+      },
+      {
+        "label": "C",
+        "text": "一种 tRNA 能识别并转运所有同义密码子",
+        "answer": false
+      },
+      {
+        "label": "D",
+        "text": "起始密码子 AUG 只编码甲硫氨酸，没有起始功能",
+        "answer": false
+      }
+    ],
+    "explanation": "A【对】依据：核糖体按 5'→3' 读码，氨基酸依次加到肽链羧基端，即 N 端向 C 端延伸。\nB【错】错因：tRNA 依 A 位→P 位→E 位顺序移位，卸载后从 E 位离开，并非停留 A 位。\nC【错】错因：一种 tRNA 通常只对应一种氨基酸，借助摆动配对可识别少数同义密码子，而非全部。\nD【错】错因：AUG 既编码甲硫氨酸又是起始信号，双重功能缺一不可。",
+    "explanation_parts": [],
+    "bank_id": null,
+    "paper": null,
+    "doi": null
+  },
+  {
+    "n": 15,
+    "module": 1,
+    "source": "bank",
+    "cluster_id": null,
+    "story": "小明把线粒体当充电宝，非要给电子传递链插满快充。",
+    "question": "小明把线粒体当充电宝，非要给电子传递链插满快充。 线粒体内膜上的电子传递链将电子传递与 ATP 合成偶联起来。根据以上信息，判断以下陈述的正误。",
+    "opts": [
+      "ATP 合酶利用 H⁺ 顺梯度回流的动力合成 ATP",
+      "电子传递将 H⁺ 从基质泵到膜间隙，形成电化学梯度",
+      "解偶联剂使电子传递链完全停止，NADH 无法再被氧化",
+      "NADH 将电子交给复合体 I，最终传递给 O₂ 生成水"
+    ],
+    "ans": "TTFT",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "ATP 合酶利用 H⁺ 顺梯度回流的动力合成 ATP",
+        "answer": true
+      },
+      {
+        "label": "B",
+        "text": "电子传递将 H⁺ 从基质泵到膜间隙，形成电化学梯度",
+        "answer": true
+      },
+      {
+        "label": "C",
+        "text": "解偶联剂使电子传递链完全停止，NADH 无法再被氧化",
+        "answer": false
+      },
+      {
+        "label": "D",
+        "text": "NADH 将电子交给复合体 I，最终传递给 O₂ 生成水",
+        "answer": true
+      }
+    ],
+    "explanation": "A【对】依据：化学渗透学说指出，H⁺ 经 ATP 合酶回流驱动其旋转催化 ADP 磷酸化。\nB【对】依据：复合体 I、III、IV 泵出 H⁺，建立内膜两侧质子动力势，储存电化学势能。\nC【错】错因：解偶联剂只解除 ATP 合成与电子传递的偶联，电子传递照常甚至加速，能量以热散失。\nD【对】依据：电子经复合体 I→III→IV（或 FADH₂ 经复合体 II）传递，末端由细胞色素 c 氧化酶交给 O₂。\n【通法】化学渗透三连：复合体把 H⁺ 泵到膜间隙建立质子电化学梯度→H⁺ 沿 ATP 合酶回流驱动其旋转→磷酸化生成 ATP。解偶联剂让 H⁺ 绕过合酶回流，电子传递照常甚至加快，能量以热散失、ATP 不增加。",
+    "explanation_parts": [],
+    "bank_id": null,
+    "paper": null,
+    "doi": null
+  },
+  {
+    "n": 16,
+    "module": 1,
+    "source": "bank",
+    "cluster_id": null,
+    "story": "小明把凋亡小体当垃圾袋，担心它引来炎症城管。",
+    "question": "小明把凋亡小体当垃圾袋，担心它引来炎症城管。 动物胚胎发育过程中指间组织通过凋亡消失，使手指彼此分离。根据以上信息，判断以下陈述的正误。",
+    "opts": [
+      "凋亡相关基因仅在个体衰老后才表达，胚胎期不表达",
+      "细胞凋亡是由基因控制的程序性细胞死亡",
+      "凋亡过程中细胞膜破裂、内容物外泄引发炎症",
+      "细胞凋亡对机体有害，没有任何积极的生理意义"
+    ],
+    "ans": "FTFF",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "凋亡相关基因仅在个体衰老后才表达，胚胎期不表达",
+        "answer": false
+      },
+      {
+        "label": "B",
+        "text": "细胞凋亡是由基因控制的程序性细胞死亡",
+        "answer": true
+      },
+      {
+        "label": "C",
+        "text": "凋亡过程中细胞膜破裂、内容物外泄引发炎症",
+        "answer": false
+      },
+      {
+        "label": "D",
+        "text": "细胞凋亡对机体有害，没有任何积极的生理意义",
+        "answer": false
+      }
+    ],
+    "explanation": "A【错】错因：胚胎发育期凋亡基因活跃表达，塑造指间组织、神经回路等结构。\nB【对】依据：凋亡由凋亡相关基因（如 caspase 家族）程序性执行，是主动的死亡过程。\nC【错】错因：凋亡细胞形成凋亡小体被吞噬清除，膜完整性保持、内容物不外泄，不引发炎症；膜破裂外泄是坏死特征。\nD【错】错因：凋亡清除多余、受损或潜在危险细胞，对发育与稳态维持具有积极意义。",
+    "explanation_parts": [],
+    "bank_id": null,
+    "paper": null,
+    "doi": null
+  },
+  {
+    "n": 17,
+    "module": 1,
+    "source": "bank",
+    "cluster_id": null,
+    "story": "小明用RNAi给基因“静音”，结果把自己也静音了。",
+    "question": "小明用RNAi给基因“静音”，结果把自己也静音了。 2024 年诺贝尔生理学或医学奖颁给了RNA 干扰的研究。事实上，在细胞中有许多名为\"干扰\"的机制可调控基因组表达。下面关于这些方式说法正确的有：",
+    "opts": [
+      "siRNA 多为外源性的dsRNA，可将靶基因完全敲除，并促进mRNA 降解",
+      "不论是RNA 干扰还是CRISPR 干扰，都不会直接影响基因组DNA 序列",
+      "miRNA 多为内源性的ssRNA，可作于靶基因的mRNA 3'-UTR 区，抑制翻译并促进降解",
+      "CRISPR 干扰是使用CRISPR-Cas9 系统在靶基因处进行双链断裂剪切"
+    ],
+    "ans": "FTTF",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "siRNA 多为外源性的dsRNA，可将靶基因完全敲除，并促进mRNA 降解",
+        "answer": false
+      },
+      {
+        "label": "B",
+        "text": "不论是RNA 干扰还是CRISPR 干扰，都不会直接影响基因组DNA 序列",
+        "answer": true
+      },
+      {
+        "label": "C",
+        "text": "miRNA 多为内源性的ssRNA，可作于靶基因的mRNA 3'-UTR 区，抑制翻译并促进降解",
+        "answer": true
+      },
+      {
+        "label": "D",
+        "text": "CRISPR 干扰是使用CRISPR-Cas9 系统在靶基因处进行双链断裂剪切",
+        "answer": false
+      }
+    ],
+    "explanation": "A【错】错因：siRNA 主要引起 mRNA 降解而实现敲减，通常不能完全敲除基因。\nB【对】依据：RNAi 与 CRISPRi 均作用于 RNA 或转录过程，不改变基因组 DNA 序列。\nC【对】依据：miRNA 为内源单链 RNA，结合靶 mRNA 的 3'-UTR 抑制翻译并促进降解。\nD【错】错因：CRISPRi 使用失去切割活性的 dCas9 在转录水平干扰，不产生双链断裂。",
+    "explanation_parts": [],
+    "bank_id": null,
+    "paper": null,
+    "doi": null
+  },
+  {
+    "n": 18,
+    "module": 1,
+    "source": "bank",
+    "cluster_id": null,
+    "story": "小明把XIST当X染色体的关机键，按了半天。",
+    "question": "小明把XIST当X染色体的关机键，按了半天。 lncRNA XIST 由 X 染色体失活中心转录，介导雌性哺乳动物一条 X 染色体失活。根据以上信息，判断以下陈述的正误。",
+    "opts": [
+      "XIST 编码一个小肽，由该肽促进染色体凝集",
+      "XIST 募集染色质修饰复合体，促进染色质凝集与沉默",
+      "X 染色体失活后其上所有基因永久沉默，无一例外",
+      "XIST RNA 包裹其转录来源的那条 X 染色体，发挥顺式作用"
+    ],
+    "ans": "FTFT",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "XIST 编码一个小肽，由该肽促进染色体凝集",
+        "answer": false
+      },
+      {
+        "label": "B",
+        "text": "XIST 募集染色质修饰复合体，促进染色质凝集与沉默",
+        "answer": true
+      },
+      {
+        "label": "C",
+        "text": "X 染色体失活后其上所有基因永久沉默，无一例外",
+        "answer": false
+      },
+      {
+        "label": "D",
+        "text": "XIST RNA 包裹其转录来源的那条 X 染色体，发挥顺式作用",
+        "answer": true
+      }
+    ],
+    "explanation": "A【错】错因：XIST 是长链非编码 RNA，以 RNA 分子本身发挥功能，不编码蛋白质。\nB【对】依据：XIST 募集 PRC2 等复合体，建立 H3K27me3 等抑制性修饰，使染色质凝集失活。\nC【错】错因：失活 X 上仍有部分基因（如假常染色体区基因）逃逸失活，并非全部沉默。\nD【对】依据：XIST 不扩散，顺式包裹同一条 X 染色体，启动该染色体的剂量补偿沉默。",
+    "explanation_parts": [],
+    "bank_id": null,
+    "paper": null,
+    "doi": null
+  },
+  {
+    "n": 19,
+    "module": 2,
+    "source": "literature",
+    "cluster_id": "L3",
+    "story": "小明把保卫细胞当成一台会自动关门的冰箱，给模型每个节点都装了一个“拔插头”按钮。",
+    "question": "小明把保卫细胞当成一台会自动关门的冰箱，给模型每个节点都装了一个“拔插头”按钮。 关于图 6A—B 的扰动模拟，判断：",
+    "opts": [
+      "外源 Ca²⁺（CaIM CA）的 CPC=24.4，属于超敏。",
+      "H⁺-ATPase KO 与野生型一样，最终完全闭合且 CPC 不变。",
+      "该模型将扰动后的响应分为正常闭合、超敏、低敏、闭合减弱和无闭合等类型。",
+      "野生型在模拟中的 CPC 为 20.6，最终闭合程度为 1。"
+    ],
+    "ans": "TFTT",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "外源 Ca²⁺（CaIM CA）的 CPC=24.4，属于超敏。",
+        "answer": true
+      },
+      {
+        "label": "B",
+        "text": "H⁺-ATPase KO 与野生型一样，最终完全闭合且 CPC 不变。",
+        "answer": false
+      },
+      {
+        "label": "C",
+        "text": "该模型将扰动后的响应分为正常闭合、超敏、低敏、闭合减弱和无闭合等类型。",
+        "answer": true
+      },
+      {
+        "label": "D",
+        "text": "野生型在模拟中的 CPC 为 20.6，最终闭合程度为 1。",
+        "answer": true
+      }
+    ],
+    "explanation": "A【对】图 B 蓝线 Exogenous Ca²⁺ CPC=24.4，闭合更快，属超敏\nB【错】H⁺-ATPase KO 的 CPC=8.5，最终闭合介于 0 与 1，属闭合减弱\nC【对】图 A 将响应分为正常、超敏、低敏、闭合减弱和无闭合五类\nD【对】图 B 与图 A 显示 WT CPC=20.6，Final closure=1",
+    "explanation_parts": [
+      "A【对】图 B 蓝线 Exogenous Ca²⁺ CPC=24.4，闭合更快，属超敏",
+      "B【错】H⁺-ATPase KO 的 CPC=8.5，最终闭合介于 0 与 1，属闭合减弱",
+      "C【对】图 A 将响应分为正常、超敏、低敏、闭合减弱和无闭合五类",
+      "D【对】图 B 与图 A 显示 WT CPC=20.6，Final closure=1"
+    ],
+    "paper": "Gan X, et al. (2024) PLoS Biology",
+    "doi": "10.1371/journal.pbio.3002592",
+    "pmcid": "PMC11090369",
+    "fig_ref": "Fig 6",
+    "image": "assets/lit/M2a_stomata_fig6.png",
+    "caption": "保卫细胞高 CO₂ 响应网络的系统扰动模拟、响应类型、环境 CO₂ 下可诱导闭合的干预及逻辑图。",
+    "credit": "图源：Gan et al., PLoS Biology 2024, Fig 6；CC BY 4.0；DOI: 10.1371/journal.pbio.3002592"
+  },
+  {
+    "n": 20,
+    "module": 2,
+    "source": "literature",
+    "cluster_id": "L3",
+    "story": "小明把拟南芥放进高 CO₂ 温室，分别给 MPK、CaIM 和 H⁺-ATPase 拆台，想看谁先罢工。",
+    "question": "小明把拟南芥放进高 CO₂ 温室，分别给 MPK、CaIM 和 H⁺-ATPase 拆台，想看谁先罢工。 关于图 6B 的曲线，判断：",
+    "opts": [
+      "H⁺-ATPase KO 的 CPC=8.5，属于低敏且最终完全闭合。",
+      "外源 Ca²⁺使 CPC 升高，提示 Ca²⁺内流增强闭合。",
+      "MPKs KO 的 CPC=0，CO₂ 诱导的闭合消失。",
+      "CaIM KO 的 CPC=18.4，属于低敏但最终仍能闭合。"
+    ],
+    "ans": "FTTT",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "H⁺-ATPase KO 的 CPC=8.5，属于低敏且最终完全闭合。",
+        "answer": false
+      },
+      {
+        "label": "B",
+        "text": "外源 Ca²⁺使 CPC 升高，提示 Ca²⁺内流增强闭合。",
+        "answer": true
+      },
+      {
+        "label": "C",
+        "text": "MPKs KO 的 CPC=0，CO₂ 诱导的闭合消失。",
+        "answer": true
+      },
+      {
+        "label": "D",
+        "text": "CaIM KO 的 CPC=18.4，属于低敏但最终仍能闭合。",
+        "answer": true
+      }
+    ],
+    "explanation": "A【错】H⁺-ATPase KO CPC=8.5，最终闭合介于 0 与 1，不是完全闭合\nB【对】外源 Ca²⁺组 CPC=24.4，高于 WT，提示 Ca²⁺内流促进闭合\nC【对】图 B 橙线 MPKs KO CPC=0，闭合曲线为零\nD【对】图 B 黄线 CaIM KO CPC=18.4，最终闭合为 1",
+    "explanation_parts": [
+      "A【错】H⁺-ATPase KO CPC=8.5，最终闭合介于 0 与 1，不是完全闭合",
+      "B【对】外源 Ca²⁺组 CPC=24.4，高于 WT，提示 Ca²⁺内流促进闭合",
+      "C【对】图 B 橙线 MPKs KO CPC=0，闭合曲线为零",
+      "D【对】图 B 黄线 CaIM KO CPC=18.4，最终闭合为 1"
+    ],
+    "paper": "Gan X, et al. (2024) PLoS Biology",
+    "doi": "10.1371/journal.pbio.3002592",
+    "pmcid": "PMC11090369",
+    "fig_ref": "Fig 6",
+    "image": "assets/lit/M2a_stomata_fig6.png",
+    "caption": "保卫细胞高 CO₂ 响应网络的系统扰动模拟、响应类型、环境 CO₂ 下可诱导闭合的干预及逻辑图。",
+    "credit": "图源：Gan et al., PLoS Biology 2024, Fig 6；CC BY 4.0；DOI: 10.1371/journal.pbio.3002592"
+  },
+  {
+    "n": 21,
+    "module": 2,
+    "source": "literature",
+    "cluster_id": "L3",
+    "story": "小明打印了一份《环境 CO₂ 下让气孔关门的外挂清单》，拿去夜市兜售，还声称 18 种全都经过临床验证。",
+    "question": "小明打印了一份《环境 CO₂ 下让气孔关门的外挂清单》，拿去夜市兜售，还声称 18 种全都经过临床验证。 关于图 6C—D，判断：",
+    "opts": [
+      "模型预测在环境 CO₂ 下，CaIM CA、HCO₃⁻ CA、HT1 KO、ROS CA 等可诱导闭合。",
+      "模型预测的 18 种干预都已得到实验验证。",
+      "NO 可通过 Ca²⁺振荡、MPK 激活、HT1 失活、MSM 激活导致闭合。",
+      "MPKs KO 仍保留对 CO₂ 的闭合响应。"
+    ],
+    "ans": "TFTF",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "模型预测在环境 CO₂ 下，CaIM CA、HCO₃⁻ CA、HT1 KO、ROS CA 等可诱导闭合。",
+        "answer": true
+      },
+      {
+        "label": "B",
+        "text": "模型预测的 18 种干预都已得到实验验证。",
+        "answer": false
+      },
+      {
+        "label": "C",
+        "text": "NO 可通过 Ca²⁺振荡、MPK 激活、HT1 失活、MSM 激活导致闭合。",
+        "answer": true
+      },
+      {
+        "label": "D",
+        "text": "MPKs KO 仍保留对 CO₂ 的闭合响应。",
+        "answer": false
+      }
+    ],
+    "explanation": "A【对】图 C 第一行列出 CaIM CA、HCO₃⁻ CA、HT1 KO、ROS CA 等已验证干预\nB【错】图 C 将干预分为已验证、有文献支持、无证据预测三类\nC【对】图 D 逻辑图显示 NO→Ca²⁺振荡→MPK→抑制 HT1→MSM→闭合\nD【错】MPKs KO 的 CPC=0，CO₂ 诱导闭合消失",
+    "explanation_parts": [
+      "A【对】图 C 第一行列出 CaIM CA、HCO₃⁻ CA、HT1 KO、ROS CA 等已验证干预",
+      "B【错】图 C 将干预分为已验证、有文献支持、无证据预测三类",
+      "C【对】图 D 逻辑图显示 NO→Ca²⁺振荡→MPK→抑制 HT1→MSM→闭合",
+      "D【错】MPKs KO 的 CPC=0，CO₂ 诱导闭合消失"
+    ],
+    "paper": "Gan X, et al. (2024) PLoS Biology",
+    "doi": "10.1371/journal.pbio.3002592",
+    "pmcid": "PMC11090369",
+    "fig_ref": "Fig 6",
+    "image": "assets/lit/M2a_stomata_fig6.png",
+    "caption": "保卫细胞高 CO₂ 响应网络的系统扰动模拟、响应类型、环境 CO₂ 下可诱导闭合的干预及逻辑图。",
+    "credit": "图源：Gan et al., PLoS Biology 2024, Fig 6；CC BY 4.0；DOI: 10.1371/journal.pbio.3002592"
+  },
+  {
+    "n": 22,
+    "module": 2,
+    "source": "bank",
+    "cluster_id": null,
+    "story": "小明把胚芽鞘当向日葵，拿手电筒逼它向光。",
+    "question": "小明把胚芽鞘当向日葵，拿手电筒逼它向光。 单侧光照射下，胚芽鞘向光源方向弯曲生长。根据以上信息，判断以下陈述的正误。",
+    "opts": [
+      "向光性属于感性运动，与刺激方向无关",
+      "植物只有生长素一种激素参与向光性反应",
+      "感受光刺激的部位是胚芽鞘尖端以下的伸长区",
+      "向光弯曲的原因是背光侧生长素分布多、细胞伸长快"
+    ],
+    "ans": "FFFT",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "向光性属于感性运动，与刺激方向无关",
+        "answer": false
+      },
+      {
+        "label": "B",
+        "text": "植物只有生长素一种激素参与向光性反应",
+        "answer": false
+      },
+      {
+        "label": "C",
+        "text": "感受光刺激的部位是胚芽鞘尖端以下的伸长区",
+        "answer": false
+      },
+      {
+        "label": "D",
+        "text": "向光弯曲的原因是背光侧生长素分布多、细胞伸长快",
+        "answer": true
+      }
+    ],
+    "explanation": "A【错】错因：向光性是向性运动，方向由刺激方向决定；感性运动才与刺激方向无关。\nB【错】错因：向光性还涉及生长抑制物（如萝卜宁）分布及光受体信号，并非仅靠生长素。\nC【错】错因：感光部位在尖端，尖端以下伸长区只发生不均匀伸长。\nD【对】依据：单侧光使生长素横向运输至背光侧，背光侧浓度高、伸长快，向光弯曲。",
+    "explanation_parts": [],
+    "bank_id": null,
+    "paper": null,
+    "doi": null
+  },
+  {
+    "n": 23,
+    "module": 2,
+    "source": "bank",
+    "cluster_id": null,
+    "story": "小明用蚜虫当吸管，想偷喝韧皮部奶茶。",
+    "question": "小明用蚜虫当吸管，想偷喝韧皮部奶茶。 蚜虫吻针插入韧皮部后可收集到富含蔗糖的汁液。根据以上信息，判断以下陈述的正误。",
+    "opts": [
+      "源端蔗糖装载入筛管使渗透压升高，吸水产生膨压",
+      "库端蔗糖卸出后水分随之渗出，膨压下降形成压力梯度",
+      "有机物在韧皮部只能从叶片向根部单向运输",
+      "蚜虫汁液主要来自木质部，因此富含无机盐"
+    ],
+    "ans": "TTFF",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "源端蔗糖装载入筛管使渗透压升高，吸水产生膨压",
+        "answer": true
+      },
+      {
+        "label": "B",
+        "text": "库端蔗糖卸出后水分随之渗出，膨压下降形成压力梯度",
+        "answer": true
+      },
+      {
+        "label": "C",
+        "text": "有机物在韧皮部只能从叶片向根部单向运输",
+        "answer": false
+      },
+      {
+        "label": "D",
+        "text": "蚜虫汁液主要来自木质部，因此富含无机盐",
+        "answer": false
+      }
+    ],
+    "explanation": "A【对】依据：源端主动装载蔗糖提高筛管溶质浓度，水分渗透进入建立高压。\nB【对】依据：库端卸出蔗糖后水势升高，水分外流膨压降低，源库间压力差驱动集流。\nC【错】错因：韧皮部运输方向取决于源库位置，可向上、向下双向进行。\nD【错】错因：蚜虫刺入的是筛管，汁液富含蔗糖等有机物，木质部汁液才以无机盐为主。\n【通法】韧皮部运输用“源-库—压力流”：源端主动装载蔗糖→筛管渗透压升高→吸水升压；库端卸出蔗糖→水势升高失水降压；压力差驱动汁液由高压流向低压。运输方向取决于源库位置，可双向。",
+    "explanation_parts": [],
+    "bank_id": null,
+    "paper": null,
+    "doi": null
+  },
+  {
+    "n": 24,
+    "module": 2,
+    "source": "bank",
+    "cluster_id": null,
+    "story": "小明把玉米叶当C4套餐，追问维管束鞘细胞。",
+    "question": "小明把玉米叶当C4套餐，追问维管束鞘细胞。 玉米等 C4 植物的叶肉细胞与维管束鞘细胞分工协作固定碳。根据以上信息，判断以下陈述的正误。",
+    "opts": [
+      "C4 植物没有光呼吸，因此光合效率不受任何环境影响",
+      "PEP 羧化酶在维管束鞘细胞中固定 CO₂ 形成草酰乙酸",
+      "C4 植物固定一分子 CO₂ 比 C3 植物消耗更少的 ATP",
+      "C4 途径的意义在于浓缩 CO₂，抑制 Rubisco 的加氧酶活性"
+    ],
+    "ans": "FFFT",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "C4 植物没有光呼吸，因此光合效率不受任何环境影响",
+        "answer": false
+      },
+      {
+        "label": "B",
+        "text": "PEP 羧化酶在维管束鞘细胞中固定 CO₂ 形成草酰乙酸",
+        "answer": false
+      },
+      {
+        "label": "C",
+        "text": "C4 植物固定一分子 CO₂ 比 C3 植物消耗更少的 ATP",
+        "answer": false
+      },
+      {
+        "label": "D",
+        "text": "C4 途径的意义在于浓缩 CO₂，抑制 Rubisco 的加氧酶活性",
+        "answer": true
+      }
+    ],
+    "explanation": "A【错】错因：C4 植物仍存在少量光呼吸，且光合效率受光、温、水等多因素影响。\nB【错】错因：PEP 羧化酶在叶肉细胞中固定 CO₂ 生成草酰乙酸，维管束鞘细胞负责脱羧。\nC【错】错因：C4 途径每固定一分子 CO₂ 需额外消耗 2 个 ATP 用于 PEP 再生，代价更高。\nD【对】依据：C4 酸在鞘细胞脱羧释放高浓度 CO₂，提高 Rubisco 周围 CO₂/O₂ 比，抑制光呼吸。\n【通法】C4 途径是“空间分工”：叶肉细胞用 PEP 羧化酶固定 CO₂ 生成 C4 酸，转运到维管束鞘细胞后脱羧，使鞘细胞中 Rubisco 周围 CO₂ 浓度升高、显著抑制光呼吸；代价是每固定 1 分子 CO₂ 多消耗 2 分子 ATP。",
+    "explanation_parts": [],
+    "bank_id": null,
+    "paper": null,
+    "doi": null
+  },
+  {
+    "n": 25,
+    "module": 2,
+    "source": "bank",
+    "cluster_id": null,
+    "story": "小明给叶片戴墨镜，研究光抑制保护。",
+    "question": "小明给叶片戴墨镜，研究光抑制保护。 光强过大可能会对植物的光合作用系统产生有害影响，为应对过量光带来的考验，植物演化出了一系列光合系统的修复与调节措施。请对下列有关植物光合作用的说法正误判断。",
+    "opts": [
+      "光呼吸可以有效减少光抑制，消耗多余的光能，减小对植物的伤害",
+      "光抑制效应指强光下PS II 反应中心失活的现象，可能是由于过量光照引起的光合系统损伤，量子产率和最大光合效率均下降",
+      "光能过强时可以产生超氧化物、单线态氧、过氧化物等自由基",
+      "叶黄素作为安全阀可以启动光化学淬灭，快速淬灭激发态的叶绿素，使热量散失"
+    ],
+    "ans": "TTTF",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "光呼吸可以有效减少光抑制，消耗多余的光能，减小对植物的伤害",
+        "answer": true
+      },
+      {
+        "label": "B",
+        "text": "光抑制效应指强光下PS II 反应中心失活的现象，可能是由于过量光照引起的光合系统损伤，量子产率和最大光合效率均下降",
+        "answer": true
+      },
+      {
+        "label": "C",
+        "text": "光能过强时可以产生超氧化物、单线态氧、过氧化物等自由基",
+        "answer": true
+      },
+      {
+        "label": "D",
+        "text": "叶黄素作为安全阀可以启动光化学淬灭，快速淬灭激发态的叶绿素，使热量散失",
+        "answer": false
+      }
+    ],
+    "explanation": "A【对】依据：光呼吸消耗多余光能，减轻光抑制，对植物起保护作用。\nB【对】依据：光抑制表现为 PSII 反应中心失活，量子产率与最大光合效率均下降。\nC【对】依据：强光使光合电子传递链紊乱，可产生超氧化物、单线态氧等自由基。\nD【错】错因：叶黄素执行非光化学淬灭，启动光化学淬灭的是胡萝卜素类，选项的机制归属错误。",
+    "explanation_parts": [],
+    "bank_id": null,
+    "paper": null,
+    "doi": null
+  },
+  {
+    "n": 26,
+    "module": 2,
+    "source": "bank",
+    "cluster_id": null,
+    "story": "小明给冬小麦穿羽绒服，测抗寒。",
+    "question": "小明给冬小麦穿羽绒服，测抗寒。 深秋降温时，冬小麦体内发生一系列生理变化以提高抗寒能力。根据以上信息，判断以下陈述的正误。",
+    "opts": [
+      "冷响应转录因子 CBF 可激活下游抗寒基因表达",
+      "低温锻炼后细胞自由水比例升高，代谢加快",
+      "细胞内可溶性糖和脯氨酸积累，降低冰点、保护蛋白质",
+      "膜脂不饱和度升高，维持低温下膜的流动性"
+    ],
+    "ans": "TFTT",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "冷响应转录因子 CBF 可激活下游抗寒基因表达",
+        "answer": true
+      },
+      {
+        "label": "B",
+        "text": "低温锻炼后细胞自由水比例升高，代谢加快",
+        "answer": false
+      },
+      {
+        "label": "C",
+        "text": "细胞内可溶性糖和脯氨酸积累，降低冰点、保护蛋白质",
+        "answer": true
+      },
+      {
+        "label": "D",
+        "text": "膜脂不饱和度升高，维持低温下膜的流动性",
+        "answer": true
+      }
+    ],
+    "explanation": "A【对】依据：CBF/DREB 转录因子被低温诱导，结合 CRT/DRE 元件激活冷响应基因。\nB【错】错因：抗寒锻炼时自由水减少、结合水比例升高，代谢减缓以降低冻害风险。\nC【对】依据：渗透调节物质积累降低细胞质冰点，并稳定蛋白与膜结构，属典型抗寒适应。\nD【对】依据：去饱和酶活性升高使膜脂不饱和脂肪酸增多，防止低温下膜相变固化。",
+    "explanation_parts": [],
+    "bank_id": null,
+    "paper": null,
+    "doi": null
+  },
+  {
+    "n": 27,
+    "module": 2,
+    "source": "bank",
+    "cluster_id": null,
+    "story": "小明把老叶黄化当缺素密码，查矿质元素。",
+    "question": "小明把老叶黄化当缺素密码，查矿质元素。 某作物老叶叶脉间出现黄化，而新叶仍保持绿色。根据以上信息，判断以下陈述的正误。",
+    "opts": [
+      "新叶先出现症状的元素（如铁）属于可再利用元素",
+      "植物必需元素共有 5 种，碳氢氧不属于必需元素",
+      "症状出现在老叶说明该元素可在体内再利用，可能缺镁",
+      "所有必需元素缺乏时症状都相同，无法区分"
+    ],
+    "ans": "FFTF",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "新叶先出现症状的元素（如铁）属于可再利用元素",
+        "answer": false
+      },
+      {
+        "label": "B",
+        "text": "植物必需元素共有 5 种，碳氢氧不属于必需元素",
+        "answer": false
+      },
+      {
+        "label": "C",
+        "text": "症状出现在老叶说明该元素可在体内再利用，可能缺镁",
+        "answer": true
+      },
+      {
+        "label": "D",
+        "text": "所有必需元素缺乏时症状都相同，无法区分",
+        "answer": false
+      }
+    ],
+    "explanation": "A【错】错因：铁等难再利用元素缺乏时新叶先表现症状，属不可再利用元素。\nB【错】错因：植物必需元素共 17 种，碳氢氧来自空气和水，同样是必需元素。\nC【对】依据：镁是叶绿素组分且可再利用，缺镁时老叶中的镁转运至新叶，故老叶先黄化。\nD【错】错因：不同元素功能各异，缺素症状的部位与形态具有诊断价值，可以区分。",
+    "explanation_parts": [],
+    "bank_id": null,
+    "paper": null,
+    "doi": null
+  },
+  {
+    "n": 28,
+    "module": 2,
+    "source": "literature",
+    "cluster_id": "L4",
+    "story": "小明在微流控夜市摆摊，把细菌的 GO 条形图当菜单，非要给“膜转运”点一份加大份。",
+    "question": "小明在微流控夜市摆摊，把细菌的 GO 条形图当菜单，非要给“膜转运”点一份加大份。 关于图 6A—B 的 GO 富集，判断：",
+    "opts": [
+      "联合处理上调能量生成和呼吸相关过程。",
+      "噬菌体与环丙沙星联合处理下调膜转运相关基因。",
+      "图 A、B 比较了 4 小时单药与联合处理后差异表达基因的生物学过程富集。",
+      "单药与联合治疗的生物学过程富集模式完全相同。"
+    ],
+    "ans": "FTTF",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "联合处理上调能量生成和呼吸相关过程。",
+        "answer": false
+      },
+      {
+        "label": "B",
+        "text": "噬菌体与环丙沙星联合处理下调膜转运相关基因。",
+        "answer": true
+      },
+      {
+        "label": "C",
+        "text": "图 A、B 比较了 4 小时单药与联合处理后差异表达基因的生物学过程富集。",
+        "answer": true
+      },
+      {
+        "label": "D",
+        "text": "单药与联合治疗的生物学过程富集模式完全相同。",
+        "answer": false
+      }
+    ],
+    "explanation": "A【错】图 B 中 energy generation、respiration 为负富集，不是上调\nB【对】图 B 中 membrane transport 为负富集，联合处理下调膜转运\nC【对】图 A、B 为 4 h 处理后的 GO 富集，分别对应单药与联合治疗\nD【错】图 A 与图 B 的富集条目和方向明显不同",
+    "explanation_parts": [
+      "A【错】图 B 中 energy generation、respiration 为负富集，不是上调",
+      "B【对】图 B 中 membrane transport 为负富集，联合处理下调膜转运",
+      "C【对】图 A、B 为 4 h 处理后的 GO 富集，分别对应单药与联合治疗",
+      "D【错】图 A 与图 B 的富集条目和方向明显不同"
+    ],
+    "paper": "Kraus S, et al. (2024) PLoS Pathogens",
+    "doi": "10.1371/journal.ppat.1012361",
+    "pmcid": "PMC11239113",
+    "fig_ref": "Fig 6",
+    "image": "assets/lit/M2b_phage_fig6.png",
+    "caption": "噬菌体与环丙沙星联合处理对 B. thailandensis 膜转运等通路的转录影响，以及单菌水平药物/染料积累。",
+    "credit": "图源：Kraus et al., PLoS Pathogens 2024, Fig 6；CC BY 4.0；DOI: 10.1371/journal.ppat.1012361"
+  },
+  {
+    "n": 29,
+    "module": 2,
+    "source": "literature",
+    "cluster_id": "L4",
+    "story": "小明给每个细菌发一支荧光笔，想数数环丙沙星和 Syto9 到底进了多少，结果被单个细菌的“花式分布”整懵。",
+    "question": "小明给每个细菌发一支荧光笔，想数数环丙沙星和 Syto9 到底进了多少，结果被单个细菌的“花式分布”整懵。 关于图 6C—D 的微流控实验，判断：",
+    "opts": [
+      "联合处理组的 Syto9 荧光中位数高于单药组。",
+      "荧光升高说明噬菌体直接把环丙沙星降解了。",
+      "微流控装置可检测单个细菌内环丙沙星-NBD 的荧光。",
+      "联合处理组的环丙沙星-NBD 荧光中位数高于单药组。"
+    ],
+    "ans": "TFTT",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "联合处理组的 Syto9 荧光中位数高于单药组。",
+        "answer": true
+      },
+      {
+        "label": "B",
+        "text": "荧光升高说明噬菌体直接把环丙沙星降解了。",
+        "answer": false
+      },
+      {
+        "label": "C",
+        "text": "微流控装置可检测单个细菌内环丙沙星-NBD 的荧光。",
+        "answer": true
+      },
+      {
+        "label": "D",
+        "text": "联合处理组的环丙沙星-NBD 荧光中位数高于单药组。",
+        "answer": true
+      }
+    ],
+    "explanation": "A【对】图 D 中联合组 Syto9 荧光中位数高于单药组\nB【错】荧光升高反映胞内药物/染料积累增加，不能说明噬菌体降解环丙沙星\nC【对】图 C 为单个细菌的 ciprofloxacin-NBD 荧光分布，N=100\nD【对】图 C 中联合组蓝色分布整体上移，中位数高于单药组",
+    "explanation_parts": [
+      "A【对】图 D 中联合组 Syto9 荧光中位数高于单药组",
+      "B【错】荧光升高反映胞内药物/染料积累增加，不能说明噬菌体降解环丙沙星",
+      "C【对】图 C 为单个细菌的 ciprofloxacin-NBD 荧光分布，N=100",
+      "D【对】图 C 中联合组蓝色分布整体上移，中位数高于单药组"
+    ],
+    "paper": "Kraus S, et al. (2024) PLoS Pathogens",
+    "doi": "10.1371/journal.ppat.1012361",
+    "pmcid": "PMC11239113",
+    "fig_ref": "Fig 6",
+    "image": "assets/lit/M2b_phage_fig6.png",
+    "caption": "噬菌体与环丙沙星联合处理对 B. thailandensis 膜转运等通路的转录影响，以及单菌水平药物/染料积累。",
+    "credit": "图源：Kraus et al., PLoS Pathogens 2024, Fig 6；CC BY 4.0；DOI: 10.1371/journal.ppat.1012361"
+  },
+  {
+    "n": 30,
+    "module": 2,
+    "source": "literature",
+    "cluster_id": "L4",
+    "story": "小明给噬菌体封了个“膜转运拆迁队长”，还想让它当抗生素的搬运工。",
+    "question": "小明给噬菌体封了个“膜转运拆迁队长”，还想让它当抗生素的搬运工。 关于该研究的机制解释，判断：",
+    "opts": [
+      "噬菌体诱导膜转运下调，可能减少药物外排，增加胞内环丙沙星。",
+      "Syto9 信号升高可直接证明细菌被完全裂解。",
+      "该研究说明噬菌体与抗生素只能简单相加。",
+      "噬菌体与环丙沙星联合具有协同杀菌作用。"
+    ],
+    "ans": "TFFT",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "噬菌体诱导膜转运下调，可能减少药物外排，增加胞内环丙沙星。",
+        "answer": true
+      },
+      {
+        "label": "B",
+        "text": "Syto9 信号升高可直接证明细菌被完全裂解。",
+        "answer": false
+      },
+      {
+        "label": "C",
+        "text": "该研究说明噬菌体与抗生素只能简单相加。",
+        "answer": false
+      },
+      {
+        "label": "D",
+        "text": "噬菌体与环丙沙星联合具有协同杀菌作用。",
+        "answer": true
+      }
+    ],
+    "explanation": "A【对】膜转运下调可减少外排，使胞内环丙沙星积累增加\nB【错】Syto9 信号升高不等于完全裂解，需结合存活/杀菌实验判断\nC【错】联合处理显示协同作用，不是简单相加，故C项正确。\nD【对】论文标题与图 6 结论均为 phage 与 ciprofloxacin 的协同杀菌",
+    "explanation_parts": [
+      "A【对】膜转运下调可减少外排，使胞内环丙沙星积累增加",
+      "B【错】Syto9 信号升高不等于完全裂解，需结合存活/杀菌实验判断",
+      "C【错】联合处理显示协同作用，不是简单相加，故C项正确。",
+      "D【对】论文标题与图 6 结论均为 phage 与 ciprofloxacin 的协同杀菌"
+    ],
+    "paper": "Kraus S, et al. (2024) PLoS Pathogens",
+    "doi": "10.1371/journal.ppat.1012361",
+    "pmcid": "PMC11239113",
+    "fig_ref": "Fig 6",
+    "image": "assets/lit/M2b_phage_fig6.png",
+    "caption": "噬菌体与环丙沙星联合处理对 B. thailandensis 膜转运等通路的转录影响，以及单菌水平药物/染料积累。",
+    "credit": "图源：Kraus et al., PLoS Pathogens 2024, Fig 6；CC BY 4.0；DOI: 10.1371/journal.ppat.1012361"
+  },
+  {
+    "n": 31,
+    "module": 2,
+    "source": "bank",
+    "cluster_id": null,
+    "story": "小明拿放大镜盯双受精，数两个精子去哪。",
+    "question": "小明拿放大镜盯双受精，数两个精子去哪。 被子植物的花粉管将两个精子送入胚囊完成受精。根据以上信息，判断以下陈述的正误。",
+    "opts": [
+      "两个精子分别与卵细胞融合，形成两个合子",
+      "双受精是被子植物和裸子植物共有的特征",
+      "一个精子与卵细胞融合形成合子，另一个与两个极核融合形成三倍体胚乳核",
+      "胚乳发育所需的营养全部来自花粉管"
+    ],
+    "ans": "FFTF",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "两个精子分别与卵细胞融合，形成两个合子",
+        "answer": false
+      },
+      {
+        "label": "B",
+        "text": "双受精是被子植物和裸子植物共有的特征",
+        "answer": false
+      },
+      {
+        "label": "C",
+        "text": "一个精子与卵细胞融合形成合子，另一个与两个极核融合形成三倍体胚乳核",
+        "answer": true
+      },
+      {
+        "label": "D",
+        "text": "胚乳发育所需的营养全部来自花粉管",
+        "answer": false
+      }
+    ],
+    "explanation": "A【错】错因：两个精子分别与卵细胞和中央细胞融合，而非都与卵细胞融合。\nB【错】错因：双受精是被子植物特有现象，裸子植物的胚乳为单倍体雌配子体，不经双受精。\nC【对】依据：双受精中一精与卵结合（2n），另一精与中央细胞两个极核结合形成 3n 初生胚乳核。\nD【错】错因：胚乳由受精极核发育，营养来自母体组织转运，花粉管仅输送精子。",
+    "explanation_parts": [],
+    "bank_id": null,
+    "paper": null,
+    "doi": null
+  },
+  {
+    "n": 32,
+    "module": 2,
+    "source": "bank",
+    "cluster_id": null,
+    "story": "小明把细菌当吃货，按碳源能源分桌。",
+    "question": "小明把细菌当吃货，按碳源能源分桌。 细菌是结构简单的原核生物，但代谢类型极为多样。根据以上信息，判断以下陈述的正误。",
+    "opts": [
+      "细菌核糖体为 70S，与真核细胞 80S 核糖体不同",
+      "细菌的细胞壁主要成分是肽聚糖",
+      "细菌无核膜，遗传物质为环状 DNA，位于拟核",
+      "所有细菌都含有线粒体，进行有氧呼吸"
+    ],
+    "ans": "TTTF",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "细菌核糖体为 70S，与真核细胞 80S 核糖体不同",
+        "answer": true
+      },
+      {
+        "label": "B",
+        "text": "细菌的细胞壁主要成分是肽聚糖",
+        "answer": true
+      },
+      {
+        "label": "C",
+        "text": "细菌无核膜，遗传物质为环状 DNA，位于拟核",
+        "answer": true
+      },
+      {
+        "label": "D",
+        "text": "所有细菌都含有线粒体，进行有氧呼吸",
+        "answer": false
+      }
+    ],
+    "explanation": "A【对】依据：70S 核糖体（50S+30S）是原核特征，也是链霉素等抗生素的选择性靶点。\nB【对】依据：绝大多数细菌细胞壁以肽聚糖为骨架，革兰氏阳性菌壁更厚。\n【相关知识点】细菌无线粒体和叶绿体，有氧呼吸酶系位于细胞膜（细胞膜承担“原核线粒体”职责）；70S 核糖体是链霉素等抗生素的选择性靶点；绝大多数细菌的细胞壁由肽聚糖构成，是青霉素的靶点。\nC【对】依据：原核生物无核膜包被的细胞核，单个环状染色体集中于拟核区。\nD【错】错因：细菌无线粒体，有氧呼吸酶系位于细胞膜；且许多细菌为厌氧型。",
+    "explanation_parts": [],
+    "bank_id": null,
+    "paper": null,
+    "doi": null
+  },
+  {
+    "n": 33,
+    "module": 2,
+    "source": "bank",
+    "cluster_id": null,
+    "story": "小明拿肾上腺素给肝细胞发短信，看cAMP蹦迪。",
+    "question": "小明拿肾上腺素给肝细胞发短信，看cAMP蹦迪。 肾上腺素与肝细胞膜上 β 受体结合后，激活 G 蛋白-腺苷酸环化酶通路，促进糖原分解。根据以上信息，判断以下陈述的正误。",
+    "opts": [
+      "该信号通路无放大效应，一个激素分子只激活一个酶分子",
+      "cAMP 作为第二信使激活蛋白激酶 A（PKA）",
+      "肾上腺素进入肝细胞细胞核直接激活糖原磷酸化酶",
+      "G 蛋白结合 GTP 后活化，水解 GTP 后自行失活"
+    ],
+    "ans": "FTFT",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "该信号通路无放大效应，一个激素分子只激活一个酶分子",
+        "answer": false
+      },
+      {
+        "label": "B",
+        "text": "cAMP 作为第二信使激活蛋白激酶 A（PKA）",
+        "answer": true
+      },
+      {
+        "label": "C",
+        "text": "肾上腺素进入肝细胞细胞核直接激活糖原磷酸化酶",
+        "answer": false
+      },
+      {
+        "label": "D",
+        "text": "G 蛋白结合 GTP 后活化，水解 GTP 后自行失活",
+        "answer": true
+      }
+    ],
+    "explanation": "A【错】错因：级联反应逐级放大，一个激素分子可激活大量酶分子，放大效应显著。\nB【对】依据：腺苷酸环化酶催化生成 cAMP，cAMP 结合 PKA 调节亚基使其催化亚基释放活化。\nC【错】错因：肾上腺素为水溶性激素，不进入细胞，经膜受体与胞内级联传递信号。\nD【对】依据：Gα 亚基结合 GTP 活化，其内在 GTP 酶活性水解 GTP 后回到失活状态，实现自我计时。",
+    "explanation_parts": [],
+    "bank_id": null,
+    "paper": null,
+    "doi": null
+  },
+  {
+    "n": 34,
+    "module": 2,
+    "source": "bank",
+    "cluster_id": null,
+    "story": "小明给大肠杆菌乳糖操纵子装了开关，结果自己按错。",
+    "question": "小明给大肠杆菌乳糖操纵子装了开关，结果自己按错。 大肠杆菌乳糖操纵子是原核基因表达调控的经典模型。根据以上信息，判断以下陈述的正误。",
+    "opts": [
+      "操纵子中的结构基因各自拥有独立的启动子",
+      "乳糖作为诱导物使阻遏蛋白失活，解除转录抑制",
+      "葡萄糖存在时，即使有乳糖，操纵子表达也受分解代谢物抑制",
+      "无乳糖时阻遏蛋白结合操纵基因，结构基因不转录"
+    ],
+    "ans": "FTTT",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "操纵子中的结构基因各自拥有独立的启动子",
+        "answer": false
+      },
+      {
+        "label": "B",
+        "text": "乳糖作为诱导物使阻遏蛋白失活，解除转录抑制",
+        "answer": true
+      },
+      {
+        "label": "C",
+        "text": "葡萄糖存在时，即使有乳糖，操纵子表达也受分解代谢物抑制",
+        "answer": true
+      },
+      {
+        "label": "D",
+        "text": "无乳糖时阻遏蛋白结合操纵基因，结构基因不转录",
+        "answer": true
+      }
+    ],
+    "explanation": "A【错】错因：操纵子内多个结构基因共用一个启动子，转录为一条多顺反子 mRNA。\nB【对】依据：乳糖（别乳糖）与阻遏蛋白结合使其构象改变脱离操纵基因，启动转录。\nC【对】依据：葡萄糖降低胞内 cAMP，CAP-cAMP 复合物不足，转录水平仍很低（葡萄糖效应）。\nD【对】依据：阻遏蛋白由调节基因编码，结合操纵基因 O 区阻断 RNA 聚合酶转录。",
+    "explanation_parts": [],
+    "bank_id": null,
+    "paper": null,
+    "doi": null
+  },
+  {
+    "n": 35,
+    "module": 2,
+    "source": "bank",
+    "cluster_id": null,
+    "story": "小明把微生物营养类型当菜单，点了一套化能自养。",
+    "question": "小明把微生物营养类型当菜单，点了一套化能自养。 微生物按碳源和能源不同可分为多种营养类型。根据以上信息，判断以下陈述的正误。",
+    "opts": [
+      "酵母菌只能进行无氧发酵，不能进行有氧呼吸",
+      "光能自养微生物以有机物为碳源，光为能源",
+      "乳酸菌进行有氧呼吸，将葡萄糖彻底氧化为 CO₂ 和水",
+      "硝化细菌利用氧化无机物释放的化学能，将 CO₂ 合成有机物，属于化能自养型"
+    ],
+    "ans": "FFFT",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "酵母菌只能进行无氧发酵，不能进行有氧呼吸",
+        "answer": false
+      },
+      {
+        "label": "B",
+        "text": "光能自养微生物以有机物为碳源，光为能源",
+        "answer": false
+      },
+      {
+        "label": "C",
+        "text": "乳酸菌进行有氧呼吸，将葡萄糖彻底氧化为 CO₂ 和水",
+        "answer": false
+      },
+      {
+        "label": "D",
+        "text": "硝化细菌利用氧化无机物释放的化学能，将 CO₂ 合成有机物，属于化能自养型",
+        "answer": true
+      }
+    ],
+    "explanation": "A【错】错因：酵母菌为兼性厌氧菌，有氧时进行有氧呼吸，缺氧时才转为酒精发酵。\nB【错】错因：光能自养微生物以 CO₂ 为碳源、光为能源，以有机物为碳源的属异养型。\nC【错】错因：乳酸菌为厌氧菌，进行乳酸发酵，葡萄糖不彻底氧化。\nD【对】依据：硝化细菌氧化氨或亚硝酸获得能量，固定 CO₂ 合成有机物，是化能自养的代表。",
+    "explanation_parts": [],
+    "bank_id": null,
+    "paper": null,
+    "doi": null
+  },
+  {
+    "n": 36,
+    "module": 2,
+    "source": "bank",
+    "cluster_id": null,
+    "story": "小明把茎的维管束当快递柜，找木质部和韧皮部。",
+    "question": "小明把茎的维管束当快递柜，找木质部和韧皮部。 双子叶植物茎的维管束由木质部和韧皮部组成。根据以上信息，判断以下陈述的正误。",
+    "opts": [
+      "形成层细胞属于输导组织，负责有机物的长距离运输",
+      "木质部运输动力主要来自根压，与蒸腾作用无关",
+      "韧皮部筛管为活细胞，运输有机物的方向可双向进行",
+      "木质部导管为死细胞，运输水分和无机盐的方向自下而上"
+    ],
+    "ans": "FFTT",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "形成层细胞属于输导组织，负责有机物的长距离运输",
+        "answer": false
+      },
+      {
+        "label": "B",
+        "text": "木质部运输动力主要来自根压，与蒸腾作用无关",
+        "answer": false
+      },
+      {
+        "label": "C",
+        "text": "韧皮部筛管为活细胞，运输有机物的方向可双向进行",
+        "answer": true
+      },
+      {
+        "label": "D",
+        "text": "木质部导管为死细胞，运输水分和无机盐的方向自下而上",
+        "answer": true
+      }
+    ],
+    "explanation": "A【错】错因：形成层属分生组织，其分裂使茎加粗，输导功能由木质部与韧皮部承担。\nB【错】错因：高大植株水分上升主要依赖蒸腾拉力，根压仅起次要作用。\nC【对】依据：筛管细胞成熟后保留细胞膜与少量细胞器，按源-库压力流双向运输有机物。\nD【对】依据：导管细胞成熟后原生质体解体，靠蒸腾拉力自下而上运输水分与矿质。",
+    "explanation_parts": [],
+    "bank_id": null,
+    "paper": null,
+    "doi": null
+  },
+  {
+    "n": 37,
+    "module": 3,
+    "source": "literature",
+    "cluster_id": "L5",
+    "story": "小明把 FlyWire 当“果蝇地铁线路图”，蹲在 LPN 站台查它到底跟哪些 LNd 有换乘。",
+    "question": "小明把 FlyWire 当“果蝇地铁线路图”，蹲在 LPN 站台查它到底跟哪些 LNd 有换乘。 关于图 4A—C 的环路解剖，判断：",
+    "opts": [
+      "图 C 预测的 LPN 突触前位点与部分 LNd 突触后位点重合。",
+      "图 A 显示 LPN 与部分而不是全部 LNd 形成突触连接。",
+      "图 B 的 EM 重建中，LPN 为红色，LPN 下游 LNd 为蓝色，全部 LNd 为绿色。",
+      "所有 LNd 都接收 LPN 的突触输入。"
+    ],
+    "ans": "TTTF",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "图 C 预测的 LPN 突触前位点与部分 LNd 突触后位点重合。",
+        "answer": true
+      },
+      {
+        "label": "B",
+        "text": "图 A 显示 LPN 与部分而不是全部 LNd 形成突触连接。",
+        "answer": true
+      },
+      {
+        "label": "C",
+        "text": "图 B 的 EM 重建中，LPN 为红色，LPN 下游 LNd 为蓝色，全部 LNd 为绿色。",
+        "answer": true
+      },
+      {
+        "label": "D",
+        "text": "所有 LNd 都接收 LPN 的突触输入。",
+        "answer": false
+      }
+    ],
+    "explanation": "A【对】图 C 在 FlyWire 中预测 LPN 突触前位点与部分 LNd 突触后位点重合\nB【对】图 A 连接图显示 LPN 与部分 LNd 形成突触，并非全部\nC【对】图 B 重建图用红、蓝、绿分别标 LPN、下游 LNd、全部 LNd\nD【错】图 A 与图 C 均显示只有部分 LNd 接收 LPN 输入",
+    "explanation_parts": [
+      "A【对】图 C 在 FlyWire 中预测 LPN 突触前位点与部分 LNd 突触后位点重合",
+      "B【对】图 A 连接图显示 LPN 与部分 LNd 形成突触，并非全部",
+      "C【对】图 B 重建图用红、蓝、绿分别标 LPN、下游 LNd、全部 LNd",
+      "D【错】图 A 与图 C 均显示只有部分 LNd 接收 LPN 输入"
+    ],
+    "paper": "Yuan X, et al. (2024) PLoS Biology",
+    "doi": "10.1371/journal.pbio.3002918",
+    "pmcid": "PMC11611155",
+    "fig_ref": "Fig 4A—G",
+    "image": "assets/lit/M3a_lpn_fig4_AG.png",
+    "caption": "LPN 与部分 LNd 形成突触；光遗传激活 LPN 增加 LNd 钙信号但不增加 sLNv；AstCR1/2 与 LNd 共定位。",
+    "credit": "图源：Yuan et al., PLoS Biology 2024, Fig 4A—G（裁去未用面板）；CC BY 4.0；DOI: 10.1371/journal.pbio.3002918"
+  },
+  {
+    "n": 38,
+    "module": 3,
+    "source": "literature",
+    "cluster_id": "L5",
+    "story": "小明给果蝇装了个红光遥控器，想遥控它晚上早点睡，结果先被钙成像曲线绕晕。",
+    "question": "小明给果蝇装了个红光遥控器，想遥控它晚上早点睡，结果先被钙成像曲线绕晕。 关于图 4D—E 的光遗传激活，判断：",
+    "opts": [
+      "光遗传激活 LPN（CsChrimson）可增强 LNd 的钙信号变化。",
+      "光遗传激活 LPN 会降低 LNd 的活性。",
+      "该实验在体外培养细胞中完成，不是在活体果蝇中。",
+      "同一刺激不改变 sLNv 的钙信号。"
+    ],
+    "ans": "TFFT",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "光遗传激活 LPN（CsChrimson）可增强 LNd 的钙信号变化。",
+        "answer": true
+      },
+      {
+        "label": "B",
+        "text": "光遗传激活 LPN 会降低 LNd 的活性。",
+        "answer": false
+      },
+      {
+        "label": "C",
+        "text": "该实验在体外培养细胞中完成，不是在活体果蝇中。",
+        "answer": false
+      },
+      {
+        "label": "D",
+        "text": "同一刺激不改变 sLNv 的钙信号。",
+        "answer": true
+      }
+    ],
+    "explanation": "A【对】图 D 红线 LNd 在红光期间 ΔF/F0 明显下降，E 图 ΔF/Fmin 更负，活性增强\nB【错】光遗传激活 LPN 增强 LNd 活性，不是降低\nC【错】图 D 为 in vivo 钙成像，在活体果蝇中完成\nD【对】图 D 蓝线 sLNv 在红光期间基本不变，E 图无显著变化",
+    "explanation_parts": [
+      "A【对】图 D 红线 LNd 在红光期间 ΔF/F0 明显下降，E 图 ΔF/Fmin 更负，活性增强",
+      "B【错】光遗传激活 LPN 增强 LNd 活性，不是降低",
+      "C【错】图 D 为 in vivo 钙成像，在活体果蝇中完成",
+      "D【对】图 D 蓝线 sLNv 在红光期间基本不变，E 图无显著变化"
+    ],
+    "paper": "Yuan X, et al. (2024) PLoS Biology",
+    "doi": "10.1371/journal.pbio.3002918",
+    "pmcid": "PMC11611155",
+    "fig_ref": "Fig 4A—G",
+    "image": "assets/lit/M3a_lpn_fig4_AG.png",
+    "caption": "LPN 与部分 LNd 形成突触；光遗传激活 LPN 增加 LNd 钙信号但不增加 sLNv；AstCR1/2 与 LNd 共定位。",
+    "credit": "图源：Yuan et al., PLoS Biology 2024, Fig 4A—G（裁去未用面板）；CC BY 4.0；DOI: 10.1371/journal.pbio.3002918"
+  },
+  {
+    "n": 39,
+    "module": 3,
+    "source": "literature",
+    "cluster_id": "L5",
+    "story": "小明给 AstCR1 和 AstCR2 贴上荧光工牌，跑到 LNd 门口查岗，非说它们跟 sLNv 更熟。",
+    "question": "小明给 AstCR1 和 AstCR2 贴上荧光工牌，跑到 LNd 门口查岗，非说它们跟 sLNv 更熟。 关于图 4F—G 的受体表达，判断：",
+    "opts": [
+      "AstCR1/2 是 AstC 的受体，参与 LPN→LNd 信号。",
+      "图 F、G 说明 sLNv 高表达 AstCR2。",
+      "AstCR2-LexA 标记的神经元不与 LNd 共定位。",
+      "AstCR1-Gal4 标记的神经元与 LNd 共定位。"
+    ],
+    "ans": "TFFT",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "AstCR1/2 是 AstC 的受体，参与 LPN→LNd 信号。",
+        "answer": true
+      },
+      {
+        "label": "B",
+        "text": "图 F、G 说明 sLNv 高表达 AstCR2。",
+        "answer": false
+      },
+      {
+        "label": "C",
+        "text": "AstCR2-LexA 标记的神经元不与 LNd 共定位。",
+        "answer": false
+      },
+      {
+        "label": "D",
+        "text": "AstCR1-Gal4 标记的神经元与 LNd 共定位。",
+        "answer": true
+      }
+    ],
+    "explanation": "A【对】图题与通路说明 AstCR1/2 是 AstC 受体，参与 LPN—LNd 信号\nB【错】图 F、G 显示 AstCR1/2 与 LNd 共定位，未显示 sLNv 高表达 AstCR2\nC【错】图 G 中 AstCR2 标记的绿色信号与 LNd 红色信号共定位\nD【对】图 F 中 AstCR1 标记的绿色信号与 LNd 红色信号共定位",
+    "explanation_parts": [
+      "A【对】图题与通路说明 AstCR1/2 是 AstC 受体，参与 LPN—LNd 信号",
+      "B【错】图 F、G 显示 AstCR1/2 与 LNd 共定位，未显示 sLNv 高表达 AstCR2",
+      "C【错】图 G 中 AstCR2 标记的绿色信号与 LNd 红色信号共定位",
+      "D【对】图 F 中 AstCR1 标记的绿色信号与 LNd 红色信号共定位"
+    ],
+    "paper": "Yuan X, et al. (2024) PLoS Biology",
+    "doi": "10.1371/journal.pbio.3002918",
+    "pmcid": "PMC11611155",
+    "fig_ref": "Fig 4A—G",
+    "image": "assets/lit/M3a_lpn_fig4_AG.png",
+    "caption": "LPN 与部分 LNd 形成突触；光遗传激活 LPN 增加 LNd 钙信号但不增加 sLNv；AstCR1/2 与 LNd 共定位。",
+    "credit": "图源：Yuan et al., PLoS Biology 2024, Fig 4A—G（裁去未用面板）；CC BY 4.0；DOI: 10.1371/journal.pbio.3002918"
+  },
+  {
+    "n": 40,
+    "module": 3,
+    "source": "bank",
+    "cluster_id": null,
+    "story": "小明关灯盯视紫红质，想看清暗处。",
+    "question": "小明关灯盯视紫红质，想看清暗处。 视网膜上的感光细胞将光信号转换为神经信号。根据以上信息，判断以下陈述的正误。",
+    "opts": [
+      "晶状体通过改变曲度调节焦距，看近物时曲度变小",
+      "视杆细胞感受弱光，视锥细胞感受强光和颜色",
+      "感光细胞受光刺激后产生动作电位直接传向大脑",
+      "视觉在视网膜上形成，大脑皮层不参与视觉形成"
+    ],
+    "ans": "FTFF",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "晶状体通过改变曲度调节焦距，看近物时曲度变小",
+        "answer": false
+      },
+      {
+        "label": "B",
+        "text": "视杆细胞感受弱光，视锥细胞感受强光和颜色",
+        "answer": true
+      },
+      {
+        "label": "C",
+        "text": "感光细胞受光刺激后产生动作电位直接传向大脑",
+        "answer": false
+      },
+      {
+        "label": "D",
+        "text": "视觉在视网膜上形成，大脑皮层不参与视觉形成",
+        "answer": false
+      }
+    ],
+    "explanation": "A【错】错因：看近物时睫状肌收缩、悬韧带松弛，晶状体曲度增大，而非变小。\nB【对】依据：视杆细胞含视紫红质，对弱光敏感；视锥细胞分三种，分别感受红绿蓝光。\nC【错】错因：感光细胞产生的是分级电位（超极化），经双极细胞、神经节细胞转换后才产生动作电位。\nD【错】错因：视网膜成像，但视觉在大脑皮层视觉中枢（枕叶）形成。",
+    "explanation_parts": [],
+    "bank_id": null,
+    "paper": null,
+    "doi": null
+  },
+  {
+    "n": 41,
+    "module": 3,
+    "source": "bank",
+    "cluster_id": null,
+    "story": "小明饭后测血糖，给胰岛素和胰高血糖素记分。",
+    "question": "小明饭后测血糖，给胰岛素和胰高血糖素记分。 进食后血糖升高，机体通过激素调节使血糖恢复稳态。根据以上信息，判断以下陈述的正误。",
+    "opts": [
+      "胰高血糖素促进肝糖原分解和糖异生，升高血糖",
+      "胰岛 B 细胞分泌胰岛素，促进组织细胞摄取和氧化葡萄糖",
+      "胰岛素与胰高血糖素表现为协同作用",
+      "血糖调节只有激素参与，不受神经系统影响"
+    ],
+    "ans": "TTFF",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "胰高血糖素促进肝糖原分解和糖异生，升高血糖",
+        "answer": true
+      },
+      {
+        "label": "B",
+        "text": "胰岛 B 细胞分泌胰岛素，促进组织细胞摄取和氧化葡萄糖",
+        "answer": true
+      },
+      {
+        "label": "C",
+        "text": "胰岛素与胰高血糖素表现为协同作用",
+        "answer": false
+      },
+      {
+        "label": "D",
+        "text": "血糖调节只有激素参与，不受神经系统影响",
+        "answer": false
+      }
+    ],
+    "explanation": "A【对】依据：胰高血糖素作用于肝脏，促进糖原分解与非糖物质转化，升高血糖。\nB【对】依据：胰岛素促进葡萄糖进入细胞氧化供能、合成糖原和转化为脂肪，降低血糖。\nC【错】错因：二者作用相反，属拮抗关系，共同维持血糖稳态。\nD【错】错因：下丘脑通过交感与副交感神经调节胰岛分泌，血糖调节是神经-体液共同调节。\n【相关知识点】血糖三激素一句话：胰岛素唯一降糖（促摄取、合成糖原、转脂肪），胰高血糖素与肾上腺素升糖，二者属拮抗关系；血糖调节中枢在下丘脑，是神经—体液共同调节、负反馈的典型。",
+    "explanation_parts": [],
+    "bank_id": null,
+    "paper": null,
+    "doi": null
+  },
+  {
+    "n": 42,
+    "module": 3,
+    "source": "bank",
+    "cluster_id": null,
+    "story": "小明给工蜂发“利他红包”，研究亲缘选择。",
+    "question": "小明给工蜂发“利他红包”，研究亲缘选择。 某些动物个体会做出降低自身适合度而提高其他个体适合度的行为。根据以上信息，判断以下陈述的正误。",
+    "opts": [
+      "亲缘选择理论认为利他行为的进化与基因传递无关",
+      "汉密尔顿法则指出，当 rb > c 时，利他行为可被自然选择保留",
+      "利他行为只发生在无亲缘关系的个体之间",
+      "利他行为完全违背自然选择原理，不可能进化产生"
+    ],
+    "ans": "FTFF",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "亲缘选择理论认为利他行为的进化与基因传递无关",
+        "answer": false
+      },
+      {
+        "label": "B",
+        "text": "汉密尔顿法则指出，当 rb > c 时，利他行为可被自然选择保留",
+        "answer": true
+      },
+      {
+        "label": "C",
+        "text": "利他行为只发生在无亲缘关系的个体之间",
+        "answer": false
+      },
+      {
+        "label": "D",
+        "text": "利他行为完全违背自然选择原理，不可能进化产生",
+        "answer": false
+      }
+    ],
+    "explanation": "A【错】错因：亲缘选择的核心正是利他者通过帮助亲属传递共享基因，与基因传递密切相关。\nB【对】依据：汉密尔顿法则中 r 为亲缘系数、b 为受益者获益、c 为利他者代价，rb>c 时利他基因可通过亲属传递。\nC【错】错因：利他行为在亲缘个体间最常见（如工蜂不育），亲缘选择是其进化的主要机制。\nD【错】错因：利他行为可通过亲缘选择或互惠利他进化，不违背广义适合度理论。",
+    "explanation_parts": [],
+    "bank_id": null,
+    "paper": null,
+    "doi": null
+  },
+  {
+    "n": 43,
+    "module": 3,
+    "source": "bank",
+    "cluster_id": null,
+    "story": "小明把河豚毒素当盐，差点尝了蓝环章鱼。",
+    "question": "小明把河豚毒素当盐，差点尝了蓝环章鱼。 神经纤维受到适宜刺激后产生动作电位并沿纤维传导。根据以上信息，判断以下陈述的正误。",
+    "opts": [
+      "去极化相由 Na⁺ 通道开放、Na⁺ 内流引起",
+      "兴奋在反射弧的神经元之间可以双向传递",
+      "动作电位幅度随刺激强度增大而不断增大",
+      "复极化由 Na⁺/K⁺ 泵将 Na⁺ 泵出引起，与 K⁺ 无关"
+    ],
+    "ans": "TFFF",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "去极化相由 Na⁺ 通道开放、Na⁺ 内流引起",
+        "answer": true
+      },
+      {
+        "label": "B",
+        "text": "兴奋在反射弧的神经元之间可以双向传递",
+        "answer": false
+      },
+      {
+        "label": "C",
+        "text": "动作电位幅度随刺激强度增大而不断增大",
+        "answer": false
+      },
+      {
+        "label": "D",
+        "text": "复极化由 Na⁺/K⁺ 泵将 Na⁺ 泵出引起，与 K⁺ 无关",
+        "answer": false
+      }
+    ],
+    "explanation": "A【对】依据：刺激达阈电位使电压门控 Na⁺ 通道开放，Na⁺ 顺电化学梯度内流形成去极化。\nB【错】错因：突触处神经递质只能由突触前膜释放作用于后膜，故兴奋在反射弧中单向传递。\nC【错】错因：动作电位遵循全或无定律，幅度不随刺激强度改变，只改变产生频率。\nD【错】错因：复极化主要由 K⁺ 通道开放、K⁺ 外流造成，钠钾泵随后恢复离子分布。\n【通法】动作电位四步：阈刺激→Na⁺内流去极化（上升支）→K⁺外流复极化（下降支）→钠钾泵恢复离子分布。动作电位“全或无”，幅度不随刺激强度改变；反射弧内因突触存在只能单向传递。",
+    "explanation_parts": [],
+    "bank_id": null,
+    "paper": null,
+    "doi": null
+  },
+  {
+    "n": 44,
+    "module": 3,
+    "source": "bank",
+    "cluster_id": null,
+    "story": "小明拿鱿鱼轴突做电线，测动作电位。",
+    "question": "小明拿鱿鱼轴突做电线，测动作电位。 寒冷环境中，人体通过多种途径维持体温恒定。根据以上信息，判断以下陈述的正误。",
+    "opts": [
+      "体温调节中枢位于大脑皮层",
+      "寒冷环境中机体产热量大于散热量，体温持续升高",
+      "寒冷刺激下，皮肤血管收缩减少散热",
+      "甲状腺激素和肾上腺素分泌增加，促进产热"
+    ],
+    "ans": "FFTT",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "体温调节中枢位于大脑皮层",
+        "answer": false
+      },
+      {
+        "label": "B",
+        "text": "寒冷环境中机体产热量大于散热量，体温持续升高",
+        "answer": false
+      },
+      {
+        "label": "C",
+        "text": "寒冷刺激下，皮肤血管收缩减少散热",
+        "answer": true
+      },
+      {
+        "label": "D",
+        "text": "甲状腺激素和肾上腺素分泌增加，促进产热",
+        "answer": true
+      }
+    ],
+    "explanation": "A【错】错因：体温调节中枢位于下丘脑，大脑皮层产生冷热感觉但不直接调节。\nB【错】错因：体温恒定时产热与散热保持动态平衡，产热大于散热会导致体温上升，不符合稳态。\nC【对】依据：交感神经使皮肤血管收缩，血流量减少，降低体表散热速率。\nD【对】依据：甲状腺激素提高代谢率，肾上腺素促进物质氧化，二者协同增加产热。",
+    "explanation_parts": [],
+    "bank_id": null,
+    "paper": null,
+    "doi": null
+  },
+  {
+    "n": 45,
+    "module": 3,
+    "source": "bank",
+    "cluster_id": null,
+    "story": "小明把咖啡因当提神药，结果剂量效应打脸。",
+    "question": "小明把咖啡因当提神药，结果剂量效应打脸。 人体心脏分为四腔，血液在体循环和肺循环中流动。根据以上信息，判断以下陈述的正误。",
+    "opts": [
+      "肺静脉将静脉血运回左心房",
+      "房室瓣保证血液在心房与心室间单向流动",
+      "动脉中流的都是动脉血，静脉中流的都是静脉血",
+      "左心室壁最厚，将动脉血泵入主动脉供应全身"
+    ],
+    "ans": "FTFT",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "肺静脉将静脉血运回左心房",
+        "answer": false
+      },
+      {
+        "label": "B",
+        "text": "房室瓣保证血液在心房与心室间单向流动",
+        "answer": true
+      },
+      {
+        "label": "C",
+        "text": "动脉中流的都是动脉血，静脉中流的都是静脉血",
+        "answer": false
+      },
+      {
+        "label": "D",
+        "text": "左心室壁最厚，将动脉血泵入主动脉供应全身",
+        "answer": true
+      }
+    ],
+    "explanation": "A【错】错因：肺静脉运送经肺气体交换后的动脉血回左心房，静脉血由肺动脉送往肺部。\nB【对】依据：房室瓣（二尖瓣、三尖瓣）在心室收缩时关闭，防止血液倒流回心房。\n【易错易混】“动脉里流动脉血、静脉里流静脉血”是错的：肺动脉流静脉血、肺静脉流动脉血。判断血液类型看流向与含氧量；左心室壁最厚是因为它承担体循环泵血。\nC【错】错因：肺动脉流静脉血、肺静脉流动脉血，血管名称与所流血液类型不完全对应。\nD【对】依据：左心室承担体循环泵血，肌肉壁最厚，收缩将含氧血射入主动脉。",
+    "explanation_parts": [],
+    "bank_id": null,
+    "paper": null,
+    "doi": null
+  },
+  {
+    "n": 46,
+    "module": 3,
+    "source": "literature",
+    "cluster_id": "L6",
+    "story": "小明在植物园看见传粉网络塌成一锅粥，拍胸脯说只救一个“关系户”就能全员复活。",
+    "question": "小明在植物园看见传粉网络塌成一锅粥，拍胸脯说只救一个“关系户”就能全员复活。 关于图 2A—F，判断：",
+    "opts": [
+      "无强制时两个网络都能维持高密度稳定状态。",
+      "图 A 网络有 34 个物种，图 D 网络有 49 个物种。",
+      "只强制最高连接度物种（强度 0.5、持续 500 时间点）可使两网络恢复。",
+      "在 γ₀=1.15 且无强制时，两个网络都从密度 1 跌到低功能状态。"
+    ],
+    "ans": "FTTT",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "无强制时两个网络都能维持高密度稳定状态。",
+        "answer": false
+      },
+      {
+        "label": "B",
+        "text": "图 A 网络有 34 个物种，图 D 网络有 49 个物种。",
+        "answer": true
+      },
+      {
+        "label": "C",
+        "text": "只强制最高连接度物种（强度 0.5、持续 500 时间点）可使两网络恢复。",
+        "answer": true
+      },
+      {
+        "label": "D",
+        "text": "在 γ₀=1.15 且无强制时，两个网络都从密度 1 跌到低功能状态。",
+        "answer": true
+      }
+    ],
+    "explanation": "A【错】图 B、E 显示无强制时两网络均跌至低密度，不能维持高密度\nB【对】图题写明 A 网络 34 种、D 网络 49 种\nC【对】图 C、F 显示对最高连接度物种强制后，所有 Ni>0.5，网络恢复\nD【对】图 B、E 显示 γ₀=1.15 无强制时，两网络密度均降至接近 0",
+    "explanation_parts": [
+      "A【错】图 B、E 显示无强制时两网络均跌至低密度，不能维持高密度",
+      "B【对】图题写明 A 网络 34 种、D 网络 49 种",
+      "C【对】图 C、F 显示对最高连接度物种强制后，所有 Ni>0.5，网络恢复",
+      "D【对】图 B、E 显示 γ₀=1.15 无强制时，两网络密度均降至接近 0"
+    ],
+    "paper": "Baruah G, Wittmann MJ (2024) PLoS Biology",
+    "doi": "10.1371/journal.pbio.3002826",
+    "pmcid": "PMC11482677",
+    "fig_ref": "Fig 2",
+    "image": "assets/lit/M3b_network_fig2.png",
+    "caption": "两个不同结构植物—传粉者网络在低互利强度下崩溃；只强制最高连接度物种可恢复网络。",
+    "credit": "图源：Baruah & Wittmann, PLoS Biology 2024, Fig 2；CC BY 4.0；DOI: 10.1371/journal.pbio.3002826"
+  },
+  {
+    "n": 47,
+    "module": 3,
+    "source": "literature",
+    "cluster_id": "L6",
+    "story": "小明给模型里的物种发“复活红包”，还偷偷把红包对象随机替换成路人甲。",
+    "question": "小明给模型里的物种发“复活红包”，还偷偷把红包对象随机替换成路人甲。 关于图 2C、F 的复活实验设置，判断：",
+    "opts": [
+      "图 C、F 的初始状态是 Ni<0.005、σi=0.02。",
+      "强迫对象是随机选取的物种。",
+      "图题把恢复判据定义为 Ni>0.5。",
+      "低性状变异 σi=0.005 比高变异 σi=0.02 更容易恢复。"
+    ],
+    "ans": "TFTF",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "图 C、F 的初始状态是 Ni<0.005、σi=0.02。",
+        "answer": true
+      },
+      {
+        "label": "B",
+        "text": "强迫对象是随机选取的物种。",
+        "answer": false
+      },
+      {
+        "label": "C",
+        "text": "图题把恢复判据定义为 Ni>0.5。",
+        "answer": true
+      },
+      {
+        "label": "D",
+        "text": "低性状变异 σi=0.005 比高变异 σi=0.02 更容易恢复。",
+        "answer": false
+      }
+    ],
+    "explanation": "A【对】图题说明 C、F 初始 Ni<0.005，性状变异 σi=0.02\nB【错】强迫对象是各网络中连接度最高的物种，不是随机选取\nC【对】图题明确 species considered recovered when Ni>0.5\nD【错】图 4 表明高变异更利于恢复，低变异时恢复更困难",
+    "explanation_parts": [
+      "A【对】图题说明 C、F 初始 Ni<0.005，性状变异 σi=0.02",
+      "B【错】强迫对象是各网络中连接度最高的物种，不是随机选取",
+      "C【对】图题明确 species considered recovered when Ni>0.5",
+      "D【错】图 4 表明高变异更利于恢复，低变异时恢复更困难"
+    ],
+    "paper": "Baruah G, Wittmann MJ (2024) PLoS Biology",
+    "doi": "10.1371/journal.pbio.3002826",
+    "pmcid": "PMC11482677",
+    "fig_ref": "Fig 2",
+    "image": "assets/lit/M3b_network_fig2.png",
+    "caption": "两个不同结构植物—传粉者网络在低互利强度下崩溃；只强制最高连接度物种可恢复网络。",
+    "credit": "图源：Baruah & Wittmann, PLoS Biology 2024, Fig 2；CC BY 4.0；DOI: 10.1371/journal.pbio.3002826"
+  },
+  {
+    "n": 48,
+    "module": 3,
+    "source": "literature",
+    "cluster_id": "L6",
+    "story": "小明把网络大小、嵌套度和连接度当成三个“颜值指标”，想给它们排个复活潜力榜。",
+    "question": "小明把网络大小、嵌套度和连接度当成三个“颜值指标”，想给它们排个复活潜力榜。 关于网络结构对恢复的影响，判断：",
+    "opts": [
+      "网络恢复只由物种数量决定，与嵌套度和连接度无关。",
+      "网络大小与恢复呈负相关。",
+      "低性状变异时，网络结构对恢复的影响比高变异时更强。",
+      "嵌套度和连接度与恢复呈正相关。"
+    ],
+    "ans": "FTFT",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "网络恢复只由物种数量决定，与嵌套度和连接度无关。",
+        "answer": false
+      },
+      {
+        "label": "B",
+        "text": "网络大小与恢复呈负相关。",
+        "answer": true
+      },
+      {
+        "label": "C",
+        "text": "低性状变异时，网络结构对恢复的影响比高变异时更强。",
+        "answer": false
+      },
+      {
+        "label": "D",
+        "text": "嵌套度和连接度与恢复呈正相关。",
+        "answer": true
+      }
+    ],
+    "explanation": "A【错】图 4 表明恢复同时受网络大小、嵌套度和连接度影响\nB【对】图 4A 显示网络越大，恢复越差，故B项正确。，B项这一判断正确。\nC【错】图题指出高性状变异时网络结构的影响更明显，该表述错误。\nD【对】图 4B、C 显示嵌套度和连接度越高，恢复越好",
+    "explanation_parts": [
+      "A【错】图 4 表明恢复同时受网络大小、嵌套度和连接度影响",
+      "B【对】图 4A 显示网络越大，恢复越差，故B项正确。，B项这一判断正确。",
+      "C【错】图题指出高性状变异时网络结构的影响更明显，该表述错误。",
+      "D【对】图 4B、C 显示嵌套度和连接度越高，恢复越好"
+    ],
+    "paper": "Baruah G, Wittmann MJ (2024) PLoS Biology",
+    "doi": "10.1371/journal.pbio.3002826",
+    "pmcid": "PMC11482677",
+    "fig_ref": "Fig 2",
+    "image": "assets/lit/M3b_network_fig2.png",
+    "caption": "两个不同结构植物—传粉者网络在低互利强度下崩溃；只强制最高连接度物种可恢复网络。",
+    "credit": "图源：Baruah & Wittmann, PLoS Biology 2024, Fig 2；CC BY 4.0；DOI: 10.1371/journal.pbio.3002826"
+  },
+  {
+    "n": 49,
+    "module": 3,
+    "source": "bank",
+    "cluster_id": null,
+    "story": "小明在冷库量体温，研究体温调节。",
+    "question": "小明在冷库量体温，研究体温调节。 肾单位是肾脏的结构和功能单位。根据以上信息，判断以下陈述的正误。",
+    "opts": [
+      "肾小球滤过形成原尿，其中不含血细胞和大分子蛋白质",
+      "抗利尿激素减少肾小管对水的重吸收，使尿量增加",
+      "原尿与血浆的成分完全相同",
+      "尿素在肾小管中被大量重吸收回血液"
+    ],
+    "ans": "TFFF",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "肾小球滤过形成原尿，其中不含血细胞和大分子蛋白质",
+        "answer": true
+      },
+      {
+        "label": "B",
+        "text": "抗利尿激素减少肾小管对水的重吸收，使尿量增加",
+        "answer": false
+      },
+      {
+        "label": "C",
+        "text": "原尿与血浆的成分完全相同",
+        "answer": false
+      },
+      {
+        "label": "D",
+        "text": "尿素在肾小管中被大量重吸收回血液",
+        "answer": false
+      }
+    ],
+    "explanation": "A【对】依据：滤过膜允许小分子通过，血细胞与血浆蛋白被截留，形成无蛋白原尿。\nB【错】错因：抗利尿激素增加集合管对水的通透性，促进重吸收，减少尿量，选项说反。\nC【错】错因：原尿不含血细胞和大分子蛋白质，与血浆相比缺少这些成分，并非完全相同。\nD【错】错因：尿素是代谢废物，大部分随尿排出，仅少量在髓袢被被动重吸收。\n【易错易混】原尿＝血浆去掉大分子蛋白质和血细胞，“原尿与血浆完全相同”必错；抗利尿激素增加集合管对水的通透性、促进重吸收从而减少尿量；尿素是终端废物，绝大多数随尿排出。",
+    "explanation_parts": [],
+    "bank_id": null,
+    "paper": null,
+    "doi": null
+  },
+  {
+    "n": 50,
+    "module": 3,
+    "source": "bank",
+    "cluster_id": null,
+    "story": "小明把心脏当四腔泵，听瓣膜开关。",
+    "question": "小明把心脏当四腔泵，听瓣膜开关。 血红蛋白与氧的结合和解离受多种因素影响。根据以上信息，判断以下陈述的正误。",
+    "opts": [
+      "一氧化碳与血红蛋白结合能力弱于氧，不影响氧运输",
+      "组织代谢产生的 CO₂ 和 H⁺ 使氧解离曲线左移，促进氧释放",
+      "氧在血液中主要以物理溶解形式运输",
+      "在肺部高氧分压下，血红蛋白与氧结合形成氧合血红蛋白"
+    ],
+    "ans": "FFFT",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "一氧化碳与血红蛋白结合能力弱于氧，不影响氧运输",
+        "answer": false
+      },
+      {
+        "label": "B",
+        "text": "组织代谢产生的 CO₂ 和 H⁺ 使氧解离曲线左移，促进氧释放",
+        "answer": false
+      },
+      {
+        "label": "C",
+        "text": "氧在血液中主要以物理溶解形式运输",
+        "answer": false
+      },
+      {
+        "label": "D",
+        "text": "在肺部高氧分压下，血红蛋白与氧结合形成氧合血红蛋白",
+        "answer": true
+      }
+    ],
+    "explanation": "A【错】错因：CO 与血红蛋白亲和力约为氧的 200 倍，形成碳氧血红蛋白，严重阻碍氧运输。\nB【错】错因：CO₂ 和 H⁺ 增多（Bohr 效应）使曲线右移，降低血红蛋白对氧的亲和力，促进氧在组织中释放。\nC【错】错因：氧主要与血红蛋白化学结合运输（约 98%），物理溶解仅占极小部分。\nD【对】依据：肺泡氧分压高，血红蛋白四个亚基依次与氧结合，形成氧合血红蛋白。",
+    "explanation_parts": [],
+    "bank_id": null,
+    "paper": null,
+    "doi": null
+  },
+  {
+    "n": 51,
+    "module": 3,
+    "source": "bank",
+    "cluster_id": null,
+    "story": "小明在肾单位当环卫工，看尿液浓缩。",
+    "question": "小明在肾单位当环卫工，看尿液浓缩。 某封闭培养液中酵母菌种群数量随时间呈 S 型增长。根据以上信息，判断以下陈述的正误。",
+    "opts": [
+      "S 型增长过程中不存在环境阻力",
+      "K 值是固定不变的，与环境条件无关",
+      "种群增长速率在 K 值时达到最大",
+      "种群数量达到 K 值时，出生率与死亡率基本相等"
+    ],
+    "ans": "FFFT",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "S 型增长过程中不存在环境阻力",
+        "answer": false
+      },
+      {
+        "label": "B",
+        "text": "K 值是固定不变的，与环境条件无关",
+        "answer": false
+      },
+      {
+        "label": "C",
+        "text": "种群增长速率在 K 值时达到最大",
+        "answer": false
+      },
+      {
+        "label": "D",
+        "text": "种群数量达到 K 值时，出生率与死亡率基本相等",
+        "answer": true
+      }
+    ],
+    "explanation": "A【错】错因：S 型增长正是环境阻力（密度制约）作用的结果，与 J 型增长的区别所在。\nB【错】错因：K 值取决于食物、空间等环境条件，环境改变则 K 值改变。\nC【错】错因：增长速率在 K/2 时最大，K 值时增长速率为零。\nD【对】依据：K 值（环境容纳量）时种群数量稳定，出生率约等于死亡率，增长率为零。",
+    "explanation_parts": [],
+    "bank_id": null,
+    "paper": null,
+    "doi": null
+  },
+  {
+    "n": 52,
+    "module": 3,
+    "source": "bank",
+    "cluster_id": null,
+    "story": "小明给血红蛋白测氧解离曲线，追着波尔效应跑。",
+    "question": "小明给血红蛋白测氧解离曲线，追着波尔效应跑。 弃耕农田逐渐恢复为森林的过程属于群落演替。根据以上信息，判断以下陈述的正误。",
+    "opts": [
+      "弃耕农田上发生的演替属于次生演替",
+      "演替达到顶极群落后，群落组成不再发生任何变化",
+      "人类活动不能改变演替的方向和速度",
+      "演替过程中物种丰富度一般逐渐增加"
+    ],
+    "ans": "TFFT",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "弃耕农田上发生的演替属于次生演替",
+        "answer": true
+      },
+      {
+        "label": "B",
+        "text": "演替达到顶极群落后，群落组成不再发生任何变化",
+        "answer": false
+      },
+      {
+        "label": "C",
+        "text": "人类活动不能改变演替的方向和速度",
+        "answer": false
+      },
+      {
+        "label": "D",
+        "text": "演替过程中物种丰富度一般逐渐增加",
+        "answer": true
+      }
+    ],
+    "explanation": "A【对】依据：弃耕农田保留了土壤和部分繁殖体，属于次生演替，区别于初生演替。\nB【错】错因：顶极群落是动态平衡，物种组成仍有波动，并非绝对不变。\nC【错】错因：人类活动（如砍伐、引入外来种）可显著改变演替方向和速度。\nD【对】依据：演替过程中物种多样性一般增加，群落结构趋于复杂。\n【通法】初生演替与次生演替的判据：原先没有土壤与繁殖体（裸岩、沙丘、冰川）→初生，速度慢；原有土壤和种子库尚存（弃耕农田、火灾迹地）→次生，速度快；人类活动可显著改变演替方向与速度。",
+    "explanation_parts": [],
+    "bank_id": null,
+    "paper": null,
+    "doi": null
+  },
+  {
+    "n": 53,
+    "module": 3,
+    "source": "bank",
+    "cluster_id": null,
+    "story": "小明把酵母菌封在培养液里，数S型曲线。",
+    "question": "小明把酵母菌封在培养液里，数S型曲线。 动物行为按获得途径可分为先天性行为和学习行为。根据以上信息，判断以下陈述的正误。",
+    "opts": [
+      "蜜蜂采蜜属于先天性行为，由遗传物质决定",
+      "所有动物行为都是先天性的，不受环境影响",
+      "条件反射属于学习行为，需要后天经验建立",
+      "印随学习发生在动物生命早期的关键期"
+    ],
+    "ans": "TFTT",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "蜜蜂采蜜属于先天性行为，由遗传物质决定",
+        "answer": true
+      },
+      {
+        "label": "B",
+        "text": "所有动物行为都是先天性的，不受环境影响",
+        "answer": false
+      },
+      {
+        "label": "C",
+        "text": "条件反射属于学习行为，需要后天经验建立",
+        "answer": true
+      },
+      {
+        "label": "D",
+        "text": "印随学习发生在动物生命早期的关键期",
+        "answer": true
+      }
+    ],
+    "explanation": "A【对】依据：先天性行为（本能）由遗传决定，生来就有，如蜜蜂采蜜、蜘蛛结网。\nB【错】错因：动物行为既有先天的也有后天学习的，高等动物学习行为占比更大。\nC【对】依据：条件反射（如巴甫洛夫的狗）通过反复强化建立，属于典型的学习行为。\n【易错易混】先天行为（采蜜、结网、育雏、迁徙）由遗传决定、生来就有；学习行为（印随、条件反射、模仿）后天获得。印随存在“关键期”，错过即无法建立；条件反射需要不断强化维持，一旦不强化会消退。\nD【对】依据：印随是早期学习的一种，在出生后关键期内跟随第一个移动物体，错过则无法建立。",
+    "explanation_parts": [],
+    "bank_id": null,
+    "paper": null,
+    "doi": null
+  },
+  {
+    "n": 54,
+    "module": 3,
+    "source": "bank",
+    "cluster_id": null,
+    "story": "小明在弃耕农田里看演替，等森林长出来。",
+    "question": "小明在弃耕农田里看演替，等森林长出来。 土壤微生物驱动氮素在不同形态间转化。根据以上信息，判断以下陈述的正误。",
+    "opts": [
+      "硝化细菌将氨氧化为亚硝酸盐和硝酸盐",
+      "反硝化细菌将硝酸盐还原为 N₂，使氮素返回大气",
+      "固氮菌将大气 N₂ 还原为氨，供植物吸收利用",
+      "根瘤菌可与所有植物共生固氮，不限于豆科"
+    ],
+    "ans": "TTTF",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "硝化细菌将氨氧化为亚硝酸盐和硝酸盐",
+        "answer": true
+      },
+      {
+        "label": "B",
+        "text": "反硝化细菌将硝酸盐还原为 N₂，使氮素返回大气",
+        "answer": true
+      },
+      {
+        "label": "C",
+        "text": "固氮菌将大气 N₂ 还原为氨，供植物吸收利用",
+        "answer": true
+      },
+      {
+        "label": "D",
+        "text": "根瘤菌可与所有植物共生固氮，不限于豆科",
+        "answer": false
+      }
+    ],
+    "explanation": "A【对】依据：硝化作用分两步，亚硝化细菌与硝化细菌依次将氨氧化至硝酸盐。\nB【对】依据：反硝化细菌在缺氧条件下以硝酸盐为电子受体，终产物为 N₂。\nC【对】依据：固氮酶在厌氧微环境中将 N₂ 还原为 NH₃，是生物固氮的核心反应。\nD【错】错因：根瘤菌主要与豆科植物共生，与少数非豆科植物（如木麻黄）共生属例外，并非所有植物。",
+    "explanation_parts": [],
+    "bank_id": null,
+    "paper": null,
+    "doi": null
+  },
+  {
+    "n": 55,
+    "module": 4,
+    "source": "literature",
+    "cluster_id": "L7",
+    "story": "小明把拟南芥花粉母细胞当成 DNA 维修工地，拿 EdU 当施工记录仪，拿 MLH1 当验收章。",
+    "question": "小明把拟南芥花粉母细胞当成 DNA 维修工地，拿 EdU 当施工记录仪，拿 MLH1 当验收章。 关于图 6a 的标记，判断：",
+    "opts": [
+      "约一半 MLH1 灶不与 EdU 带共定位。",
+      "图 a 是野生型粗线期细胞，DAPI 染 DNA，EdU 标 DNA 合成带，MLH1 标 I 类交叉。",
+      "图 b 显示 MLH1 与 EdU 灶可以共定位或相邻。",
+      "定量显示 95.6% 的 MLH1 灶与 EdU 带共定位。"
+    ],
+    "ans": "FTTT",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "约一半 MLH1 灶不与 EdU 带共定位。",
+        "answer": false
+      },
+      {
+        "label": "B",
+        "text": "图 a 是野生型粗线期细胞，DAPI 染 DNA，EdU 标 DNA 合成带，MLH1 标 I 类交叉。",
+        "answer": true
+      },
+      {
+        "label": "C",
+        "text": "图 b 显示 MLH1 与 EdU 灶可以共定位或相邻。",
+        "answer": true
+      },
+      {
+        "label": "D",
+        "text": "定量显示 95.6% 的 MLH1 灶与 EdU 带共定位。",
+        "answer": true
+      }
+    ],
+    "explanation": "A【错】共定位占 95.6%，不是约一半，故A项正确。\nB【对】图 a 为野生型粗线期细胞，DAPI/EdU/MLH1 三色标记如题\nC【对】图 b 展示共定位和相邻两类例子，故C项正确。\nD【对】图 b 柱状图显示 MLH1-EdU 共定位占 95.6%",
+    "explanation_parts": [
+      "A【错】共定位占 95.6%，不是约一半，故A项正确。",
+      "B【对】图 a 为野生型粗线期细胞，DAPI/EdU/MLH1 三色标记如题",
+      "C【对】图 b 展示共定位和相邻两类例子，故C项正确。",
+      "D【对】图 b 柱状图显示 MLH1-EdU 共定位占 95.6%"
+    ],
+    "paper": "Hernández Sánchez-Rebato M, et al. (2024) PLoS Genetics",
+    "doi": "10.1371/journal.pgen.1011197",
+    "pmcid": "PMC11280534",
+    "fig_ref": "Fig 6",
+    "image": "assets/lit/M4a_meiosis_fig6.png",
+    "caption": "野生型拟南芥粗线期细胞中 EdU 标记的 DNA 合成带与 MLH1 标记的 I 类交叉共定位；柱状图显示 95.6% 共定位。",
+    "credit": "图源：Hernández Sánchez-Rebato et al., PLoS Genetics 2024, Fig 6；CC BY 4.0；DOI: 10.1371/journal.pgen.1011197"
+  },
+  {
+    "n": 56,
+    "module": 4,
+    "source": "literature",
+    "cluster_id": "L7",
+    "story": "小明在荧光图里数绿点，非说剩下那 4.4% 的 MLH1 都跑到染色体外旅游去了。",
+    "question": "小明在荧光图里数绿点，非说剩下那 4.4% 的 MLH1 都跑到染色体外旅游去了。 关于图 6b 的定量与解释，判断：",
+    "opts": [
+      "MLH1 是 I 类交叉的标记蛋白。",
+      "EdU 标记的是 DNA 合成，不是 RNA 合成。",
+      "剩余 4.4% 的 MLH1 灶完全远离 EdU 信号，不属于相邻。",
+      "I 类交叉与粗线期 DNA 合成带无关。"
+    ],
+    "ans": "TTFF",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "MLH1 是 I 类交叉的标记蛋白。",
+        "answer": true
+      },
+      {
+        "label": "B",
+        "text": "EdU 标记的是 DNA 合成，不是 RNA 合成。",
+        "answer": true
+      },
+      {
+        "label": "C",
+        "text": "剩余 4.4% 的 MLH1 灶完全远离 EdU 信号，不属于相邻。",
+        "answer": false
+      },
+      {
+        "label": "D",
+        "text": "I 类交叉与粗线期 DNA 合成带无关。",
+        "answer": false
+      }
+    ],
+    "explanation": "A【对】MLH1 是拟南芥 I 类交叉的标记，故A项正确。\nB【对】EdU 掺入新合成 DNA，不标记 RNA，B项这一判断正确。\nC【错】图题说明剩余灶与 EdU 带相邻，不是完全远离\nD【错】95.6% MLH1 灶与 EdU 带共定位，说明二者相关",
+    "explanation_parts": [
+      "A【对】MLH1 是拟南芥 I 类交叉的标记，故A项正确。",
+      "B【对】EdU 掺入新合成 DNA，不标记 RNA，B项这一判断正确。",
+      "C【错】图题说明剩余灶与 EdU 带相邻，不是完全远离",
+      "D【错】95.6% MLH1 灶与 EdU 带共定位，说明二者相关"
+    ],
+    "paper": "Hernández Sánchez-Rebato M, et al. (2024) PLoS Genetics",
+    "doi": "10.1371/journal.pgen.1011197",
+    "pmcid": "PMC11280534",
+    "fig_ref": "Fig 6",
+    "image": "assets/lit/M4a_meiosis_fig6.png",
+    "caption": "野生型拟南芥粗线期细胞中 EdU 标记的 DNA 合成带与 MLH1 标记的 I 类交叉共定位；柱状图显示 95.6% 共定位。",
+    "credit": "图源：Hernández Sánchez-Rebato et al., PLoS Genetics 2024, Fig 6；CC BY 4.0；DOI: 10.1371/journal.pgen.1011197"
+  },
+  {
+    "n": 57,
+    "module": 4,
+    "source": "literature",
+    "cluster_id": "L7",
+    "story": "小明想用“DAPI＋EdU＋MLH1”三色套餐给每个交叉发证，结果发现还有 4.4% 只能办“邻居证”。",
+    "question": "小明想用“DAPI＋EdU＋MLH1”三色套餐给每个交叉发证，结果发现还有 4.4% 只能办“邻居证”。 关于结论与对照，判断：",
+    "opts": [
+      "EdU 只在 S 期掺入，粗线期细胞不会掺入 EdU。",
+      "每个 MLH1 灶都精确对应一个 EdU 灶。",
+      "MLH1 抗体检测的是蛋白质定位。",
+      "该实验支持 I 类交叉形成伴随修复性 DNA 合成。"
+    ],
+    "ans": "FFTT",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "EdU 只在 S 期掺入，粗线期细胞不会掺入 EdU。",
+        "answer": false
+      },
+      {
+        "label": "B",
+        "text": "每个 MLH1 灶都精确对应一个 EdU 灶。",
+        "answer": false
+      },
+      {
+        "label": "C",
+        "text": "MLH1 抗体检测的是蛋白质定位。",
+        "answer": true
+      },
+      {
+        "label": "D",
+        "text": "该实验支持 I 类交叉形成伴随修复性 DNA 合成。",
+        "answer": true
+      }
+    ],
+    "explanation": "A【错】粗线期可发生修复性 DNA 合成，EdU 可掺入粗线期细胞\nB【错】95.6% 共定位，其余相邻，并非每个都精确对应一个 EdU 灶\nC【对】MLH1 免疫荧光检测的是 MLH1 蛋白在染色体上的定位\nD【对】MLH1 与 EdU 带高度共定位，支持交叉与修复性 DNA 合成相关",
+    "explanation_parts": [
+      "A【错】粗线期可发生修复性 DNA 合成，EdU 可掺入粗线期细胞",
+      "B【错】95.6% 共定位，其余相邻，并非每个都精确对应一个 EdU 灶",
+      "C【对】MLH1 免疫荧光检测的是 MLH1 蛋白在染色体上的定位",
+      "D【对】MLH1 与 EdU 带高度共定位，支持交叉与修复性 DNA 合成相关"
+    ],
+    "paper": "Hernández Sánchez-Rebato M, et al. (2024) PLoS Genetics",
+    "doi": "10.1371/journal.pgen.1011197",
+    "pmcid": "PMC11280534",
+    "fig_ref": "Fig 6",
+    "image": "assets/lit/M4a_meiosis_fig6.png",
+    "caption": "野生型拟南芥粗线期细胞中 EdU 标记的 DNA 合成带与 MLH1 标记的 I 类交叉共定位；柱状图显示 95.6% 共定位。",
+    "credit": "图源：Hernández Sánchez-Rebato et al., PLoS Genetics 2024, Fig 6；CC BY 4.0；DOI: 10.1371/journal.pgen.1011197"
+  },
+  {
+    "n": 58,
+    "module": 4,
+    "source": "bank",
+    "cluster_id": null,
+    "story": "小明把基因组测序产物当拼图，研究组装质量。",
+    "question": "小明把基因组测序产物当拼图，研究组装质量。 研究者对某新物种进行全基因组测序与拼接。根据以上信息，判断以下陈述的正误。",
+    "opts": [
+      "Contig N50 越大通常表示拼接连续性越好",
+      "测序覆盖度越高，拼接错误一定越多",
+      "重复序列是基因组拼接的主要难点之一",
+      "长读长测序有助于跨越重复区，提升拼接质量"
+    ],
+    "ans": "TFTT",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "Contig N50 越大通常表示拼接连续性越好",
+        "answer": true
+      },
+      {
+        "label": "B",
+        "text": "测序覆盖度越高，拼接错误一定越多",
+        "answer": false
+      },
+      {
+        "label": "C",
+        "text": "重复序列是基因组拼接的主要难点之一",
+        "answer": true
+      },
+      {
+        "label": "D",
+        "text": "长读长测序有助于跨越重复区，提升拼接质量",
+        "answer": true
+      }
+    ],
+    "explanation": "A【对】依据：N50 反映拼接片段的长度分布，越大说明连续性越好。\nB【错】错因：适度提高覆盖度有助于纠错，覆盖度与错误率并非单调正相关。\nC【对】依据：长重复序列使读段定位不唯一，导致拼接图产生歧义与断裂。\nD【对】依据：长读段可跨越整个重复单元，明确两侧连接关系，显著改善拼接。",
+    "explanation_parts": [],
+    "bank_id": null,
+    "paper": null,
+    "doi": null
+  },
+  {
+    "n": 59,
+    "module": 4,
+    "source": "bank",
+    "cluster_id": null,
+    "story": "小明给增强子发遥控器，看基因转录。",
+    "question": "小明给增强子发遥控器，看基因转录。 增强子是一类能显著增强基因转录效率的 DNA 调控元件。根据以上信息，判断以下陈述的正误。",
+    "opts": [
+      "增强子直接结合 RNA 聚合酶并启动转录",
+      "增强子可位于基因上游或下游，作用一般无方向性",
+      "增强子可在距启动子数千碱基对的位置发挥作用",
+      "增强子无组织特异性，在所有细胞中激活全部基因"
+    ],
+    "ans": "FTTF",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "增强子直接结合 RNA 聚合酶并启动转录",
+        "answer": false
+      },
+      {
+        "label": "B",
+        "text": "增强子可位于基因上游或下游，作用一般无方向性",
+        "answer": true
+      },
+      {
+        "label": "C",
+        "text": "增强子可在距启动子数千碱基对的位置发挥作用",
+        "answer": true
+      },
+      {
+        "label": "D",
+        "text": "增强子无组织特异性，在所有细胞中激活全部基因",
+        "answer": false
+      }
+    ],
+    "explanation": "A【错】错因：增强子结合特异性转录因子，经成环与启动子区复合物互作，不直接结合聚合酶。\nB【对】依据：增强子位置灵活，上游、下游甚至内含子中均可存在，且倒置后通常仍有活性。\nC【对】依据：增强子可远距离（数千乃至上百万碱基对）调控靶基因，经 DNA 成环接近启动子。\nD【错】错因：增强子活性依赖细胞特异的转录因子组合，具有显著的组织与时空特异性。",
+    "explanation_parts": [],
+    "bank_id": null,
+    "paper": null,
+    "doi": null
+  },
+  {
+    "n": 60,
+    "module": 4,
+    "source": "bank",
+    "cluster_id": null,
+    "story": "小明量身高肤色，琢磨数量性状。",
+    "question": "小明量身高肤色，琢磨数量性状。 人类身高、肤色等性状表现为连续变异。根据以上信息，判断以下陈述的正误。",
+    "opts": [
+      "环境因素对数量性状的表现有显著影响",
+      "数量性状的后代分离比符合典型的孟德尔比例",
+      "数量性状的变异在群体中呈连续的正态分布",
+      "数量性状通常由多对微效基因共同控制"
+    ],
+    "ans": "TFTT",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "环境因素对数量性状的表现有显著影响",
+        "answer": true
+      },
+      {
+        "label": "B",
+        "text": "数量性状的后代分离比符合典型的孟德尔比例",
+        "answer": false
+      },
+      {
+        "label": "C",
+        "text": "数量性状的变异在群体中呈连续的正态分布",
+        "answer": true
+      },
+      {
+        "label": "D",
+        "text": "数量性状通常由多对微效基因共同控制",
+        "answer": true
+      }
+    ],
+    "explanation": "A【对】依据：表现型=基因型+环境，营养、光照等环境因素显著影响数量性状。\nB【错】错因：多基因累加与环境作用使后代呈连续变异，不出现孟德尔式离散比例。\nC【对】依据：多对基因与环境共同作用的结果使群体表型呈钟形正态分布。\nD【对】依据：多基因假说认为数量性状由多对等效微效基因累加作用决定。",
+    "explanation_parts": [],
+    "bank_id": null,
+    "paper": null,
+    "doi": null
+  },
+  {
+    "n": 61,
+    "module": 4,
+    "source": "bank",
+    "cluster_id": null,
+    "story": "小明用秋水仙素给西瓜加倍，想种四倍体。",
+    "question": "小明用秋水仙素给西瓜加倍，想种四倍体。 用秋水仙素处理二倍体西瓜幼苗可获得四倍体植株。根据以上信息，判断以下陈述的正误。",
+    "opts": [
+      "多倍体植株一般茎秆粗壮、果实较大",
+      "秋水仙素抑制纺锤体形成，使染色体数目加倍",
+      "单倍体植株都只含一个染色体组",
+      "四倍体与二倍体杂交产生的三倍体高度不育"
+    ],
+    "ans": "TTFT",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "多倍体植株一般茎秆粗壮、果实较大",
+        "answer": true
+      },
+      {
+        "label": "B",
+        "text": "秋水仙素抑制纺锤体形成，使染色体数目加倍",
+        "answer": true
+      },
+      {
+        "label": "C",
+        "text": "单倍体植株都只含一个染色体组",
+        "answer": false
+      },
+      {
+        "label": "D",
+        "text": "四倍体与二倍体杂交产生的三倍体高度不育",
+        "answer": true
+      }
+    ],
+    "explanation": "A【对】依据：多倍体细胞体积大、有机物含量高，常表现为茎粗、叶大、果实种子较大。\nB【对】依据：秋水仙素阻止纺锤丝形成，染色体复制后不能分向两极，细胞染色体加倍。\nC【错】错因：单倍体指含本物种配子染色体数的个体，四倍体的单倍体含两个染色体组。\nD【对】依据：三倍体减数分裂时染色体联会紊乱，不能形成正常配子，故高度不育（无子西瓜原理）。\n【通法】判断“几倍体”看体细胞含几个染色体组；单倍体＝含本物种配子染色体数的个体（未必只有一套，如四倍体的单倍体含 2 个染色体组）。秋水仙素作用于细胞分裂前期、抑制纺锤体形成，使已复制的染色体不能分向两极而加倍。",
+    "explanation_parts": [],
+    "bank_id": null,
+    "paper": null,
+    "doi": null
+  },
+  {
+    "n": 62,
+    "module": 4,
+    "source": "bank",
+    "cluster_id": null,
+    "story": "小明跟达尔文地雀学地理隔离，脑补物种形成。",
+    "question": "小明跟达尔文地雀学地理隔离，脑补物种形成。 达尔文地雀由共同祖先经地理隔离后演化为多个物种。根据以上信息，判断以下陈述的正误。",
+    "opts": [
+      "生殖隔离是新物种形成的标志",
+      "地理隔离使不同种群间基因交流中断，各自独立进化",
+      "地理隔离必然导致生殖隔离的形成",
+      "多倍体的形成可以不经过地理隔离而瞬间产生新物种"
+    ],
+    "ans": "TTFT",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "生殖隔离是新物种形成的标志",
+        "answer": true
+      },
+      {
+        "label": "B",
+        "text": "地理隔离使不同种群间基因交流中断，各自独立进化",
+        "answer": true
+      },
+      {
+        "label": "C",
+        "text": "地理隔离必然导致生殖隔离的形成",
+        "answer": false
+      },
+      {
+        "label": "D",
+        "text": "多倍体的形成可以不经过地理隔离而瞬间产生新物种",
+        "answer": true
+      }
+    ],
+    "explanation": "A【对】依据：当种群间不能交配或后代不育时，基因库彻底分开，新物种形成。\nB【对】依据：地理屏障阻断基因流，不同环境的选择与漂变使种群分化积累。\nC【错】错因：地理隔离只是促进分化，若分化不足，重新接触后仍可基因交流。\nD【对】依据：多倍体与二倍体亲本杂交后代不育，立即产生生殖隔离，属同域成种。",
+    "explanation_parts": [],
+    "bank_id": null,
+    "paper": null,
+    "doi": null
+  },
+  {
+    "n": 63,
+    "module": 4,
+    "source": "bank",
+    "cluster_id": null,
+    "story": "小明把泛基因组当图参考，找结构变异。",
+    "question": "小明把泛基因组当图参考，找结构变异。 比较不同物种基因组可揭示功能重要的序列。根据以上信息，判断以下陈述的正误。",
+    "opts": [
+      "序列保守程度与功能重要性完全无关",
+      "基因家族扩张与收缩可反映物种的适应性演化",
+      "共线性（synteny）分析可追溯染色体片段的演化重排",
+      "跨物种保守的非编码序列可能是调控元件"
+    ],
+    "ans": "FTTT",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "序列保守程度与功能重要性完全无关",
+        "answer": false
+      },
+      {
+        "label": "B",
+        "text": "基因家族扩张与收缩可反映物种的适应性演化",
+        "answer": true
+      },
+      {
+        "label": "C",
+        "text": "共线性（synteny）分析可追溯染色体片段的演化重排",
+        "answer": true
+      },
+      {
+        "label": "D",
+        "text": "跨物种保守的非编码序列可能是调控元件",
+        "answer": true
+      }
+    ],
+    "explanation": "A【错】错因：保守性正是功能约束的标志，二者密切相关，这是比较基因组学的核心逻辑。\nB【对】依据：如嗅觉受体基因家族在不同哺乳动物中的扩张收缩与环境适应相关。\nC【对】依据：共线性区块的断裂与重排记录了倒位、易位等染色体演化事件。\nD【对】依据：纯化选择使功能重要的非编码序列（如增强子）在物种间保持保守。",
+    "explanation_parts": [],
+    "bank_id": null,
+    "paper": null,
+    "doi": null
+  },
+  {
+    "n": 64,
+    "module": 4,
+    "source": "literature",
+    "cluster_id": "L8",
+    "story": "小明把酵母的“果胶酶家谱”和细菌家谱叠在一起，惊呼：这俩肯定有地下交易！",
+    "question": "小明把酵母的“果胶酶家谱”和细菌家谱叠在一起，惊呼：这俩肯定有地下交易！ 关于图 4A 的果胶裂解酶系统树，判断：",
+    "opts": [
+      "图 A 说明所有 Pichia 果胶裂解酶都来自垂直遗传。",
+      "图 A 右侧显示 P. eremophila 果胶裂解酶预测有信号肽、定位细胞外。",
+      "Pichia 果胶裂解酶序列与细菌序列聚在一起，提示水平基因转移。",
+      "图 A 展示 P. eremophila/P. kluyveri 果胶裂解酶与最近缘序列的系统树。"
+    ],
+    "ans": "FTTT",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "图 A 说明所有 Pichia 果胶裂解酶都来自垂直遗传。",
+        "answer": false
+      },
+      {
+        "label": "B",
+        "text": "图 A 右侧显示 P. eremophila 果胶裂解酶预测有信号肽、定位细胞外。",
+        "answer": true
+      },
+      {
+        "label": "C",
+        "text": "Pichia 果胶裂解酶序列与细菌序列聚在一起，提示水平基因转移。",
+        "answer": true
+      },
+      {
+        "label": "D",
+        "text": "图 A 展示 P. eremophila/P. kluyveri 果胶裂解酶与最近缘序列的系统树。",
+        "answer": true
+      }
+    ],
+    "explanation": "A【错】图 A 提示部分 Pichia 果胶裂解酶与细菌序列聚类，存在水平转移\nB【对】图 A 下方 SignalP 曲线和 localization 预测为 extracellular\nC【对】图 A 中橙色 Pichia 分支嵌在绿色细菌分支中，提示 HGT\nD【对】图 A 为 P. eremophila/P. kluyveri 果胶裂解酶及最近缘序列的系统树",
+    "explanation_parts": [
+      "A【错】图 A 提示部分 Pichia 果胶裂解酶与细菌序列聚类，存在水平转移",
+      "B【对】图 A 下方 SignalP 曲线和 localization 预测为 extracellular",
+      "C【对】图 A 中橙色 Pichia 分支嵌在绿色细菌分支中，提示 HGT",
+      "D【对】图 A 为 P. eremophila/P. kluyveri 果胶裂解酶及最近缘序列的系统树"
+    ],
+    "paper": "Gonçalves C, et al. (2024) PLoS Biology",
+    "doi": "10.1371/journal.pbio.3002832",
+    "pmcid": "PMC11449361",
+    "fig_ref": "Fig 4",
+    "image": "assets/lit/M4b_yeast_fig4.png",
+    "caption": "仙人掌相关酵母果胶酶/鼠李半乳糖醛酸酶的基因复制与水平基因转移；信号肽预测显示细胞外定位。",
+    "credit": "图源：Gonçalves et al., PLoS Biology 2024, Fig 4；CC BY 4.0；DOI: 10.1371/journal.pbio.3002832"
+  },
+  {
+    "n": 65,
+    "module": 4,
+    "source": "literature",
+    "cluster_id": "L8",
+    "story": "小明给 1154 个酵母基因组发“仙人掌居民证”，查谁偷偷带了鼠李半乳糖醛酸酶。",
+    "question": "小明给 1154 个酵母基因组发“仙人掌居民证”，查谁偷偷带了鼠李半乳糖醛酸酶。 关于图 4B 的分布与定位，判断：",
+    "opts": [
+      "该酶只存在于所有非仙人掌酵母中。",
+      "图 B 统计了 1,154 个酵母基因组中鼠李半乳糖醛酸内切酶的分布。",
+      "Phaffomyces 物种存在鼠李半乳糖醛酸内切酶的重复事件。",
+      "P. opuntiae 的鼠李半乳糖醛酸酶预测为细胞内定位。"
+    ],
+    "ans": "FTTF",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "该酶只存在于所有非仙人掌酵母中。",
+        "answer": false
+      },
+      {
+        "label": "B",
+        "text": "图 B 统计了 1,154 个酵母基因组中鼠李半乳糖醛酸内切酶的分布。",
+        "answer": true
+      },
+      {
+        "label": "C",
+        "text": "Phaffomyces 物种存在鼠李半乳糖醛酸内切酶的重复事件。",
+        "answer": true
+      },
+      {
+        "label": "D",
+        "text": "P. opuntiae 的鼠李半乳糖醛酸酶预测为细胞内定位。",
+        "answer": false
+      }
+    ],
+    "explanation": "A【错】图 B 显示该酶在部分酵母中存在，并非只存在于非仙人掌酵母\nB【对】图题说明统计 1,154 个酵母基因组中该酶的有无\nC【对】图 B 右侧系统树显示 Phaffomyces 分支存在重复事件\nD【错】图 B 下方预测显示 P. opuntiae 该酶为 extracellular，概率 0.864",
+    "explanation_parts": [
+      "A【错】图 B 显示该酶在部分酵母中存在，并非只存在于非仙人掌酵母",
+      "B【对】图题说明统计 1,154 个酵母基因组中该酶的有无",
+      "C【对】图 B 右侧系统树显示 Phaffomyces 分支存在重复事件",
+      "D【错】图 B 下方预测显示 P. opuntiae 该酶为 extracellular，概率 0.864"
+    ],
+    "paper": "Gonçalves C, et al. (2024) PLoS Biology",
+    "doi": "10.1371/journal.pbio.3002832",
+    "pmcid": "PMC11449361",
+    "fig_ref": "Fig 4",
+    "image": "assets/lit/M4b_yeast_fig4.png",
+    "caption": "仙人掌相关酵母果胶酶/鼠李半乳糖醛酸酶的基因复制与水平基因转移；信号肽预测显示细胞外定位。",
+    "credit": "图源：Gonçalves et al., PLoS Biology 2024, Fig 4；CC BY 4.0；DOI: 10.1371/journal.pbio.3002832"
+  },
+  {
+    "n": 66,
+    "module": 4,
+    "source": "literature",
+    "cluster_id": "L8",
+    "story": "小明写《酵母如何啃仙人掌》剧本，非说所有酵母都走同一条“细菌快递”路线。",
+    "question": "小明写《酵母如何啃仙人掌》剧本，非说所有酵母都走同一条“细菌快递”路线。 关于该文献的进化结论，判断：",
+    "opts": [
+      "所有仙人掌相关酵母都通过同一水平转移事件获得相同酶。",
+      "仙人掌相关酵母的趋同进化不只有一种遗传路径。",
+      "水平基因转移可让酵母获得植物细胞壁降解酶。",
+      "P. eremophila 的果胶裂解酶最可能来自真菌垂直遗传。"
+    ],
+    "ans": "FTTF",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "所有仙人掌相关酵母都通过同一水平转移事件获得相同酶。",
+        "answer": false
+      },
+      {
+        "label": "B",
+        "text": "仙人掌相关酵母的趋同进化不只有一种遗传路径。",
+        "answer": true
+      },
+      {
+        "label": "C",
+        "text": "水平基因转移可让酵母获得植物细胞壁降解酶。",
+        "answer": true
+      },
+      {
+        "label": "D",
+        "text": "P. eremophila 的果胶裂解酶最可能来自真菌垂直遗传。",
+        "answer": false
+      }
+    ],
+    "explanation": "A【错】不同物种/酶的系统树与复制事件显示路径不唯一\nB【对】文献显示既有 HGT，也有基因复制等不同路径\nC【对】图 A 的细菌—酵母聚类支持 HGT 获得植物细胞壁降解酶，故C项判断正确。\nD【错】图 A 提示其与细菌序列聚类，更符合水平基因转移",
+    "explanation_parts": [
+      "A【错】不同物种/酶的系统树与复制事件显示路径不唯一",
+      "B【对】文献显示既有 HGT，也有基因复制等不同路径",
+      "C【对】图 A 的细菌—酵母聚类支持 HGT 获得植物细胞壁降解酶，故C项判断正确。",
+      "D【错】图 A 提示其与细菌序列聚类，更符合水平基因转移"
+    ],
+    "paper": "Gonçalves C, et al. (2024) PLoS Biology",
+    "doi": "10.1371/journal.pbio.3002832",
+    "pmcid": "PMC11449361",
+    "fig_ref": "Fig 4",
+    "image": "assets/lit/M4b_yeast_fig4.png",
+    "caption": "仙人掌相关酵母果胶酶/鼠李半乳糖醛酸酶的基因复制与水平基因转移；信号肽预测显示细胞外定位。",
+    "credit": "图源：Gonçalves et al., PLoS Biology 2024, Fig 4；CC BY 4.0；DOI: 10.1371/journal.pbio.3002832"
+  },
+  {
+    "n": 67,
+    "module": 4,
+    "source": "bank",
+    "cluster_id": null,
+    "story": "小明比对保守元件，想找功能DNA。",
+    "question": "小明比对保守元件，想找功能DNA。 研究者根据多种特征构建了若干生物的系统发育树。根据以上信息，判断以下陈述的正误。",
+    "opts": [
+      "系统发育树上分支点代表两类群的最近共同祖先",
+      "同源结构（如人臂、鸟翼、鲸鳍的骨骼模式）可作为共同祖先的证据",
+      "分子数据（如 DNA 序列）可用于构建系统发育树",
+      "形态相似的生物一定具有较近的亲缘关系"
+    ],
+    "ans": "TTTF",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "系统发育树上分支点代表两类群的最近共同祖先",
+        "answer": true
+      },
+      {
+        "label": "B",
+        "text": "同源结构（如人臂、鸟翼、鲸鳍的骨骼模式）可作为共同祖先的证据",
+        "answer": true
+      },
+      {
+        "label": "C",
+        "text": "分子数据（如 DNA 序列）可用于构建系统发育树",
+        "answer": true
+      },
+      {
+        "label": "D",
+        "text": "形态相似的生物一定具有较近的亲缘关系",
+        "answer": false
+      }
+    ],
+    "explanation": "A【对】依据：分支点（节点）表示谱系分歧事件，对应两类群的最近共同祖先。\nB【对】依据：同源器官结构相似、功能不同，说明源自共同祖先，是经典进化证据。\nC【对】依据：序列差异可量化分歧程度，分子系统学已成为构建发育树的主要手段。\nD【错】错因：趋同进化可使亲缘关系远的生物形态相似（如鲨鱼与海豚），需区分同源与同功。",
+    "explanation_parts": [],
+    "bank_id": null,
+    "paper": null,
+    "doi": null
+  },
+  {
+    "n": 68,
+    "module": 4,
+    "source": "bank",
+    "cluster_id": null,
+    "story": "小明给系统树剪枝，差点把并系群当单系。",
+    "question": "小明给系统树剪枝，差点把并系群当单系。 研究者将新测定的蛋白序列与数据库序列进行比对以推测功能。根据以上信息，判断以下陈述的正误。",
+    "opts": [
+      "序列比对结果不受空位罚分设置的影响",
+      "BLOSUM/PAM 矩阵用于评估氨基酸替换的得分",
+      "比对得分越高，两条序列亲缘关系或功能相似性越可能接近",
+      "BLAST 是一种常用的快速局部序列比对工具"
+    ],
+    "ans": "FTTT",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "序列比对结果不受空位罚分设置的影响",
+        "answer": false
+      },
+      {
+        "label": "B",
+        "text": "BLOSUM/PAM 矩阵用于评估氨基酸替换的得分",
+        "answer": true
+      },
+      {
+        "label": "C",
+        "text": "比对得分越高，两条序列亲缘关系或功能相似性越可能接近",
+        "answer": true
+      },
+      {
+        "label": "D",
+        "text": "BLAST 是一种常用的快速局部序列比对工具",
+        "answer": true
+      }
+    ],
+    "explanation": "A【错】错因：空位开放与延伸罚分直接影响比对方式与结果，是重要参数。\nB【对】依据：替换矩阵基于氨基酸理化性质与观测频率，给不同替换赋予得分。\nC【对】依据：显著比对提示同源性，可作为功能与进化关系推断的证据。\nD【对】依据：BLAST 通过短词匹配延伸实现高速局部比对，是功能注释的基础工具。",
+    "explanation_parts": [],
+    "bank_id": null,
+    "paper": null,
+    "doi": null
+  },
+  {
+    "n": 69,
+    "module": 4,
+    "source": "bank",
+    "cluster_id": null,
+    "story": "小明拿序列比对当找茬游戏，查同源。",
+    "question": "小明拿序列比对当找茬游戏，查同源。 少数个体迁移到新岛屿建立小种群，其后代某些基因频率与原种群差异显著。根据以上信息，判断以下陈述的正误。",
+    "opts": [
+      "奠基者效应是遗传漂变的一种形式，小种群中基因频率随机波动大",
+      "种群越大，遗传漂变的影响越显著",
+      "遗传漂变总是使有利基因频率升高",
+      "遗传漂变使基因频率发生定向改变，是适应性进化的动力"
+    ],
+    "ans": "TFFF",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "奠基者效应是遗传漂变的一种形式，小种群中基因频率随机波动大",
+        "answer": true
+      },
+      {
+        "label": "B",
+        "text": "种群越大，遗传漂变的影响越显著",
+        "answer": false
+      },
+      {
+        "label": "C",
+        "text": "遗传漂变总是使有利基因频率升高",
+        "answer": false
+      },
+      {
+        "label": "D",
+        "text": "遗传漂变使基因频率发生定向改变，是适应性进化的动力",
+        "answer": false
+      }
+    ],
+    "explanation": "A【对】依据：少数奠基者只携带原种群部分基因，抽样误差使新种群基因频率随机偏离。\nB【错】错因：漂变强度与种群大小成反比，种群越小漂变越显著。\nC【错】错因：漂变随机改变基因频率，有利基因也可能因漂变而丢失。\nD【错】错因：漂变是随机的、不定向的，不同于自然选择的定向作用。",
+    "explanation_parts": [],
+    "bank_id": null,
+    "paper": null,
+    "doi": null
+  },
+  {
+    "n": 70,
+    "module": 4,
+    "source": "bank",
+    "cluster_id": null,
+    "story": "小明在孤岛看奠基者效应，数基因频率。",
+    "question": "小明在孤岛看奠基者效应，数基因频率。 某理想种群中，某常染色体隐性遗传病发病率为 1/10000。根据以上信息，判断以下陈述的正误。",
+    "opts": [
+      "隐性基因频率为 1/100，携带者频率约为 2%",
+      "近亲婚配会改变该种群的基因频率",
+      "哈迪-温伯格平衡要求种群足够大、随机交配、无突变和选择",
+      "在遗传平衡种群中，基因频率每代都会改变"
+    ],
+    "ans": "TFTF",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "隐性基因频率为 1/100，携带者频率约为 2%",
+        "answer": true
+      },
+      {
+        "label": "B",
+        "text": "近亲婚配会改变该种群的基因频率",
+        "answer": false
+      },
+      {
+        "label": "C",
+        "text": "哈迪-温伯格平衡要求种群足够大、随机交配、无突变和选择",
+        "answer": true
+      },
+      {
+        "label": "D",
+        "text": "在遗传平衡种群中，基因频率每代都会改变",
+        "answer": false
+      }
+    ],
+    "explanation": "A【对】依据：aa=1/10000，故 a 频率 q=1/100，携带者 2pq≈2×1×0.01≈2%。\nB【错】错因：近亲婚配改变的是基因型频率（纯合子增多），不改变基因频率。\nC【对】依据：五大前提（大种群、随机交配、无突变、无迁移、无选择）同时满足才保持平衡。\nD【错】错因：遗传平衡的核心是基因频率与基因型频率世代保持不变。",
+    "explanation_parts": [],
+    "bank_id": null,
+    "paper": null,
+    "doi": null
+  },
+  {
+    "n": 71,
+    "module": 4,
+    "source": "bank",
+    "cluster_id": null,
+    "story": "小明用Hardy-Weinberg算隐性病频率，结果算盘打歪。",
+    "question": "小明用Hardy-Weinberg算隐性病频率，结果算盘打歪。 研究者用 RNA-seq 比较肿瘤组织与正常组织的基因表达差异。根据以上信息，判断以下陈述的正误。",
+    "opts": [
+      "差异表达分析需进行标准化以消除测序深度等偏差",
+      "测序读数（reads）比对到基因上的数量可反映其表达水平",
+      "RNA-seq 只能检测已知基因，无法发现新的转录本",
+      "RNA-seq 通过将 RNA 反转录为 cDNA 后测序来定量基因表达"
+    ],
+    "ans": "TTFT",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "差异表达分析需进行标准化以消除测序深度等偏差",
+        "answer": true
+      },
+      {
+        "label": "B",
+        "text": "测序读数（reads）比对到基因上的数量可反映其表达水平",
+        "answer": true
+      },
+      {
+        "label": "C",
+        "text": "RNA-seq 只能检测已知基因，无法发现新的转录本",
+        "answer": false
+      },
+      {
+        "label": "D",
+        "text": "RNA-seq 通过将 RNA 反转录为 cDNA 后测序来定量基因表达",
+        "answer": true
+      }
+    ],
+    "explanation": "A【对】依据：TPM/FPKM 等标准化校正基因长度与测序深度，使样本间可比。\nB【对】依据：表达量高的基因产生更多 reads，计数是表达定量的基础。\nC【错】错因：RNA-seq 不依赖探针，可通过从头拼接发现新转录本与新剪接异构体。\nD【对】依据：提取的 RNA 经片段化、反转录建库测序，是转录组定量的主流方法。",
+    "explanation_parts": [],
+    "bank_id": null,
+    "paper": null,
+    "doi": null
+  },
+  {
+    "n": 72,
+    "module": 4,
+    "source": "bank",
+    "cluster_id": null,
+    "story": "小明给RNA-seq数据排序，追差异表达。",
+    "question": "小明给RNA-seq数据排序，追差异表达。 果蝇中灰身（B）对黑身（b）为显性，长翅（V）对残翅（v）为显性，两对基因位于同一对常染色体上。根据以上信息，判断以下陈述的正误。",
+    "opts": [
+      "位于同一染色体上的基因在遗传时完全不能发生重组",
+      "完全连锁时，BbVv 个体只产生两种比例相等的配子",
+      "交换值越大，说明两基因在染色体上的距离越远",
+      "交换值可以超过 50%"
+    ],
+    "ans": "FTTF",
+    "subQuestions": [
+      {
+        "label": "A",
+        "text": "位于同一染色体上的基因在遗传时完全不能发生重组",
+        "answer": false
+      },
+      {
+        "label": "B",
+        "text": "完全连锁时，BbVv 个体只产生两种比例相等的配子",
+        "answer": true
+      },
+      {
+        "label": "C",
+        "text": "交换值越大，说明两基因在染色体上的距离越远",
+        "answer": true
+      },
+      {
+        "label": "D",
+        "text": "交换值可以超过 50%",
+        "answer": false
+      }
+    ],
+    "explanation": "A【错】错因：同源染色体非姐妹染色单体间的交换可使连锁基因发生重组。\nB【对】依据：完全连锁（如雄果蝇）不发生交换，BbVv 只产生 BV 和 bv 两种配子。\nC【对】依据：交换值与基因间距离成正比，是绘制遗传图谱的依据。\nD【错】错因：交换值最大为 50%，此时与独立遗传无法区分，不会超过 50%。",
+    "explanation_parts": [],
+    "bank_id": null,
+    "paper": null,
+    "doi": null
+  }
+]
