@@ -3,7 +3,7 @@
 """Q80 批次自审脚本：对 data/questions/ 中全部题目执行机械规则校验。
 检查项（对应规范）：
   R8 字段完整性 / label 连续 / answer 布尔
-  R5 正确项 1-3 个 / 无效选项表述 / 选项包含关系
+  R5 正确项 0-4 个（允许全T/全F）/ 无效选项表述 / 选项包含关系
   D2 题干 15-80 字
   D3 选项 8-60 字、最长/最短 ≤ 2.5 倍、正误项平均长度差
   D4 解析逐项 A【对】/B【错】覆盖、单项 20-60 字、整题 120-320 字、与标答一致
@@ -33,9 +33,7 @@ def check(qid, q, tag):
     if len(sq) != 4 or [s["label"] for s in sq] != ["A", "B", "C", "D"]:
         issues.append(("FAIL", qid, "label 不连续或项数≠4"))
         return
-    n_true = sum(1 for s in sq if s["answer"] is True)
-    if not 1 <= n_true <= 3:
-        issues.append(("FAIL", qid, f"正确项数 {n_true} 越界"))
+    # R5（v1.3）：四选项 MTF 允许 0–4 个正确项，全T/全F合法；不再做数量越界拦截。
 
     # D2 题干
     if len(stem) < 15:
