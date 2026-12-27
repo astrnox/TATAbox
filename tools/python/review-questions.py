@@ -289,7 +289,7 @@ def ai_fix(q, reason):
         "6. 答案科学正确，与题干一致\n"
     )
     if is_multi:
-        prompt += '7. 多重判断题：answer 为对象 {"A":true,"B":false,"C":true,"D":false}，正确选项2-3个\n'
+        prompt += '7. 多重判断题：answer 为对象 {"A":true,"B":false,"C":true,"D":false}，正确选项可为0-4个（含全T/全F）\n'
     else:
         prompt += '7. 单选题：answer 为单个字母 "A"/"B"/"C"/"D"\n'
     prompt += (

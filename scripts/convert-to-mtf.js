@@ -1,6 +1,6 @@
 /**
  * TATABOX — 题目转换脚本
- * 将非高考难度的"伪MTF"题目（仅1个正确选项）转为真正的多项判断题（2-3个正确）
+ * 将非高考难度的"伪MTF"题目（仅1个正确选项）转为真正的多项判断题（允许0-4个正确，含全T/全F）
  * 使用 Metaso API 进行 AI 改写
  *
  * 用法：
@@ -64,7 +64,7 @@ async function convertQuestion(q, retryCount = 0) {
 要求：
 1. 保持原题考查的生物学知识点不变
 2. 题干可适当调整以适应多项判断的语境
-3. 生成4个独立的判断语句，其中2-3个为正确（√），1-2个为错误（×）
+3. 生成4个独立的判断语句，正确项可为0-4个（含全T/全F），每个陈述均需独立可判
 4. 每个判断语句应考查该知识点的不同方面，避免简单否定
 5. 错误语句应具有迷惑性，针对常见误区
 6. 解析需详细说明每个判断对错的原因（≥100字）
@@ -141,16 +141,7 @@ ${originalSubs}
       throw new Error('AI 返回格式不正确：缺少 question 或 sub_questions');
     }
 
-    // 统计正确/错误数量
-    const trueCount = converted.sub_questions.filter(s => s.answer === true).length;
-    if (trueCount < 2 || trueCount > 3) {
-      if (retryCount < MAX_RETRIES) {
-        log(`  ⚠ 题目 ${q.id} 正确项数=${trueCount}，重试 ${retryCount + 1}/${MAX_RETRIES}`);
-        return convertQuestion(q, retryCount + 1);
-      }
-      log(`  ⚠ 题目 ${q.id} 正确项数=${trueCount}，已达重试上限，接受当前结果`);
-    }
-
+    // v1.3：四选项 MTF 允许 0-4 个正确项（含全T/全F），不再按数量重试。
     // 构建 answer 字段
     const answerStr = converted.sub_questions.map(s => `${s.label}:${s.answer ? 'T' : 'F'}`).join(',');
 
