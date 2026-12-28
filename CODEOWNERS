@@ -4,10 +4,16 @@
 # 有外部维护者后，再把此处升级为强制非作者 review。
 
 /js/core/question-model.js @astrnox
+/js/core/answer-regrade.js @astrnox
 /js/core/loader.js @astrnox
 /scripts/build-league-pool.js @astrnox
 /scripts/build-data-stats.js @astrnox
 /scripts/build-real-papers.js @astrnox
+/scripts/build-official-fixtures.js @astrnox
+/scripts/verify-official-answers.js @astrnox
+/scripts/apply-answer-changes.js @astrnox
+/scripts/verify-answer-changes.js @astrnox
+/scripts/data-snapshot.js @astrnox
 /scripts/verify-manifest-anchor.js @astrnox
 /scripts/verify-claims.js @astrnox
 /scripts/verify-rights.js @astrnox

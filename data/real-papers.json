@@ -40,20 +40,14 @@
       "title": "2025 年全国中学生生物学联赛试题",
       "format": "mtf-72",
       "supported": true,
-      "complete": false,
+      "complete": true,
       "expected_count": 72,
-      "actual_count": 67,
+      "actual_count": 72,
       "voided_count": 0,
-      "missing_question_nos": [
-        17,
-        20,
-        45,
-        48,
-        53
-      ],
+      "missing_question_nos": [],
       "official_notice_url": "https://www.czs.org.cn/swjs/lsstxz/art/2025/art_b153fd076f3f4fe282acfc333c4d4ab6.html",
       "answer_status": "final",
-      "reason": "题池整理中：当前 67/72 题，补齐后才可开考",
+      "reason": "",
       "questions": [
         {
           "id": "M2-01-9f6d07b7dc64",
@@ -66,6 +60,17 @@
             "D": false
           },
           "answer_key": "FTTF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_2",
           "subject": "生物学",
@@ -127,6 +132,17 @@
             "D": true
           },
           "answer_key": "FTTT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_1",
           "subject": "细胞生物学",
@@ -188,6 +204,17 @@
             "D": true
           },
           "answer_key": "TFTT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_1",
           "subject": "细胞生物学",
@@ -249,6 +276,17 @@
             "D": true
           },
           "answer_key": "FFTT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_1",
           "subject": "细胞生物学",
@@ -310,6 +348,17 @@
             "D": true
           },
           "answer_key": "TFFT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_1",
           "subject": "生物化学",
@@ -371,6 +420,17 @@
             "D": true
           },
           "answer_key": "TFFT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_1",
           "subject": "生物化学",
@@ -432,6 +492,17 @@
             "D": true
           },
           "answer_key": "FTFT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_1",
           "subject": "细胞生物学",
@@ -493,6 +564,17 @@
             "D": true
           },
           "answer_key": "TFFT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_1",
           "subject": "生物化学",
@@ -554,6 +636,17 @@
             "D": false
           },
           "answer_key": "TFTF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_1",
           "subject": "细胞生物学",
@@ -615,6 +708,17 @@
             "D": true
           },
           "answer_key": "TTTT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_1",
           "subject": "细胞生物学",
@@ -676,6 +780,17 @@
             "D": false
           },
           "answer_key": "TFTF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_1",
           "subject": "生物化学",
@@ -746,6 +861,17 @@
             "D": true
           },
           "answer_key": "FTFT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_1",
           "subject": "生物化学",
@@ -814,6 +940,17 @@
             "D": true
           },
           "answer_key": "TFTT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_1",
           "subject": "生物化学",
@@ -885,6 +1022,17 @@
             "D": false
           },
           "answer_key": "TTFF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_1",
           "subject": "生物化学",
@@ -955,6 +1103,17 @@
             "D": false
           },
           "answer_key": "FTFF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_1",
           "subject": "细胞生物学",
@@ -1016,6 +1175,17 @@
             "D": true
           },
           "answer_key": "FFTT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_1",
           "subject": "细胞生物学",
@@ -1076,6 +1246,85 @@
           }
         },
         {
+          "id": "M1-17-0fb294dd8c3e",
+          "type": "mtf",
+          "question": "PI 染料在与DNA 结合后可被激发产生荧光，荧光强度与DNA 含量成正比。利用该性质，可将PI 染色的细胞通过流式细胞仪，检测每个细胞中的荧光量。具有特定DNA 含量的野生型细胞和突变细胞，在没有射线照射和γ 射线照射条件下处于不同周期进程的细胞数量分别绘制在右图中。请根据图中的数据，对以下描述进行正误判断：",
+          "answer": {
+            "A": true,
+            "B": false,
+            "C": true,
+            "D": "any"
+          },
+          "answer_key": "TFTN",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": "官方标答含无法判定字符（N），见 answer_key"
+            }
+          ],
+          "score": null,
+          "module": "module_1",
+          "subject": "细胞生物学",
+          "concept": "细胞周期",
+          "tags": [
+            "cnbo_league",
+            "module_1",
+            "细胞生物学",
+            "细胞周期",
+            "2025"
+          ],
+          "difficulty": "league",
+          "target": "competition",
+          "year": 2025,
+          "competition": "CnBO",
+          "source": "2025 年全国中学生生物学联赛（CnBO）第 17 题 · 2025 年全国中学生生物学联赛试题",
+          "explanation": "【解析】A．正确。S期细胞DNA正在复制，含量介于2n与4n之间，流式图上对应中间峰。B．错误。由图中数据，γ射线照射后野生型细胞S期比例下降（检查点阻滞），并不上升。C．正确。γ照射后突变细胞G1期细胞数相比野生型显著减少，提示G1检查点缺陷。D．官方标答为'N'（无法判定）：图中数据不足以明确支持或否定'多数突变细胞阻断于G2→M/G1进程'的结论，故本项按官方标答留空待人工裁定。",
+          "has_figure": true,
+          "paper": {
+            "key": "2025",
+            "title": "2025 年全国中学生生物学联赛试题",
+            "event": "全国中学生生物学联赛",
+            "question_no": 17
+          },
+          "subQuestions": [
+            {
+              "label": "A",
+              "text": "S 期细胞中DNA 含量介于2n 和4n 之间",
+              "answer": true
+            },
+            {
+              "label": "B",
+              "text": "γ 射线照射后，突变细胞中处于S 期的细胞比例下降，而野生型细胞中处于S 期的细胞比例上升",
+              "answer": false
+            },
+            {
+              "label": "C",
+              "text": "γ 射线照射后，与野生型细胞相比，突变细胞处于G1 期的细胞数相比野生型显著减少",
+              "answer": true
+            },
+            {
+              "label": "D",
+              "text": "γ 射线照射使大多数突变细胞处于G2 期，其从G2 向 M 期和G1 的细胞周期进程被阻断",
+              "answer": null,
+              "expected": "any"
+            }
+          ],
+          "image": {
+            "file": "assets/questions/M1-17-0fb294dd8c3e/fig1.png",
+            "caption": "",
+            "source": "paper",
+            "credit": "原卷图：2025 年全国中学生生物学联赛试题（全国中学生生物学竞赛委员会公开试题）",
+            "license": "官方公开试题原图，仅限学习使用，版权归原发布方",
+            "page": 3,
+            "kind": "raster"
+          }
+        },
+        {
           "id": "M1-18-8d8a47498615",
           "type": "mtf",
           "question": "蛋白质翻译后修饰（PTM）如磷酸化、泛素化和糖基化，调控着蛋白质的功能与命运。例如，Tau 蛋白过度磷酸化与阿尔茨海默病的神经纤维缠结有关。此外，利用泛素 –蛋白酶体系统降解靶蛋白的PROTACs 技术已成为药物研发热点。对以下关于PTM 及其相关过程的陈述进行正误判断：",
@@ -1086,6 +1335,17 @@
             "D": false
           },
           "answer_key": "FTTF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_1",
           "subject": "生物化学",
@@ -1147,6 +1407,17 @@
             "D": true
           },
           "answer_key": "TFTT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_4",
           "subject": "植物学",
@@ -1197,6 +1468,84 @@
           ]
         },
         {
+          "id": "M2-20-d690fe042a69",
+          "type": "mtf",
+          "question": "在水生、湿生和旱生不同水分条件下，观赏植物香菇草叶解剖特征表现出适应性变化，其叶的解剖参数如右表所示。根据此表信息及相应的植物学知识，请对下列陈述进行正误判断：",
+          "answer": {
+            "A": true,
+            "B": "any",
+            "C": false,
+            "D": true
+          },
+          "answer_key": "TNFT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": "官方标答含无法判定字符（N），见 answer_key"
+            }
+          ],
+          "score": null,
+          "module": "module_2",
+          "subject": "植物学",
+          "concept": "植物学",
+          "tags": [
+            "cnbo_league",
+            "module_2",
+            "植物学",
+            "2025"
+          ],
+          "difficulty": "league",
+          "target": "competition",
+          "year": 2025,
+          "competition": "CnBO",
+          "source": "2025 年全国中学生生物学联赛（CnBO）第 20 题 · 2025 年全国中学生生物学联赛试题",
+          "explanation": "【解析】A．正确。旱生生境叶片栅栏组织细胞排列更紧密，是减少水分散失的结构适应。B．官方标答为'N'（无法判定）：仅凭表中参数不足以判断气孔指数的高低，本项按官方标答留空待人工裁定。C．错误。随生境水分减少，海绵组织厚度并未显著增加（表中数据反而趋薄或变化不大）。D．正确。旱生型叶片总厚度显著增加，储水与抗旱结构更发达。",
+          "has_figure": true,
+          "paper": {
+            "key": "2025",
+            "title": "2025 年全国中学生生物学联赛试题",
+            "event": "全国中学生生物学联赛",
+            "question_no": 20
+          },
+          "subQuestions": [
+            {
+              "label": "A",
+              "text": "干旱生境下香菇草叶片的栅栏组织细胞排列比水生生境下更紧密",
+              "answer": true
+            },
+            {
+              "label": "B",
+              "text": "旱生型香菇草叶片的气孔指数高于湿生型",
+              "answer": null,
+              "expected": "any"
+            },
+            {
+              "label": "C",
+              "text": "随生境水分减少，香菇草叶片的海绵组织厚度显著增加",
+              "answer": false
+            },
+            {
+              "label": "D",
+              "text": "随生境水分减少，香菇草叶片的总厚度显著增加",
+              "answer": true
+            }
+          ],
+          "image": {
+            "file": "assets/questions/M2-20-d690fe042a69/fig1.png",
+            "caption": "",
+            "source": "paper",
+            "credit": "原卷图：2025 年全国中学生生物学联赛试题（全国中学生生物学竞赛委员会公开试题）",
+            "license": "官方公开试题原图，仅限学习使用，版权归原发布方",
+            "page": 3,
+            "kind": "raster"
+          }
+        },
+        {
           "id": "M2-21-27982c719cf4",
           "type": "mtf",
           "question": "右图展示了基于不同数据构建的两种被子植物主要谱系的系统发生树（A: APG 系统；B: 基于基因组数据）。对以下关于这些谱系系统关系的陈述进行正误判断：",
@@ -1207,6 +1556,17 @@
             "D": true
           },
           "answer_key": "TTFT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_2",
           "subject": "植物学",
@@ -1276,6 +1636,17 @@
             "D": true
           },
           "answer_key": "TTFT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_2",
           "subject": "植物学",
@@ -1336,6 +1707,17 @@
             "D": false
           },
           "answer_key": "TTTF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_2",
           "subject": "植物学",
@@ -1407,6 +1789,17 @@
             "D": true
           },
           "answer_key": "TTFT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_1",
           "subject": "植物学",
@@ -1474,6 +1867,17 @@
             "D": true
           },
           "answer_key": "FTFT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_2",
           "subject": "植物学",
@@ -1534,6 +1938,17 @@
             "D": true
           },
           "answer_key": "FFFT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_1",
           "subject": "细胞生物学",
@@ -1592,6 +2007,17 @@
             "D": false
           },
           "answer_key": "TTFF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_2",
           "subject": "植物学",
@@ -1661,6 +2087,17 @@
             "D": false
           },
           "answer_key": "TFTF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_1",
           "subject": "植物学",
@@ -1721,6 +2158,17 @@
             "D": true
           },
           "answer_key": "TFFT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_2",
           "subject": "植物学",
@@ -1791,6 +2239,17 @@
             "D": false
           },
           "answer_key": "FTFF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_1",
           "subject": "分子生物学",
@@ -1859,6 +2318,17 @@
             "D": false
           },
           "answer_key": "TFTF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_2",
           "subject": "植物学",
@@ -1920,6 +2390,17 @@
             "D": false
           },
           "answer_key": "TFTF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_2",
           "subject": "植物学",
@@ -1978,6 +2459,17 @@
             "D": true
           },
           "answer_key": "TFFT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_2",
           "subject": "植物学",
@@ -2048,6 +2540,17 @@
             "D": true
           },
           "answer_key": "TFFT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_4",
           "subject": "遗传学",
@@ -2109,6 +2612,17 @@
             "D": true
           },
           "answer_key": "FTFT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_2",
           "subject": "微生物学",
@@ -2176,6 +2690,17 @@
             "D": false
           },
           "answer_key": "TFTF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_2",
           "subject": "微生物学",
@@ -2234,6 +2759,17 @@
             "D": true
           },
           "answer_key": "TFTT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_3",
           "subject": "动物学",
@@ -2292,6 +2828,17 @@
             "D": true
           },
           "answer_key": "TFTT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_3",
           "subject": "动物学",
@@ -2352,6 +2899,17 @@
             "D": true
           },
           "answer_key": "TTTT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_3",
           "subject": "细胞生物学",
@@ -2422,6 +2980,17 @@
             "D": true
           },
           "answer_key": "TTFT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_3",
           "subject": "动物学",
@@ -2480,6 +3049,17 @@
             "D": true
           },
           "answer_key": "TTFT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_3",
           "subject": "生物学",
@@ -2550,6 +3130,17 @@
             "D": false
           },
           "answer_key": "FFTF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_3",
           "subject": "生物学",
@@ -2611,6 +3202,17 @@
             "D": false
           },
           "answer_key": "TTFF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_1",
           "subject": "动物学",
@@ -2677,6 +3279,17 @@
             "D": false
           },
           "answer_key": "TTTF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_3",
           "subject": "细胞生物学",
@@ -2725,6 +3338,78 @@
           ]
         },
         {
+          "id": "M3-45-c119360c5f22",
+          "type": "mtf",
+          "question": "温度是影响生物系统稳定性和功能的关键物理因素。无论是高温还是低温，都会对分子结构、生理过程和生物体的适应能力产生深远影响。比较高温和低温对分子、细胞、组织和生物体的影响，请对以下关于温度生理效应的陈述进行正误判断：",
+          "answer": {
+            "A": false,
+            "B": false,
+            "C": false,
+            "D": false
+          },
+          "answer_key": "FFFF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
+          "score": null,
+          "module": "module_3",
+          "subject": "生物化学",
+          "concept": "酶",
+          "tags": [
+            "cnbo_league",
+            "module_3",
+            "生物化学",
+            "酶",
+            "2025"
+          ],
+          "difficulty": "league",
+          "target": "competition",
+          "year": 2025,
+          "competition": "CnBO",
+          "source": "2025 年全国中学生生物学联赛（CnBO）第 45 题 · 2025 年全国中学生生物学联赛试题",
+          "explanation": "【解析】A．错误。高温破坏蛋白质的非共价相互作用，使其变性、酶失活，极端高温还使酶不可逆失活。B．错误。低温下皮肤血管收缩，减少体表血流与散热，防止核心温度下降（血管扩张会加速失温）。C．错误。高温时皮肤血管扩张，增加皮肤血流量以散热，与陈述相反。D．错误。冬眠只出现在少数类群（熊、地松鼠等），大多数哺乳动物依靠产热调节（颤抖、非颤抖产热）御寒，并不冬眠。\n【点睛】点睛：全F型题并不罕见。逐条找反例即可：高温→变性/血管扩张；低温→血管收缩/产热；冬眠→少数类群特例。",
+          "has_figure": false,
+          "paper": {
+            "key": "2025",
+            "title": "2025 年全国中学生生物学联赛试题",
+            "event": "全国中学生生物学联赛",
+            "question_no": 45
+          },
+          "explanation_tags": [
+            "点睛"
+          ],
+          "subQuestions": [
+            {
+              "label": "A",
+              "text": "高温总是可以增强蛋白质的结构稳定性，提高酶的活性",
+              "answer": false
+            },
+            {
+              "label": "B",
+              "text": "低温环境会普遍促使哺乳动物皮肤血管扩张，以增加组织血液供应，防止冻伤",
+              "answer": false
+            },
+            {
+              "label": "C",
+              "text": "处于高温环境时，哺乳动物主要通过减少流向皮肤的血液来降低核心体温",
+              "answer": false
+            },
+            {
+              "label": "D",
+              "text": "大多数哺乳动物在遭遇极端低温胁迫时，都会启动冬眠机制以保护重要器官",
+              "answer": false
+            }
+          ]
+        },
+        {
           "id": "M3-46-bf225ad72cc9",
           "type": "mtf",
           "question": "城市化往往会增加溪流和河流的水温，并被认为是导致许多淡水鱼类数量下降的原因之一。研究人员揭示了气候变化和城市化对濒危物种红侧鱥鱼的生理造成的挑战。右图展示了红侧鱥鱼成鱼和幼鱼的营养状况（Fulton’s K）与温度耐受上限的关系，灰色三角形表示幼年个体，黑色圆圈表示成年雌性，黑色正方形表示成年雄性，黑线是综合雌雄成年鱼类数据的拟合。根据图和实验结果，对以下陈述进行正误判断：",
@@ -2735,6 +3420,17 @@
             "D": true
           },
           "answer_key": "TFFT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_3",
           "subject": "生物学",
@@ -2802,6 +3498,17 @@
             "D": false
           },
           "answer_key": "TFTF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_3",
           "subject": "生物化学",
@@ -2853,6 +3560,79 @@
           ]
         },
         {
+          "id": "M1-48-23d63c1d3ec0",
+          "type": "mtf",
+          "question": "对以下关于哺乳类动物细胞静息膜电位的计算的陈述进行正误判断：离子细胞内浓度 (mM) 细胞外浓度 (mM) 静息膜通透性 K+ 140 4 100% Na+ 15 145 5% Cl- 4 110 10% Ca2+ 0.0001 5 0",
+          "answer": {
+            "A": true,
+            "B": true,
+            "C": "any",
+            "D": true
+          },
+          "answer_key": "TTNT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": "官方标答含无法判定字符（N），见 answer_key"
+            }
+          ],
+          "score": null,
+          "module": "module_1",
+          "subject": "细胞生物学",
+          "concept": "细胞生物学与生物化学",
+          "tags": [
+            "cnbo_league",
+            "module_1",
+            "细胞生物学",
+            "细胞生物学与生物化学",
+            "2025"
+          ],
+          "difficulty": "league",
+          "target": "competition",
+          "year": 2025,
+          "competition": "CnBO",
+          "source": "2025 年全国中学生生物学联赛（CnBO）第 48 题 · 2025 年全国中学生生物学联赛试题",
+          "explanation": "【解析】A．正确。K⁺静息通透性最高（设为100%），静息膜电位接近K⁺平衡电位，故贡献最大。B．正确。Na⁺胞外浓度虽高，但静息通透性仅约5%，对静息电位贡献小。C．官方标答为'N'（无法判定）：按Goldman方程代入表中浓度与通透性，室温下估算约−89至−92 mV，'约−90 mV'在工程近似上可接受，但官方标答记为无法判定（可能因未给定温度常数），本项按官方标答留空待人工裁定。D．正确。Ca²⁺静息通透性为零，对静息膜电位无贡献。\n【通法】通法（静息电位计算）：Goldman方程 Vm≈61·lg[(P_K[K⁺]ₒ+P_Na[Na⁺]ₒ+P_Cl[Cl⁻]ᵢ)/(P_K[K⁺]ᵢ+P_Na[Na⁺]ᵢ+P_Cl[Cl⁻]ₒ)]（mV，室温）。通透性最大的离子决定电位走向——K⁺高则接近E_K（约−90 mV）。",
+          "has_figure": false,
+          "paper": {
+            "key": "2025",
+            "title": "2025 年全国中学生生物学联赛试题",
+            "event": "全国中学生生物学联赛",
+            "question_no": 48
+          },
+          "explanation_tags": [
+            "通法"
+          ],
+          "subQuestions": [
+            {
+              "label": "A",
+              "text": "钾离子（K+）对静息膜电位的贡献最大，因为它的通透性最高",
+              "answer": true
+            },
+            {
+              "label": "B",
+              "text": "钠离子（Na+）的细胞外浓度远高于细胞内浓度，但其对静息膜电位的贡献较小，因为它的通透性较低",
+              "answer": true
+            },
+            {
+              "label": "C",
+              "text": "根据给定的离子浓度和通透性，计算得到的静息膜电位约为 -90 mV",
+              "answer": null,
+              "expected": "any"
+            },
+            {
+              "label": "D",
+              "text": "钙离子（Ca2+）对静息膜电位没有贡献，因为它的通透性为零",
+              "answer": true
+            }
+          ]
+        },
+        {
           "id": "M3-49-6924cf53d8df",
           "type": "mtf",
           "question": "动物通常依靠环境线索来做出行为和生活史上的决定，以维持自身较高的适合度。然而，在被人类突然改变的环境中，以前可靠的线索可能不再能维持较高的适合度。当动物根据以前与栖息地质量相关的可靠线索在新的环境中做出错误的栖息地选择时，就会出现“生态陷阱”。对以下关于“生态陷阱”典型例子的陈述进行正误判断：",
@@ -2863,6 +3643,17 @@
             "D": true
           },
           "answer_key": "TFFT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_3",
           "subject": "生态学",
@@ -2924,6 +3715,17 @@
             "D": true
           },
           "answer_key": "TFTT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_2",
           "subject": "植物学",
@@ -2991,6 +3793,17 @@
             "D": true
           },
           "answer_key": "FTFT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_3",
           "subject": "遗传学",
@@ -3059,6 +3872,17 @@
             "D": true
           },
           "answer_key": "TTFT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_3",
           "subject": "动物学",
@@ -3115,6 +3939,114 @@
           }
         },
         {
+          "id": "M3-53-a7ff1ca1b719",
+          "type": "mtf",
+          "question": "对一个野生鸟类种群的研究发现，在一个繁殖季中繁殖的雌性个体数量与每只雌性能够养育成功的幼鸟数量呈反比关系。这种关系直接影响了单位个体的增长贡献。右图展示了不同种群增长模型的特征。图中，横坐标 N 代表种群数量，纵坐标为种群增长率 (dN/dt) 或单位个体增长率 ((1/N)×(dN/dt))。请判断每个图所代表的种群增长模型或模型特征是否与题干所描述的密度制约现象相符。在相符的图对应选项后标注T，不相符的标注F。 A B C D",
+          "answer": {
+            "A": false,
+            "B": true,
+            "C": false,
+            "D": true
+          },
+          "answer_key": "FTFT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
+          "score": null,
+          "module": "module_3",
+          "subject": "生态学",
+          "concept": "种群生态",
+          "tags": [
+            "cnbo_league",
+            "module_3",
+            "生态学",
+            "种群生态",
+            "2025"
+          ],
+          "difficulty": "league",
+          "target": "competition",
+          "year": 2025,
+          "competition": "CnBO",
+          "source": "2025 年全国中学生生物学联赛（CnBO）第 53 题 · 2025 年全国中学生生物学联赛试题",
+          "explanation": "【解析】题干描述：随种群密度增大，单位个体成功繁殖数下降，即存在密度制约。A．错误（不相符）。恒定（或上升）的单位个体增长率对应无密度制约的指数增长。B．正确（相符）。单位个体增长率随N增大而下降是密度制约的直接体现。C．错误（不相符）。种群增长率随N持续增大（无峰值/无饱和）不符合密度制约。D．正确（相符）。总增长率先升后降（峰值在环境容纳量一半附近）符合逻辑斯谛增长的密度制约特征。\n【通法】通法（增长模型识图）：看(1/N)(dN/dt)对N——密度制约＝向下倾斜的直线（逻辑斯谛）；无制约＝水平线（指数）；dN/dt对N——逻辑斯谛为倒U形，峰值在K/2。",
+          "has_figure": true,
+          "paper": {
+            "key": "2025",
+            "title": "2025 年全国中学生生物学联赛试题",
+            "event": "全国中学生生物学联赛",
+            "question_no": 53
+          },
+          "explanation_tags": [
+            "通法"
+          ],
+          "subQuestions": [
+            {
+              "label": "A",
+              "text": "",
+              "answer": false,
+              "image": {
+                "file": "assets/questions/M3-53-a7ff1ca1b719/fig1.png",
+                "caption": "",
+                "source": "paper",
+                "credit": "原卷图：2025 年全国中学生生物学联赛试题（全国中学生生物学竞赛委员会公开试题）",
+                "license": "官方公开试题原图，仅限学习使用，版权归原发布方",
+                "page": 9,
+                "kind": "raster"
+              }
+            },
+            {
+              "label": "B",
+              "text": "",
+              "answer": true,
+              "image": {
+                "file": "assets/questions/M3-53-a7ff1ca1b719/fig2.png",
+                "caption": "",
+                "source": "paper",
+                "credit": "原卷图：2025 年全国中学生生物学联赛试题（全国中学生生物学竞赛委员会公开试题）",
+                "license": "官方公开试题原图，仅限学习使用，版权归原发布方",
+                "page": 9,
+                "kind": "raster"
+              }
+            },
+            {
+              "label": "C",
+              "text": "",
+              "answer": false,
+              "image": {
+                "file": "assets/questions/M3-53-a7ff1ca1b719/fig3.png",
+                "caption": "",
+                "source": "paper",
+                "credit": "原卷图：2025 年全国中学生生物学联赛试题（全国中学生生物学竞赛委员会公开试题）",
+                "license": "官方公开试题原图，仅限学习使用，版权归原发布方",
+                "page": 9,
+                "kind": "raster"
+              }
+            },
+            {
+              "label": "D",
+              "text": "",
+              "answer": true,
+              "image": {
+                "file": "assets/questions/M3-53-a7ff1ca1b719/fig4.png",
+                "caption": "",
+                "source": "paper",
+                "credit": "原卷图：2025 年全国中学生生物学联赛试题（全国中学生生物学竞赛委员会公开试题）",
+                "license": "官方公开试题原图，仅限学习使用，版权归原发布方",
+                "page": 9,
+                "kind": "raster"
+              }
+            }
+          ]
+        },
+        {
           "id": "M3-54-f1c800c3cebc",
           "type": "mtf",
           "question": "研究者在森林中设置了隔离蝙蝠的样方和有蝙蝠的样方，三年后得到右图的结果（图中* 表示组间差异显著 (p < 0.05)）。请根据实验结果和图中数据，对以下陈述进行正误判断。",
@@ -3125,6 +4057,17 @@
             "D": true
           },
           "answer_key": "TFTT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_3",
           "subject": "生态学",
@@ -3192,6 +4135,17 @@
             "D": false
           },
           "answer_key": "FTTF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_4",
           "subject": "细胞生物学",
@@ -3253,6 +4207,17 @@
             "D": true
           },
           "answer_key": "FFTT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_4",
           "subject": "生态学",
@@ -3311,6 +4276,17 @@
             "D": false
           },
           "answer_key": "FTTF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_4",
           "subject": "分子生物学",
@@ -3381,6 +4357,17 @@
             "D": false
           },
           "answer_key": "FTTF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_4",
           "subject": "遗传学",
@@ -3441,6 +4428,17 @@
             "D": false
           },
           "answer_key": "TTTF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_4",
           "subject": "细胞生物学",
@@ -3499,6 +4497,17 @@
             "D": true
           },
           "answer_key": "TFFT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_4",
           "subject": "微生物学",
@@ -3560,6 +4569,17 @@
             "D": true
           },
           "answer_key": "TFTT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_4",
           "subject": "遗传学",
@@ -3627,6 +4647,17 @@
             "D": true
           },
           "answer_key": "FTFT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_4",
           "subject": "遗传学",
@@ -3685,6 +4716,17 @@
             "D": false
           },
           "answer_key": "TTTF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_4",
           "subject": "分子生物学",
@@ -3746,6 +4788,17 @@
             "D": true
           },
           "answer_key": "TFFT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_4",
           "subject": "遗传学",
@@ -3807,6 +4860,17 @@
             "D": true
           },
           "answer_key": "TTFT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_4",
           "subject": "生物学",
@@ -3877,6 +4941,17 @@
             "D": false
           },
           "answer_key": "TFTF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_4",
           "subject": "分子生物学",
@@ -3935,6 +5010,17 @@
             "D": false
           },
           "answer_key": "TTFF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_4",
           "subject": "生物学",
@@ -3996,6 +5082,17 @@
             "D": true
           },
           "answer_key": "TTTT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_4",
           "subject": "遗传学",
@@ -4054,6 +5151,17 @@
             "D": false
           },
           "answer_key": "TTFF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_3",
           "subject": "动物学",
@@ -4112,6 +5220,17 @@
             "D": false
           },
           "answer_key": "TFTF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_4",
           "subject": "遗传学",
@@ -4173,6 +5292,17 @@
             "D": false
           },
           "answer_key": "TTFF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_4",
           "subject": "生物学",
@@ -4234,6 +5364,17 @@
             "D": false
           },
           "answer_key": "TFTF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/20263/fc9bc31858ca4950a1959606cd1cb1ba.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_4",
           "subject": "分子生物学",
@@ -4301,22 +5442,14 @@
       "title": "2026 年全国中学生生物学联赛试题",
       "format": "mtf-72",
       "supported": true,
-      "complete": false,
+      "complete": true,
       "expected_count": 72,
-      "actual_count": 65,
+      "actual_count": 72,
       "voided_count": 0,
-      "missing_question_nos": [
-        19,
-        26,
-        27,
-        34,
-        43,
-        51,
-        55
-      ],
+      "missing_question_nos": [],
       "official_notice_url": "http://www.botany.org.cn/swxjs/swxls/202605/t20260518_838211.html",
       "answer_status": "final",
-      "reason": "题池整理中：当前 65/72 题，补齐后才可开考",
+      "reason": "",
       "questions": [
         {
           "id": "M3-01-6e8b8e4ab298",
@@ -4329,6 +5462,17 @@
             "D": true
           },
           "answer_key": "TFTT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_3",
           "subject": "动物学",
@@ -4390,6 +5534,17 @@
             "D": true
           },
           "answer_key": "FFFT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_1",
           "subject": "分子生物学",
@@ -4451,6 +5606,17 @@
             "D": true
           },
           "answer_key": "FTTT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_1",
           "subject": "生物化学",
@@ -4518,6 +5684,17 @@
             "D": false
           },
           "answer_key": "TFFF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_1",
           "subject": "细胞生物学",
@@ -4579,6 +5756,17 @@
             "D": true
           },
           "answer_key": "TFFT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_1",
           "subject": "细胞生物学",
@@ -4649,6 +5837,17 @@
             "D": true
           },
           "answer_key": "FTFT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_1",
           "subject": "细胞生物学",
@@ -4716,6 +5915,17 @@
             "D": false
           },
           "answer_key": "TTFF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_4",
           "subject": "细胞生物学",
@@ -4783,6 +5993,17 @@
             "D": false
           },
           "answer_key": "TFTF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_2",
           "subject": "微生物学",
@@ -4851,6 +6072,17 @@
             "D": true
           },
           "answer_key": "TFTT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_1",
           "subject": "细胞生物学",
@@ -4922,6 +6154,17 @@
             "D": true
           },
           "answer_key": "TTTT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_1",
           "subject": "分子生物学",
@@ -4988,6 +6231,17 @@
             "D": true
           },
           "answer_key": "FTFT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_1",
           "subject": "分子生物学",
@@ -5055,6 +6309,17 @@
             "D": false
           },
           "answer_key": "TTTF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_1",
           "subject": "细胞生物学",
@@ -5113,6 +6378,17 @@
             "D": true
           },
           "answer_key": "TFFT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_1",
           "subject": "细胞生物学",
@@ -5174,6 +6450,17 @@
             "D": false
           },
           "answer_key": "FTFF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_1",
           "subject": "细胞生物学",
@@ -5244,6 +6531,17 @@
             "D": false
           },
           "answer_key": "TFTF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_1",
           "subject": "细胞生物学",
@@ -5302,6 +6600,17 @@
             "D": true
           },
           "answer_key": "FFTT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_1",
           "subject": "细胞生物学",
@@ -5363,6 +6672,17 @@
             "D": true
           },
           "answer_key": "TFTT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_1",
           "subject": "细胞生物学",
@@ -5421,6 +6741,17 @@
             "D": false
           },
           "answer_key": "TTFF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_1",
           "subject": "细胞生物学",
@@ -5478,6 +6809,76 @@
           }
         },
         {
+          "id": "M2-19-4c05dfb57925",
+          "type": "mtf",
+          "question": "根据对病毒复制及基因表达的了解，判断下列陈述的正误：",
+          "answer": {
+            "A": false,
+            "B": true,
+            "C": "any",
+            "D": false
+          },
+          "answer_key": "FTNF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": "官方标答含无法判定字符（N），见 answer_key C 项官方标答为 N（无法判定），解析不作断言。"
+            }
+          ],
+          "score": null,
+          "module": "module_2",
+          "subject": "微生物学",
+          "concept": "病毒",
+          "tags": [
+            "cnbo_league",
+            "module_2",
+            "微生物学",
+            "病毒",
+            "2026"
+          ],
+          "difficulty": "league",
+          "target": "competition",
+          "year": 2026,
+          "competition": "CnBO",
+          "source": "2026 年全国中学生生物学联赛（CnBO）第 19 题 · 2026 年全国中学生生物学联赛试题",
+          "explanation": "【解析】A．错误。单链DNA病毒（如细小病毒）需先合成互补链形成双链复制型，再由宿主RNA聚合酶转录产生mRNA，并非'直接转录'。B．正确。含逆转录过程的病毒既有RNA病毒（逆转录病毒），也有DNA病毒（嗜肝DNA病毒科，如乙肝病毒）。C．官方标答为'N'（无法判定）：'病毒基因组复制不存在基因组剪切'的表述涉及复制机制细节，官方标答记为无法判定，本项留空待人工裁定。D．错误。正链RNA病毒常通过亚基因组RNA分别翻译不同基因，并非所有基因都由基因组RNA直接翻译。",
+          "has_figure": false,
+          "paper": {
+            "key": "2026",
+            "title": "2026 年全国中学生生物学联赛试题",
+            "event": "全国中学生生物学联赛",
+            "question_no": 19
+          },
+          "subQuestions": [
+            {
+              "label": "A",
+              "text": "单链DNA 病毒基因组直接转录产生mRNA；",
+              "answer": false
+            },
+            {
+              "label": "B",
+              "text": "具有逆转录过程的病毒既有RNA 病毒也有DNA 病毒；",
+              "answer": true
+            },
+            {
+              "label": "C",
+              "text": "病毒基因组的复制过程不存在基因组的剪切；",
+              "answer": null,
+              "expected": "any"
+            },
+            {
+              "label": "D",
+              "text": "单链(+)RNA 病毒侵入后，所有基因均直接翻译产生蛋白质。",
+              "answer": false
+            }
+          ]
+        },
+        {
           "id": "M2-20-8c8523c81a3c",
           "type": "mtf",
           "question": "λ 噬菌体感染大肠杆菌时可进入裂解途径或溶源途径(图①)。当其某种基因突变时，感染非溶源状态的细菌后λ 噬菌体只能进入裂解途径(图②)，该突变型噬菌体感染溶源状态的细菌时不能进行核酸复制(图③)。请结合这些信息和病毒学常识，判断以下相关陈述的正误：",
@@ -5488,6 +6889,17 @@
             "D": false
           },
           "answer_key": "FTTF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_2",
           "subject": "微生物学",
@@ -5558,6 +6970,17 @@
             "D": false
           },
           "answer_key": "TFTF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_2",
           "subject": "微生物学",
@@ -5616,6 +7039,17 @@
             "D": true
           },
           "answer_key": "FFFT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_2",
           "subject": "微生物学",
@@ -5674,6 +7108,17 @@
             "D": false
           },
           "answer_key": "FTFF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_1",
           "subject": "生物化学",
@@ -5735,6 +7180,17 @@
             "D": false
           },
           "answer_key": "TTTF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_2",
           "subject": "植物学",
@@ -5804,6 +7260,17 @@
             "D": true
           },
           "answer_key": "TFFT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_3",
           "subject": "生物学",
@@ -5828,6 +7295,7 @@
             "event": "全国中学生生物学联赛",
             "question_no": 25
           },
+          "stemGroup": "2026:25-27",
           "explanation_tags": [
             "点睛"
           ],
@@ -5864,6 +7332,148 @@
           }
         },
         {
+          "id": "M2-26-561653a4a8f4",
+          "type": "mtf",
+          "question": "下图为三种植物生殖结构的切片图。\n\n观察图C，并结合相关知识，判断以下论述正确或错误：",
+          "answer": {
+            "A": "any",
+            "B": false,
+            "C": true,
+            "D": false
+          },
+          "answer_key": "NFTF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": "官方标答含无法判定字符（N），见 answer_key A 项官方标答为 N（无法判定）。"
+            }
+          ],
+          "score": null,
+          "module": "module_2",
+          "subject": "细胞生物学",
+          "concept": "微生物学",
+          "tags": [
+            "cnbo_league",
+            "module_2",
+            "细胞生物学",
+            "微生物学",
+            "2026"
+          ],
+          "difficulty": "league",
+          "target": "competition",
+          "year": 2026,
+          "competition": "CnBO",
+          "source": "2026 年全国中学生生物学联赛（CnBO）第 26 题 · 2026 年全国中学生生物学联赛试题",
+          "explanation": "【解析】A．官方标答为'N'（无法判定）：图C中能否观察到两种形态的孢子叶取决于切片观察角度，官方标答记为无法判定，本项留空待人工裁定。B．错误。图C的结构并不同时产生大孢子囊和小孢子囊。C．正确。图C的生殖结构只产生大孢子，进而发育为雌配子体，形成颈卵器和卵细胞。D．错误。大孢子叶基部近轴面着生一枚胚珠是苏铁类等的特征，与图C所示类群不符。",
+          "has_figure": false,
+          "paper": {
+            "key": "2026",
+            "title": "2026 年全国中学生生物学联赛试题",
+            "event": "全国中学生生物学联赛",
+            "question_no": 26
+          },
+          "stemGroup": "2026:25-27",
+          "subQuestions": [
+            {
+              "label": "A",
+              "text": "图中可以观察到两种形态的孢子叶；",
+              "answer": null,
+              "expected": "any"
+            },
+            {
+              "label": "B",
+              "text": "图中的结构可产生大孢子囊和小孢子囊；",
+              "answer": false
+            },
+            {
+              "label": "C",
+              "text": "图中的生殖结构只能产生大孢子，进而形成颈卵器和卵细胞；",
+              "answer": true
+            },
+            {
+              "label": "D",
+              "text": "该植物的大孢子叶基部近轴面应着生一枚胚珠。",
+              "answer": false
+            }
+          ]
+        },
+        {
+          "id": "M1-27-2b24d318a323",
+          "type": "mtf",
+          "question": "下图为三种植物生殖结构的切片图。\n\n比较图",
+          "answer": {
+            "A": false,
+            "B": "any",
+            "C": false,
+            "D": true
+          },
+          "answer_key": "FNFT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": "官方标答含无法判定字符（N），见 answer_key B 项官方标答为 N（无法判定）。"
+            }
+          ],
+          "score": null,
+          "module": "module_1",
+          "subject": "细胞生物学",
+          "concept": "微生物学",
+          "tags": [
+            "cnbo_league",
+            "module_1",
+            "细胞生物学",
+            "微生物学",
+            "2026"
+          ],
+          "difficulty": "league",
+          "target": "competition",
+          "year": 2026,
+          "competition": "CnBO",
+          "source": "2026 年全国中学生生物学联赛（CnBO）第 27 题 · 2026 年全国中学生生物学联赛试题",
+          "explanation": "【解析】A．错误。三个图中的营养细胞并非都是孢子体细胞（配子体的营养细胞同样存在）。B．官方标答为'N'（无法判定）：图中是否完整显示有性生殖结构取决于切片内容，官方标答记为无法判定，本项留空待人工裁定。C．错误。图A和图B的结构并不都形成雄配子。D．正确。图B和图C的结构均可形成雌配子（卵细胞）。",
+          "has_figure": false,
+          "paper": {
+            "key": "2026",
+            "title": "2026 年全国中学生生物学联赛试题",
+            "event": "全国中学生生物学联赛",
+            "question_no": 27
+          },
+          "stemGroup": "2026:25-27",
+          "subQuestions": [
+            {
+              "label": "A",
+              "text": "图B 和图C，并结合相关知识，判断以下论述正确或错误： A. 三个图中的营养细胞均是孢子体细胞；",
+              "answer": false
+            },
+            {
+              "label": "B",
+              "text": "三个图中均显示了有性生殖结构；",
+              "answer": null,
+              "expected": "any"
+            },
+            {
+              "label": "C",
+              "text": "图A 和图B 的结构均可形成雄配子；",
+              "answer": false
+            },
+            {
+              "label": "D",
+              "text": "图B 和图C 的结构均可形成雌配子。",
+              "answer": true
+            }
+          ]
+        },
+        {
           "id": "M2-28-0e5d8c3c62dd",
           "type": "mtf",
           "question": "将鸭跖草离体叶片分别培养在不同浓度的硝酸盐（图A）、铵盐（图B）、KCl（图C）和NaCl（图 D）中，各组分别添加（黑色柱）或不添加（斜线柱）终浓度为 2 μM 的ABA。1 小时后，测定叶片气孔导度（Y 轴），X 轴为无机盐浓度。各图中斜线柱数据间无统计学差异，B 图中15 和20 mM 两组数据内的ABA 与对照间无统计学差异，其它各组数据内的ABA 与对照间有统计学差异。根据实验结果和相关基础知识，判断下列陈述的正误：",
@@ -5874,6 +7484,17 @@
             "D": false
           },
           "answer_key": "FTFF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_2",
           "subject": "细胞生物学",
@@ -5944,6 +7565,17 @@
             "D": false
           },
           "answer_key": "FFTF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_2",
           "subject": "植物学",
@@ -6012,6 +7644,17 @@
             "D": true
           },
           "answer_key": "FTTT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_2",
           "subject": "植物学",
@@ -6080,6 +7723,17 @@
             "D": true
           },
           "answer_key": "FTTT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_1",
           "subject": "分子生物学",
@@ -6151,6 +7805,17 @@
             "D": true
           },
           "answer_key": "FTFT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_2",
           "subject": "植物学",
@@ -6219,6 +7884,17 @@
             "D": false
           },
           "answer_key": "TFTF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_2",
           "subject": "植物学",
@@ -6242,6 +7918,7 @@
             "event": "全国中学生生物学联赛",
             "question_no": 33
           },
+          "stemGroup": "2026:33-34",
           "explanation_tags": [
             "易错易混"
           ],
@@ -6278,6 +7955,85 @@
           }
         },
         {
+          "id": "M2-34-16ac8f1f4e56",
+          "type": "mtf",
+          "question": "苔藓植物包括苔类、藓类和角苔类三大分支，是现存起源\n\n植物在登陆过程中产生了许多创新性性状，即在祖先类群中从未存在的性状。根据表型相关基因，判断以下表述的正确与否：",
+          "answer": {
+            "A": false,
+            "B": false,
+            "C": "any",
+            "D": true
+          },
+          "answer_key": "FFNT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": "官方标答含无法判定字符（N），见 answer_key C 项官方标答为 N（无法判定）。"
+            }
+          ],
+          "score": null,
+          "module": "module_2",
+          "subject": "植物学",
+          "concept": "植物学",
+          "tags": [
+            "cnbo_league",
+            "module_2",
+            "植物学",
+            "2026"
+          ],
+          "difficulty": "league",
+          "target": "competition",
+          "year": 2026,
+          "competition": "CnBO",
+          "source": "2026 年全国中学生生物学联赛（CnBO）第 34 题 · 2026 年全国中学生生物学联赛试题",
+          "explanation": "【解析】A．错误。胚是陆生植物共祖的创新性状，调控胚形成的基因出现在苔藓植物分化之前，'最早出现在苔藓植物'不成立。B．错误。按简约性原则，苔类叶状营养体无气孔更宜解释为次生丢失（衍生状态），而非祖征。C．官方标答为'N'（无法判定）：角质层与导水细胞是否属苔藓植物的创新性性状，官方标答记为无法判定，本项留空待人工裁定。D．正确。假根/根、胚等多基因性状是逐步演化形成的。",
+          "has_figure": true,
+          "paper": {
+            "key": "2026",
+            "title": "2026 年全国中学生生物学联赛试题",
+            "event": "全国中学生生物学联赛",
+            "question_no": 34
+          },
+          "stemGroup": "2026:33-34",
+          "subQuestions": [
+            {
+              "label": "A",
+              "text": "调控胚形成的基因最早出现在苔藓植物；",
+              "answer": false
+            },
+            {
+              "label": "B",
+              "text": "根据演化的简约性原则，苔类植物叶状营养体上没有气孔是一种祖征；",
+              "answer": false
+            },
+            {
+              "label": "C",
+              "text": "角质层与导水细胞的形成是苔藓植物的创新性性状；",
+              "answer": null,
+              "expected": "any"
+            },
+            {
+              "label": "D",
+              "text": "陆生植物的多基因性状，如假根/根系统、胚的形成等是逐渐形成的。",
+              "answer": true
+            }
+          ],
+          "image": {
+            "file": "assets/questions/M2-34-16ac8f1f4e56/fig1.png",
+            "caption": "",
+            "source": "paper",
+            "credit": "原卷图：2026 年全国中学生生物学联赛试题（全国中学生生物学竞赛委员会公开试题）",
+            "license": "官方公开试题原图，仅限学习使用，版权归原发布方",
+            "page": 6,
+            "kind": "raster"
+          }
+        },
+        {
           "id": "M2-35-4f02fab393f4",
           "type": "mtf",
           "question": "买麻藤纲是裸子植物中一单系群，与其他裸子植物有很大不同，请判断以下表述的正误：",
@@ -6288,6 +8044,17 @@
             "D": false
           },
           "answer_key": "FTTF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_2",
           "subject": "植物学",
@@ -6349,6 +8116,17 @@
             "D": true
           },
           "answer_key": "TTFT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_3",
           "subject": "遗传学",
@@ -6407,6 +8185,17 @@
             "D": true
           },
           "answer_key": "FFTT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_3",
           "subject": "动物学",
@@ -6467,6 +8256,17 @@
             "D": false
           },
           "answer_key": "FTTF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_3",
           "subject": "动物学",
@@ -6528,6 +8328,17 @@
             "D": false
           },
           "answer_key": "TFTF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": "C 项按官方标答判错，但与经典教材描述存在出入，列入人工复核清单。 C 项官方标答为正确（与经典教材一致）；B、D 项按官方标答判错。"
+            }
+          ],
           "score": null,
           "module": "module_3",
           "subject": "生物学",
@@ -6586,6 +8397,17 @@
             "D": true
           },
           "answer_key": "FTTT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_3",
           "subject": "生物学",
@@ -6644,6 +8466,17 @@
             "D": true
           },
           "answer_key": "FFFT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_3",
           "subject": "动物学",
@@ -6705,6 +8538,17 @@
             "D": false
           },
           "answer_key": "FTFF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_3",
           "subject": "生物学",
@@ -6756,6 +8600,76 @@
           ]
         },
         {
+          "id": "M3-43-f69ad573627f",
+          "type": "mtf",
+          "question": "对以下关于动物发育过程的描述进行正确或错误判断：",
+          "answer": {
+            "A": true,
+            "B": false,
+            "C": true,
+            "D": "any"
+          },
+          "answer_key": "TFTN",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": "官方标答含无法判定字符（N），见 answer_key D 项官方标答为 N（无法判定）。"
+            }
+          ],
+          "score": null,
+          "module": "module_3",
+          "subject": "动物学",
+          "concept": "神经系统",
+          "tags": [
+            "cnbo_league",
+            "module_3",
+            "动物学",
+            "神经系统",
+            "2026"
+          ],
+          "difficulty": "league",
+          "target": "competition",
+          "year": 2026,
+          "competition": "CnBO",
+          "source": "2026 年全国中学生生物学联赛（CnBO）第 43 题 · 2026 年全国中学生生物学联赛试题",
+          "explanation": "【解析】A．正确。文昌鱼幼体营浮游生活，经变态发育为成体后潜居底栖、滤食取食。B．错误。海鞘变态中尾部与脊索退化、神经索简化，但鳃裂并不萎缩——反而扩大形成发达的咽鳃裂用于滤食。C．正确。藤壶幼体（无节幼体、腺介幼体）浮游生活，变态后固着并分泌钙质壳板。D．官方标答为'N'（无法判定）：海参幼体为两侧对称，成体保留次生两侧对称（五辐射体型退化），'转变为五辐射对称'的表述是否成立官方记为无法判定，本项留空待人工裁定。",
+          "has_figure": false,
+          "paper": {
+            "key": "2026",
+            "title": "2026 年全国中学生生物学联赛试题",
+            "event": "全国中学生生物学联赛",
+            "question_no": 43
+          },
+          "subQuestions": [
+            {
+              "label": "A",
+              "text": "文昌鱼幼体游泳生活，经变态发育为成体后营底栖生活，过滤取食；",
+              "answer": true
+            },
+            {
+              "label": "B",
+              "text": "海鞘从幼体到成体的发育过程中尾部逐渐消失，脊索和神经系统退化，鳃裂萎缩；",
+              "answer": false
+            },
+            {
+              "label": "C",
+              "text": "藤壶幼体浮游生活，变态发育为成体营固着生活，并分泌产生钙质外壳；",
+              "answer": true
+            },
+            {
+              "label": "D",
+              "text": "海参幼体变态发育为成体，从幼体的两侧对称转变为成体的五辐射对称。",
+              "answer": null,
+              "expected": "any"
+            }
+          ]
+        },
+        {
           "id": "M3-44-ee12115abb58",
           "type": "mtf",
           "question": "愈合尾综骨的出现对于鸟类飞行具有促进作用。请对以下相关描述判断正误：",
@@ -6766,6 +8680,17 @@
             "D": true
           },
           "answer_key": "TFFT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_3",
           "subject": "生物学",
@@ -6824,6 +8749,17 @@
             "D": false
           },
           "answer_key": "FTTF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_1",
           "subject": "动物学",
@@ -6893,6 +8829,17 @@
             "D": true
           },
           "answer_key": "FTFT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_3",
           "subject": "动物学",
@@ -6962,6 +8909,17 @@
             "D": false
           },
           "answer_key": "FTTF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_3",
           "subject": "动物学",
@@ -7029,6 +8987,17 @@
             "D": false
           },
           "answer_key": "FTTF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_3",
           "subject": "生物学",
@@ -7090,6 +9059,17 @@
             "D": true
           },
           "answer_key": "FFTT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_3",
           "subject": "动物学",
@@ -7159,6 +9139,17 @@
             "D": false
           },
           "answer_key": "TFTF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_3",
           "subject": "生物学",
@@ -7216,6 +9207,85 @@
           }
         },
         {
+          "id": "M3-51-1417e3a1a147",
+          "type": "mtf",
+          "question": "右图展示了两种不同生理条件下（两个实验组）肾小管液渗透压在肾单位不同取样部位的相对变化。请判断下列陈述的正误：",
+          "answer": {
+            "A": true,
+            "B": "any",
+            "C": false,
+            "D": true
+          },
+          "answer_key": "TNFT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": "官方标答含无法判定字符（N），见 answer_key B 项官方标答为 N（无法判定）。"
+            }
+          ],
+          "score": null,
+          "module": "module_3",
+          "subject": "生物学",
+          "concept": "动物学",
+          "tags": [
+            "cnbo_league",
+            "module_3",
+            "生物学",
+            "动物学",
+            "2026"
+          ],
+          "difficulty": "league",
+          "target": "competition",
+          "year": 2026,
+          "competition": "CnBO",
+          "source": "2026 年全国中学生生物学联赛（CnBO）第 51 题 · 2026 年全国中学生生物学联赛试题",
+          "explanation": "【解析】A．正确。图中髓袢液处两条曲线的线型标注有误，下面那条应为虚线。B．官方标答为'N'（无法判定）：实线是否代表正常生理状态官方记为无法判定，本项留空待人工裁定。C．错误。原尿经近曲小管水盐重吸收与髓袢逆流倍增后，进入远曲小管的是低渗小管液（稀释段），'高渗'错误。D．正确。虚线条件下（血容量偏高状态）心房钠尿肽分泌较正常生理状态高。",
+          "has_figure": true,
+          "paper": {
+            "key": "2026",
+            "title": "2026 年全国中学生生物学联赛试题",
+            "event": "全国中学生生物学联赛",
+            "question_no": 51
+          },
+          "subQuestions": [
+            {
+              "label": "A",
+              "text": "本图有误，髓袢液处的两条曲线中，下面那条应为虚线；",
+              "answer": true
+            },
+            {
+              "label": "B",
+              "text": "实线代表正常生理状态；",
+              "answer": null,
+              "expected": "any"
+            },
+            {
+              "label": "C",
+              "text": "原尿经过近曲小管和髓袢的水盐重吸收和逆流倍增，形成高渗的小管液进入远曲小管；",
+              "answer": false
+            },
+            {
+              "label": "D",
+              "text": "虚线所示条件下，心房钠尿肽分泌量较正常生理状态高。",
+              "answer": true
+            }
+          ],
+          "image": {
+            "file": "assets/questions/M3-51-1417e3a1a147/fig1.png",
+            "caption": "",
+            "source": "paper",
+            "credit": "原卷图：2026 年全国中学生生物学联赛试题（全国中学生生物学竞赛委员会公开试题）",
+            "license": "官方公开试题原图，仅限学习使用，版权归原发布方",
+            "page": 9,
+            "kind": "raster"
+          }
+        },
+        {
           "id": "M3-52-a87ba4f41578",
           "type": "mtf",
           "question": "哺乳动物代谢率和体重的统计数据如图所示。请根据相关知识判断下列陈述的正误：",
@@ -7226,6 +9296,17 @@
             "D": true
           },
           "answer_key": "FFTT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_3",
           "subject": "动物学",
@@ -7295,6 +9376,17 @@
             "D": true
           },
           "answer_key": "TTFT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_3",
           "subject": "生态学",
@@ -7353,6 +9445,17 @@
             "D": true
           },
           "answer_key": "TFFT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_3",
           "subject": "生态学",
@@ -7401,6 +9504,78 @@
           ]
         },
         {
+          "id": "M4-55-3e8def9c62a4",
+          "type": "mtf",
+          "question": "人类特纳综合征患者缺失一条性染色体，表现为女性；红绿色盲为X-连锁的隐性遗传病。一位红绿色盲的男性跟一位无红绿色盲家族病史的健康女性结婚后生下一位患有特纳综合征的女儿小红，假设父母染色体不分离发生的频率相同，请判断下列论述的正误：",
+          "answer": {
+            "A": false,
+            "B": false,
+            "C": false,
+            "D": false
+          },
+          "answer_key": "FFFF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": "官方标答四项均判错，与'给定XO条件下色盲概率≈1/2'的标准推导不符，列入人工复核。"
+            }
+          ],
+          "score": null,
+          "module": "module_4",
+          "subject": "遗传学",
+          "concept": "连锁与交换",
+          "tags": [
+            "cnbo_league",
+            "module_4",
+            "遗传学",
+            "连锁与交换",
+            "2026"
+          ],
+          "difficulty": "league",
+          "target": "competition",
+          "year": 2026,
+          "competition": "CnBO",
+          "source": "2026 年全国中学生生物学联赛（CnBO）第 55 题 · 2026 年全国中学生生物学联赛试题",
+          "explanation": "【解析】A．错误。B．错误。C．错误。D．错误（官方标答四项均判F）。推导：母亲无家族史为XBXB，父亲为XbY；女儿为特纳综合征（XO），其X染色体来自父方（Xb，色盲）或母方（XB，正常）。设父母减数分裂不分离频率相同为f，'O卵×Xb精子'与'XB卵×O精子'两条途径频率均为f(1−f)/2，故在成活XO女儿中色盲概率约为1/2；但官方标答判四个选项均错，与标准推导不一致，本题列入人工复核清单。\n【通法】通法（不分离计算）：先把'配子来源四象限'写全（母正常/O卵×父Xᵇ/O/Y精子），按'成活个体'归一化再算概率；最后与选项逐一比对，四个全不中就整题复核。",
+          "has_figure": false,
+          "paper": {
+            "key": "2026",
+            "title": "2026 年全国中学生生物学联赛试题",
+            "event": "全国中学生生物学联赛",
+            "question_no": 55
+          },
+          "explanation_tags": [
+            "通法"
+          ],
+          "subQuestions": [
+            {
+              "label": "A",
+              "text": "小红患红绿色盲的可能性为1/16；",
+              "answer": false
+            },
+            {
+              "label": "B",
+              "text": "小红患红绿色盲的可能性为1/8；",
+              "answer": false
+            },
+            {
+              "label": "C",
+              "text": "小红患红绿色盲的可能性为1/4；",
+              "answer": false
+            },
+            {
+              "label": "D",
+              "text": "小红患红绿色盲的可能性为1/2。",
+              "answer": false
+            }
+          ]
+        },
+        {
           "id": "M4-56-a70d239e96f7",
           "type": "mtf",
           "question": "不完全显性等位基因Y 在杂合子Y ＋Y 中使大豆的叶子呈黄色（野生型呈绿色）。Y ＋Y 中，黄色的整体背景下偶尔会出现绿色斑块，这些绿色斑块往往与淡黄色的区域相伴出现。请判断下列论述的正误：",
@@ -7411,6 +9586,17 @@
             "D": false
           },
           "answer_key": "TFFF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_4",
           "subject": "细胞生物学",
@@ -7472,6 +9658,17 @@
             "D": false
           },
           "answer_key": "FTFF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_4",
           "subject": "生物学",
@@ -7533,6 +9730,17 @@
             "D": false
           },
           "answer_key": "TFFF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_4",
           "subject": "遗传学",
@@ -7603,6 +9811,17 @@
             "D": false
           },
           "answer_key": "TTFF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_4",
           "subject": "遗传学",
@@ -7661,6 +9880,17 @@
             "D": true
           },
           "answer_key": "FFTT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": "B、C 项区分微妙（胚胎早期 vs 本人发育早期），此处按官方标答执行。"
+            }
+          ],
           "score": null,
           "module": "module_4",
           "subject": "遗传学",
@@ -7719,6 +9949,17 @@
             "D": true
           },
           "answer_key": "FTFT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_4",
           "subject": "遗传学",
@@ -7781,6 +10022,17 @@
             "D": false
           },
           "answer_key": "TFFF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_4",
           "subject": "遗传学",
@@ -7852,6 +10104,17 @@
             "D": false
           },
           "answer_key": "FFTF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_4",
           "subject": "遗传学",
@@ -7920,6 +10183,17 @@
             "D": false
           },
           "answer_key": "TTFF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_4",
           "subject": "遗传学",
@@ -7981,6 +10255,17 @@
             "D": true
           },
           "answer_key": "TTFT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_4",
           "subject": "遗传学",
@@ -8042,6 +10327,17 @@
             "D": false
           },
           "answer_key": "TTTF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_4",
           "subject": "细胞生物学",
@@ -8100,6 +10396,17 @@
             "D": false
           },
           "answer_key": "FTTF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_4",
           "subject": "遗传学",
@@ -8158,6 +10465,17 @@
             "D": true
           },
           "answer_key": "TTFT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_4",
           "subject": "遗传学",
@@ -8219,6 +10537,17 @@
             "D": false
           },
           "answer_key": "TFTF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_4",
           "subject": "生物学",
@@ -8277,6 +10606,17 @@
             "D": true
           },
           "answer_key": "TTFT",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_4",
           "subject": "生物学",
@@ -8345,6 +10685,17 @@
             "D": false
           },
           "answer_key": "FTFF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_4",
           "subject": "动物学",
@@ -8416,6 +10767,17 @@
             "D": false
           },
           "answer_key": "TTFF",
+          "answer_status": "final",
+          "answer_history": [
+            {
+              "version": 1,
+              "effective_at": null,
+              "recorded_at": "2026-12-28",
+              "official_url": "http://www.botany.org.cn/swxjs/swxls/202605/P020260519348970681099.pdf",
+              "source": "official-answer",
+              "note": ""
+            }
+          ],
           "score": null,
           "module": "module_4",
           "subject": "生物学",

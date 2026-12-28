@@ -147,14 +147,52 @@ function reconcileConcept(concept, subject, module) {
   return MODULE_FALLBACK_CONCEPT[module] || concept;
 }
 
+/** 解析官方 MTF 答案键：T/F/N 四字符（N = 官方通配/无法判定） */
+function parseMtfAnswerKey(key) {
+  const s = String(key == null ? '' : key).trim().toUpperCase();
+  let k = /^[TFN]{4}$/.test(s) ? s : null;
+  if (!k) {
+    const m = s.match(/([TFN]{4})$/);
+    if (m) k = m[1];
+  }
+  if (!k) return null;
+  const map = {};
+  'ABCD'.split('').forEach((label, idx) => {
+    const ch = k[idx];
+    map[label] = ch === 'T' ? true : (ch === 'F' ? false : 'any');
+  });
+  return map;
+}
+
 /**
  * 标答归一：
  *   single   → 第一个 true 的字母；恰 1 个 true 才有效（否则 null）
  *   multiple → 全部 true 的字母串；≥1 才有效
- *   mtf      → {A:true,...} 原样（子题展开用布尔）
+ *   mtf      → {A:true|false|'any',...}（N 用 'any' 表示；支持全 F）
  * 返回 { answer, ok }
  */
-function normalizeAnswer(type, raw) {
+function normalizeAnswer(type, raw, answerKey) {
+  if (type === 'mtf') {
+    const parsed = parseMtfAnswerKey(answerKey);
+    let map = null;
+    if (raw && typeof raw === 'object') {
+      const keys = Object.keys(raw);
+      if (keys.length > 0) {
+        map = {};
+        keys.forEach((k) => { map[k] = raw[k] === true; });
+      }
+    }
+    if (!map) {
+      if (!parsed) return { answer: null, ok: false };
+      map = parsed;
+    } else if (parsed) {
+      // raw 对象缺项/值为空时用官方 answer_key 兜底（尤其 N）
+      Object.keys(parsed).forEach((k) => {
+        if (map[k] === undefined) map[k] = parsed[k];
+      });
+    }
+    return { answer: map, ok: true };
+  }
   if (!raw || typeof raw !== 'object') return { answer: null, ok: false };
   const trueKeys = Object.keys(raw).filter((k) => raw[k] === true);
   if (type === 'single') {
@@ -165,25 +203,17 @@ function normalizeAnswer(type, raw) {
     if (trueKeys.length < 1) return { answer: null, ok: false };
     return { answer: trueKeys.sort().join(''), ok: true };
   }
-  // mtf：至少 1 条可判定
-  if (trueKeys.length < 1) return { answer: null, ok: false };
-  const map = {};
-  for (const k of Object.keys(raw)) map[k] = raw[k] === true;
-  return { answer: map, ok: true };
+  return { answer: null, ok: false };
 }
 
-/** 计入题数的可用题判定（与 filterLectureStyleQuestion 同口径） */
+/** 计入题数的可用题判定（P0-4：不再按 600/4000 字剔除长材料/长选项） */
 function isPlayable(raw) {
   const opts = raw.options || {};
   const keys = Object.keys(opts);
-  if (keys.length < 4) return false;
-  const texts = keys.map((k) => String(opts[k]));
-  if (texts.some((t) => t.length > 600)) return false;
-  const total = String(raw.question || '').length +
-    String((raw.group && raw.group.stimulus) || '').length +
-    String(raw.explanation || '').length +
-    texts.reduce((a, t) => a + t.length, 0);
-  return total <= 4000;
+  const images = Array.isArray(raw.images) ? raw.images : [];
+  const hasImageOptions = raw.type === 'mtf' && keys.length < 4 && images.length >= 4;
+  if (keys.length < 4 && !hasImageOptions) return false;
+  return true;
 }
 
 /**
@@ -195,11 +225,16 @@ function normalize(raw) {
   if (type !== 'single' && type !== 'multiple' && type !== 'mtf') return null;
   if (!isPlayable(raw)) return null;
 
-  const na = normalizeAnswer(type, raw.answer);
+  const na = normalizeAnswer(type, raw.answer, raw.answer_key);
   if (!na.ok) return null;
 
   const opts = raw.options || {};
-  const labels = Object.keys(opts).sort();
+  let labels = Object.keys(opts).sort();
+  // P0-4：图片选项题（如 2025 Q53：options=null，images 为 4 张选项图）
+  const imageOptions = (type === 'mtf' && labels.length < 4 && Array.isArray(raw.images) && raw.images.length >= 4)
+    ? raw.images.slice(0, 4) : [];
+  if (imageOptions.length) labels = ['A', 'B', 'C', 'D'];
+  const hasSubImages = imageOptions.length > 0;
 
   // subject：试卷大类「生物学」保留（判定模块走 q.module 兜底）
   const subject = String(raw.subject || '').trim();
@@ -248,6 +283,18 @@ function normalize(raw) {
     question,
     answer: na.answer,
     answer_key: raw.answer_key || null,
+    // P0-6：官方答案状态与版本历史（默认 final；作废题在入口已剔除）
+    answer_status: raw.answer_status || 'final',
+    answer_history: Array.isArray(raw.answer_history) && raw.answer_history.length > 0
+      ? raw.answer_history.slice()
+      : [{
+        version: 1,
+        effective_at: raw.answer_effective_at || null,
+        recorded_at: '2026-12-28',
+        official_url: raw.answer_url || (raw.paper && raw.paper.pdf) || '',
+        source: 'official-answer',
+        note: raw.answer_note || ''
+      }],
     score: typeof raw.score === 'number' ? raw.score : null,
     module: raw.module || '',
     subject,
@@ -282,14 +329,44 @@ function normalize(raw) {
     // （options 为对象且 answer 真值 → 判为单选题），导致判卷走单选卷、UI 走
     // 单选分支。因此不输出 options，只输出 subQuestions（对/错子题形态）。
     const sub = [];
-    for (const k of labels) {
-      sub.push({ label: k, text: String(opts[k]), answer: raw.answer[k] === true });
+    for (let idx = 0; idx < labels.length; idx++) {
+      const k = labels[idx];
+      const item = {
+        label: k,
+        text: opts[k] != null ? String(opts[k]) : ''
+      };
+      // P0-3：MTF 支持 N（'any'）；全 F 也合法
+      const expected = (type === 'mtf')
+        ? na.answer[k]
+        : (raw.answer && raw.answer[k] === true);
+      if (expected === 'any') {
+        item.answer = null;
+        item.expected = 'any';
+      } else {
+        item.answer = expected === true;
+      }
+      // P0-4：图片选项挂在子题上，前端按 sub.image 渲染
+      if (imageOptions[idx] && imageOptions[idx].file) {
+        const im = imageOptions[idx];
+        item.image = {
+          file: im.file,
+          caption: im.caption || '',
+          source: im.source || 'paper',
+          credit: im.credit || '',
+          license: im.license || '',
+          page: im.page == null ? null : im.page,
+          kind: im.kind || 'raster'
+        };
+        item.text = '';
+      }
+      sub.push(item);
     }
     out.subQuestions = sub;
   }
 
   // 图：images[] 与 image 重复，仅留 image（figure-viewer 读 q.image.file）
-  if (raw.image && typeof raw.image === 'object' && raw.image.file) {
+  // 图片选项题（hasSubImages）不把第一张选项图重复挂到题干图
+  if (!hasSubImages && raw.image && typeof raw.image === 'object' && raw.image.file) {
     const im = raw.image;
     out.image = {
       file: im.file,

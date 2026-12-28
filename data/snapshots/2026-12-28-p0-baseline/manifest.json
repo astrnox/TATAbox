@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": "2026-12-28-p0-baseline",
+  "created_at": "2026-12-28T14:21:38.237Z",
+  "files": {
+    "resource/all.json": {
+      "sha256": "d36b2defab2632ef90d26782bb89d6ff816993bf47fb8f683a8578e12525e80c",
+      "size": 5334136,
+      "gzip_size": 1150876,
+      "file": "resource/all.json.gz"
+    },
+    "resource/count.json": {
+      "sha256": "3dd4791d214423afaab6400ce9dbc9307dc5db58ee18b26fdf3ec27e3b78d452",
+      "size": 68,
+      "gzip_size": 82,
+      "file": "resource/count.json.gz"
+    },
+    "data/real-papers.json": {
+      "sha256": "c8fdbd3b765f7129f92c47d73e17e492b100a8b84175f23275c37fb387a84af7",
+      "size": 497014,
+      "gzip_size": 85822,
+      "file": "data/real-papers.json.gz"
+    },
+    "data/stats.json": {
+      "sha256": "a8fefa8c4a439d107604cffeff6a0132462330094a3c3c4df8735d099a703c9a",
+      "size": 932,
+      "gzip_size": 621,
+      "file": "data/stats.json.gz"
+    },
+    "data/rights.json": {
+      "sha256": "9d54cc5c6a83dc8b12e0b2bb6e47a1857c3683fbc5faf05320d1000678f61897",
+      "size": 3681,
+      "gzip_size": 1367,
+      "file": "data/rights.json.gz"
+    },
+    "data/answer-changes.json": {
+      "sha256": "e9016b245fb12428822f42604751c4260c11bb34404886f326222d8c294b02f5",
+      "size": 261,
+      "gzip_size": 247,
+      "file": "data/answer-changes.json.gz"
+    }
+  }
+}

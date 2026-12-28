@@ -63,6 +63,23 @@ describe('联赛真题池数据完整性', () => {
     });
   });
 
+  test('P0-3/P0-4：2025/2026 官方卷 72/72，含 N、FFFF、图片选项', () => {
+    for (const year of ['2025', '2026']) {
+      const qs = pool.questions.filter((q) => String(q.year) === year);
+      expect(qs.length).toBe(72);
+      const nos = new Set(qs.map((q) => q.paper && q.paper.question_no));
+      for (let i = 1; i <= 72; i++) expect(nos.has(i)).toBe(true);
+    }
+    const q2025_53 = pool.questions.find((q) => String(q.year) === '2025' && q.paper.question_no === 53);
+    expect(q2025_53).toBeTruthy();
+    expect(q2025_53.subQuestions).toHaveLength(4);
+    expect(q2025_53.subQuestions.every((s) => s.image && s.image.file)).toBe(true);
+    const q2025_17 = pool.questions.find((q) => String(q.year) === '2025' && q.paper.question_no === 17);
+    expect(q2025_17.subQuestions.some((s) => s.expected === 'any')).toBe(true);
+    const q2026_55 = pool.questions.find((q) => String(q.year) === '2026' && q.paper.question_no === 55);
+    expect(q2026_55.subQuestions.every((s) => s.answer === false)).toBe(true);
+  });
+
   test('判卷格式归一：single 走 options+字母，multiple/mtf 走 subQuestions', () => {
     pool.questions.forEach((q) => {
       if (q.type === 'single') {
@@ -75,7 +92,13 @@ describe('联赛真题池数据完整性', () => {
         expect(q.options).toBeUndefined();
         expect(Array.isArray(q.subQuestions)).toBe(true);
         expect(q.subQuestions.length).toBeGreaterThanOrEqual(4);
-        q.subQuestions.forEach((sq) => expect(typeof sq.answer).toBe('boolean'));
+        q.subQuestions.forEach((sq) => {
+          if (sq.expected === 'any') {
+            expect(sq.answer).toBeNull();
+          } else {
+            expect(typeof sq.answer).toBe('boolean');
+          }
+        });
       }
     });
   });

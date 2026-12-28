@@ -28,7 +28,7 @@ const DIST = path.join(ROOT, 'dist');
 const SKIP_DIRS = new Set([
   'node_modules', '.git', '.github', 'archive', 'docs', 'prd', 'reports',
   'screenshots', 'scripts', 'sql', 'tests', 'tools', 'coverage', 'dist',
-  '.trae', '.trae-html-share-packages', 'vendor'
+  'snapshots', '.trae', '.trae-html-share-packages', 'vendor'
 ]);
 // 开发期文件，站点运行不需要
 const SKIP_FILES = new Set([

@@ -326,6 +326,47 @@ describe('gradeQuestion · exam 档（固定 4 子题 × 2 分阶梯）', () => 
   });
 });
 
+describe('P0-3 · MTF 三态 N 与全 F（FFFF）', () => {
+  const tftn = {
+    type: 'mtf',
+    subQuestions: [
+      { label: 'A', text: 'a', answer: true },
+      { label: 'B', text: 'b', answer: false },
+      { label: 'C', text: 'c', answer: null, expected: 'any' },
+      { label: 'D', text: 'd', answer: true }
+    ]
+  };
+  const ffff = {
+    type: 'mtf',
+    subQuestions: [
+      { label: 'A', text: 'a', answer: false },
+      { label: 'B', text: 'b', answer: false },
+      { label: 'C', text: 'c', answer: false },
+      { label: 'D', text: 'd', answer: false }
+    ]
+  };
+
+  test('TFTN：C 项无论选 T/F/未答都按正确计', () => {
+    expect(QuestionModel.gradeQuestion(tftn, [true, false, false, true], 'exam')).toMatchObject({ correct: 4, score: 2 });
+    expect(QuestionModel.gradeQuestion(tftn, [true, false, true, true], 'exam')).toMatchObject({ correct: 4, score: 2 });
+    expect(QuestionModel.gradeQuestion(tftn, [true, false, null, true], 'exam')).toMatchObject({ correct: 4, score: 2 });
+    expect(QuestionModel.isSubCorrect(tftn, 2, [true, false, false, true])).toBe(true);
+  });
+
+  test('TFTN：N 项未答也视为已答，不会把整题判成未完成', () => {
+    expect(QuestionModel.isAllAnswered(tftn, [true, false, undefined, true])).toBe(true);
+    const r = QuestionModel.gradeQuestion(tftn, [true, false, undefined, true], 'exam');
+    expect(r.answered).toBe(true);
+    expect(r.details[2].isAny).toBe(true);
+  });
+
+  test('FFFF：四项全错合法，全选错得满分', () => {
+    expect(QuestionModel.gradeQuestion(ffff, [false, false, false, false], 'exam')).toMatchObject({ correct: 4, score: 2 });
+    expect(QuestionModel.gradeQuestion(ffff, [true, false, false, false], 'exam')).toMatchObject({ correct: 3, score: 1 });
+    expect(QuestionModel.gradeQuestion(ffff, [true, true, true, true], 'exam')).toMatchObject({ correct: 0, score: 0 });
+  });
+});
+
 describe('gradeQuestion · daily 档（每计分项 1 分）', () => {
   test('单选类：对 1 分错 0 分', () => {
     expect(QuestionModel.gradeQuestion(choiceQ, { 0: 'C' }, 'daily')).toMatchObject({ score: 1, maxScore: 1, correct: 1, total: 1 });

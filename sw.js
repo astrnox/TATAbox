@@ -83,6 +83,7 @@ var SKELETON_ASSETS = [
   './js/core/loader.js',
   './js/core/question-utils.js',
   './js/core/question-model.js',
+  './js/core/answer-regrade.js',
   './js/core/question-i18n.js',
   // 必要的小型基础依赖（运行时配置 / 数据压缩）
   './js/core/config.js',

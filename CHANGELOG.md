@@ -28,3 +28,17 @@
 ### P0-10
 - `verify-manifest-anchor.js` 的 repo 比对改为大小写不敏感。
 - 修复 IRT 引擎对 `single/multiple/mtf` 与对象型 options 的参数推断；移除首屏对未使用 IRT 引擎的加载。
+
+### P0-3 / P0-4 官方卷补全
+- `build-league-pool.js` 支持 MTF 三态 `T/F/N`（N → `expected:'any'`）与全 `F`（`FFFF`）；2025/2026 各补全到 **72/72**。
+- 支持图片选项（2025 Q53 四图选项进入子题 `image`）；取消 600/4000 字硬过滤，长材料题保留并标 `longForm`。
+- `QuestionModel` 支持 N 子项（任意作答/未答均计正确）；练习/模考/试题页渲染子题图片与 N 说明。
+
+### P0-11 官方答案 fixture 与数据快照
+- 新增 `tests/fixtures/official/{2024,2025,2026}.json` 与 `verify:official`；2025/2026 72/72、2024 92/106（14 作废）与官方答案键 0 mismatch。
+- 新增 `scripts/data-snapshot.js`（gzip 快照 + SHA-256 + restore），已生成 `data/snapshots/2026-12-28-p0-baseline/`。
+
+### P0-6 官方答案变更与历史成绩重算
+- 题库题目新增 `answer_status` 与 `answer_history`。
+- 新增 `data/answer-changes.json`、`verify:answer-changes`、`scripts/apply-answer-changes.js` 与 `docs/官方答案变更流程.md`。
+- 新增 `js/core/answer-regrade.js`：客户端按变更重算 `tatabox_records` 历史成绩并清理/标记错题本；变更版本记录在 `tatabox_answer_changes_applied`。

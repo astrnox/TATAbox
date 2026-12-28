@@ -114,6 +114,9 @@ jobs:
           npm run verify:claims
           npm run verify:rights
           npm run verify:real-papers
+          npm run verify:official-fixtures
+          npm run verify:official
+          npm run verify:answer-changes
 
       - name: 迁移体系一致性（M-04）
         # 校验迁移版本唯一、v16+ 均写入 migration_log、CREATE POLICY 不使用 NEW.*

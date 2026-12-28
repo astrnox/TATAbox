@@ -432,7 +432,9 @@ function renderPaper() {
         : {};
       subQuestions.forEach((sq, idx) => {
         const ua = userAnsObj[idx];
-        const isSubCorrect = submitted ? ua === sq.answer : null;
+        const expected = (sq.expected !== undefined) ? sq.expected : sq.answer;
+        const isAny = expected === 'any';
+        const isSubCorrect = submitted ? (isAny ? true : ua === expected) : null;
         let mtfClass = 'pq-mtf-card';
         if (submitted) {
           mtfClass += isSubCorrect ? ' correct-ans' : ' wrong-ans';
@@ -443,6 +445,9 @@ function renderPaper() {
           <div class="${mtfClass}">
             <div class="pq-mtf-label">${escapeHtml(sq.label)}</div>
             <div class="pq-mtf-text">${escapeHtml(sq.text)}</div>
+            ${sq.image && typeof window !== 'undefined' && window.BioQuestFigure
+              ? window.BioQuestFigure.render({ image: sq.image }, { alt: '选项 ' + sq.label + ' 图' })
+              : ''}
             <div class="pq-mtf-toggle">
               <button type="button" class="pq-tf-btn ${ua === true ? 'pq-tf-active pq-tf-true' : ''}"
                 data-mtf-q="${i}" data-mtf-idx="${idx}" data-value="true"
@@ -461,7 +466,7 @@ function renderPaper() {
               <div class="pq-mtf-result">
                 ${isSubCorrect
                   ? '<span style="color:#1a7f37;">判断正确</span>'
-                  : '<span style="color:#cf222e;">判断错误，正确答案为「' + (sq.answer ? '正确' : '错误') + '」</span>'
+                  : '<span style="color:#cf222e;">判断错误，正确答案为「' + (isAny ? '官方 N（任意均给分）' : (expected ? '正确' : '错误')) + '」</span>'
                 }
               </div>
             ` : ''}

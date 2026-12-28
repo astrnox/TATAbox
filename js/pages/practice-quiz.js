@@ -153,8 +153,10 @@ function _renderQuizImpl() {
     subQuestionsHtml = subQuestions
       .map((sq, idx) => {
         const userAns = userAnswers[idx];
-        const isCorrect = PracticeState.submitted ? userAns === sq.answer : null;
-        const correctAnswer = sq.answer;
+        const expected = (sq.expected !== undefined) ? sq.expected : sq.answer;
+        const isAny = expected === 'any';
+        const isCorrect = PracticeState.submitted ? (isAny ? true : userAns === expected) : null;
+        const correctAnswer = isAny ? true : expected;
 
         let cardClass = 'practice-option-card';
         if (PracticeState.submitted) {
@@ -171,6 +173,9 @@ function _renderQuizImpl() {
           <div class="${cardClass}">
             <div class="practice-option-label">${sq.label}</div>
             <div class="practice-option-text">${escapeHtml((typeof QuestionI18n !== 'undefined') ? QuestionI18n.subText(sq, _lang) : sq.text)}</div>
+            ${sq.image && typeof window !== 'undefined' && window.BioQuestFigure
+              ? window.BioQuestFigure.render({ image: sq.image }, { alt: '选项 ' + sq.label + ' 图' })
+              : ''}
             <div class="practice-option-toggle">
               <button class="practice-tf-btn ${userAns === true ? 'practice-tf-active practice-tf-true' : ''}"
                 data-sub-idx="${idx}" data-value="true"
@@ -194,7 +199,7 @@ function _renderQuizImpl() {
               <div class="practice-option-result">
                 ${isCorrect
                   ? '<span class="bq-hint--success">判断正确</span>'
-                  : `<span class="bq-text-error">判断错误，正确答案为「${correctAnswer ? '正确' : '错误'}」</span>`
+                  : `<span class="bq-text-error">判断错误，正确答案为「${isAny ? '官方 N（任意均给分）' : (correctAnswer ? '正确' : '错误')}」</span>`
                 }
               </div>
             ` : ''}

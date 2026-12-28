@@ -285,6 +285,17 @@ var QuestionModel = (function () {
     return v === true || v === false;
   }
 
+  /** 子题期望值：P0-3 三态支持（'any' = 官方 N，任意作答/未答均按正确计） */
+  function _subExpected(sub) {
+    if (!sub) return undefined;
+    if (sub.expected !== undefined) return sub.expected;
+    return sub.answer;
+  }
+
+  function _isAnySub(sub) {
+    return _subExpected(sub) === 'any';
+  }
+
   /**
    * 是否已全部作答：
    * - 单选类：已选中一个选项；
@@ -301,18 +312,22 @@ var QuestionModel = (function () {
     if (isChoiceQuestion(q)) return _isAnsweredValue(_choiceAnswer(userAnswers));
     var subs = getEffectiveSubQuestions(q);
     if (subs.length === 0) return false;
-    return subs.every(function (sq, i) { return _isSubAnswered(userAnswers[i]); });
+    return subs.every(function (sq, i) {
+      return _isAnySub(sq) || _isSubAnswered(userAnswers[i]);
+    });
   }
 
   /**
-   * 第 idx 条子题是否判对（未作答 / 子题不存在一律按错）。
+   * 第 idx 条子题是否判对（未作答 / 子题不存在一律按错；N 子项恒对）。
    */
   function isSubCorrect(q, idx, userAnswers) {
     var subs = getEffectiveSubQuestions(q);
     var sub = subs[idx];
-    if (!sub || !userAnswers) return false;
+    if (!sub) return false;
+    if (_isAnySub(sub)) return true;
+    if (!userAnswers) return false;
     var ua = userAnswers[idx];
-    return _isSubAnswered(ua) && ua === sub.answer;
+    return _isSubAnswered(ua) && ua === _subExpected(sub);
   }
 
   /* ======================= 判卷内核 ======================= */
@@ -351,15 +366,18 @@ var QuestionModel = (function () {
     var allAnswered = subs.length > 0;
     subs.forEach(function (sub, idx) {
       var ua = userAnswers ? userAnswers[idx] : undefined;
-      var answered = _isSubAnswered(ua);
-      var ok = answered && ua === sub.answer;
+      var expected = _subExpected(sub);
+      var isAny = expected === 'any';
+      var answered = isAny ? true : _isSubAnswered(ua);
+      var ok = isAny ? true : (answered && ua === expected);
       if (ok) correct++;
       if (!answered) allAnswered = false;
       details.push({
         label: sub.label,
         text: sub.text,
         userAnswer: ua,
-        correctAnswer: sub.answer,
+        correctAnswer: isAny ? 'any' : expected,
+        isAny: isAny,
         answered: answered,
         isCorrect: ok
       });

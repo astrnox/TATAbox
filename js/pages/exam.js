@@ -1786,7 +1786,11 @@ function isSubQuestionCorrect(qIndex, subIdx) {
 }
 
 function isQuestionFullyAnswered(qIndex) {
+  const q = examQuestions[qIndex];
   const ans = userAnswers[qIndex];
+  if (typeof QuestionModel !== 'undefined' && QuestionModel.isAllAnswered) {
+    return QuestionModel.isAllAnswered(q, ans);
+  }
   if (!ans) return false;
   for (let i = 0; i < 4; i++) {
     if (ans[i] === undefined || ans[i] === null) return false;
@@ -1835,7 +1839,7 @@ function getAllCorrectAnswers(qIndex) {
   if (!q || !q.subQuestions) return {};
   const result = {};
   q.subQuestions.forEach((sub, i) => {
-    result[i] = sub.answer;
+    result[i] = (sub.expected === 'any') ? 'any' : sub.answer;
   });
   return result;
 }
@@ -2149,7 +2153,7 @@ function renderQuestionHTML(qIndex) {
       </div>
       <div class="exam-q-stem">${escapeHtml(q.question).replace(/\n/g, '<br>')}</div>
       ${(typeof window !== 'undefined' && window.BioQuestFigure) ? window.BioQuestFigure.render(q, { alt: '题目配图' }) : renderChart(q.chart)}
-      <div class="exam-q-hint">请对以下 4 个子选项分别判断正误（每题2分，按2025联赛标准阶梯赋分：对2个得0.2分，对3个得1分，全对得2分）</div>
+      <div class="exam-q-hint">请对以下 4 个子选项分别判断正误（每题2分，按联赛标准阶梯赋分：对2个得0.2分，对3个得1分，全对得2分）</div>
       <div class="exam-subquestions">
   `;
 
@@ -2159,6 +2163,9 @@ function renderQuestionHTML(qIndex) {
       <div class="exam-subq" id="examSubQ-${qIndex}-${subIdx}">
         <div class="exam-subq-label">${escapeHtml(sub.label)}</div>
         <div class="exam-subq-text">${escapeHtml(sub.text)}</div>
+        ${sub.image && typeof window !== 'undefined' && window.BioQuestFigure
+          ? window.BioQuestFigure.render({ image: sub.image }, { alt: '选项 ' + sub.label + ' 图' })
+          : ''}
         <div class="exam-subq-toggle">
           <button class="exam-toggle-btn exam-toggle-true${selected === true ? ' active' : ''}"
             data-q="${qIndex}" data-sub="${subIdx}" data-val="true">
@@ -2794,18 +2801,26 @@ function renderReviewMode(target) {
 
     (q.subQuestions || []).forEach((sub, subIdx) => {
       const userChoice = userAns[subIdx];
-      const correct = sub.answer;
-      const isCorrect = userChoice === correct;
-      const notAnswered = userChoice === undefined || userChoice === null;
+      const expected = (sub.expected !== undefined) ? sub.expected : sub.answer;
+      const isAny = expected === 'any';
+      const correct = isAny ? true : expected;
+      const isCorrect = isAny ? true : userChoice === correct;
+      const notAnswered = isAny ? false : (userChoice === undefined || userChoice === null);
+      const yourAnswerText = isAny
+        ? (userChoice === true ? '正确' : (userChoice === false ? '错误' : '未答（N 项）'))
+        : (notAnswered ? '未答' : (userChoice ? '正确' : '错误'));
 
       html += `
         <div class="exam-review-sub ${notAnswered ? 'exam-review-sub--unanswered' : (isCorrect ? 'exam-review-sub--correct' : 'exam-review-sub--wrong')}">
           <div class="exam-review-sub-label">${escapeHtml(sub.label)}</div>
           <div class="exam-review-sub-text">${escapeHtml(sub.text)}</div>
+          ${sub.image && typeof window !== 'undefined' && window.BioQuestFigure
+            ? window.BioQuestFigure.render({ image: sub.image }, { alt: '选项 ' + sub.label + ' 图' })
+            : ''}
           <div class="exam-review-sub-result">
-            <span>你的答案: <strong>${notAnswered ? '未答' : (userChoice ? '正确' : '错误')}</strong></span>
-            <span>正确答案: <strong>${correct ? '正确' : '错误'}</strong></span>
-            ${isCorrect && !notAnswered ? '<span class="exam-review-sub-icon exam-review-sub-icon--ok">V</span>' :
+            <span>你的答案: <strong>${yourAnswerText}</strong></span>
+            <span>正确答案: <strong>${isAny ? '官方 N（任意均给分）' : (correct ? '正确' : '错误')}</strong></span>
+            ${isCorrect ? '<span class="exam-review-sub-icon exam-review-sub-icon--ok">V</span>' :
               (!notAnswered ? '<span class="exam-review-sub-icon exam-review-sub-icon--no">X</span>' : '')}
           </div>
         </div>

@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-28",
+  "description": "官方答案变更/作废登记（P0-6）。changes 为空表示当前题库与官方最终答案一致；新增变更请按 docs/官方答案变更流程.md 填写。",
+  "changes": []
+}

@@ -794,23 +794,16 @@ if (typeof window !== 'undefined') {
 }
 
 /**
- * 题库过滤：剔除"超长知识讲义型"题目
- * 特征（命中任一条即剔除，返回 null）：
- *   ① 单个选项/子题文本 > 600 字符（典型：把一整段知识讲义塞进 A/B/C/D 之一）
- *   ② (题干 + 所有选项文本 + 解析) > 4000 字符
- *   ③ 选项内容里包含超过 3 段"等式式罗列"（比如 `A=xxx=yyy=zzz→aaa→bbb→ccc`，这是讲义粘贴）
- * 若想保留题，返回一份"清洗过的"副本 —— 把单选项 >300 字的部分截断加 (…过长已省略)，降低 AI 输出幻觉。
+ * 题库清洗：P0-4 起不再按 600/4000 字一刀切剔除或截断长材料/长选项。
+ * 仍保留「清洗副本 + longForm 标记」：前端可对 longForm 做折叠/懒渲染，
+ * 但不丢失原题内容（长情境信息提取正是联赛近年命题方向）。
  *
  * @param {Object} q  - {question, stem?, options?, subQuestions?, analysis?, explanation?, answer?}
- * @returns {Object|null}  保留 → 清洗后的对象；剔除 → null
+ * @returns {Object|null}  保留 → 清洗后的副本；非对象 → null
  */
 function filterLectureStyleQuestion(q) {
   if (!q || typeof q !== 'object') return null;
 
-  // 双语真题（IBO）为官方原题，长题干/长选项是正常内容，不做讲义式截断
-  var isBilingual = !!(q.question_zh || q.competition === 'IBO');
-
-  // 字段别名归一
   var stem = String(q.question || q.stem || '');
   var analysis = String(q.analysis || q.explanation || q.answerExplanation || '');
 
@@ -818,7 +811,7 @@ function filterLectureStyleQuestion(q) {
   if (Array.isArray(q.subQuestions)) {
     q.subQuestions.forEach(function (s) { options.push(String(s.text || s.label || '')); });
   } else if (Array.isArray(q.options)) {
-    q.options.forEach(function (o, i) {
+    q.options.forEach(function (o) {
       if (typeof o === 'string') options.push(o);
       else if (o && typeof o.text === 'string') options.push(o.text);
       else if (o && typeof o.content === 'string') options.push(o.content);
@@ -828,59 +821,28 @@ function filterLectureStyleQuestion(q) {
     ['A','B','C','D','E','F'].forEach(function (k) { if (q[k]) options.push(String(q[k])); });
   }
 
-  // 规则①：单选项 > 600 字 → 直接整题剔除（用户点名：肢端肥大症那道就是单个选项一两千字）
   var anyGiantOption = options.some(function (t) { return t.length > 600; });
-  if (anyGiantOption) return null;
-
   var totalLen = stem.length + analysis.length +
     options.reduce(function (a, b) { return a + b.length; }, 0);
 
-  // 规则②：全局 > 4000 字（双语官方真题豁免）
-  if (totalLen > 4000 && !isBilingual) return null;
-
-  // 清洗：单选项 > 300 字的截短（"知识压缩"，别让单条选项还是半页讲义）
   var clean = {};
   for (var k in q) {
     if (Object.prototype.hasOwnProperty.call(q, k)) clean[k] = q[k];
   }
 
-  function maybeTruncate(text, max) {
-    if (text == null) return text;
-    var s = String(text);
-    if (s.length <= max) return s;
-    // 优先在句号/分号处截断，避免把句子砍一半
-    var cut = s.slice(0, max);
-    var lastStop = Math.max(cut.lastIndexOf('。'), cut.lastIndexOf('；'), cut.lastIndexOf(';'), cut.lastIndexOf('.'));
-    if (lastStop > max * 0.6) cut = cut.slice(0, lastStop + 1);
-    return cut + '…（过长已省略）';
-  }
-
+  // 浅拷贝子题/选项，避免调用方修改原对象；不截断内容
   if (Array.isArray(clean.subQuestions)) {
     clean.subQuestions = clean.subQuestions.map(function (s) {
-      var x = Object.assign({}, s);
-      if (x.text != null) x.text = isBilingual ? String(x.text) : maybeTruncate(x.text, 300);
-      return x;
+      return Object.assign({}, s);
     });
   }
   if (Array.isArray(clean.options)) {
     clean.options = clean.options.map(function (o) {
-      if (typeof o === 'string') return maybeTruncate(o, 300);
-      if (o && typeof o === 'object') {
-        var y = Object.assign({}, o);
-        if (typeof y.text === 'string') y.text = maybeTruncate(y.text, 300);
-        if (typeof y.content === 'string') y.content = maybeTruncate(y.content, 300);
-        return y;
-      }
+      if (o && typeof o === 'object') return Object.assign({}, o);
       return o;
     });
   }
-  ['A','B','C','D','E','F'].forEach(function (k) {
-    if (clean[k] != null) clean[k] = maybeTruncate(String(clean[k]), 300);
-  });
-  if (clean.question) clean.question = isBilingual ? String(clean.question) : maybeTruncate(String(clean.question), 1200);
-  if (clean.stem)     clean.stem     = isBilingual ? String(clean.stem) : maybeTruncate(String(clean.stem), 1200);
-  if (clean.analysis)    clean.analysis    = isBilingual ? String(clean.analysis) : maybeTruncate(String(clean.analysis), 1200);
-  if (clean.explanation) clean.explanation = isBilingual ? String(clean.explanation) : maybeTruncate(String(clean.explanation), 1200);
+  if (anyGiantOption || totalLen > 4000) clean.longForm = true;
 
   return clean;
 }
