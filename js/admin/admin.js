@@ -1421,7 +1421,7 @@ async function handleAdminSupabaseCall(method, endpoint, body) {
           try { localTotal = await window.getPlayableQuestionCount(); } catch (e) { /* 忽略 */ }
         }
         try {
-          var adminQSource = (typeof loadSetting === 'function') ? loadSetting('question_source', 'cloud') : 'cloud';
+          var adminQSource = (typeof loadSetting === 'function') ? loadSetting('question_source', 'local') : 'local';
           if (adminQSource === 'local' && localTotal) totalCount = localTotal;
         } catch (e) {} // 本地计数失败时保留云端统计，不阻断后台加载
 

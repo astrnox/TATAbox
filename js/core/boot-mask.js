@@ -54,8 +54,8 @@
       box.appendChild(btn);
       var logo = document.getElementById('bq-boot-logo');
       var label = document.getElementById('bq-boot-label');
-      var pairs = document.getElementById('bq-boot-pairs');
-      [pairs, label, logo].forEach(function (el) {
+      var spinner = document.getElementById('bq-boot-spinner');
+      [spinner, label, logo].forEach(function (el) {
         if (el && el.parentNode) el.parentNode.removeChild(el);
       });
       mask.appendChild(box);

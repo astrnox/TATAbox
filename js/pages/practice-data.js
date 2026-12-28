@@ -18,7 +18,7 @@ async function loadPracticeQuestions() {
 
     if (typeof window.loadQuestions === 'function') {
       // 设置页「题库数据源=本地题库」时改走 PREFER_LOCAL，不触发 Supabase 请求
-      var qSource = (typeof loadSetting === 'function') ? loadSetting('question_source', 'cloud') : 'cloud';
+      var qSource = (typeof loadSetting === 'function') ? loadSetting('question_source', 'local') : 'local';
       var loadOpt = {
         onProgress: function (mod, count) {
 

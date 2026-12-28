@@ -1343,17 +1343,10 @@ async function loadQuizData() {
       <div class="exam-loading-screen">
         <div class="exam-loading-content">
           <div class="exam-loading-icon" aria-hidden="true">
-            <div class="bq-loader-dna" role="status" aria-label="加载中">
-              <span class="bq-dna-strand bq-dna-strand--left"><i></i><i></i><i></i><i></i></span>
-              <span class="bq-dna-strand bq-dna-strand--right"><i></i><i></i><i></i><i></i></span>
-              <span class="bq-dna-rung"></span>
-            </div>
+            <div class="bq-spinner bq-spinner--lg" role="status" aria-label="加载中"></div>
           </div>
           <h3 class="exam-loading-title">正在加载题库</h3>
           <p class="exam-loading-status" id="examLoadingStatus">正在连接…</p>
-          <div class="exam-loading-bar-wrap">
-            <div class="exam-loading-bar bq-progress-shimmer" id="examLoadingBar" style="width:0%"></div>
-          </div>
           <p class="exam-loading-hint" id="examLoadingHint">首次加载可能需要几秒，后续将使用缓存</p>
         </div>
       </div>
@@ -1391,7 +1384,7 @@ async function loadQuizData() {
     var allQuestions = [];
     try {
       if (typeof window.loadQuestions === 'function') {
-        var qSource = (typeof loadSetting === 'function') ? loadSetting('question_source', 'cloud') : 'cloud';
+        var qSource = (typeof loadSetting === 'function') ? loadSetting('question_source', 'local') : 'local';
         var sourceMode = (window.LoaderMode && window.LoaderMode.PREFER_LOCAL)
           ? window.LoaderMode.PREFER_LOCAL
           : 'preferLocal';
@@ -1634,7 +1627,7 @@ function _renderRealPaperOptions() {
     return '<label style="display:flex;align-items:flex-start;gap:10px;cursor:' + (usable ? 'pointer' : 'not-allowed') + ';padding:10px;border:1px solid var(--border-default,#ddd);border-radius:8px;opacity:' + (usable ? '1' : '0.72') + ';">' +
       '<input type="radio" name="paperMode" value="real_' + escapeHtml(String(p.key)) + '"' + (usable ? '' : ' disabled') + ' style="margin-top:4px;">' +
       '<div>' +
-        '<strong>' + title + '（官方原卷）</strong>' +
+        '<strong>' + title + '（CnBO 联赛真题原卷）</strong>' +
         '<div style="font-size:0.85rem;color:var(--text-secondary,#6b7f74);margin-top:2px;">' + status + reason + '</div>' +
       '</div>' +
     '</label>';
@@ -1934,7 +1927,7 @@ function renderExamStartPage(target) {
   exitExamFocusMode();
 
   // 题库数据源（与设置页共享同一键）：'cloud' 云端同步 / 'local' 本地题库
-  var qSource = (typeof loadSetting === 'function') ? loadSetting('question_source', 'cloud') : 'cloud';
+  var qSource = (typeof loadSetting === 'function') ? loadSetting('question_source', 'local') : 'local';
 
   target.innerHTML = `
     <div class="exam-start animate-fade-in">
@@ -1950,19 +1943,19 @@ function renderExamStartPage(target) {
             <h3>题库数据源</h3>
             <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px;">
               <select class="practice-select" id="examQuestionSource" aria-label="模考题库数据源" style="min-width:150px;padding:8px 12px;border:1px solid var(--border-default,#ddd);border-radius:8px;font-size:0.9rem;background:var(--surface-primary,#fff);color:var(--text-primary,#1a1a1a);">
+                <option value="local" ${qSource === 'local' ? 'selected' : ''}>本地题库（默认）</option>
                 <option value="cloud" ${qSource === 'cloud' ? 'selected' : ''}>云端同步</option>
-                <option value="local" ${qSource === 'local' ? 'selected' : ''}>本地题库</option>
               </select>
               <span style="font-size:0.85rem;color:var(--text-secondary,#6b7f74);" id="exam-source-hint">
                 ${qSource === 'local'
-                  ? '仅从站点内 data/ 读取题目，不发远程请求'
-                  : '云端优先，本地兜底（默认）'}
+                  ? '默认：本地题库，仅从站点内 data/ 读取题目，不发远程请求'
+                  : '云端优先，本地兜底'}
               </span>
             </div>
           </div>
 
           <div class="exam-start-section">
-            <h3>选择试卷</h3>
+            <h3>选择试卷（模拟卷 / CnBO 联赛真题原卷）</h3>
             <div class="exam-paper-selector" style="display:flex;flex-direction:column;gap:10px;margin-top:8px;">
               <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;padding:10px;border:1px solid var(--border-default,#ddd);border-radius:8px;">
                 <input type="radio" name="paperMode" value="random" checked style="margin-top:4px;">
@@ -1990,6 +1983,16 @@ function renderExamStartPage(target) {
             <div style="font-size:0.82rem;color:var(--text-secondary,#6b7f74);margin-top:8px;">
               模拟卷均为非官方原卷；历年原卷只上架与官方题号完整核对过的年份。
             </div>
+          </div>
+
+          <div class="exam-start-section">
+            <h3>CnBO 联赛真题</h3>
+            <p style="font-size:0.9rem;color:var(--text-secondary,#6b7f74);line-height:1.7;margin:0 0 10px;">
+              2025/2026 官方原卷可在上方直接开考；2001–2026 全部 2,885 道 CnBO 联赛真题可在练习页按「CnBO 联赛真题」来源筛选练习。
+            </p>
+            <a href="#/practice?source=cnbo" style="display:inline-flex;align-items:center;gap:6px;font-size:0.9rem;color:var(--accent-text,#3a6b4a);font-weight:600;text-decoration:none;">
+              去练习页刷 CnBO 联赛真题 →
+            </a>
           </div>
 
           <div class="exam-start-section">
@@ -2033,8 +2036,8 @@ function renderExamStartPage(target) {
       var hintEl = document.getElementById('exam-source-hint');
       if (hintEl) {
         hintEl.textContent = val === 'local'
-          ? '仅从站点内 data/ 读取题目，不发远程请求'
-          : '云端优先，本地兜底（默认）';
+          ? '默认：本地题库，仅从站点内 data/ 读取题目，不发远程请求'
+          : '云端优先，本地兜底';
       }
       if (dataLoaded) dataLoaded = false; // 强制下次组卷按新数据源重新加载
 showToast(val === 'local' ? '已切换为本地题库，开始考试时将读取 data/ 题目' : '已切换为云端同步');

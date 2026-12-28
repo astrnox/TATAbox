@@ -311,6 +311,50 @@
 .bq-loader--lg { transform: scale(1.25); transform-origin: center; }
 
 /* ============================================================
+ * P0：全站统一加载动画（仿 Google 四色圆环）
+ * 所有旧 loader/spinner 类统一覆盖为同一视觉，不再使用 DNA/原子轨道等动画。
+ * ============================================================ */
+.bq-spinner,
+.spinner,
+.db-spinner,
+.search-loading-spinner,
+.phet-skeleton-spinner,
+.admin-spinner,
+.crawl-spinner,
+.wiki-btn-spinner,
+.quiz-crawl-btn .spinner {
+  box-sizing: border-box;
+  border-radius: 50% !important;
+  border: 3px solid #34a853 !important;
+  border-top-color: #4285f4 !important;
+  border-right-color: #ea4335 !important;
+  border-bottom-color: #fbbc05 !important;
+  animation: bqSpinnerRotate 0.8s linear infinite !important;
+}
+
+.bq-spinner {
+  width: 32px;
+  height: 32px;
+  display: inline-block;
+  flex: none;
+}
+
+.bq-spinner--sm { width: 18px; height: 18px; border-width: 2px; }
+.bq-spinner--lg { width: 44px; height: 44px; border-width: 4px; }
+
+.page-content.route-loading::after {
+  border: 3px solid #34a853 !important;
+  border-top-color: #4285f4 !important;
+  border-right-color: #ea4335 !important;
+  border-bottom-color: #fbbc05 !important;
+  animation: bqSpinnerRotate 0.8s linear infinite !important;
+}
+
+@keyframes bqSpinnerRotate {
+  to { transform: rotate(360deg); }
+}
+
+/* ============================================================
  * 无障碍：尊重系统"减少动态效果"设置
  * 不直接停掉动画（静止的加载器会被误认为页面卡死），
  * 而是放慢到平缓节奏。
@@ -326,6 +370,17 @@
   .bq-loader-dots i,
   .bq-loader-typing i,
   .bq-progress-shimmer::after {
+    animation-duration: 3.6s !important;
+  }
+  .bq-spinner,
+  .spinner,
+  .db-spinner,
+  .search-loading-spinner,
+  .phet-skeleton-spinner,
+  .admin-spinner,
+  .crawl-spinner,
+  .wiki-btn-spinner,
+  .quiz-crawl-btn .spinner {
     animation-duration: 3.6s !important;
   }
 }

@@ -139,66 +139,21 @@
       margin: 0 0 16px; /* 老浏览器（无 flex gap）下的间距兜底 */
     }
     html[data-theme="dark"] #bq-boot-label { color: #e0e8e2; }
-    /* ⑤ 碱基配对加载动画：只保留核心 —— 字母 + 细线。
-       线数即氢键数：A=T 两条，G≡C 三条（同嘌呤↔嘧啶配对规则），
-       去掉了方框/圆圈/糖磷酸骨架，纯 CSS 不依赖外部样式（boot 自包含约定）。 */
-    #bq-boot-pairs {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-top: 2px;
+    /* P0：全站统一 Google 风格加载环（boot 自包含，不依赖外部 CSS） */
+    .bq-spinner {
+      width: 32px;
+      height: 32px;
+      box-sizing: border-box;
+      border-radius: 50%;
+      border: 3px solid #34a853;
+      border-top-color: #4285f4;
+      border-right-color: #ea4335;
+      border-bottom-color: #fbbc05;
+      animation: bqSpinnerRotate 0.8s linear infinite;
     }
-    .bq-pair {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      height: 24px;
-    }
-    .bq-base {
-      width: 18px;
-      text-align: center;
-      line-height: 1;
-      font-family: var(--font-serif);
-      font-size: 1.05rem;
-      font-weight: 600;
-      color: #2c3e30;
-    }
-    html[data-theme="dark"] .bq-base { color: #e0e8e2; }
-    .bq-hb {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 4px;
-      width: 34px;
-      height: 24px;
-    }
-    .bq-hb i {
-      display: block;
-      height: 1.5px;
-      border-radius: 999px;
-      background: #5a7d5c;
-    }
-    html[data-theme="dark"] .bq-hb i { background: #6bc48e; }
-    .bq-pair--r1 { --bq-d: 0s; }
-    .bq-pair--r2 { --bq-d: 0.22s; }
-    .bq-pair--r3 { --bq-d: 0.44s; }
-    .bq-pair--r4 { --bq-d: 0.66s; }
-    /* 逐对"扣合"：每条氢键依次点亮后循环 */
-    @media (prefers-reduced-motion: no-preference) {
-      .bq-hb i {
-        opacity: 0;
-        animation: bqBootPair 2.8s ease-in-out infinite;
-        animation-delay: calc(var(--bq-d, 0s) + var(--bq-i, 0s));
-      }
-      .bq-hb i:nth-child(2) { --bq-i: 0.1s; }
-      .bq-hb i:nth-child(3) { --bq-i: 0.2s; }
-    }
-    @keyframes bqBootPair {
-      0%   { opacity: 0; }
-      14%  { opacity: 1; }
-      82%  { opacity: 1; }
-      100% { opacity: 0; }
-    }
+    .bq-spinner--lg { width: 44px; height: 44px; border-width: 4px; }
+    @keyframes bqSpinnerRotate { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .bq-spinner { animation-duration: 3.6s; } }
     /* 动画声明（只放这里，不依赖外部 CSS 文件加载） */
     /* 卸载 mask：通过 classList.add('is-ready') 平滑淡出，避免"忽然切走" */
     #bq-boot-mask.is-ready { opacity: 0; visibility: hidden; }
@@ -360,12 +315,7 @@
       </svg>
     </div>
     <div id="bq-boot-label">TATABOX · 高中生物学习平台</div>
-    <div id="bq-boot-pairs" aria-hidden="true">
-      <div class="bq-pair bq-pair--r1"><span class="bq-base">A</span><span class="bq-hb"><i></i><i></i></span><span class="bq-base">T</span></div>
-      <div class="bq-pair bq-pair--r2"><span class="bq-base">G</span><span class="bq-hb"><i></i><i></i><i></i></span><span class="bq-base">C</span></div>
-      <div class="bq-pair bq-pair--r3"><span class="bq-base">T</span><span class="bq-hb"><i></i><i></i></span><span class="bq-base">A</span></div>
-      <div class="bq-pair bq-pair--r4"><span class="bq-base">C</span><span class="bq-hb"><i></i><i></i><i></i></span><span class="bq-base">G</span></div>
-    </div>
+    <div id="bq-boot-spinner" class="bq-spinner bq-spinner--lg" role="status" aria-label="加载中"></div>
   </div>
   <!-- 首屏骨架遮罩逻辑（外部化）：defer 加载，不阻塞内容解析；遮罩本身由上方 CSS 立即显示 -->
   <script src="js/core/boot-mask.js?v=20260917b" defer></script>
@@ -554,6 +504,7 @@
             <p class="hq-kicker">每日一题 · 4 条判断</p>
             <div class="hq-head-links">
               <a class="hq-skip" href="#/exam" data-route="/exam">真题模考</a>
+              <a class="hq-skip" href="#/practice?source=cnbo">CnBO 联赛真题</a>
               <a class="hq-skip" href="#/practice" data-route="/practice">跳过，直接刷题</a>
             </div>
           </div>

@@ -163,8 +163,8 @@ function renderAccountActions(container) {
 
 function renderSettingsPanel(container) {
   const currentTheme = (typeof loadSetting === 'function') ? loadSetting('theme', 'light') : 'light';
-  // 题库数据源：'cloud' 云端同步（默认）/ 'local' 本地题库（不发 Supabase 请求）
-  const qSource = (typeof loadSetting === 'function') ? loadSetting('question_source', 'cloud') : 'cloud';
+  // 题库数据源：'local' 本地题库（默认，不发 Supabase 请求）/ 'cloud' 云端同步
+  const qSource = (typeof loadSetting === 'function') ? loadSetting('question_source', 'local') : 'local';
   var avatarUrl = (typeof getAvatarUrl === 'function') ? getAvatarUrl() : null;
   var avatarHtml = avatarUrl ? '<img src="' + avatarUrl + '" alt="头像">' : '';
 
@@ -207,8 +207,8 @@ function renderSettingsPanel(container) {
           <div class="user-setting-desc">「本地题库」直接从站点内 data/ 读取题目，不发远程请求</div>
         </div>
         <select class="user-theme-select" id="userQuestionSource">
+          <option value="local" ${qSource === 'local' ? 'selected' : ''}>本地题库（默认）</option>
           <option value="cloud" ${qSource === 'cloud' ? 'selected' : ''}>云端同步</option>
-          <option value="local" ${qSource === 'local' ? 'selected' : ''}>本地题库</option>
         </select>
       </div>
     </div>

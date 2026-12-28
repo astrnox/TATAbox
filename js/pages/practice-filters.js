@@ -133,7 +133,7 @@ function renderFilterPanel() {
   if (!container) return;
 
   // 题库数据源（与设置页共享同一键）：'cloud' 云端同步 / 'local' 本地题库
-  const qSource = (typeof loadSetting === 'function') ? loadSetting('question_source', 'cloud') : 'cloud';
+  const qSource = (typeof loadSetting === 'function') ? loadSetting('question_source', 'local') : 'local';
 
   const moduleChecks = PracticeModuleGroups.map(
     (g) => `
@@ -230,13 +230,13 @@ function renderFilterPanel() {
           </div>
           <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px;">
             <select class="practice-select" id="practiceQuestionSource" aria-label="题库数据源" style="min-width:150px;">
+              <option value="local" ${qSource === 'local' ? 'selected' : ''}>本地题库（默认）</option>
               <option value="cloud" ${qSource === 'cloud' ? 'selected' : ''}>云端同步</option>
-              <option value="local" ${qSource === 'local' ? 'selected' : ''}>本地题库</option>
             </select>
             <span class="bq-hint--xs" id="practice-source-hint">
               ${qSource === 'local'
-                ? '仅从站点内 data/ 读取题目，不发远程请求'
-                : '云端优先，本地兜底（默认）'}
+                ? '默认：本地题库，仅从站点内 data/ 读取题目，不发远程请求'
+                : '云端优先，本地兜底'}
             </span>
           </div>
         </div>
@@ -384,8 +384,8 @@ function bindFilterEvents() {
       const hintEl = document.getElementById('practice-source-hint');
       if (statusEl) statusEl.textContent = val === 'local' ? '当前：本地题库' : '当前：云端同步';
       if (hintEl) hintEl.textContent = val === 'local'
-        ? '仅从站点内 data/ 读取题目，不发远程请求'
-        : '云端优先，本地兜底（默认）';
+        ? '默认：本地题库，仅从站点内 data/ 读取题目，不发远程请求'
+        : '云端优先，本地兜底';
 showToast(val === 'local' ? '已切换为本地题库，正在重新加载题目…' : '已切换为云端同步，正在重新加载题目…');
       await loadPracticeQuestions();
       applyFilters();

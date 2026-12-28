@@ -13,7 +13,9 @@
 
 ### P0-2 模考去假年份
 - 模拟卷改为「专题抽题模拟 A/B（非原卷）」，不再使用「2025 年全国中学生生物学联赛」标题。
-- 新增「历年真题原卷」数据与入口（只上架与官方题号完整核对过的年份；2025/2026 整理中，2024 题型不同暂不支持机考）。
+- 新增「CnBO 联赛真题原卷」数据与入口（只上架与官方题号完整核对过的年份；2025/2026 已 72/72 可开考，2024 题型不同暂不支持机考）。
+- 首页新增「CnBO 联赛真题」入口；模考页新增「CnBO 联赛真题」说明区与 `#/practice?source=cnbo` 深链；练习页支持 `source` 参数预选来源。
+- 题库数据源默认改为本地（`question_source` 缺省 `local`，设置/模考/练习/管理端统一）。
 
 ### P0-5 题量/分值口径
 - 模考说明改为官方阶梯计分（全对 2 分、对 3 个 1 分、对 2 个 0.2 分、其余 0 分），移除「每个子选项 0.5 分」。
@@ -40,6 +42,11 @@
 ### P0-11 官方答案 fixture 与数据快照
 - 新增 `tests/fixtures/official/{2024,2025,2026}.json` 与 `verify:official`；2025/2026 72/72、2024 92/106（14 作废）与官方答案键 0 mismatch。
 - 新增 `scripts/data-snapshot.js`（gzip 快照 + SHA-256 + restore），已生成 `data/snapshots/2026-12-28-p0-baseline/`。
+
+### 全站统一加载动画
+- 新增简约 Google 四色圆环 `.bq-spinner`（`css/loaders.css` 与首屏遮罩内联样式），替换首屏碱基配对、模考 DNA 双螺旋与进度条、每日亿题原子/打字动画。
+- 旧 `.spinner` / `.db-spinner` / `.search-loading-spinner` / `.phet-skeleton-spinner` / `.admin-spinner` / `.crawl-spinner` / `.wiki-btn-spinner` / `.quiz-crawl-btn .spinner` 与路由 loading 统一覆盖为同一加载环。
+- `quiz.html` / `wiki.html` / `resources.html` 引入 `loaders.css`；`sw.js` 骨架预缓存加入 `css/loaders.css`。
 
 ### P0-6 官方答案变更与历史成绩重算
 - 题库题目新增 `answer_status` 与 `answer_history`。

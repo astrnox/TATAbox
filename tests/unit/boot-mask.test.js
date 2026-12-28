@@ -3,9 +3,9 @@
  *
  * 首屏骨架遮罩（boot-mask.js）回归测试
  * ----------------------------------------
- * 加载动画本身是纯 CSS 的碱基配对（见 index.html 内联样式），boot-mask.js
+ * 加载动画本身是纯 CSS 的统一加载环（见 index.html 内联样式），boot-mask.js
  * 只负责"何时撤除遮罩"。覆盖以下行为：
- *   1. 应用未就绪时不淡出：遮罩保持显示，加载动画（碱基配对）挂在 DOM 中；
+ *   1. 应用未就绪时不淡出：遮罩保持显示，加载动画（统一加载环）挂在 DOM 中；
  *   2. 收到 bioquest:app-ready 且首屏已渲染 → 平滑淡出（is-ready）并最终移除；
  *   3. 兜底超时后若应用脚本根本没启动 → 展示"刷新重试"错误界面，而不是淡出成空白页；
  *   4. 应用已启动且内容已渲染 → 兜底超时安全淡出，不误判为失败；
@@ -24,10 +24,7 @@ function setupBaseDom() {
     '<div id="bq-boot-mask" aria-hidden="true">' +
     '<div id="bq-boot-logo"><svg></svg></div>' +
     '<div id="bq-boot-label">TATABOX</div>' +
-    '<div id="bq-boot-pairs" aria-hidden="true">' +
-    '<div class="bq-pair bq-pair--r1"><span class="bq-base">A</span>' +
-    '<span class="bq-hb"><i></i><i></i></span><span class="bq-base">T</span></div>' +
-    '</div>' +
+    '<div id="bq-boot-spinner" class="bq-spinner bq-spinner--lg" role="status" aria-label="加载中"></div>' +
     '</div>' +
     '<div id="page-content"></div>';
   // 让 boot-mask.js 的"交互/完成"分支立即生效，跳过真实 DOMContentLoaded
@@ -56,7 +53,7 @@ describe('boot-mask.js 首屏遮罩回归', () => {
     delete window.__appBooted;
   });
 
-  test('应用未就绪时不淡出：遮罩保持显示，碱基配对加载动画在 DOM 中', () => {
+  test('应用未就绪时不淡出：遮罩保持显示，统一加载环在 DOM 中', () => {
     setupBaseDom();
     window.__appBooted = true; // 应用“已启动”，但尚未派发 app-ready
     jest.useFakeTimers();
@@ -68,7 +65,7 @@ describe('boot-mask.js 首屏遮罩回归', () => {
     const mask = maskEl();
     expect(mask).not.toBeNull();
     expect(mask.classList.contains('is-ready')).toBe(false);
-    expect(document.getElementById('bq-boot-pairs')).not.toBeNull();
+    expect(document.getElementById('bq-boot-spinner')).not.toBeNull();
   });
 
   test('收到 bioquest:app-ready 后平滑淡出（is-ready）', () => {

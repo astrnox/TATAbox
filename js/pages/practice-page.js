@@ -45,6 +45,8 @@ function renderPracticePage(target) {
   var shareQid = null;
   // 专题题池标签过滤（如 #/practice?tags=glycolysis,krebs_cycle），每次进入页面重置
   PracticeState.tagsFilter = [];
+  // 来源筛选同样每次进入页面重置，仅由 ?source= 深链重新预设，避免残留
+  PracticeState.selectedSources = [];
   try {
     var hash = window.location.hash || '';
     var queryIdx = hash.indexOf('?');
@@ -95,6 +97,11 @@ function renderPracticePage(target) {
       if (qidParam != null) {
         var qidClean = String(qidParam).trim().slice(0, 128);
         shareQid = qidClean || null;
+      }
+      // 来源预设：如 #/practice?source=cnbo（从模考页「CnBO 联赛真题」入口进入）
+      var sourceParam = params.get('source');
+      if (sourceParam && ['cnbo', 'ibo', 'original', 'gaokao', 'school', 'other'].indexOf(sourceParam) >= 0) {
+        PracticeState.selectedSources = [sourceParam];
       }
     }
     if (!kgData) {

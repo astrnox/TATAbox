@@ -133,7 +133,7 @@ async function handlePullQuestions() {
   var targets = PracticeState.selectedTargets || [];
   var concept = PracticeState.conceptFilter || null;
 
-  var qSource = (typeof loadSetting === 'function') ? loadSetting('question_source', 'cloud') : 'cloud';
+  var qSource = (typeof loadSetting === 'function') ? loadSetting('question_source', 'local') : 'local';
   var items = null;
 
   btn.disabled = true;
