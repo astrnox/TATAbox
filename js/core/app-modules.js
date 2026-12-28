@@ -358,6 +358,20 @@ function doRouteRender(route, target) {
       case '/privacy':
         renderPrivacyPage(target);
         break;
+      case '/rights':
+        if (typeof window.renderRightsPage === 'function') {
+          window.renderRightsPage(target);
+        } else {
+          _renderModuleError(target, route, new Error('版权与下架政策页未加载'));
+        }
+        break;
+      case '/stats':
+        if (typeof window.renderStatsPage === 'function') {
+          window.renderStatsPage(target);
+        } else {
+          _renderModuleError(target, route, new Error('数据口径页未加载'));
+        }
+        break;
       case '/search':
         renderSearchPage();
         break;

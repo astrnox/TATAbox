@@ -20,6 +20,10 @@ const SETTLE_MS = 1800;
 const SERIOUS_BUDGET = process.env.A11Y_SERIOUS_BUDGET
   ? parseInt(process.env.A11Y_SERIOUS_BUDGET, 10)
   : null;
+// P0-9：color-contrast serious 预算（ratchet，只降不升）；默认 0，新增对比度违规即失败。
+const CONTRAST_BUDGET = process.env.A11Y_CONTRAST_BUDGET !== undefined
+  ? parseInt(process.env.A11Y_CONTRAST_BUDGET, 10)
+  : 0;
 
 const ROUTES = [
   { name: '首页', hash: '/' },
@@ -33,6 +37,8 @@ const ROUTES = [
   { name: '用户中心', hash: '/user' },
   { name: 'AI 导师', hash: '/tutor' },
   { name: '视频栏目', hash: '/videos' },
+  { name: '版权与下架', hash: '/rights' },
+  { name: '数据口径', hash: '/stats' },
   { name: '极简版', hash: '/lite.html', path: '/lite.html' }
 ];
 
@@ -88,6 +94,13 @@ const AXE_OPTIONS = {
 
     const critical = result.violations.filter((v) => v.impact === 'critical');
     const serious = result.violations.filter((v) => v.impact === 'serious');
+    const contrastNodes = serious
+      .filter((v) => v.id === 'color-contrast')
+      .reduce((sum, v) => sum + (v.nodes ? v.nodes.length : 0), 0);
+
+    if (contrastNodes > CONTRAST_BUDGET) {
+      failures.push(`${route.name} (${route.hash}) color-contrast 违规 ${contrastNodes} 处，超过预算 ${CONTRAST_BUDGET}`);
+    }
 
     if (critical.length) {
       failures.push(`${route.name} (${route.hash}) 存在 ${critical.length} 项 critical 违规`);
@@ -106,9 +119,9 @@ const AXE_OPTIONS = {
       }
     }
     console.log(
-      `  ${critical.length ? 'FAIL' : 'PASS'}: ${route.name} (${route.hash}) — critical=${critical.length} serious=${serious.length}`
+      `  ${critical.length ? 'FAIL' : 'PASS'}: ${route.name} (${route.hash}) — critical=${critical.length} serious=${serious.length} contrast=${contrastNodes}`
     );
-    return { route: route.name, hash: route.hash, critical: critical.length, serious: serious.length };
+    return { route: route.name, hash: route.hash, critical: critical.length, serious: serious.length, contrast: contrastNodes };
   }
 
   console.log('A11y scan target: ' + BASE_URL);

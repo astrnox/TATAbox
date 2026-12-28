@@ -76,6 +76,19 @@ function _renderExamSourceTag(q) {
 }
 
 /**
+ * P0-1：渲染题目「来源/许可」小徽章（点击进入版权与下架政策页）。
+ * 复用 data/rights.json 的署名文案，按题池区分第三方真题与项目原创内容。
+ */
+function _renderRightsBadge(q) {
+  try {
+    if (window.BioQuestRights && typeof window.BioQuestRights.badgeHtml === 'function') {
+      return window.BioQuestRights.badgeHtml(q);
+    }
+  } catch (e) { /* ignore */ }
+  return '';
+}
+
+/**
  * 渲染题目评分 tag（展示在题目标签组中）：
  * - 有票时显示平滑评分（带中性先验）映射的 1~5 星分 + 票数；
  * - 无票时显示「未评分」。
@@ -179,5 +192,5 @@ window.handleVoteQuestion = handleVoteQuestion;
 (function () {
   var BQ = (typeof window !== 'undefined') ? (window.BioQuest = window.BioQuest || {}) : {};
   BQ.practice = BQ.practice || {};
-  BQ.practice.rating = { handleVoteQuestion: handleVoteQuestion, renderExamSourceTag: _renderExamSourceTag, renderRatingTag: _renderRatingTag };
+  BQ.practice.rating = { handleVoteQuestion: handleVoteQuestion, renderExamSourceTag: _renderExamSourceTag, renderRightsBadge: _renderRightsBadge, renderRatingTag: _renderRatingTag };
 })();

@@ -79,8 +79,8 @@
     var dur = _formatDuration(v.durationSec);
     var size = _formatSize(v.sizeBytes);
     var topics = Array.isArray(v.topics) ? v.topics : [];
-    return '<article class="bv-card" role="button" tabindex="0" data-video-id="' + esc(v.id) + '"' +
-      ' aria-label="播放视频：' + esc(v.title) + '">' +
+    return '<article class="bv-card" role="button" tabindex="0" data-video-id="' + esc(v.id) + '">' +
+      '<span class="sr-only">播放视频：</span>' +
       '<div class="bv-thumb">' +
         '<img src="' + esc(_assetUrl(v.poster)) + '" alt="' + esc(v.title) + ' 封面" loading="lazy" decoding="async">' +
         (dur ? '<span class="bv-badge bv-badge--dur">' + esc(dur) + '</span>' : '') +

@@ -791,7 +791,7 @@
     } catch (e) { /* ignore storage errors */ }
 
     pageTarget.innerHTML = '<div style="padding:32px 20px 8px;text-align:center;">' +
-      '<div style="font-family:var(--font-mono,monospace);font-size:0.72rem;letter-spacing:0.16em;color:var(--color-amber,#c4956a);text-transform:uppercase;margin-bottom:8px;">STUDY HUB</div>' +
+      '<div style="font-family:var(--font-mono,monospace);font-size:0.72rem;letter-spacing:0.16em;color:#8a5a1f;text-transform:uppercase;margin-bottom:8px;">STUDY HUB</div>' +
       '<h1 style="margin:0;font-family:var(--font-serif,serif);color:var(--color-deep,#1a3a2a);font-size:1.8rem;">学习管理中心</h1>' +
       '<p style="margin:8px 0 0;color:var(--text-muted,#8a8a8a);font-size:0.9rem;">课程表 · 待办 · 番茄钟 · 笔记 · 倒计时 · 工具 · 学习管理，都在这里</p>' +
     '</div>' +

@@ -2,6 +2,14 @@
 
 ## Unreleased — P0 止血
 
+### P0-1 / P0-5 / P0-7 / P0-9 收尾（2026-12-28）
+- **P0-1 版权 UI**：新增 `/rights` 版权与下架政策页（读取 `data/rights.json`，页脚「版权与下架」入口）；练习页题目详情新增「来源/许可」徽章；`data/rights.json` 增加 `pools.<key>.hidden` 开关，`scripts/rights-toggle.js` + `npm run rights:hide/show -- <pool>` 可按来源整体隐藏，练习/模考加载自动跳过 hidden 题池。
+- **P0-5 数字字典**：`build-data-stats.js` 同步生成 `data/catalog.json`（六池相加、去重 101、减去 400 每日联赛等公式），新增 `/stats` 数据口径页（首页/练习页/数字字典同源，提供 JSON 下载）；`verify-data-stats` 同时校验 catalog。
+- **P0-7 点击劫持临时缓解**：入口新增 `js/core/frame-guard.js`（iframe 嵌入时跳出/提示）；`SECURITY.md` 补充 GitHub Pages 无 HSTS/XFO/frame-ancestors 的风险记录与 P1-10 迁移验证清单。
+- **P0-9 无障碍**：真实 Chromium + axe 扫描 14 条路由（含 `/rights`、`/stats`、`/lite.html`）critical=0、serious=0、color-contrast=0；修复登录按钮、状态提示、练习模式计数、模考徽章、社区标签、卡片、视频/学习/AI 导师及 lite 的对比度；`a11y-scan.js` 增加 `A11Y_CONTRAST_BUDGET` 棘轮（默认 0）。
+- **P0-2 / P0-6 展示补全**：真原卷卡片展示答案版本（评议稿/最终/已作废）、官方通知链接与「你已做过其中 X 题」；考试成绩单显示本卷答案版本与作废题数；`/stats` 公开展示官方答案与规则变更记录。
+
+
 ### P0-0 变更冻结与发布护栏
 - 新增 `CODEOWNERS`、PR 自检模板与本文件；P0 期间只合止血/数据/测试改动。
 - 新增 `verify:claims`、`verify:rights`、`verify:real-papers` 门禁脚本。

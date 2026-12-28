@@ -348,7 +348,7 @@ function injectTutorStyles() {
     '}',
     '.tutor-setup-btn:hover { background: #3f6b4c; }',
     '.tutor-setup-msg { min-height: 18px; font-size: 0.78rem; color: #c45a4e; margin-top: 8px; }',
-    '.tutor-setup-foot { font-size: 0.76rem; color: #8a968c; margin-top: 12px; line-height: 1.6; }',
+    '.tutor-setup-foot { font-size: 0.76rem; color: var(--text-muted, #5f6f63); margin-top: 12px; line-height: 1.6; }',
 
     /* 动画可访问性 — 尊重减少动态偏好 */
     '@media (prefers-reduced-motion: reduce) {',

@@ -45,6 +45,14 @@ const Routes = {
     title: '隐私政策',
     module: 'privacy'
   },
+  '/rights': {
+    title: '版权与下架政策',
+    module: 'legal'
+  },
+  '/stats': {
+    title: '数据口径',
+    module: 'legal'
+  },
   '/search': {
     title: '搜索',
     render: 'renderSearchPage',

@@ -19,6 +19,7 @@
       "commercial_use_allowed": false,
       "attribution_text": "全国中学生生物学联赛试题版权归原主办方所有；TATABOX 仅做结构化整理与学习用途托管。",
       "takedown_on_request": true,
+      "hidden": false,
       "notes": "原卷 PDF 由两学会官网公开发布；结构化整理不等于获得再授权。收到权利人要求即下架或改为官方链接。"
     },
     "ibo_pool": {
@@ -29,6 +30,7 @@
       "commercial_use_allowed": false,
       "attribution_text": "IBO 2018 理论考试；CC BY-NC-SA 4.0；TATABOX 非 IBO 官方平台。",
       "takedown_on_request": true,
+      "hidden": false,
       "notes": "保留 IBO 署名与协议链接；中文翻译/解析为项目撰写，按 CC BY-NC-SA 4.0 使用。"
     },
     "provincial_pool": {
@@ -39,6 +41,7 @@
       "commercial_use_allowed": false,
       "attribution_text": "四川省初赛试题版权归原主办方所有；TATABOX 仅做学习用途整理。",
       "takedown_on_request": true,
+      "hidden": false,
       "notes": "仅保留学习用途；收到权利人要求即下架。"
     },
     "quiz": {
@@ -49,6 +52,7 @@
       "commercial_use_allowed": false,
       "attribution_text": "TATABOX 原创/改写题目，CC BY-NC-SA 4.0。",
       "takedown_on_request": true,
+      "hidden": false,
       "notes": "贡献者需在 PR 中确认原创或已获许可来源。"
     },
     "bank": {
@@ -59,6 +63,7 @@
       "commercial_use_allowed": false,
       "attribution_text": "TATABOX 原创/改写题目，CC BY-NC-SA 4.0；如单题标注第三方来源，以单题标注为准。",
       "takedown_on_request": true,
+      "hidden": false,
       "notes": "单题若有 source 指向第三方，按第三方权利处理。"
     },
     "logic": {
@@ -69,6 +74,7 @@
       "commercial_use_allowed": false,
       "attribution_text": "TATABOX 原创逻辑推理题，CC BY-NC-SA 4.0。",
       "takedown_on_request": true,
+      "hidden": false,
       "notes": ""
     }
   }

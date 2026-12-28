@@ -86,7 +86,7 @@ function updateAuthUI() {
     authBtn.title = groupLabel + (isGuest ? ' · 点击进入用户中心（可升级为正式会员）' : ' · 点击进入用户中心');
   } else {
     authBtn.textContent = '登录';
-    authBtn.style.cssText = 'background: #3a8c5c; color: #fff; border: none; padding: 8px 16px; border-radius: 16px; cursor: pointer; font-size: 0.85rem;';
+    authBtn.style.cssText = 'background: #2b6a47; color: #fff; border: none; padding: 8px 16px; border-radius: 16px; cursor: pointer; font-size: 0.85rem;';
     authBtn.onclick = showAuthModal;
     authBtn.title = '登录/注册 TATABOX 账号';
   }

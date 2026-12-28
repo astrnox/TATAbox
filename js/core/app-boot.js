@@ -296,9 +296,9 @@ function showStorageStatus(status) {
   var el = document.createElement('div');
   el.id = 'storage-status';
   var labels = {
-    syncing: { text: '云端同步中...', color: '#f59e0b' },
-    cloud:   { text: '云端已连接',   color: '#22c55e' },
-    local:   { text: '本地存储模式', color: '#94a3b8' }
+    syncing: { text: '云端同步中...', color: '#b45309' },
+    cloud:   { text: '云端已连接',   color: '#15803d' },
+    local:   { text: '本地存储模式', color: '#64748b' }
   };
   var info = labels[status] || labels.local;
   el.style.cssText = [

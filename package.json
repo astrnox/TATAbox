@@ -32,6 +32,8 @@
     "verify:official-fixtures": "node scripts/build-official-fixtures.js --check",
     "verify:official": "node scripts/verify-official-answers.js",
     "verify:answer-changes": "node scripts/verify-answer-changes.js",
+    "rights:hide": "node scripts/rights-toggle.js hide",
+    "rights:show": "node scripts/rights-toggle.js show",
     "apply:answer-changes": "node scripts/apply-answer-changes.js",
     "data:snapshot": "node scripts/data-snapshot.js snapshot",
     "data:restore": "node scripts/data-snapshot.js restore",

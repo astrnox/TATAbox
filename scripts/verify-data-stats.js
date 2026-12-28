@@ -13,7 +13,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { computeStats } = require('./build-data-stats.js');
+const { computeStats, computeCatalog } = require('./build-data-stats.js');
 
 const ROOT = path.resolve(__dirname, '..');
 
@@ -39,6 +39,16 @@ try {
 
 if (JSON.stringify(saved) !== JSON.stringify(actual)) {
   errors.push('data/stats.json 已过期，请运行 npm run build:stats');
+}
+
+let savedCatalog = null;
+try {
+  savedCatalog = JSON.parse(readText('data/catalog.json'));
+} catch (e) {
+  errors.push('data/catalog.json 不存在或不是合法 JSON，请运行 npm run build:stats');
+}
+if (savedCatalog && JSON.stringify(savedCatalog) !== JSON.stringify(computeCatalog(actual))) {
+  errors.push('data/catalog.json 已过期，请运行 npm run build:stats');
 }
 
 const pkg = JSON.parse(readText('package.json'));

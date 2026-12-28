@@ -7,8 +7,31 @@
  */
 'use strict';
 
+/** P0-1：等待版权配置就绪（data/rights.json），用于按来源一键隐藏/下架 */
+async function _ensureRightsConfig() {
+  try {
+    if (window.BioQuestRights && typeof window.BioQuestRights.load === 'function') {
+      await window.BioQuestRights.load();
+    }
+  } catch (e) { /* 配置加载失败不阻断题库 */ }
+}
+
+function _isRightsHidden(poolKey) {
+  try {
+    return !!(window.BioQuestRights && typeof window.BioQuestRights.isHidden === 'function' &&
+      window.BioQuestRights.isHidden(poolKey));
+  } catch (e) { return false; }
+}
+
 async function loadPracticeQuestions() {
   try {
+    await _ensureRightsConfig();
+    if (_isRightsHidden('quiz') || _isRightsHidden('bank')) {
+      // 权利人要求隐藏站内题库来源时，整体跳过（宁可少显示也不越权展示）
+      PracticeState.allQuestionsRaw = [];
+      PracticeState.allQuestions = [];
+      return;
+    }
     var filterMods = PracticeState.selectedModules.length > 0
       ? PracticeState.selectedModules
       : null;
@@ -156,23 +179,36 @@ function loadLeagueQuestions() {
   _refreshLeagueUI();
   _leagueLoadPromise = (async function () {
     try {
+      await _ensureRightsConfig();
       // 资源包带版本号：材料题分组元数据更新后，旧 HTTP 缓存不会继续生效
       const rv = '?v=20261206a';
-      const results = await Promise.all([
+      const poolDefs = [
         // resource/all.json 约 5MB（gzip 后约 1.1MB）：慢网下 15s 必然超时导致 CnBO 永远 0 题，
         // 单独放宽到 90s/次；ibo 与省初赛文件小，45s 足够。
-        _fetchLocalJsonWithRetry('resource/all.json' + rv, 2, 90000).catch(function (e) { return { ok: false, error: e }; }),
-        _fetchLocalJsonWithRetry('resource/ibo.json' + rv, 2, 45000).catch(function (e) { return { ok: false, error: e }; }),
-        _fetchLocalJsonWithRetry('resource/provincial.json' + rv, 2, 45000).catch(function (e) { return { ok: false, error: e }; })
-      ]);
-      const names = ['CnBO 联赛真题', 'IBO 真题', '省初赛'];
+        { key: 'league_pool', name: 'CnBO 联赛真题', url: 'resource/all.json' + rv, attempts: 2, timeout: 90000 },
+        { key: 'ibo_pool', name: 'IBO 真题', url: 'resource/ibo.json' + rv, attempts: 2, timeout: 45000 },
+        { key: 'provincial_pool', name: '省初赛', url: 'resource/provincial.json' + rv, attempts: 2, timeout: 45000 }
+      ].filter(function (p) { return !_isRightsHidden(p.key); });
+      if (!poolDefs.length) {
+        // 权利人要求隐藏全部第三方真题来源：明确清空并标记完成，不报错
+        PracticeState.leagueData = [];
+        PracticeState.leagueLoaded = true;
+        PracticeState.leagueError = null;
+        applyFilters();
+        _refreshLeagueUI();
+        return;
+      }
+      const results = await Promise.all(poolDefs.map(function (p) {
+        return _fetchLocalJsonWithRetry(p.url, p.attempts, p.timeout)
+          .catch(function (e) { return { ok: false, error: e }; });
+      }));
       let items = [];
       const failed = [];
       results.forEach(function (res, idx) {
         if (res && res.ok && res.data && Array.isArray(res.data.questions)) {
           items = items.concat(res.data.questions);
         } else {
-          failed.push(names[idx] || ('真题池' + idx));
+          failed.push(poolDefs[idx].name || ('真题池' + idx));
         }
       });
       if (items.length === 0) {
@@ -208,6 +244,14 @@ function loadLeagueQuestions() {
 async function loadLogicQuestions() {
   if (PracticeState.logicLoaded) return;
   try {
+    await _ensureRightsConfig();
+    if (_isRightsHidden('logic')) {
+      PracticeState.logicData = [];
+      PracticeState.logicLoaded = true;
+      applyFilters();
+      updateAvailableCount();
+      return;
+    }
     const res = await _fetchLocalJsonWithRetry('data/logic_questions.json');
     if (res.ok) {
       var logicData = res.data;

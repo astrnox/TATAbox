@@ -252,6 +252,7 @@ function _renderQuizImpl() {
           ${q.concept ? '<span class="tag tag--outline">' + escapeHtml(q.concept) + '</span>' : ''}
           ${q.year ? '<span class="tag tag--outline">' + escapeHtml(String(q.year)) + ' 年</span>' : ''}
           ${_renderExamSourceTag(q)}
+          ${typeof _renderRightsBadge === 'function' ? _renderRightsBadge(q) : ''}
           ${_renderRatingTag(q, qId)}
           ${_hasZh ? `<button type="button" class="practice-lang-toggle" id="practice-lang-toggle"
             aria-label="切换题目语言" title="切换题目语言（当前：${_lang === 'zh' ? '中文' : '英文'}）">

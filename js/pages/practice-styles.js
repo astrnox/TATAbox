@@ -103,10 +103,10 @@ function injectPracticeStyles() {
       font-weight: 600;
       line-height: 1.4;
       color: inherit;
-      opacity: 0.85;
+      opacity: 1;
     }
     .practice-mode-btn.active .practice-mode-count {
-      background: rgba(255, 255, 255, 0.22);
+      background: rgba(0, 0, 0, 0.22);
       opacity: 1;
     }
     .practice-filter-check.is-empty {

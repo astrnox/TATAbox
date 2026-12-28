@@ -83,7 +83,7 @@ function injectExamStyles() {
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--color-amber, #c4956a);
+      color: #8a5a1f;
       background: rgba(196, 149, 106, 0.1);
       padding: 4px 16px;
       border-radius: var(--radius-full, 9999px);
@@ -1377,13 +1377,23 @@ async function loadQuizData() {
       }
     }
 
+    // P0-1：按来源隐藏开关（data/rights.json）；基础题库来源被隐藏时不再展示
+    var _examRightsReady = (window.BioQuestRights && typeof window.BioQuestRights.load === 'function')
+      ? window.BioQuestRights.load().catch(function () { return null; })
+      : Promise.resolve(null);
+    await _examRightsReady;
+    var _baseHidden = !!(window.BioQuestRights && typeof window.BioQuestRights.isHidden === 'function' &&
+      (window.BioQuestRights.isHidden('quiz') || window.BioQuestRights.isHidden('bank')));
+
     // 优先使用 loader.js 加载（支持 Supabase + 本地 JSON 回退 + 格式自动转换）
     // → P0-5: 首屏秒开：走 preferLocal / BALANCED 模式，直接读本地 quiz_m1~m4.json（≤300ms），
     //         后台静默刷新 Supabase，避免"一直卡在 30s 超时"
     // → 设置页「题库数据源=本地题库」时彻底改走 PREFER_LOCAL，不触发任何 Supabase 请求
     var allQuestions = [];
     try {
-      if (typeof window.loadQuestions === 'function') {
+      if (_baseHidden) {
+        updateProgress(75, '题库来源已按版权要求隐藏', '基础题库来源当前不可用');
+      } else if (typeof window.loadQuestions === 'function') {
         var qSource = (typeof loadSetting === 'function') ? loadSetting('question_source', 'local') : 'local';
         var sourceMode = (window.LoaderMode && window.LoaderMode.PREFER_LOCAL)
           ? window.LoaderMode.PREFER_LOCAL
@@ -1407,7 +1417,7 @@ async function loadQuizData() {
       console.warn('[TATABOX Exam] loadQuestions 失败，回退本地:', e);
     }
 
-    if (!allQuestions || allQuestions.length === 0) {
+    if ((!allQuestions || allQuestions.length === 0) && !_baseHidden) {
       updateProgress(30, '正在加载本地题库…', '正在读取 data/quiz.json');
       var res = await fetch('data/quiz.json');
       if (!res.ok) {
@@ -1587,10 +1597,20 @@ function _leagueScoreRuleText() {
 function loadRealPapers() {
   if (realPapersData) return Promise.resolve(realPapersData);
   if (realPapersLoading) return realPapersLoading;
-  realPapersLoading = fetch('data/real-papers.json')
-    .then(function (res) {
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      return res.json();
+  var rightsReady = (window.BioQuestRights && typeof window.BioQuestRights.load === 'function')
+    ? window.BioQuestRights.load().catch(function () { return null; })
+    : Promise.resolve(null);
+  realPapersLoading = rightsReady
+    .then(function () {
+      // P0-1：联赛池被要求隐藏/下架时，真原卷入口一并隐藏
+      if (window.BioQuestRights && typeof window.BioQuestRights.isHidden === 'function' &&
+          window.BioQuestRights.isHidden('league_pool')) {
+        return { papers: [] };
+      }
+      return fetch('data/real-papers.json').then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      });
     })
     .then(function (data) {
       realPapersData = data && Array.isArray(data.papers) ? data : { papers: [] };
@@ -1612,25 +1632,58 @@ function _realPaperByKey(key) {
   return null;
 }
 
+/** 统计本地作答记录中已做过的原卷题目数（防污染提示） */
+function _countDoneInPaper(p) {
+  try {
+    var ids = {};
+    (p && p.questions || []).forEach(function (q) {
+      var id = q && (q.id || q.bioId);
+      if (id) ids[String(id)] = true;
+    });
+    var records = JSON.parse(localStorage.getItem('tatabox_records') || '[]');
+    var done = {};
+    (Array.isArray(records) ? records : []).forEach(function (r) {
+      (r && r.questions || []).forEach(function (it) {
+        var id = it && (it.questionId || it.qId || it.id);
+        if (id && ids[String(id)]) done[String(id)] = true;
+      });
+    });
+    return Object.keys(done).length;
+  } catch (e) { return 0; }
+}
+
 function _renderRealPaperOptions() {
   var list = (realPapersData && realPapersData.papers) || [];
   if (!list.length) return '';
   return list.map(function (p) {
     var usable = !!(p.supported && p.complete);
+    var answerVer = p.answer_status === 'provisional'
+      ? '答案版本：评议稿'
+      : (p.answer_status === 'voided' ? '答案版本：已作废' : '答案版本：最终');
     var status = p.supported
       ? (p.complete
-        ? '官方原卷 · 完整 ' + p.actual_count + '/' + p.expected_count
-        : '整理中 ' + p.actual_count + '/' + p.expected_count + '（补齐后才可开考）')
-      : '暂不支持机考（' + escapeHtml(p.format || '') + '）';
+        ? '官方原卷 · 完整 ' + p.actual_count + '/' + p.expected_count + ' · ' + answerVer
+        : '整理中 ' + p.actual_count + '/' + p.expected_count + '（补齐后才可开考） · ' + answerVer)
+      : '暂不支持机考（' + escapeHtml(p.format || '') + '） · ' + answerVer;
     var title = escapeHtml(p.title || (p.key + ' 年联赛原卷'));
     var reason = p.reason ? ' · ' + escapeHtml(p.reason) : '';
-    return '<label style="display:flex;align-items:flex-start;gap:10px;cursor:' + (usable ? 'pointer' : 'not-allowed') + ';padding:10px;border:1px solid var(--border-default,#ddd);border-radius:8px;opacity:' + (usable ? '1' : '0.72') + ';">' +
-      '<input type="radio" name="paperMode" value="real_' + escapeHtml(String(p.key)) + '"' + (usable ? '' : ' disabled') + ' style="margin-top:4px;">' +
-      '<div>' +
-        '<strong>' + title + '（CnBO 联赛真题原卷）</strong>' +
-        '<div style="font-size:0.85rem;color:var(--text-secondary,#6b7f74);margin-top:2px;">' + status + reason + '</div>' +
-      '</div>' +
-    '</label>';
+    var doneCount = usable ? _countDoneInPaper(p) : 0;
+    var doneTip = doneCount > 0
+      ? ' · <span style="color:var(--color-amber,#c4956a);">你已做过其中 ' + doneCount + ' 题</span>'
+      : '';
+    var noticeLink = p.official_notice_url
+      ? '<div style="font-size:0.78rem;padding-left:34px;margin-top:-4px;"><a href="' + escapeHtml(p.official_notice_url) + '" target="_blank" rel="noopener" style="color:var(--accent-text,#3a6b4a);">官方通知</a>' + doneTip + '</div>'
+      : (doneTip ? '<div style="font-size:0.78rem;padding-left:34px;margin-top:-4px;">' + doneTip.replace(/^ · /, '') + '</div>' : '');
+    return '<div style="display:flex;flex-direction:column;gap:4px;">' +
+      '<label style="display:flex;align-items:flex-start;gap:10px;cursor:' + (usable ? 'pointer' : 'not-allowed') + ';padding:10px;border:1px solid var(--border-default,#ddd);border-radius:8px;opacity:' + (usable ? '1' : '0.72') + ';">' +
+        '<input type="radio" name="paperMode" value="real_' + escapeHtml(String(p.key)) + '"' + (usable ? '' : ' disabled') + ' style="margin-top:4px;">' +
+        '<div>' +
+          '<strong>' + title + '（CnBO 联赛真题原卷）</strong>' +
+          '<div style="font-size:0.85rem;color:var(--text-secondary,#6b7f74);margin-top:2px;">' + status + reason + '</div>' +
+        '</div>' +
+      '</label>' +
+      noticeLink +
+    '</div>';
   }).join('');
 }
 
@@ -2640,9 +2693,13 @@ function renderResultPage(target) {
   const percentageText = abnormalAttempt ? '参考' : (percentage + '%');
 
   var paperTitle = '联赛题型模拟（非官方原卷）';
+  var paperMetaLine = '';
   if (String(currentPaperMode).indexOf('real_') === 0) {
     var rp = _realPaperByKey(String(currentPaperMode).slice(5));
     if (rp && rp.title) paperTitle = rp.title + ' · 官方原卷';
+    var _ansVer = rp && rp.answer_status === 'provisional' ? '评议稿' : (rp && rp.answer_status === 'voided' ? '已作废' : '最终');
+    var _voided = rp && Number(rp.voided_count) > 0 ? ' · 作废 ' + rp.voided_count + ' 题' : '';
+    paperMetaLine = '<p style="font-size:0.78rem;color:var(--text-secondary,#6b7f74);margin:4px 0 0;">本卷答案版本：' + _ansVer + _voided + '</p>';
   } else if (EXAM_PAPERS[currentPaperMode]) {
     paperTitle = EXAM_PAPERS[currentPaperMode].name + ' · 非官方模拟';
   }
@@ -2653,6 +2710,7 @@ function renderResultPage(target) {
         <div class="exam-result-header">
           <h2>考试成绩单</h2>
           <p>${escapeHtml(paperTitle)}</p>
+          ${paperMetaLine}
         </div>
 
         <div class="exam-result-score">

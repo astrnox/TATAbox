@@ -82,7 +82,7 @@
 .anki-deck-btn.active .anki-stat-due,
 .anki-deck-btn.active .anki-stat-new,
 .anki-deck-btn.active .anki-stat-total {
-  color: rgba(255, 255, 255, 0.85);
+  color: #ffffff;
 }
 
 .anki-deck-name {
@@ -104,7 +104,7 @@
 }
 
 .anki-stat-new {
-  color: var(--color-amber);
+  color: #8a5a1f;
   font-weight: 500;
 }
 
@@ -216,7 +216,7 @@
   font-weight: 600;
   letter-spacing: 0.04em;
   background: rgba(90, 125, 92, 0.1);
-  color: var(--color-sage);
+  color: var(--accent-text);
   margin-bottom: 12px;
 }
 

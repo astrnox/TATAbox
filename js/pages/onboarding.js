@@ -148,14 +148,14 @@
       var skip = document.createElement('button');
       skip.type = 'button';
       skip.textContent = '跳过';
-      skip.style.cssText = 'border:none;background:transparent;color:#6b7c72;font-size:0.85rem;cursor:pointer;padding:6px 10px;';
+      skip.style.cssText = 'border:none;background:transparent;color:#5f6f63;font-size:0.85rem;cursor:pointer;padding:6px 10px;';
       skip.addEventListener('click', function () { markDone(); dismiss(); });
       actions.appendChild(skip);
     } else {
       var prev = document.createElement('button');
       prev.type = 'button';
       prev.textContent = '上一步';
-      prev.style.cssText = 'border:none;background:transparent;color:#6b7c72;font-size:0.85rem;cursor:pointer;padding:6px 10px;';
+      prev.style.cssText = 'border:none;background:transparent;color:#5f6f63;font-size:0.85rem;cursor:pointer;padding:6px 10px;';
       prev.addEventListener('click', function () { if (currentIndex > 0) currentIndex--; render(); });
       actions.appendChild(prev);
     }

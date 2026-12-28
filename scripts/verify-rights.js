@@ -67,6 +67,9 @@ function main() {
     if (typeof p.takedown_on_request !== 'boolean') {
       errors.push(`题池 ${key} 的 takedown_on_request 必须是布尔值`);
     }
+    if (p.hidden !== undefined && typeof p.hidden !== 'boolean') {
+      errors.push(`题池 ${key} 的 hidden 必须是布尔值（缺省视为 false）`);
+    }
   }
 
   // 第三方真题池不得标为可商用
@@ -84,8 +87,9 @@ function main() {
     process.exit(1);
   }
 
+  const hiddenPools = poolKeys.filter((k) => rights.pools && rights.pools[k] && rights.pools[k].hidden === true);
   console.log('[verify-rights] 通过');
-  console.log(`  pools=${poolKeys.length} 官方声明=非官方 下架政策=已登记`);
+  console.log(`  pools=${poolKeys.length} 官方声明=非官方 下架政策=已登记 已隐藏=${hiddenPools.length ? hiddenPools.join(',') : '无'}`);
 }
 
 main();

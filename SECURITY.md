@@ -66,6 +66,29 @@ TATABOX 是**纯前端静态应用 + Supabase（Auth / 数据库 / RLS）**架�
 - `object-src 'none'`、`base-uri 'self'`、`form-action 'self'`；
 - 外连域最小化：Supabase、jsDelivr/unpkg、题图（Wikimedia）、PhET、6 家 AI 服务商。
 
+## 部署现状与安全响应头（P0-7）
+
+> 现状：仍托管在 GitHub Pages（按 2026-12-28 决策，P0 阶段暂不切换 DNS/托管）。
+> GitHub Pages 无法为项目自定义响应头，因此以下风险**如实记录**并只做临时缓解：
+
+- `_headers` 文件在 GitHub Pages 上不生效，线上缺少 `Strict-Transport-Security`、
+  `X-Content-Type-Options`、`X-Frame-Options`、`Referrer-Policy`、`Permissions-Policy`；
+- meta CSP 的 `frame-ancestors` 指令在浏览器中被忽略，第三方页面仍可能用 iframe 嵌入本站；
+- **临时缓解**：`js/core/frame-guard.js` 在页面被顶层跨域嵌入时尝试跳出到自身地址，
+  若被浏览器/沙箱阻止则显示「请在新窗口打开」提示层。它只能降低点击劫持风险，
+  **不是完整的安全控制**（无法阻止不执行 JS 的嵌入方或旧内核）；
+- 迁移到可下发安全头的托管（Cloudflare Pages / 国内云 + CDN）后，`_headers` 才会生效，
+  届时仍需保留 frame-guard 作为纵深防御。
+
+### 迁移验证清单（P1-10 在独立测试子域执行，验证通过前不切主域）
+
+1. 用独立测试子域部署 `dist/`（不改变现有 `tatabox.cc.cd` 与 GitHub Pages 流程）；
+2. `curl -I https://<测试域>/` 确认包含：`Strict-Transport-Security`、`X-Content-Type-Options: nosniff`、
+   `X-Frame-Options: DENY`（或 CSP `frame-ancestors 'none'`）、`Referrer-Policy`、`Permissions-Policy`；
+3. 第三方页面 iframe 嵌入测试：应被响应头直接阻止（而不是只靠 JS 跳出）；
+4. 大陆多节点实测现有域名 vs 测试域名的可访问性/延迟/TLS，只有新域名不劣于现状才切；
+5. 切换前保留回滚路径（DNS 记录与 GitHub Pages 部署不删除），切换后观察 7 天错误率与访问量。
+
 ## 数据完整性
 
 - 题库分片带 SHA-256 校验（`js/core/loader.js`），CDN 回退数据防篡改；

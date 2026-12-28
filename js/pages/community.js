@@ -57,11 +57,11 @@ if (typeof window._cspHoverOut !== 'function') {
   };
 
   var TAG_LIST = [
-    { key: '', label: '全部', color: 'var(--color-sage)' },
-    { key: '求助', label: '求助', color: '#e8a830' },
-    { key: '经验分享', label: '经验分享', color: '#3a8c5c' },
-    { key: '讨论', label: '讨论', color: '#5a7d5c' },
-    { key: '笔记', label: '笔记', color: '#c4956a' }
+    { key: '', label: '全部', color: 'var(--accent-text)' },
+    { key: '求助', label: '求助', color: '#8a5a1f' },
+    { key: '经验分享', label: '经验分享', color: '#2b6a47' },
+    { key: '讨论', label: '讨论', color: '#3a6b4a' },
+    { key: '笔记', label: '笔记', color: '#8a5a1f' }
   ];
 
 
@@ -267,7 +267,7 @@ if (typeof window._cspHoverOut !== 'function') {
   }
 
   function getAvatarColor(name) {
-    var colors = ['#3a8c5c', '#5a7d5c', '#c4956a', '#e8a830', '#2d5a3f', '#8ba888', '#c0553a', '#d4a574'];
+    var colors = ['#2b6a47', '#3a6b4a', '#8a5a1f', '#815e08', '#2d5a3f', '#4a6a5a', '#b0442c', '#7a5a2a'];
     var hash = 0;
     for (var i = 0; i < (name || '').length; i++) {
       hash = name.charCodeAt(i) + ((hash << 5) - hash);
@@ -670,12 +670,12 @@ if (typeof window._cspHoverOut !== 'function') {
 \
       .community-post-badge.pin-badge {\
         background: rgba(196,149,106,0.12);\
-        color: var(--color-amber, #c4956a);\
+        color: #8a5a1f;\
       }\
 \
       .community-post-badge.hot-badge {\
         background: rgba(232,168,48,0.12);\
-        color: #e8a830;\
+        color: #815e08;\
       }\
 \
       .community-post-time {\
@@ -743,7 +743,7 @@ if (typeof window._cspHoverOut !== 'function') {
       }\
 \
       .community-action-btn.liked {\
-        color: #e8a830;\
+        color: #815e08;\
       }\
 \
       .community-action-btn svg {\
@@ -1325,7 +1325,7 @@ if (typeof window._cspHoverOut !== 'function') {
         vertical-align: top;\
       }\
       .community-md th { background: rgba(90,125,92,0.08); font-weight: 600; }\
-      .community-md a { color: var(--color-sage); text-decoration: underline; text-underline-offset: 2px; }\
+      .community-md a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 2px; }\
       .community-md hr { border: none; border-top: 1px solid var(--border-light); margin: 1em 0; }\
       .community-md img { max-width: 100%; height: auto; border-radius: 8px; margin: 0.5em 0; }\
       .community-md del { opacity: 0.7; }\
@@ -1373,7 +1373,7 @@ if (typeof window._cspHoverOut !== 'function') {
       }\
       .community-comment--reply { margin-bottom: 8px; }\
       .community-comment-reply-target { color: var(--color-sage); font-size: 0.72rem; }\
-      .community-comment-pending { opacity: 0.55; }\
+      .community-comment-pending { opacity: 0.75; }\
       .community-comment-input-hint {\
         display: flex;\
         align-items: center;\
@@ -1812,42 +1812,42 @@ if (typeof window._cspHoverOut !== 'function') {
 
   // Tag color palette
   var TAG_COLORS = {
-    '求助': { bg: 'rgba(232,168,48,0.1)', color: '#b8860b' },
+    '求助': { bg: 'rgba(232,168,48,0.1)', color: '#815e08' },
     '经验分享': { bg: 'rgba(58,140,92,0.1)', color: '#2d6a4f' },
-    '备考': { bg: 'rgba(90,125,92,0.1)', color: '#4a7c59' },
+    '备考': { bg: 'rgba(90,125,92,0.1)', color: '#437151' },
     '学习笔记': { bg: 'rgba(74,124,89,0.1)', color: '#3a6b4a' },
     '讨论': { bg: 'rgba(90,125,92,0.1)', color: '#5a7d5c' },
-    '真题讨论': { bg: 'rgba(196,149,106,0.1)', color: '#a0784a' },
-    '科普': { bg: 'rgba(100,140,180,0.1)', color: '#4a7a9e' },
+    '真题讨论': { bg: 'rgba(196,149,106,0.1)', color: '#7e5f3a' },
+    '科普': { bg: 'rgba(100,140,180,0.1)', color: '#416b8b' },
     '体验': { bg: 'rgba(140,120,180,0.1)', color: '#6b5b8a' },
-    '计划': { bg: 'rgba(180,130,100,0.1)', color: '#9e6b4a' },
-    '植物学': { bg: 'rgba(100,160,100,0.1)', color: '#4a8a4a' },
+    '计划': { bg: 'rgba(180,130,100,0.1)', color: '#865b3f' },
+    '植物学': { bg: 'rgba(100,160,100,0.1)', color: '#3d713d' },
     '遗传学': { bg: 'rgba(140,120,160,0.1)', color: '#6b5a8a' },
-    '生物化学': { bg: 'rgba(180,140,100,0.1)', color: '#9e7a4a' },
+    '生物化学': { bg: 'rgba(180,140,100,0.1)', color: '#7d603a' },
     '免疫学': { bg: 'rgba(180,100,100,0.1)', color: '#9e4a4a' },
-    '细胞生物学': { bg: 'rgba(100,140,140,0.1)', color: '#4a7a7a' },
-    '分子生物学': { bg: 'rgba(120,140,160,0.1)', color: '#5a6a8a' },
-    '神经系统': { bg: 'rgba(160,120,140,0.1)', color: '#8a5a7a' },
-    '微生物学': { bg: 'rgba(140,160,120,0.1)', color: '#6a8a5a' },
-    '生态学': { bg: 'rgba(100,160,140,0.1)', color: '#4a8a6a' },
-    '实验': { bg: 'rgba(160,140,180,0.1)', color: '#8a6a9e' },
-    'FSRS': { bg: 'rgba(180,160,120,0.1)', color: '#9e8a4a' },
+    '细胞生物学': { bg: 'rgba(100,140,140,0.1)', color: '#416b6b' },
+    '分子生物学': { bg: 'rgba(120,140,160,0.1)', color: '#576786' },
+    '神经系统': { bg: 'rgba(160,120,140,0.1)', color: '#865776' },
+    '微生物学': { bg: 'rgba(140,160,120,0.1)', color: '#546d47' },
+    '生态学': { bg: 'rgba(100,160,140,0.1)', color: '#3d7157' },
+    '实验': { bg: 'rgba(160,140,180,0.1)', color: '#755a86' },
+    'FSRS': { bg: 'rgba(180,160,120,0.1)', color: '#736536' },
     'AI导师': { bg: 'rgba(120,100,180,0.1)', color: '#5a4a9e' },
-    'PCR': { bg: 'rgba(100,160,160,0.1)', color: '#4a8a8a' },
-    '光合作用': { bg: 'rgba(100,180,100,0.1)', color: '#4a9e4a' },
-    '植物激素': { bg: 'rgba(140,180,100,0.1)', color: '#6a9e4a' },
-    '减数分裂': { bg: 'rgba(160,120,160,0.1)', color: '#8a5a8a' },
-    '细胞器': { bg: 'rgba(140,140,180,0.1)', color: '#6a6a9e' },
-    '孟德尔': { bg: 'rgba(180,160,140,0.1)', color: '#9e8a6a' },
-    '群体遗传': { bg: 'rgba(160,160,140,0.1)', color: '#8a8a6a' },
-    '虚拟实验室': { bg: 'rgba(100,140,180,0.1)', color: '#4a6a9e' },
-    '糖酵解': { bg: 'rgba(180,140,120,0.1)', color: '#9e7a5a' }
+    'PCR': { bg: 'rgba(100,160,160,0.1)', color: '#3a6d6d' },
+    '光合作用': { bg: 'rgba(100,180,100,0.1)', color: '#367336' },
+    '植物激素': { bg: 'rgba(140,180,100,0.1)', color: '#4a6f34' },
+    '减数分裂': { bg: 'rgba(160,120,160,0.1)', color: '#825582' },
+    '细胞器': { bg: 'rgba(140,140,180,0.1)', color: '#606090' },
+    '孟德尔': { bg: 'rgba(180,160,140,0.1)', color: '#73654d' },
+    '群体遗传': { bg: 'rgba(160,160,140,0.1)', color: '#65654d' },
+    '虚拟实验室': { bg: 'rgba(100,140,180,0.1)', color: '#486799' },
+    '糖酵解': { bg: 'rgba(180,140,120,0.1)', color: '#7d6047' }
   };
 
   function getTagStyle(tagName) {
     var c = TAG_COLORS[tagName];
     if (c) return 'background:' + c.bg + ';color:' + c.color + ';';
-    return 'background:rgba(90,125,92,0.08);color:var(--color-sage);';
+    return 'background:rgba(90,125,92,0.08);color:var(--accent-text);';
   }
 
   function renderPostCard(post) {

@@ -58,7 +58,8 @@ describe('P0 UI 约定', () => {
     // 先发起真题池请求，再等待基础题库，避免大文件被串行拖到超时
     expect(page.indexOf('loadLeagueQuestions();')).toBeLessThan(page.indexOf('Promise.all([loadPracticeQuestions()'));
     const data = read('js/pages/practice-data.js');
-    expect(data).toContain("resource/all.json' + rv, 2, 90000");
+    expect(data).toContain("'resource/all.json' + rv");
+    expect(data).toContain('90000');
     expect(data).toContain('_leagueLoadPromise');
     expect(data).toContain('leagueError');
     const filters = read('js/pages/practice-filters.js');
