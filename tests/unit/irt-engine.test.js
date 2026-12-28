@@ -58,6 +58,32 @@ describe('IRT 三参数逻辑斯谛概率 probCorrect', () => {
   });
 });
 
+describe('IRT 题目参数推断 inferParams（P0-10 题型/对象 options 修复）', () => {
+  test('single + 对象型 options（题库真实格式）→ c=1/4、a=1.2', () => {
+    const p = Irt.inferParams({ type: 'single', options: { A: 'a', B: 'b', C: 'c', D: 'd' } });
+    expect(p.c).toBeCloseTo(0.25, 5);
+    expect(p.a).toBe(1.2);
+  });
+
+  test('multiple + 4 选项对象 → c 远低于 1/4，a=1.2', () => {
+    const p = Irt.inferParams({ type: 'multiple', options: { A: 'a', B: 'b', C: 'c', D: 'd' } });
+    expect(p.a).toBe(1.2);
+    expect(p.c).toBeGreaterThan(0);
+    expect(p.c).toBeLessThan(0.1);
+  });
+
+  test('mtf → a=1.1、c=1/16（4 条 T/F 全猜中概率）', () => {
+    const p = Irt.inferParams({ type: 'mtf', subQuestions: [{}, {}, {}, {}] });
+    expect(p.a).toBe(1.1);
+    expect(p.c).toBeCloseTo(0.0625, 5);
+  });
+
+  test('judge/tf 2 选项 → c=0.5', () => {
+    expect(Irt.inferParams({ type: 'judge', options: { A: 'T', B: 'F' } }).c).toBe(0.5);
+    expect(Irt.inferParams({ type: 'tf' }).c).toBe(0.5);
+  });
+});
+
 describe('IRT 题目参数推断 inferParams', () => {
   test('4 选项单选题：c=1/4，a=1.2', () => {
     const p = Irt.inferParams({ type: 'mcq', difficulty: 0.5, options: [1, 2, 3, 4] });
@@ -107,6 +133,22 @@ describe('IRT 题目参数推断 inferParams', () => {
     expect(Irt.inferParams({ type: 'mcq', difficulty: -2, options: [1, 2, 3, 4] }).b).toBeCloseTo(-2.5, 5);
     // 未知标签按 mcq 默认 0.4 → b=-0.5，而非 0
     expect(Irt.inferParams({ type: 'mcq', difficulty: 'unknown', options: [1, 2, 3, 4] }).b).toBeCloseTo(-0.5, 5);
+  });
+});
+
+describe('IRT 部分得分更新（P0-10 MTF 阶梯分）', () => {
+  test('MTF 0.1 部分得分比全错更正向，但低于全对', () => {
+    const partial = loadIrtEngine();
+    const wrong = loadIrtEngine();
+    const right = loadIrtEngine();
+    partial.recordAnswer('m1', false, { type: 'mtf' }, null, 0.1);
+    wrong.recordAnswer('m1', false, { type: 'mtf' }, null, 0);
+    right.recordAnswer('m1', true, { type: 'mtf' }, null, 1);
+    const pTheta = partial.loadState().theta;
+    const wTheta = wrong.loadState().theta;
+    const rTheta = right.loadState().theta;
+    expect(pTheta).toBeGreaterThan(wTheta);
+    expect(pTheta).toBeLessThan(rTheta);
   });
 });
 

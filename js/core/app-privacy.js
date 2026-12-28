@@ -36,7 +36,7 @@ function renderPrivacyPage(target) {
         '日志：浏览器控制台与运行错误日志，仅用于排障，不含可直读的敏感凭据。'
       ]) +
       _privacySection('二、数据如何使用', [
-        '用于个性化学习：错题复盘、学情分析、成绩画像、复习排程（FSRS/IRT 算法）。',
+        '用于个性化学习：错题复盘、学情分析、成绩画像、复习排程（FSRS 间隔重复算法与学习统计）。',
         '用于功能交互：社区、排行榜、教师协同视图、AI 助手（见第五条）。',
         '不会在未经你同意的情况下用于广告画像或出售给第三方。'
       ]) +
@@ -107,16 +107,16 @@ function _maybeShowPrivacyNotice() {
     var txt = document.createElement('span');
     txt.style.cssText = 'flex:1 1 100%;';
     txt.textContent = '我们重视你的数据隐私：学习数据默认仅保存在本地，可随时导出或清除。';
-    // P1-33：未成年人保护——首次使用需确认年龄/监护人同意。
-    // 该确认仅作为最小合规门槛（不阻塞应用启动，用户也可自行访问隐私政策页后再确认）。
+    // P0-8：本地存储说明不强制勾选；未成年人年龄/监护人同意在注册、上传、
+    // 拍照搜题等真正处理个人信息的流程中单独确认，这里只保留可选的阅读确认。
     var ageWrap = document.createElement('label');
     ageWrap.style.cssText = 'display:flex;align-items:flex-start;gap:8px;flex:1 1 100%;cursor:pointer;font-size:0.82rem;color:var(--text-secondary, #54665c);';
     var ageInput = document.createElement('input');
     ageInput.type = 'checkbox';
-    ageInput.setAttribute('aria-label', '我已阅读并同意隐私政策；确认年满14周岁，或未成年人使用已取得监护人同意');
+    ageInput.setAttribute('aria-label', '我已阅读隐私政策；未成年人请在监护人指导下使用（可选确认）');
     ageInput.style.cssText = 'margin-top:1px;accent-color:var(--accent-text, #3a6b4a);';
     var ageText = document.createElement('span');
-    ageText.textContent = '我已阅读并同意隐私政策；确认年满 14 周岁（若为未成年人，已取得监护人同意后使用本平台）。';
+    ageText.textContent = '我已阅读隐私政策；若你是未成年人，请在监护人指导下使用（此勾选为可选确认）。';
     ageWrap.appendChild(ageInput);
     ageWrap.appendChild(ageText);
 
@@ -127,17 +127,16 @@ function _maybeShowPrivacyNotice() {
     var closeBtn = document.createElement('button');
     closeBtn.type = 'button';
     closeBtn.textContent = '我知道了';
-    closeBtn.disabled = true;
+    // P0-8：本地存储说明不需要强制勾选；按钮始终可点，勾选仅作为可选确认。
+    // 未成年人年龄/监护人同意在注册、上传、拍照搜题等真正处理个人信息的流程中单独确认。
+    closeBtn.disabled = false;
     closeBtn.style.cssText = 'border:1px solid var(--accent-text, #3a6b4a);background:var(--accent-text, #3a6b4a);color:#fff;border-radius:8px;padding:6px 14px;font-size:0.82rem;cursor:pointer;white-space:nowrap;';
-    closeBtn.style.opacity = '0.5';
     closeBtn.addEventListener('click', function () {
       try { localStorage.setItem('tatabox_privacy_notice_seen', '1'); } catch (e) {}
-      try { localStorage.setItem('tatabox_age_consent', '1'); } catch (e) {}
+      if (ageInput.checked) {
+        try { localStorage.setItem('tatabox_age_consent', '1'); } catch (e) {}
+      }
       if (el.parentNode) el.parentNode.removeChild(el);
-    });
-    ageInput.addEventListener('change', function () {
-      closeBtn.disabled = !ageInput.checked;
-      closeBtn.style.opacity = ageInput.checked ? '1' : '0.5';
     });
 
     el.appendChild(txt);

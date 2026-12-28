@@ -167,30 +167,23 @@ Some notable ones:
 
 ---
 
-## License
-
-This project is **dual-licensed**:
-
-- **Code** (`js/`, `css/`, `scripts/`, `*.html` structure, etc.): [MPL-2.0](./LICENSE)
-- **Content** (`data/` question bank, `images/`, PDF study materials, encyclopedia entries, animations, etc.): [CC BY-NC-SA 4.0](./LICENSE-CONTENT)
+## License & Copyright
 
 ### Code (MPL-2.0)
 
-MPL-2.0 is a weak copyleft license: **modification and commercial use are allowed**, but modified files (and their derivatives) must remain available under MPL-2.0; it is file-level and can be combined with closed-source projects.
+Project code (`js/`, `css/`, `scripts/`, `*.html`, etc.) is licensed under [MPL-2.0](./LICENSE). MPL-2.0 is a weak copyleft license: modification and commercial use are allowed, but modified files (and their derivatives) must remain available under MPL-2.0; it is file-level and can be combined with closed-source projects.
 
-### Content (CC BY-NC-SA 4.0) — non-commercial clause
+### Original Content (CC BY-NC-SA 4.0)
 
-**As long as you're not directly selling the content itself, learning & educational use is fine**:
+Original questions, explanations, encyclopedia notes, cards and animation descriptions created by the project are licensed under [CC BY-NC-SA 4.0](./LICENSE-CONTENT), unless otherwise stated. Personal study, non-commercial teaching and non-profit education are allowed with attribution and share-alike; do not remove copyright notices or claim authorship.
 
-✅ Personal study and reuse  
-✅ Schools, tutoring/extension centers using it for teaching (even if you charge tuition — you're selling a teaching *service*, not the content)  
-✅ Non-profit education projects and education-aid initiatives  
-❌ Selling the question bank/PDFs/animations content directly  
-❌ Removing the copyright or claiming you wrote it
+### Third-party Past Papers & Materials (NOT covered by the CC license above)
 
-### Content commercial licensing
+Copyright in third-party past papers — including the Chinese Biology League, IBO, and provincial preliminary contests — belongs to the original organizers. This project only organizes and hosts them for study purposes, does **not** claim copyright in them, and does **not** sell commercial licenses for them. IBO questions retain attribution under CC BY-NC-SA 4.0; other third-party content will be removed promptly upon a rights holder's request. Per-source registry: [`data/rights.json`](./data/rights.json) and [`docs/版权与下架政策.md`](./docs/版权与下架政策.md).
 
-Content is **not permitted for commercial use** by default. Using the question bank, PDFs, animations, etc. for commercial purposes (corporate training, paid platforms / commercial SaaS, reselling the question bank) falls **outside** the default license and requires a separate **written commercial licensing agreement** with the copyright holder **astrnox** (reachable via GitHub Issues). Education / non-profit projects are generally granted the license free of charge.
+### Non-official Disclaimer
+
+TATABOX is an independent student open-source project, not an official exam body, and is not endorsed by the Chinese Zoological Society, the Botanical Society of China, the National Biology Competition Committee, IBO or any other organizer. Rights holders may contact `astrnox@163.com`; we will hide or remove the relevant content promptly after verification.
 
 ---
 

@@ -19,9 +19,9 @@ const START = '<!-- build:home-quiz:start -->';
 const END = '<!-- build:home-quiz:end -->';
 const POOL_SIZE = 5;
 
-// 与 js/core/question-model.js 的 TYPE_LABELS / QUIZ_SCORES 保持一致
+// TYPE_LABEL 与 js/core/question-model.js 的 TYPE_LABELS 保持一致；
+// 首页每日一题按 daily 口径计分：每个子项 1 分（4 子项 = 4 分），不使用 quiz 的 3 分制。
 const TYPE_LABEL = { single: '单选题', multiple: '多选题', judge: '判断题', mtf: '多重判断题' };
-const TYPE_SCORE = { single: 3, judge: 3, multiple: 5, mtf: 3 };
 
 function walk(dir, out) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -146,7 +146,7 @@ function renderQuestion(q, day) {
     .join('');
 
   const typeLabel = TYPE_LABEL[q.type] || TYPE_LABEL.mtf;
-  const typeScore = TYPE_SCORE[q.type] || TYPE_SCORE.mtf;
+  const scoreLabel = `${q.subs.length} 分（子项 1 分）`;
   // 知识点标签：只保留中文、去掉模块编号，和练习页展示口径一致
   const knowledgeTags = (q.tags || []).filter(
     (t) => typeof t === 'string' && /[\u4e00-\u9fa5]/.test(t) && !/^module_\d+$/.test(t) && t !== q.subject
@@ -157,7 +157,7 @@ function renderQuestion(q, day) {
       <article class="hq-question" data-day="${day}" data-qid="${esc(q.id)}" data-subject="${esc(q.subject)}" data-concept="${esc(q.concept)}" data-tags="${esc(allTags.join(','))}"${day === 0 ? '' : ' hidden'}>
         <div class="hq-tags">
           <span class="hq-tag hq-tag-type">【${typeLabel}】</span>
-          <span class="hq-tag hq-tag-score">${typeScore} 分</span>
+          <span class="hq-tag hq-tag-score">${scoreLabel}</span>
           ${q.subject ? `<span class="hq-tag hq-tag-subject">${esc(q.subject)}</span>` : ''}
           ${knowledgeTags.map((t) => `<span class="hq-tag">${esc(t)}</span>`).join('')}
         </div>

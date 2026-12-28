@@ -59,34 +59,53 @@
    * @param {Object} question - 题目对象 { difficulty?, type?, options? }
    * @returns {{a: number, b: number, c: number}}
    */
+  /** 选项数量：兼容数组与 {A:...,B:...} 对象（题库真实格式是对象） */
+  function optionCount(question) {
+    var opts = question && question.options;
+    if (!opts) return 0;
+    if (Array.isArray(opts)) return opts.length;
+    if (typeof opts === 'object') return Object.keys(opts).length;
+    return 0;
+  }
+
   function inferParams(question) {
+    question = question || {};
+    var type = String(question.type || '').toLowerCase();
+    var optCount = optionCount(question);
     // 难度 b：题库的 difficulty (0-1) 映射到 (-2.5, 2.5)
     var diff = normalizeDifficulty(question.difficulty);
     if (diff === null) {
       // 无标注/无法识别时按题型推断
-      if (question.type === 'mcq') diff = 0.4;
-      else if (question.type === 'fill') diff = 0.55;
-      else if (question.type === 'essay' || question.type === 'experiment') diff = 0.7;
+      if (type === 'mcq' || type === 'single' || type === 'multiple') diff = 0.4;
+      else if (type === 'mtf') diff = 0.5;
+      else if (type === 'fill') diff = 0.55;
+      else if (type === 'essay' || type === 'experiment') diff = 0.7;
       else diff = 0.5;
     }
     var b = (diff - 0.5) * 5;  // 0→-2.5, 0.5→0, 1→2.5
 
     // 区分度 a：选项数越多、题干越长，区分度越高
     var a = 1.0;
-    if (question.options && question.options.length >= 4) a = 1.2;
-    if (question.type === 'essay') a = 1.5;
-    if (question.type === 'mcq' && question.options && question.options.length === 2) a = 0.6;
+    if (optCount >= 4) a = 1.2;
+    if (type === 'essay') a = 1.5;
+    if (type === 'mtf') a = 1.1;
+    if ((type === 'mcq' || type === 'single' || type === 'judge' || type === 'judgment' || type === 'tf') && optCount === 2) a = 0.6;
     // 区分度典型区间 0.5–2.5（Hambleton 等）；保留下限 0.3 以容纳弱区分项
     a = Math.min(2.5, Math.max(0.3, a));
 
-    // 猜测率 c：选择题按 1/选项数，非选择题为 0
+    // 猜测率 c：按题型与有效选项数计算；不再只认 'mcq'
     // 下限典型值为 0.35（MetricGate）——4 选项理论 0.25 在范围内
     var c = 0;
-    if (question.type === 'mcq' && question.options) {
-      c = 1 / question.options.length;
-      c = Math.min(0.35, c);
-    } else if (question.type === 'judgment') {
+    if (type === 'single' || type === 'mcq') {
+      if (optCount > 0) c = Math.min(0.35, 1 / optCount);
+    } else if (type === 'multiple') {
+      // 多选题随机全选中的概率远低于 1/n；用 1/(2^n-1) 近似并封顶
+      if (optCount > 0) c = Math.min(0.35, 1 / (Math.pow(2, optCount) - 1));
+    } else if (type === 'judge' || type === 'judgment' || type === 'tf') {
       c = 0.5; // 2 选项判断题的理论猜测下限
+    } else if (type === 'mtf') {
+      // 4 条 T/F 全猜中的概率 1/16；仅作弱先验，不代表部分得分
+      c = 0.0625;
     }
 
     return { a: a, b: b, c: c };
@@ -179,10 +198,14 @@
   function updateTheta(thetaPrior, correct, params, stepSize) {
     stepSize = (typeof stepSize === 'number' && isFinite(stepSize) && stepSize > 0) ? stepSize : 0.5;
     stepSize = Math.min(stepSize, 3);
-    // 似然：P(response|θ) = P^correct * (1-P)^(1-correct)
+    // P0-10：支持 0–1 的部分得分（MTF 阶梯分），布尔值仍按 0/1 处理
+    var evidence = (typeof correct === 'number' && isFinite(correct))
+      ? Math.max(0, Math.min(1, correct))
+      : (correct ? 1 : 0);
+    // 似然：P(response|θ) = P^evidence * (1-P)^(1-evidence)
     var logLik = function (theta) {
       var p = probCorrect(theta, params);
-      return correct ? Math.log(p) : Math.log(1 - p);
+      return evidence * Math.log(p) + (1 - evidence) * Math.log(1 - p);
     };
     // 先验：标准正态 log N(0, 1)，但锚定到 thetaPrior 而非 0（在线学习）
     var logPrior = function (theta) {
@@ -212,7 +235,7 @@
    * @param {Object} question - 题目对象（用于推断参数和模块）
    * @param {string} [module] - 模块名（如 'genetics'）
    */
-  function recordAnswer(questionId, correct, question, module) {
+  function recordAnswer(questionId, correct, question, module, score) {
     var state = loadState();
     var cache = loadParamsCache();
     if (!cache[questionId] && question) {
@@ -221,20 +244,26 @@
     }
     var params = getParam(questionId, cache);
 
-    state.theta = updateTheta(state.theta, correct, params);
+    // P0-10：score 可传 MTF 部分得分（0–1）；未传时沿用 correct 布尔值
+    var evidence = (typeof score === 'number' && isFinite(score))
+      ? Math.max(0, Math.min(1, score))
+      : ((typeof correct === 'number' && isFinite(correct)) ? Math.max(0, Math.min(1, correct)) : (correct ? 1 : 0));
+
+    state.theta = updateTheta(state.theta, evidence, params);
     state.totalAnswered++;
 
     if (module) {
       if (!state.byModule[module]) state.byModule[module] = { theta: 0, answered: 0 };
       var m = state.byModule[module];
-      m.theta = updateTheta(m.theta, correct, params);
+      m.theta = updateTheta(m.theta, evidence, params);
       m.answered++;
     }
 
     state.history.push({
       ts: Date.now(),
       questionId: questionId,
-      correct: correct,
+      correct: !!correct,
+      score: evidence,
       thetaAfter: state.theta
     });
     // 只保留最近 200 条

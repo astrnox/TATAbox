@@ -108,6 +108,13 @@ jobs:
         # data/_version.json、package.json、README 徽章与题量宣称一致。
         run: node scripts/verify-data-stats.js
 
+      - name: 文案/版权/真原卷门禁（P0-1/P0-2/P0-5）
+        # 防止「假年份」「0.5 分」「越权许可」等文案回潮，并确保真原卷索引与数据源一致。
+        run: |
+          npm run verify:claims
+          npm run verify:rights
+          npm run verify:real-papers
+
       - name: 迁移体系一致性（M-04）
         # 校验迁移版本唯一、v16+ 均写入 migration_log、CREATE POLICY 不使用 NEW.*
         # （v6 历史缺陷：非法表达式被 EXCEPTION 吞掉，策略实际不存在）。

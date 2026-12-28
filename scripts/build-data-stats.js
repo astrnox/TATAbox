@@ -50,6 +50,7 @@ function computeStats() {
   provincialQuestions.forEach((q) => { if (q && q.id) uniqueIds.add(String(q.id)); });
 
   let bankObjects = 0;
+  let dailyLeagueObjects = 0;
   const bankDir = path.join(ROOT, 'data/bank');
   if (fs.existsSync(bankDir)) {
     for (const file of fs.readdirSync(bankDir)) {
@@ -59,6 +60,7 @@ function computeStats() {
         for (const id of Object.keys(bank)) {
           uniqueIds.add(String(id));
           bankObjects += 1;
+          if (/^DL-/i.test(String(id))) dailyLeagueObjects += 1;
         }
       } catch (e) {
         // 单个分片损坏不应阻断统计；verify 阶段会由分片一致性门禁单独报错
@@ -78,12 +80,16 @@ function computeStats() {
       logic: logicQuestions.length
     },
     unique_questions: uniqueIds.size,
+    daily_league_questions: dailyLeagueObjects,
+    practice_visible_questions: uniqueIds.size - dailyLeagueObjects,
     manifest_total_questions: Number(manifest.total_questions) || 0,
     cards: cardsTotal,
     wiki_entries: Array.isArray(wiki.entries) ? wiki.entries.length : 0,
     videos: Array.isArray(videos.videos) ? videos.videos.length : 0,
     notes: [
       'unique_questions = 联赛池/IBO 池/四川初赛/quiz/每日联赛 bank/logic 按 bioID 去重后的总数',
+      'practice_visible_questions = unique_questions - 400 道 DL- 每日联赛题（练习页当前不加载 DL 池；这 400 题在「每日亿题」等入口使用）',
+      '2024 官方卷为 106 题、14 题作废、92 题有效（single/multiple）；2025/2026 为 72 题 MTF',
       'manifest_total_questions 仅统计 shard（manifest/index/bank）体系的 MTF 题，不等于全站题库'
     ]
   };
@@ -93,10 +99,12 @@ function computeStats() {
 function syncIndexHtml(stats) {
   const file = path.join(ROOT, 'index.html');
   const before = fs.readFileSync(file, 'utf8');
+  const leagueCount = stats.question_sources.league_pool;
+  const metaCopy = `${stats.unique_questions} 道可练题（含联赛真题 ${leagueCount} 道） · 无需注册 · 可离线`;
   const after = before
     .replace(/(<span id="statTotalQuestions"[^>]*?) class="stat-value-pending"/, '$1')
     .replace(/(<span id="statTotalQuestions"[^>]*>)\s*[^<]*\s*(<\/span>)/, '$1' + stats.unique_questions + '$2')
-    .replace(/(\d+) 道生物竞赛真题/, stats.unique_questions + ' 道生物竞赛真题');
+    .replace(/(<p class="hq-meta">)[\s\S]*?(<\/p>)/, '$1' + metaCopy + '$2');
   if (after !== before) fs.writeFileSync(file, after, 'utf8');
 }
 

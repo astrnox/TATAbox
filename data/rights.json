@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-28",
+  "project": {
+    "name": "TATABOX",
+    "official": false,
+    "disclaimer": "TATABOX 是独立学生开源项目，非官方考试机构；第三方真题版权归原主办方所有。",
+    "code_license": "MPL-2.0",
+    "original_content_license": "CC-BY-NC-SA-4.0",
+    "contact": "astrnox@163.com",
+    "takedown_policy": "收到权利人要求后尽快隐藏或下架相关内容；不主张第三方真题版权，也不提供第三方真题的商业授权。"
+  },
+  "pools": {
+    "league_pool": {
+      "label": "全国中学生生物学联赛真题池（resource/all.json）",
+      "rights_holder": "中国动物学会、中国植物学会、全国中学生生物学竞赛委员会（原主办方）",
+      "source_url": "https://www.czs.org.cn/swjs/",
+      "license_spdx": "LicenseRef-ThirdParty-AllRightsReserved",
+      "commercial_use_allowed": false,
+      "attribution_text": "全国中学生生物学联赛试题版权归原主办方所有；TATABOX 仅做结构化整理与学习用途托管。",
+      "takedown_on_request": true,
+      "notes": "原卷 PDF 由两学会官网公开发布；结构化整理不等于获得再授权。收到权利人要求即下架或改为官方链接。"
+    },
+    "ibo_pool": {
+      "label": "IBO 真题池（resource/ibo.json）",
+      "rights_holder": "International Biology Olympiad (IBO)",
+      "source_url": "https://www.ibo-info.org/en/contest/past-ibos.html",
+      "license_spdx": "CC-BY-NC-SA-4.0",
+      "commercial_use_allowed": false,
+      "attribution_text": "IBO 2018 理论考试；CC BY-NC-SA 4.0；TATABOX 非 IBO 官方平台。",
+      "takedown_on_request": true,
+      "notes": "保留 IBO 署名与协议链接；中文翻译/解析为项目撰写，按 CC BY-NC-SA 4.0 使用。"
+    },
+    "provincial_pool": {
+      "label": "四川初赛池（resource/provincial.json）",
+      "rights_holder": "四川省中学生生物学竞赛原主办方",
+      "source_url": "",
+      "license_spdx": "LicenseRef-ThirdParty-AllRightsReserved",
+      "commercial_use_allowed": false,
+      "attribution_text": "四川省初赛试题版权归原主办方所有；TATABOX 仅做学习用途整理。",
+      "takedown_on_request": true,
+      "notes": "仅保留学习用途；收到权利人要求即下架。"
+    },
+    "quiz": {
+      "label": "站内原创/改写题池（data/quiz.json）",
+      "rights_holder": "TATABOX 项目及贡献者",
+      "source_url": "",
+      "license_spdx": "CC-BY-NC-SA-4.0",
+      "commercial_use_allowed": false,
+      "attribution_text": "TATABOX 原创/改写题目，CC BY-NC-SA 4.0。",
+      "takedown_on_request": true,
+      "notes": "贡献者需在 PR 中确认原创或已获许可来源。"
+    },
+    "bank": {
+      "label": "分片题库/每日联赛（data/bank/）",
+      "rights_holder": "TATABOX 项目及贡献者（原创/改写部分）",
+      "source_url": "",
+      "license_spdx": "CC-BY-NC-SA-4.0",
+      "commercial_use_allowed": false,
+      "attribution_text": "TATABOX 原创/改写题目，CC BY-NC-SA 4.0；如单题标注第三方来源，以单题标注为准。",
+      "takedown_on_request": true,
+      "notes": "单题若有 source 指向第三方，按第三方权利处理。"
+    },
+    "logic": {
+      "label": "逻辑推理题（data/logic_questions.json）",
+      "rights_holder": "TATABOX 项目及贡献者",
+      "source_url": "",
+      "license_spdx": "CC-BY-NC-SA-4.0",
+      "commercial_use_allowed": false,
+      "attribution_text": "TATABOX 原创逻辑推理题，CC BY-NC-SA 4.0。",
+      "takedown_on_request": true,
+      "notes": ""
+    }
+  }
+}

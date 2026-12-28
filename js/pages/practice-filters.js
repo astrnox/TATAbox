@@ -331,8 +331,8 @@ function renderFilterPanel() {
           </button>
           ${PracticeState.filteredQuestions.length > 0
             ? `<span style="font-size:0.875rem;color:var(--text-muted);margin-left:12px;"
-                     title="当前筛选条件下可练的题目数（基础知识题 + 逻辑推理题）；改动模块/难度/类别会实时变化">
-              共 ${PracticeState.filteredQuestions.length} 道可用题目
+                     title="当前筛选条件下可练的题目数（不含 400 道 DL- 每日联赛题；每日联赛在「每日亿题」入口）">
+              共 ${PracticeState.filteredQuestions.length} 道可用题目（不含每日联赛 400 题）
             </span>`
             : ''}
         </div>

@@ -76,8 +76,9 @@ const indexHtml = readText('index.html');
 if (!new RegExp(`id="statTotalQuestions"[^>]*>${actual.unique_questions}<`).test(indexHtml)) {
   errors.push('index.html 首屏题库总量未与 unique_questions 对齐，请运行 npm run build:stats');
 }
-if (!indexHtml.includes(`${actual.unique_questions} 道生物竞赛真题`)) {
-  errors.push('index.html 首页题数文案未与 unique_questions 对齐，请运行 npm run build:stats');
+const expectedMeta = `${actual.unique_questions} 道可练题（含联赛真题 ${actual.question_sources.league_pool} 道）`;
+if (!indexHtml.includes(expectedMeta)) {
+  errors.push('index.html 首页题数文案未与 unique_questions / league_pool 对齐，请运行 npm run build:stats');
 }
 
 if (errors.length) fail(errors);

@@ -1,0 +1,16 @@
+# TATABOX 核心文件守护（P0-0）
+# 说明：当前仓库为 owner 单人维护，CODEOWNERS 主要作为「改动需额外自检」的提醒；
+# 涉及评分、题库构建、数据 schema、SQL 迁移的 PR 必须附带 contract test / fixture 对比。
+# 有外部维护者后，再把此处升级为强制非作者 review。
+
+/js/core/question-model.js @astrnox
+/js/core/loader.js @astrnox
+/scripts/build-league-pool.js @astrnox
+/scripts/build-data-stats.js @astrnox
+/scripts/build-real-papers.js @astrnox
+/scripts/verify-manifest-anchor.js @astrnox
+/scripts/verify-claims.js @astrnox
+/scripts/verify-rights.js @astrnox
+/data/ @astrnox
+/sql/ @astrnox
+/tests/fixtures/ @astrnox

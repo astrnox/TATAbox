@@ -16,17 +16,24 @@ const { chromium } = require('playwright');
 const BASE_URL = process.env.E2E_BASE_URL || 'http://localhost:8091';
 const GOTO_TIMEOUT = 30000;
 const SETTLE_MS = 1800;
+// P0-9：可选 serious 预算（只降不升）；未设置时保持原有「只告警不阻断」。
+const SERIOUS_BUDGET = process.env.A11Y_SERIOUS_BUDGET
+  ? parseInt(process.env.A11Y_SERIOUS_BUDGET, 10)
+  : null;
 
 const ROUTES = [
   { name: '首页', hash: '/' },
   { name: '练习', hash: '/practice' },
+  { name: '模考', hash: '/exam' },
+  { name: '社区', hash: '/community' },
   { name: '卡片', hash: '/cards' },
   { name: '错题本', hash: '/wrongbook' },
   { name: '学习管理', hash: '/study' },
   { name: '仪表盘', hash: '/dashboard' },
   { name: '用户中心', hash: '/user' },
   { name: 'AI 导师', hash: '/tutor' },
-  { name: '视频栏目', hash: '/videos' }
+  { name: '视频栏目', hash: '/videos' },
+  { name: '极简版', hash: '/lite.html', path: '/lite.html' }
 ];
 
 const AXE_OPTIONS = {
@@ -53,12 +60,14 @@ const AXE_OPTIONS = {
     return page.waitForTimeout(SETTLE_MS);
   }
 
-  async function gotoRoute(hash) {
+  async function gotoRoute(routeOrHash) {
+    const route = typeof routeOrHash === 'string' ? { hash: routeOrHash } : routeOrHash;
+    const url = route.path ? (BASE_URL + route.path) : (BASE_URL + '/#' + route.hash);
     // 静态服务器冷启动重试（与 e2e-smoke.js 一致）
     let lastErr = null;
     for (let i = 0; i < 10; i++) {
       try {
-        await page.goto(BASE_URL + '/#' + hash, { waitUntil: 'domcontentloaded', timeout: GOTO_TIMEOUT });
+        await page.goto(url, { waitUntil: 'domcontentloaded', timeout: GOTO_TIMEOUT });
         await waitReady();
         return;
       } catch (e) {
@@ -70,7 +79,7 @@ const AXE_OPTIONS = {
   }
 
   async function scanRoute(route) {
-    await gotoRoute(route.hash);
+    await gotoRoute(route);
     // 通过 CDP 求值注入 axe，绕过 CSP 对内联 <script> 的限制
     await page.evaluate(axeSource);
     const result = await page.evaluate(async (opts) => {
@@ -92,6 +101,9 @@ const AXE_OPTIONS = {
       serious.slice(0, 3).forEach((v) => {
         console.warn(`  ! [serious] ${v.id}: ${v.help}（${v.nodes.length} 处）`);
       });
+      if (SERIOUS_BUDGET !== null && serious.length > SERIOUS_BUDGET) {
+        failures.push(`${route.name} (${route.hash}) serious=${serious.length} 超过预算 ${SERIOUS_BUDGET}`);
+      }
     }
     console.log(
       `  ${critical.length ? 'FAIL' : 'PASS'}: ${route.name} (${route.hash}) — critical=${critical.length} serious=${serious.length}`

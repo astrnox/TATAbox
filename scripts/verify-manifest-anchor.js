@@ -54,6 +54,16 @@ function git(args, opts) {
   }
 }
 
+/** 规范化 owner/repo：GitHub 仓库名不区分大小写，比较前统一小写（P0-10）。 */
+function normalizeRepoSlug(slug) {
+  return String(slug == null ? '' : slug).trim().replace(/\.git$/i, '').toLowerCase();
+}
+
+/** 比较两个 owner/repo 是否指向同一仓库（大小写不敏感）。 */
+function reposMatch(a, b) {
+  return normalizeRepoSlug(a) === normalizeRepoSlug(b);
+}
+
 /** 从 origin remote URL 解析 owner/repo slug；解析不出返回 null。 */
 function originSlug() {
   const url = git('remote get-url origin');
@@ -86,7 +96,7 @@ function main() {
   const slug = originSlug();
   if (slug === null) {
     console.warn('[warn] 无法解析 origin remote，跳过 repo 归属比对（CI 环境不应出现）');
-  } else if (repo !== slug) {
+  } else if (!reposMatch(repo, slug)) {
     fail(
       'manifest.repo=' + repo + ' 与本仓库 origin=' + slug + ' 不一致！\n' +
       '  该锚点通常是在贡献者 fork 中运行生成器产生的：合并部署后 jsDelivr 会把\n' +
@@ -122,4 +132,8 @@ function main() {
   console.log('[pass] manifest CDN 锚点一致性校验通过（repo=' + repo + '）');
 }
 
-main();
+if (require.main === module) {
+  main();
+}
+
+module.exports = { normalizeRepoSlug, reposMatch, originSlug };

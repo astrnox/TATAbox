@@ -1,12 +1,20 @@
 /**
  * ============================================================
- * TATABOX — 全真模拟考试模块
+ * TATABOX — 联赛题型模拟考试模块（非官方原卷）
  * 72题 × 2分 = 144分满分，限时150分钟
- * 四大模块各18题，严格按2025联赛比例
+ * 四大模块各18题；随机/专题抽题模拟按模块均分抽题，非官方原卷
  * ============================================================
  */
 
 'use strict';
+
+/** 统一错误提示（exam.js 历史调用了未定义的 _showError） */
+function _showError(msg) {
+  try {
+    if (typeof showToast === 'function') showToast(msg, 'error');
+    else alert(msg);
+  } catch (e) { /* 静默 */ }
+}
 
 let examStylesInjected = false;
 
@@ -1539,26 +1547,100 @@ function pickQuestionsByModule(moduleKey) {
   return shuffled.slice(0, QUESTIONS_PER_MODULE);
 }
 
-// 修复 P1-2：多套卷支持
-// 试卷模式：'random'（随机组卷）| 'fixed_2024' | 'fixed_2025'（固定真题卷）
+// 修复 P1-2：多套卷支持（P0-2：模拟卷不再冒充年份原卷）
+// 试卷模式：'random'（随机组卷）| 'fixed_2024' / 'fixed_2025'（专题抽题模拟 A/B）
+// 真原卷：'real_2025' / 'real_2026'（只在 data/real-papers.json 标记 supported+complete 时可选）
 const EXAM_PAPERS = {
   random: { name: '随机组卷', desc: '从题库随机抽取 72 题（模块均分）', duration: 150 },
-  fixed_2024: { name: '2024 联赛模拟卷', desc: '固定题序，模拟 2024 年联赛', duration: 150 },
-  fixed_2025: { name: '2025 联赛模拟卷', desc: '固定题序，模拟 2025 年联赛', duration: 150 }
+  fixed_2024: { name: '专题抽题模拟 A（固定种子）', desc: '非原卷：固定题序，从题库 MTF 题按模块抽取', duration: 150 },
+  fixed_2025: { name: '专题抽题模拟 B（固定种子）', desc: '非原卷：固定题序，从题库 MTF 题按模块抽取', duration: 150 }
 };
 let currentPaperMode = 'random';
+let realPapersData = null;
+let realPapersLoading = null;
+
+/** 联赛阶梯分值文案（唯一来源：QuestionModel.LEAGUE_SCORE_TABLE） */
+function _leagueScoreRuleText() {
+  var t = LEAGUE_SCORE_TABLE || {};
+  return '全对 ' + (t[4] != null ? t[4] : 2) + ' 分、对 3 个子项 ' + (t[3] != null ? t[3] : 1) +
+    ' 分、对 2 个子项 ' + (t[2] != null ? t[2] : 0.2) + ' 分、其余 ' + (t[0] != null ? t[0] : 0) + ' 分';
+}
+
+/** 加载历年真题原卷索引（P0-2）；失败时返回空列表，不影响模拟卷 */
+function loadRealPapers() {
+  if (realPapersData) return Promise.resolve(realPapersData);
+  if (realPapersLoading) return realPapersLoading;
+  realPapersLoading = fetch('data/real-papers.json')
+    .then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    })
+    .then(function (data) {
+      realPapersData = data && Array.isArray(data.papers) ? data : { papers: [] };
+      return realPapersData;
+    })
+    .catch(function (e) {
+      console.warn('[TATABOX Exam] 加载真原卷索引失败:', e);
+      realPapersData = { papers: [] };
+      return realPapersData;
+    });
+  return realPapersLoading;
+}
+
+function _realPaperByKey(key) {
+  var list = (realPapersData && realPapersData.papers) || [];
+  for (var i = 0; i < list.length; i++) {
+    if (String(list[i].key) === String(key)) return list[i];
+  }
+  return null;
+}
+
+function _renderRealPaperOptions() {
+  var list = (realPapersData && realPapersData.papers) || [];
+  if (!list.length) return '';
+  return list.map(function (p) {
+    var usable = !!(p.supported && p.complete);
+    var status = p.supported
+      ? (p.complete
+        ? '官方原卷 · 完整 ' + p.actual_count + '/' + p.expected_count
+        : '整理中 ' + p.actual_count + '/' + p.expected_count + '（补齐后才可开考）')
+      : '暂不支持机考（' + escapeHtml(p.format || '') + '）';
+    var title = escapeHtml(p.title || (p.key + ' 年联赛原卷'));
+    var reason = p.reason ? ' · ' + escapeHtml(p.reason) : '';
+    return '<label style="display:flex;align-items:flex-start;gap:10px;cursor:' + (usable ? 'pointer' : 'not-allowed') + ';padding:10px;border:1px solid var(--border-default,#ddd);border-radius:8px;opacity:' + (usable ? '1' : '0.72') + ';">' +
+      '<input type="radio" name="paperMode" value="real_' + escapeHtml(String(p.key)) + '"' + (usable ? '' : ' disabled') + ' style="margin-top:4px;">' +
+      '<div>' +
+        '<strong>' + title + '（官方原卷）</strong>' +
+        '<div style="font-size:0.85rem;color:var(--text-secondary,#6b7f74);margin-top:2px;">' + status + reason + '</div>' +
+      '</div>' +
+    '</label>';
+  }).join('');
+}
 
 /**
  * 根据试卷模式构建题目
  * - random: 按 buildExamPaper 原逻辑随机组卷
- * - fixed_XXXX: 用 seededShuffle 确定性洗牌，同一试卷每次题目相同
- *   不同试卷（fixed_2024 / fixed_2025）使用不同种子，题目顺序与选取都不同
+ * - fixed_XXXX: 用 seededShuffle 确定性洗牌，同一试卷每次题目相同（非原卷）
+ * - real_XXXX: 从 data/real-papers.json 读取与官方题号完整核对过的原卷
  */
 function buildExamPaperWithMode(paperMode) {
   currentPaperMode = paperMode || 'random';
 
   if (currentPaperMode === 'random') {
     buildExamPaper();
+    return;
+  }
+
+  if (String(currentPaperMode).indexOf('real_') === 0) {
+    var realKey = String(currentPaperMode).slice(5);
+    var paper = _realPaperByKey(realKey);
+    if (!paper || !paper.supported || !paper.complete || !Array.isArray(paper.questions) || paper.questions.length < EXAM_TOTAL) {
+      examQuestions = [];
+      _showError('该年份原卷尚未完整核对，暂不能开考。请选择「专题抽题模拟」或等待整理完成。');
+      return;
+    }
+    examQuestions = paper.questions.slice(0, EXAM_TOTAL);
+    EXAM_TOTAL_ACTUAL = EXAM_TOTAL;
     return;
   }
 
@@ -1628,7 +1710,8 @@ function autoSave() {
     markedQuestions,
     timeRemaining,
     examStarted,
-    examStartTime
+    examStartTime,
+    paperMode: currentPaperMode
   };
 
   try {
@@ -1661,6 +1744,7 @@ function restoreExamState() {
     timeRemaining = typeof state.timeRemaining === 'number' ? Math.max(0, state.timeRemaining) : TOTAL_TIME;
     examStarted = state.examStarted;
     examStartTime = state.examStartTime || Date.now();
+    currentPaperMode = state.paperMode || 'random';
 
     const elapsed = Math.floor((Date.now() - examStartTime) / 1000);
     timeRemaining = Math.max(0, TOTAL_TIME - elapsed);
@@ -1827,16 +1911,16 @@ function renderExamStartPage(target) {
     <div class="exam-start animate-fade-in">
       <div class="exam-start-card">
         <div class="exam-start-header">
-          <div class="exam-start-badge">全真模拟考试</div>
-          <h2 class="exam-start-title">2025 年全国中学生生物学联赛</h2>
-          <p class="exam-start-desc">72题 × 2分 = 144分满分，限时150分钟</p>
+          <div class="exam-start-badge">非官方 · 联赛题型模拟</div>
+          <h2 class="exam-start-title">全国中学生生物学联赛 · 题型模拟</h2>
+          <p class="exam-start-desc">72 题 × 2 分 = 144 分 · 限时 150 分钟（模拟卷非官方原卷）</p>
         </div>
 
         <div class="exam-start-info">
           <div class="exam-start-section">
             <h3>题库数据源</h3>
             <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px;">
-              <select class="practice-select" id="examQuestionSource" style="min-width:150px;padding:8px 12px;border:1px solid var(--border-default,#ddd);border-radius:8px;font-size:0.9rem;background:var(--surface-primary,#fff);color:var(--text-primary,#1a1a1a);">
+              <select class="practice-select" id="examQuestionSource" aria-label="模考题库数据源" style="min-width:150px;padding:8px 12px;border:1px solid var(--border-default,#ddd);border-radius:8px;font-size:0.9rem;background:var(--surface-primary,#fff);color:var(--text-primary,#1a1a1a);">
                 <option value="cloud" ${qSource === 'cloud' ? 'selected' : ''}>云端同步</option>
                 <option value="local" ${qSource === 'local' ? 'selected' : ''}>本地题库</option>
               </select>
@@ -1861,26 +1945,30 @@ function renderExamStartPage(target) {
               <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;padding:10px;border:1px solid var(--border-default,#ddd);border-radius:8px;">
                 <input type="radio" name="paperMode" value="fixed_2024" style="margin-top:4px;">
                 <div>
-                  <strong>2024 联赛模拟卷</strong>
-                  <div style="font-size:0.85rem;color:var(--text-secondary,#6b7f74);margin-top:2px;">固定题序，模拟 2024 年联赛难度</div>
+                  <strong>专题抽题模拟 A（固定种子）</strong>
+                  <div style="font-size:0.85rem;color:var(--text-secondary,#6b7f74);margin-top:2px;">非原卷：固定题序，从题库 MTF 题按模块抽取</div>
                 </div>
               </label>
               <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;padding:10px;border:1px solid var(--border-default,#ddd);border-radius:8px;">
                 <input type="radio" name="paperMode" value="fixed_2025" style="margin-top:4px;">
                 <div>
-                  <strong>2025 联赛模拟卷</strong>
-                  <div style="font-size:0.85rem;color:var(--text-secondary,#6b7f74);margin-top:2px;">固定题序，模拟 2025 年联赛难度</div>
+                  <strong>专题抽题模拟 B（固定种子）</strong>
+                  <div style="font-size:0.85rem;color:var(--text-secondary,#6b7f74);margin-top:2px;">非原卷：固定题序，从题库 MTF 题按模块抽取</div>
                 </div>
               </label>
+              ${_renderRealPaperOptions()}
+            </div>
+            <div style="font-size:0.82rem;color:var(--text-secondary,#6b7f74);margin-top:8px;">
+              模拟卷均为非官方原卷；历年原卷只上架与官方题号完整核对过的年份。
             </div>
           </div>
 
           <div class="exam-start-section">
             <h3>考试说明</h3>
             <ul>
-              <li>本试卷共 <strong>72</strong> 题，分为四个模块，严格按照2025联赛比例出题</li>
+              <li>本试卷共 <strong>72</strong> 题，分为四个模块；随机/专题抽题按模块均分抽题，非官方原卷</li>
               <li>每题包含 4 个子选项（A/B/C/D），每个子选项需独立判断正误</li>
-              <li>每题满分 2 分（每个子选项 0.5 分），总分 <strong>144</strong> 分</li>
+              <li>每题满分 2 分，按官方阶梯计分：${_leagueScoreRuleText()}；总分 <strong>144</strong> 分</li>
               <li>考试限时 <strong>150</strong> 分钟（2小时30分），时间用完将自动交卷</li>
               <li>作答自动保存至本地，刷新页面不丢失进度</li>
               <li>剩余时间不足 <strong>10</strong> 分钟时，计时器将变红提醒</li>
@@ -1939,22 +2027,29 @@ showToast(val === 'local' ? '已切换为本地题库，开始考试时将读取
 }
 
 async function startExam(target, paperMode) {
-  if (!dataLoaded) {
-    await loadQuizData();
-  }
+  var mode = paperMode || 'random';
+  var isReal = String(mode).indexOf('real_') === 0;
 
-  if (!dataLoaded || QData.length === 0) {
-    alert('题库加载失败或为空，请检查 data/quiz.json 文件或网络连接。');
-    return;
-  }
-  // 题库不足 72 题时动态缩小题量（已在 loadQuizData 中设置 EXAM_TOTAL_ACTUAL），不阻断考试
-  if (QData.length < EXAM_TOTAL) {
-    console.warn('[TATABOX Exam] 题库不足 72 题，本次考试题量缩小为 ' + EXAM_TOTAL_ACTUAL + ' 题');
+  if (isReal) {
+    if (!realPapersData) await loadRealPapers();
+  } else {
+    if (!dataLoaded) {
+      await loadQuizData();
+    }
+    if (!dataLoaded || QData.length === 0) {
+      alert('题库加载失败或为空，请检查 data/quiz.json 文件或网络连接。');
+      return;
+    }
+    // 题库不足 72 题时动态缩小题量（已在 loadQuizData 中设置 EXAM_TOTAL_ACTUAL），不阻断考试
+    if (QData.length < EXAM_TOTAL) {
+      console.warn('[TATABOX Exam] 题库不足 72 题，本次考试题量缩小为 ' + EXAM_TOTAL_ACTUAL + ' 题');
+    }
   }
 
   clearExamState();
-  // 修复 P1-2：根据试卷模式组卷（随机 / 2024 模拟 / 2025 模拟）
-  buildExamPaperWithMode(paperMode || 'random');
+  // 修复 P1-2：根据试卷模式组卷（随机 / 专题抽题模拟 / 真原卷）
+  buildExamPaperWithMode(mode);
+  if (!examQuestions || examQuestions.length === 0) return;
   currentIndex = 0;
   userAnswers = {};
   markedQuestions = {};
@@ -1975,7 +2070,7 @@ function renderExamInterface(target) {
     <div class="exam-interface">
       <div class="exam-topbar" id="examTopbar">
         <div class="exam-topbar-left">
-          <span class="exam-topbar-label">TATABOX 全真模拟考试</span>
+          <span class="exam-topbar-label">TATABOX 联赛模拟考试（非官方）</span>
           <span class="exam-topbar-progress">${totalAnswered} / ${EXAM_TOTAL} 已答</span>
         </div>
         <div class="exam-timer" id="examTimer">
@@ -2414,16 +2509,20 @@ function submitExam(isAuto) {
   stopTimer();
   examSubmitted = true;
 
-  // 记录所有题目的难度统计
-  if (typeof recordQuestionAnswer === 'function' && typeof QData !== 'undefined' && QData) {
+  // P0-8：极短时间完成大量作答视为异常，跳过统计/共情上报，避免污染学情与触发共情
+  var durationSeconds = Math.floor((Date.now() - examStartTime) / 1000);
+  var answeredCount = examQuestions.filter(function (_, i) { return isQuestionFullyAnswered(i); }).length;
+  var abnormalAttempt = durationSeconds < 120 || (durationSeconds < 600 && answeredCount >= 36);
+
+  // 记录本次考试题目的难度统计（P0-2：按 examQuestions，而不是整个 QData）
+  if (!abnormalAttempt && typeof recordQuestionAnswer === 'function' && Array.isArray(examQuestions)) {
     try {
-      var qKeys = Object.keys(QData);
-      for (var qi = 0; qi < qKeys.length; qi++) {
-        var q = QData[qKeys[qi]];
+      for (var qi = 0; qi < examQuestions.length; qi++) {
+        var q = examQuestions[qi];
         if (!q) continue;
-        var userAns = userAnswers[parseInt(qKeys[qi])] || {};
-        var isCorrect = (userAns[0] || -1) === q.answer;
-        recordQuestionAnswer(q.id || qKeys[qi], isCorrect, q.difficulty || 3);
+        var scored = calcQuestionScore(qi);
+        var isCorrect = scored.correct === 4;
+        recordQuestionAnswer(q.id || q.bioId || ('exam_' + qi), isCorrect, q.difficulty || 3);
 
         // v4.0 苏格拉底同学触发：答错/答对上报（用于共情模式检测）
         if (typeof window.BioQuestClassmate === 'object' && window.BioQuestClassmate) {
@@ -2487,20 +2586,36 @@ function renderResultPage(target) {
 
   const duration = Math.floor((Date.now() - examStartTime) / 1000);
   const durationStr = formatExamTime(duration);
+  const answeredCount = examQuestions.filter((_, i) => isQuestionFullyAnswered(i)).length;
+  // P0-8：极短时间完成大量作答 → 成绩仅作参考，不触发「优秀」/共情
+  const abnormalAttempt = duration < 120 || (duration < 600 && answeredCount >= 36);
 
   let gradeLabel = '';
   let gradeClass = '';
-  if (percentage >= 90) { gradeLabel = '优秀'; gradeClass = 'exam-grade--excellent'; }
+  if (abnormalAttempt) {
+    gradeLabel = '参考（时长异常）';
+    gradeClass = 'exam-grade--pass';
+  } else if (percentage >= 90) { gradeLabel = '优秀'; gradeClass = 'exam-grade--excellent'; }
   else if (percentage >= 75) { gradeLabel = '良好'; gradeClass = 'exam-grade--good'; }
   else if (percentage >= 60) { gradeLabel = '合格'; gradeClass = 'exam-grade--pass'; }
   else { gradeLabel = '需努力'; gradeClass = 'exam-grade--fail'; }
+
+  const percentageText = abnormalAttempt ? '参考' : (percentage + '%');
+
+  var paperTitle = '联赛题型模拟（非官方原卷）';
+  if (String(currentPaperMode).indexOf('real_') === 0) {
+    var rp = _realPaperByKey(String(currentPaperMode).slice(5));
+    if (rp && rp.title) paperTitle = rp.title + ' · 官方原卷';
+  } else if (EXAM_PAPERS[currentPaperMode]) {
+    paperTitle = EXAM_PAPERS[currentPaperMode].name + ' · 非官方模拟';
+  }
 
   target.innerHTML = `
     <div class="exam-result animate-fade-in">
       <div class="exam-result-card">
         <div class="exam-result-header">
           <h2>考试成绩单</h2>
-          <p>2025 年全国中学生生物学联赛 全真模拟</p>
+          <p>${escapeHtml(paperTitle)}</p>
         </div>
 
         <div class="exam-result-score">
@@ -2509,9 +2624,9 @@ function renderResultPage(target) {
             <div class="exam-score-total">/ ${TOTAL_SCORE}</div>
           </div>
           <div class="exam-score-meta">
-            <div class="exam-score-percent">${percentage}%</div>
+            <div class="exam-score-percent">${percentageText}</div>
             <div class="exam-score-grade ${gradeClass}">${gradeLabel}</div>
-            <div class="exam-score-time">用时: ${durationStr}</div>
+            <div class="exam-score-time">用时: ${durationStr}${abnormalAttempt ? ' · 时长异常，本次成绩仅供参考' : ''}</div>
           </div>
         </div>
 
@@ -2608,7 +2723,7 @@ function renderResultPage(target) {
     markedQuestions = {};
     currentIndex = 0;
     timeRemaining = TOTAL_TIME;
-    loadQuizData().then(() => {
+    loadQuizData().then(() => loadRealPapers()).then(() => {
       renderExamStartPage(target);
       target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
@@ -2635,8 +2750,8 @@ function renderResultPage(target) {
     });
   });
 
-  // 满分成就检查
-  if (score >= TOTAL_SCORE && typeof checkAchievement === 'function') {
+  // 满分成就检查（P0-8：时长异常的成绩不触发满分成就）
+  if (!abnormalAttempt && score >= TOTAL_SCORE && typeof checkAchievement === 'function') {
     checkAchievement('exam_perfect', 1);
   }
 }
@@ -2860,11 +2975,12 @@ function initExam(target) {
 
     loadQuizData().then(function(ok) {
       if (ok) {
-        renderExamStartPage(target);
-      } else {
-        // loadQuizData 已在目标容器内渲染错误提示，无需额外操作
-        console.warn('[TATABOX Exam] 题库加载失败，已显示错误提示');
+        return loadRealPapers().then(function () {
+          renderExamStartPage(target);
+        });
       }
+      // loadQuizData 已在目标容器内渲染错误提示，无需额外操作
+      console.warn('[TATABOX Exam] 题库加载失败，已显示错误提示');
     }).catch(function(err) {
       console.error('[TATABOX Exam] loadQuizData 异常:', err);
       target.innerHTML = '<div class="bq-empty-block">' +

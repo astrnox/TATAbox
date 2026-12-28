@@ -1,7 +1,12 @@
 {
   "version": "5.1.0",
-  "updated_at": "2026-08-29",
+  "updated_at": "2026-12-28",
   "changes": [
+    {
+      "date": "2026-12-28",
+      "version": "5.1.0",
+      "description": "P0 止血：模考去假年份（模拟卷改非原卷、新增真原卷索引）、修复官方阶梯分值文案、首页题量改为可练题口径、版权声明分源、新增 verify:claims / verify:rights / verify:real-papers 门禁。"
+    },
     {
       "date": "2026-08-29",
       "version": "5.1.0",

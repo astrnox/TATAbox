@@ -1,6 +1,6 @@
 {
   "site_version": "5.1.0",
-  "site_updated_at": "2026-08-29",
+  "site_updated_at": "2026-12-28",
   "question_sources": {
     "league_pool": 2873,
     "ibo_pool": 97,
@@ -10,12 +10,16 @@
     "logic": 40
   },
   "unique_questions": 3713,
+  "daily_league_questions": 400,
+  "practice_visible_questions": 3313,
   "manifest_total_questions": 218,
   "cards": 200,
   "wiki_entries": 401,
   "videos": 37,
   "notes": [
     "unique_questions = 联赛池/IBO 池/四川初赛/quiz/每日联赛 bank/logic 按 bioID 去重后的总数",
+    "practice_visible_questions = unique_questions - 400 道 DL- 每日联赛题（练习页当前不加载 DL 池；这 400 题在「每日亿题」等入口使用）",
+    "2024 官方卷为 106 题、14 题作废、92 题有效（single/multiple）；2025/2026 为 72 题 MTF",
     "manifest_total_questions 仅统计 shard（manifest/index/bank）体系的 MTF 题，不等于全站题库"
   ]
 }
