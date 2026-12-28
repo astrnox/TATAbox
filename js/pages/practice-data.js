@@ -137,33 +137,72 @@ async function loadPracticeQuestions() {
  * 聚合，已含判卷格式（single→options+字母、multiple/mtf→subQuestions）
  * 与 concept/年份/来源标签。
  */
-async function loadLeagueQuestions() {
-  if (PracticeState.leagueLoaded) return;
-  try {
-    // 资源包带版本号：材料题分组元数据更新后，旧 HTTP 缓存不会继续生效
-    const rv = '?v=20261206a';
-    const results = await Promise.all([
-      _fetchLocalJsonWithRetry('resource/all.json' + rv).catch(function (e) { return { ok: false, error: e }; }),
-      _fetchLocalJsonWithRetry('resource/ibo.json' + rv).catch(function (e) { return { ok: false, error: e }; }),
-      _fetchLocalJsonWithRetry('resource/provincial.json' + rv).catch(function (e) { return { ok: false, error: e }; })
-    ]);
-    let items = [];
-    results.forEach(function (res) {
-      if (res && res.ok && res.data && Array.isArray(res.data.questions)) {
-        items = items.concat(res.data.questions);
-      }
-    });
-    if (items.length === 0) return;
-    const filtered = typeof window.filterQuestionList === 'function'
-      ? window.filterQuestionList(items)
-      : items;
-    PracticeState.leagueData = filtered.filter(function (q) { return !_isRecycledQuestion(q); });
-    PracticeState.leagueLoaded = true;
-    applyFilters();
-    updateAvailableCount();
-  } catch (e) {
-    console.warn('[Practice] 真题池加载失败', e);
+var _leagueLoadPromise = null;
+
+function _refreshLeagueUI() {
+  if (typeof updateAvailableCount === 'function') {
+    try { updateAvailableCount(); return; } catch (e) { /* 忽略 DOM 未就绪 */ }
   }
+  if (typeof applyFilters === 'function') {
+    try { applyFilters(); } catch (e) { /* ignore */ }
+  }
+}
+
+function loadLeagueQuestions() {
+  if (PracticeState.leagueLoaded) return Promise.resolve();
+  if (_leagueLoadPromise) return _leagueLoadPromise;
+  PracticeState.leagueError = null;
+  // 让来源计数区立刻显示"加载中…"而不是误导性的 0
+  _refreshLeagueUI();
+  _leagueLoadPromise = (async function () {
+    try {
+      // 资源包带版本号：材料题分组元数据更新后，旧 HTTP 缓存不会继续生效
+      const rv = '?v=20261206a';
+      const results = await Promise.all([
+        // resource/all.json 约 5MB（gzip 后约 1.1MB）：慢网下 15s 必然超时导致 CnBO 永远 0 题，
+        // 单独放宽到 90s/次；ibo 与省初赛文件小，45s 足够。
+        _fetchLocalJsonWithRetry('resource/all.json' + rv, 2, 90000).catch(function (e) { return { ok: false, error: e }; }),
+        _fetchLocalJsonWithRetry('resource/ibo.json' + rv, 2, 45000).catch(function (e) { return { ok: false, error: e }; }),
+        _fetchLocalJsonWithRetry('resource/provincial.json' + rv, 2, 45000).catch(function (e) { return { ok: false, error: e }; })
+      ]);
+      const names = ['CnBO 联赛真题', 'IBO 真题', '省初赛'];
+      let items = [];
+      const failed = [];
+      results.forEach(function (res, idx) {
+        if (res && res.ok && res.data && Array.isArray(res.data.questions)) {
+          items = items.concat(res.data.questions);
+        } else {
+          failed.push(names[idx] || ('真题池' + idx));
+        }
+      });
+      if (items.length === 0) {
+        PracticeState.leagueError = '真题池加载失败，请检查网络后重试';
+        console.warn('[Practice] 真题池加载失败', results.map(function (r) { return r && r.error; }));
+        _refreshLeagueUI();
+        return;
+      }
+      const filtered = typeof window.filterQuestionList === 'function'
+        ? window.filterQuestionList(items)
+        : items;
+      PracticeState.leagueData = filtered.filter(function (q) { return !_isRecycledQuestion(q); });
+      if (failed.length) {
+        // 部分池失败（例如大文件 all.json 超时）：保留已成功部分，但不标记完成，允许重试补齐
+        PracticeState.leagueError = failed.join('、') + '加载失败，请点击重试';
+        console.warn('[Practice] 部分真题池加载失败：', failed.join('、'));
+      } else {
+        PracticeState.leagueLoaded = true;
+      }
+      applyFilters();
+      _refreshLeagueUI();
+    } catch (e) {
+      PracticeState.leagueError = '真题池加载失败，请检查网络后重试';
+      console.warn('[Practice] 真题池加载失败', e);
+      _refreshLeagueUI();
+    } finally {
+      _leagueLoadPromise = null;
+    }
+  })();
+  return _leagueLoadPromise;
 }
 
 async function loadLogicQuestions() {

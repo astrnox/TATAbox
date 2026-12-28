@@ -12,13 +12,14 @@ function _showFilterPanelImpl() {
   // 否则所有入口（含"本地题库"）初次进入时 allQuestions 为空，
   // 必须等用户点击"拉取题目"，而该按钮在本地模式下原先仍只请求 Supabase。
   if (!PracticeState.allQuestions || PracticeState.allQuestions.length === 0) {
-    // H-04：先渲染基础题池（quiz + 逻辑题），4.7MB 联赛真题池在后台加载，
-    // 避免首次进入练习页时白屏等待大 JSON 下载+解析。
+    // H-04：先渲染基础题池（quiz + 逻辑题）；联赛真题池（resource/all.json ~5MB）体积大，
+    // 必须与基础题并行发起，不能等基础题加载完再串行下载，否则慢网下 15s 超时会直接丢池。
+    loadLeagueQuestions();
     Promise.all([loadPracticeQuestions(), loadLogicQuestions()]).then(function () {
       if (!document.getElementById('practice-root')) return;
       applyFilters();
       renderFilterPanel(); // 重建面板以显示"共 X 道可用题目"
-      loadLeagueQuestions();
+      loadLeagueQuestions(); // 已有并发保护：已加载/加载中会直接复用
     }).catch(function () {});
   } else if (!PracticeState.logicLoaded || !PracticeState.leagueLoaded) {
     Promise.all([loadLogicQuestions(), loadLeagueQuestions()]).then(function () {
@@ -47,6 +48,11 @@ function renderPracticePage(target) {
   PracticeState.tagsFilter = [];
   // 来源筛选同样每次进入页面重置，仅由 ?source= 深链重新预设，避免残留
   PracticeState.selectedSources = [];
+  // 每次进入练习页重置类别与知识图谱专项过滤，避免上次停留的筛选把题目筛成 0
+  PracticeState.selectedCategory = 'all';
+  PracticeState.conceptFilter = null;
+  PracticeState.kgCategory = null;
+  PracticeState.kgSource = null;
   try {
     var hash = window.location.hash || '';
     var queryIdx = hash.indexOf('?');

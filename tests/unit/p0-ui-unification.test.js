@@ -40,9 +40,30 @@ describe('P0 UI 约定', () => {
     expect(read('index.html')).toContain('bq-boot-spinner');
     expect(read('css/loaders.css')).toContain('.bq-spinner');
     expect(read('css/loaders.css')).toContain('@keyframes bqSpinnerRotate');
+    expect(read('css/loaders.css')).toContain('.cls-loading::before');
+    for (const f of ['js/core/app-modules.js', 'js/pages/practice-share.js', 'js/pages/habits.js']) {
+      expect(read(f)).not.toMatch(/animation:\s*spin/);
+      expect(read(f)).not.toContain('border-top-color');
+    }
     for (const page of ['quiz.html', 'wiki.html', 'resources.html']) {
       expect(read(page)).toContain('css/loaders.css');
     }
     expect(read('sw.js')).toContain("'./css/loaders.css'");
+  });
+
+  test('CnBO 真题池并行加载、慢网放宽超时并支持失败重试', () => {
+    const page = read('js/pages/practice-page.js');
+    expect(page).toContain("PracticeState.selectedCategory = 'all'");
+    expect(page).toContain('PracticeState.conceptFilter = null');
+    // 先发起真题池请求，再等待基础题库，避免大文件被串行拖到超时
+    expect(page.indexOf('loadLeagueQuestions();')).toBeLessThan(page.indexOf('Promise.all([loadPracticeQuestions()'));
+    const data = read('js/pages/practice-data.js');
+    expect(data).toContain("resource/all.json' + rv, 2, 90000");
+    expect(data).toContain('_leagueLoadPromise');
+    expect(data).toContain('leagueError');
+    const filters = read('js/pages/practice-filters.js');
+    expect(filters).toContain('practice-league-status');
+    expect(filters).toContain('practice-league-retry');
+    expect(filters).toContain('practice-available-count');
   });
 });

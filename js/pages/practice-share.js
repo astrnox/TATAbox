@@ -192,7 +192,7 @@ async function handleShareQuestionDeepLink(shareKey, shareQid) {
   function showSpinner() {
     root.innerHTML =
       '<div style="text-align:center;padding:64px 20px;">' +
-        '<div style="width:34px;height:34px;margin:0 auto 16px;border:3px solid rgba(90,125,92,0.15);border-top-color:var(--color-sage,#5a7d5c);border-radius:50%;animation:spin 0.8s linear infinite;"></div>' +
+        '<div class="bq-spinner" role="status" aria-label="加载中" style="margin:0 auto 16px;"></div>' +
         '<p style="color:var(--text-muted, #8a8a8a);font-size:0.9rem;">正在打开分享的题目…</p>' +
       '</div>';
   }

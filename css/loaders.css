@@ -350,6 +350,15 @@
   animation: bqSpinnerRotate 0.8s linear infinite !important;
 }
 
+/* 班级/课堂模块的伪元素加载环也统一为四色圆环 */
+.cls-loading::before {
+  border: 2px solid #34a853 !important;
+  border-top-color: #4285f4 !important;
+  border-right-color: #ea4335 !important;
+  border-bottom-color: #fbbc05 !important;
+  animation: bqSpinnerRotate 0.8s linear infinite !important;
+}
+
 @keyframes bqSpinnerRotate {
   to { transform: rotate(360deg); }
 }
@@ -380,7 +389,8 @@
   .admin-spinner,
   .crawl-spinner,
   .wiki-btn-spinner,
-  .quiz-crawl-btn .spinner {
+  .quiz-crawl-btn .spinner,
+  .cls-loading::before {
     animation-duration: 3.6s !important;
   }
 }

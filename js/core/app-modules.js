@@ -246,10 +246,9 @@ function _showModuleLoading(target, initFnName) {
   try {
     if (!target) return;
     target.innerHTML = '<div class="bq-empty-block">' +
-      '<div style="display:inline-block;width:32px;height:32px;border:3px solid rgba(0,0,0,0.1);border-top-color:var(--color-sage,#5a7d5c);border-radius:50%;animation:spin 0.8s linear infinite;"></div>' +
+      '<div class="bq-spinner" role="status" aria-label="加载中"></div>' +
       '<p style="color:var(--text-muted);font-size:0.9rem;margin-top:16px;">加载中...</p>' +
-      '</div>' +
-      '<style>@keyframes spin { to { transform: rotate(360deg); } }</style>';
+      '</div>';
   } catch (e) {}
 }
 

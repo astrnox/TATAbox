@@ -43,6 +43,12 @@
 - 新增 `tests/fixtures/official/{2024,2025,2026}.json` 与 `verify:official`；2025/2026 72/72、2024 92/106（14 作废）与官方答案键 0 mismatch。
 - 新增 `scripts/data-snapshot.js`（gzip 快照 + SHA-256 + restore），已生成 `data/snapshots/2026-12-28-p0-baseline/`。
 
+### CnBO 真题池加载修复（显示 0 问题）
+- `loadLeagueQuestions` 与基础题库并行发起（不再等基础题加载完），`resource/all.json` 单次超时从 15s 放宽到 90s，慢网不再超时丢池。
+- 部分真题池失败时不再误标 `leagueLoaded`；来源筛选区显示「加载中…」/失败原因 + 「重试」按钮，加载完成后实时刷新来源计数与「共 X 道可用题目」。
+- 进入练习页时重置类别与知识图谱专项过滤（`selectedCategory`/`conceptFilter`/`kgCategory`/`kgSource`），避免上次停留状态把 CnBO 筛成 0。
+- 补统一剩余加载动画：模块加载占位、分享题深链、习惯 AI 拆解、`.cls-loading::before` 全部改为 Google 风格圆环。
+
 ### 全站统一加载动画
 - 新增简约 Google 四色圆环 `.bq-spinner`（`css/loaders.css` 与首屏遮罩内联样式），替换首屏碱基配对、模考 DNA 双螺旋与进度条、每日亿题原子/打字动画。
 - 旧 `.spinner` / `.db-spinner` / `.search-loading-spinner` / `.phet-skeleton-spinner` / `.admin-spinner` / `.crawl-spinner` / `.wiki-btn-spinner` / `.quiz-crawl-btn .spinner` 与路由 loading 统一覆盖为同一加载环。

@@ -685,8 +685,7 @@ function _bindAiGoalEvents(container) {
     btn.disabled = true;
     btn.textContent = 'AI 拆解中...';
     resultDiv.style.display = 'block';
-    resultDiv.innerHTML = '<div style="text-align:center;padding:20px;color:var(--text-muted);"><span style="display:inline-block;animation:spin 1s linear infinite;">⟳</span> AI 正在拆解目标...</div>' +
-      '<style>@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}</style>';
+    resultDiv.innerHTML = '<div style="text-align:center;padding:20px;color:var(--text-muted);"><span class="bq-spinner bq-spinner--sm" role="status" aria-label="加载中" style="display:inline-block;vertical-align:middle;margin-right:6px;"></span> AI 正在拆解目标...</div>';
 
     _aiBreakdownGoal(goal, days, function (err, tasks) {
       btn.disabled = false;

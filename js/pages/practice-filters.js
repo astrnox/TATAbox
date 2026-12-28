@@ -113,17 +113,46 @@ function _updateModeCounts() {
 function _updateSourceCounts() {
   if (typeof document === 'undefined' || !document.querySelectorAll) return;
   const counts = _practiceSourceCounts();
+  const leaguePending = !PracticeState.leagueLoaded && !PracticeState.leagueError;
+  const isPendingKey = function (key) {
+    return leaguePending && (key === 'cnbo' || key === 'ibo');
+  };
   document.querySelectorAll('[data-source-count]').forEach(function (el) {
     const key = el.getAttribute('data-source-count');
-    el.textContent = counts[key] || 0;
+    el.textContent = isPendingKey(key) ? '…' : (counts[key] || 0);
   });
   document.querySelectorAll('[data-source-check]').forEach(function (input) {
     const key = input.value;
+    const pending = isPendingKey(key);
     const empty = key !== 'all' && !(counts[key] > 0);
     const label = input.closest ? input.closest('.practice-filter-check') : null;
-    if (label) label.classList.toggle('is-empty', empty);
-    input.disabled = empty && !input.checked;
+    if (label) label.classList.toggle('is-empty', empty && !pending);
+    input.disabled = empty && !input.checked && !pending;
   });
+  const leagueStatus = document.getElementById('practice-league-status');
+  if (leagueStatus) {
+    leagueStatus.textContent = '';
+    if (PracticeState.leagueError) {
+      const errSpan = document.createElement('span');
+      errSpan.style.color = 'var(--state-error,#c0392b)';
+      errSpan.textContent = PracticeState.leagueError;
+      const retryBtn = document.createElement('button');
+      retryBtn.type = 'button';
+      retryBtn.id = 'practice-league-retry';
+      retryBtn.className = 'bq-btn--compact';
+      retryBtn.style.cssText = 'padding:2px 8px;font-size:0.75rem;margin-left:6px;';
+      retryBtn.textContent = '重试';
+      retryBtn.addEventListener('click', function () {
+        if (typeof loadLeagueQuestions === 'function') loadLeagueQuestions();
+      });
+      leagueStatus.appendChild(document.createTextNode(' · '));
+      leagueStatus.appendChild(errSpan);
+      leagueStatus.appendChild(document.createTextNode(' '));
+      leagueStatus.appendChild(retryBtn);
+    } else if (leaguePending) {
+      leagueStatus.textContent = ' · 真题池加载中…';
+    }
+  }
   _updateModeCounts();
 }
 
@@ -265,7 +294,7 @@ function renderFilterPanel() {
             ${sourceChecks}
           </div>
           <div class="bq-hint--xs bq-hint--mt">
-            可多选；不勾选任何来源，等同「全部来源」。数字为当前模式与筛选条件下该来源可用题数，为 0 的来源不可选。
+            可多选；不勾选任何来源，等同「全部来源」。数字为当前模式与筛选条件下该来源可用题数，为 0 的来源不可选。<span id="practice-league-status"></span>
           </div>
         </div>
 
@@ -329,12 +358,10 @@ function renderFilterPanel() {
           <button class="btn btn-primary btn-lg" id="practice-start-btn">
             开始练习
           </button>
-          ${PracticeState.filteredQuestions.length > 0
-            ? `<span style="font-size:0.875rem;color:var(--text-muted);margin-left:12px;"
-                     title="当前筛选条件下可练的题目数（不含 400 道 DL- 每日联赛题；每日联赛在「每日亿题」入口）">
-              共 ${PracticeState.filteredQuestions.length} 道可用题目（不含每日联赛 400 题）
-            </span>`
-            : ''}
+          <span id="practice-available-count" style="font-size:0.875rem;color:var(--text-muted);margin-left:12px;"
+                   title="当前筛选条件下可练的题目数（不含 400 道 DL- 每日联赛题；每日联赛在「每日亿题」入口）">
+            共 ${PracticeState.filteredQuestions.length} 道可用题目（不含每日联赛 400 题）
+          </span>
         </div>
 
         <div class="practice-pull-section" id="practice-pull-section">
@@ -388,6 +415,9 @@ function bindFilterEvents() {
         : '云端优先，本地兜底';
 showToast(val === 'local' ? '已切换为本地题库，正在重新加载题目…' : '已切换为云端同步，正在重新加载题目…');
       await loadPracticeQuestions();
+      if (!PracticeState.leagueLoaded && typeof loadLeagueQuestions === 'function') {
+        try { await loadLeagueQuestions(); } catch (e) {}
+      }
       applyFilters();
       updateAvailableCount();
     });
@@ -600,9 +630,9 @@ showToast(val === 'local' ? '已切换为本地题库，正在重新加载题目
 }
 
 function updateAvailableCount() {
-  const countEl = document.querySelector('.practice-filter-actions span');
+  const countEl = document.getElementById('practice-available-count') || document.querySelector('.practice-filter-actions span');
   if (countEl) {
-    countEl.textContent = `共 ${PracticeState.filteredQuestions.length} 道可用题目`;
+    countEl.textContent = `共 ${PracticeState.filteredQuestions.length} 道可用题目（不含每日联赛 400 题）`;
   }
   _updateSourceCounts();
   _renderPullSummary();

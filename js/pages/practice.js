@@ -62,6 +62,7 @@ const PracticeState = {
   logicLoaded: false,      // 逻辑推理题是否已加载
   leagueData: [],          // 真题池（resource/all.json 联赛 + resource/ibo.json IBO）
   leagueLoaded: false,     // 联赛真题是否已加载
+  leagueError: null,       // 真题池加载失败信息（用于重试提示）
   filteredQuestions: [],
   currentSet: [],
   currentIndex: 0,
