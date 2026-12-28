@@ -22,6 +22,8 @@ describe('P0-8 隐私提示', () => {
   beforeEach(() => {
     document.body.innerHTML = '';
     window.localStorage.clear();
+    // 跳过 onboarding 延迟，直接验证隐私提示本身
+    window.localStorage.setItem('tatabox_onboarding_done', 'true');
     loadPrivacy();
   });
 
@@ -54,5 +56,12 @@ describe('P0-8 隐私提示', () => {
     window.localStorage.setItem('tatabox_privacy_notice_seen', '1');
     window._maybeShowPrivacyNotice();
     expect(document.getElementById('privacy-notice')).toBeNull();
+  });
+
+  test('非首页不弹，避免遮挡模考说明', () => {
+    window.location.hash = '#/exam';
+    window._maybeShowPrivacyNotice();
+    expect(document.getElementById('privacy-notice')).toBeNull();
+    window.location.hash = '';
   });
 });

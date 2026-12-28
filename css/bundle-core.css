@@ -2,7 +2,7 @@
  * TATABOX — 首屏同步 CSS 合并包（Issue #108，由
  * scripts/build-css-bundle.js 自动生成，勿手改。
  * 合并源：globals.css + layout.css + header.css + learning-hub.css + home.css + debug-fix.css
- * 生成时间：2026-12-13T13:04:45.075Z
+ * 生成时间：2026-12-28T14:35:43.361Z
  * ============================================================ */
 
 /* ---------- 来源: css/globals.css ---------- */
@@ -44,7 +44,7 @@
   /* ── Text ── */
   --color-text: #2c3e30;
   --color-text-secondary: #5a6b5e;
-  --color-text-muted: #8a9a8e;
+  --color-text-muted: #5f6f63;
   --color-text-inverse: #ffffff;
   --color-text-accent: #4a7c59;
   --color-text-warm: #c4956a;
@@ -220,7 +220,7 @@
 
   --color-text: #e0e8e2;
   --color-text-secondary: #a8b8ac;
-  --color-text-muted: #6a7a6e;
+  --color-text-muted: #8fa093;
   --color-text-inverse: #141a16;
   --color-text-accent: #6bc48e;
   --color-text-warm: #d4a87e;
@@ -285,7 +285,7 @@
 
     --color-text: #e0e8e2;
     --color-text-secondary: #a8b8ac;
-    --color-text-muted: #6a7a6e;
+    --color-text-muted: #8fa093;
     --color-text-inverse: #141a16;
 
     --color-border: #2e3833;
@@ -6815,6 +6815,14 @@ textarea.lmc-form-input { resize: vertical; min-height: 60px; line-height: 1.5; 
   justify-content: space-between;
   gap: 16px;
   margin-bottom: 14px;
+}
+
+.hq-head-links {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
 .hq-kicker {

@@ -16,6 +16,14 @@ function _showError(msg) {
   } catch (e) { /* 静默 */ }
 }
 
+/** P0-8 考场模式：模考期间隐藏主导航/底部栏/AI 同学/通知，减少打断 */
+function enterExamFocusMode() {
+  try { if (typeof document !== 'undefined') document.body.classList.add('exam-focus-mode'); } catch (e) {}
+}
+function exitExamFocusMode() {
+  try { if (typeof document !== 'undefined') document.body.classList.remove('exam-focus-mode'); } catch (e) {}
+}
+
 let examStylesInjected = false;
 
 function injectExamStyles() {
@@ -25,6 +33,22 @@ function injectExamStyles() {
   const style = document.createElement('style');
   style.id = 'bioquest-exam-styles';
   style.textContent = `
+    /* P0-8 考场模式：隐藏导航/底部栏/AI 同学/通知，保留计时器与答题卡 */
+    body.exam-focus-mode .header,
+    body.exam-focus-mode .bottom-tab-bar,
+    body.exam-focus-mode #mobileNav,
+    body.exam-focus-mode .bq-classmate-fab,
+    body.exam-focus-mode .bq-classmate-card,
+    body.exam-focus-mode #privacy-notice,
+    body.exam-focus-mode #bioquest-undo-toast,
+    body.exam-focus-mode #bq-update-toast,
+    body.exam-focus-mode #community-toast,
+    body.exam-focus-mode .bq-toast {
+      display: none !important;
+    }
+    body.exam-focus-mode .animate-fade-in { animation: none !important; }
+    body.exam-focus-mode { overflow-x: hidden; }
+
     :root {
       --exam-nav-bg: var(--surface-primary, #ffffff);
       --exam-nav-answered: var(--color-sage, #5a7d5c);
@@ -1907,6 +1931,7 @@ function stopTimer() {
 
 function renderExamStartPage(target) {
   clearExamState();
+  exitExamFocusMode();
 
   // 题库数据源（与设置页共享同一键）：'cloud' 云端同步 / 'local' 本地题库
   var qSource = (typeof loadSetting === 'function') ? loadSetting('question_source', 'cloud') : 'cloud';
@@ -2061,6 +2086,7 @@ async function startExam(target, paperMode) {
   examSubmitted = false;
   examStarted = true;
   examStartTime = Date.now();
+  enterExamFocusMode();
 
   autoSave();
   renderExamInterface(target);
@@ -2515,6 +2541,7 @@ function submitExam(isAuto) {
 
   stopTimer();
   examSubmitted = true;
+  exitExamFocusMode();
 
   // P0-8：极短时间完成大量作答视为异常，跳过统计/共情上报，避免污染学情与触发共情
   var durationSeconds = Math.floor((Date.now() - examStartTime) / 1000);
@@ -2956,6 +2983,7 @@ function initExam(target) {
     }
 
     if (examStarted && !examSubmitted) {
+      enterExamFocusMode();
       timeRemaining = Math.max(0, TOTAL_TIME - Math.floor((Date.now() - examStartTime) / 1000));
       renderExamInterface(target);
       startTimer();
@@ -2963,9 +2991,11 @@ function initExam(target) {
     }
 
     if (examSubmitted) {
+      exitExamFocusMode();
       renderResultPage(target);
       return;
     }
+    exitExamFocusMode();
 
     const restored = restoreExamState();
     if (restored && examStarted && !examSubmitted) {
@@ -2974,6 +3004,7 @@ function initExam(target) {
           `检测到未完成的考试记录。\n\n剩余时间: ${formatExamTime(timeRemaining)}\n已完成: ${examQuestions.filter((_, i) => isQuestionFullyAnswered(i)).length} / ${EXAM_TOTAL} 题\n\n是否继续上次的考试？`
         );
         if (confirmRestore) {
+          enterExamFocusMode();
           renderExamInterface(target);
           startTimer();
           return;
@@ -3014,6 +3045,16 @@ function initExam(target) {
         '</div>';
     }
   }
+}
+
+// 离开模考路由时恢复主导航（考场模式只在 /exam 内生效）
+if (typeof window !== 'undefined' && !window.__examFocusHashBound) {
+  window.__examFocusHashBound = true;
+  window.addEventListener('hashchange', function () {
+    var h = '';
+    try { h = window.location.hash || ''; } catch (e) {}
+    if (h.indexOf('#/exam') !== 0) exitExamFocusMode();
+  });
 }
 
 // 挂载到 window 对象，供 app.js 调用

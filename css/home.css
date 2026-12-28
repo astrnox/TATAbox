@@ -1177,6 +1177,14 @@
   margin-bottom: 14px;
 }
 
+.hq-head-links {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
 .hq-kicker {
   margin: 0;
   font-family: var(--font-mono);

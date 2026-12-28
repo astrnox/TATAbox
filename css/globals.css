@@ -36,7 +36,7 @@
   /* ── Text ── */
   --color-text: #2c3e30;
   --color-text-secondary: #5a6b5e;
-  --color-text-muted: #8a9a8e;
+  --color-text-muted: #5f6f63;
   --color-text-inverse: #ffffff;
   --color-text-accent: #4a7c59;
   --color-text-warm: #c4956a;
@@ -212,7 +212,7 @@
 
   --color-text: #e0e8e2;
   --color-text-secondary: #a8b8ac;
-  --color-text-muted: #6a7a6e;
+  --color-text-muted: #8fa093;
   --color-text-inverse: #141a16;
   --color-text-accent: #6bc48e;
   --color-text-warm: #d4a87e;
@@ -277,7 +277,7 @@
 
     --color-text: #e0e8e2;
     --color-text-secondary: #a8b8ac;
-    --color-text-muted: #6a7a6e;
+    --color-text-muted: #8fa093;
     --color-text-inverse: #141a16;
 
     --color-border: #2e3833;

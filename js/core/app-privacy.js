@@ -84,17 +84,37 @@ function _privacySection(title, items) {
     '<ul style="margin:0;padding-left:20px;font-size:0.9rem;color:var(--text-primary, #2c3840);">' + lis + '</ul>';
 }
 
+/** 仅首页展示隐私提示，避免遮挡模考说明等主任务页面 */
+function _isHomeRoute() {
+  try {
+    var h = window.location.hash || '';
+    return h === '' || h === '#' || h === '#/';
+  } catch (e) { return true; }
+}
+
 /**
  * 首次访问隐私政策提示（P1-19）。
  * 一次性、可关闭；仅用内联样式 + textContent/按钮，无内联脚本（符合 CSP）。
  * 关键约束：任何分支都不抛异常、不依赖 DOM 状态，绝不影响 initApp 后续执行
  * （initApp 在 DOMContentLoaded 直接触发，无 try/catch 兜底）。
  */
+var _privacyDelayDone = false;
 function _maybeShowPrivacyNotice() {
   try {
     var seen = false;
     try { seen = localStorage.getItem('tatabox_privacy_notice_seen') === '1'; } catch (e) {}
     if (seen || typeof document === 'undefined' || !document.body) return;
+    if (!_isHomeRoute()) return;
+    // 首访 onboarding 卡片会在底部显示 30s；错开 31s 再弹隐私提示，避免首屏叠层
+    if (!_privacyDelayDone) {
+      var onboardingPending = false;
+      try { onboardingPending = localStorage.getItem('tatabox_onboarding_done') !== 'true'; } catch (e) {}
+      if (onboardingPending) {
+        _privacyDelayDone = true;
+        setTimeout(_maybeShowPrivacyNotice, 31000);
+        return;
+      }
+    }
 
     var el = document.createElement('div');
     el.id = 'privacy-notice';

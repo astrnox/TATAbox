@@ -79,7 +79,7 @@
   --bg-inverse: var(--sage-900);
   --text-primary: #2c3e30;
   --text-secondary: #5a6b5e;
-  --text-tertiary: #8a9a8e;
+  --text-tertiary: #5f6f63;   /* P0-9：对白底 ≥5.3:1（原 #8a9a8e 仅 2.96:1） */
   --text-inverse: #f5f0e8;
   --border-subtle: #e2ddd6;
   --border-strong: var(--sage-900);
@@ -104,7 +104,7 @@
   --bg-sunken: #0e1210;
   --text-primary: #e3e9e4;
   --text-secondary: #a8b8ac;
-  --text-tertiary: #6a7a6e;
+  --text-tertiary: #8fa093;   /* P0-9：对暗底 ≥5.8:1（原 #6a7a6e 仅 3.6:1） */
   --text-inverse: #121714;
   --border-subtle: #2e3833;
   --border-strong: #3d4a42;
@@ -126,7 +126,7 @@ html[data-ui="lite"] {
   --bg-inverse: var(--gray-900);
   --text-primary: var(--gray-900);
   --text-secondary: var(--gray-500);
-  --text-tertiary: var(--gray-400);
+  --text-tertiary: var(--gray-500);   /* P0-9：lite 亮色对比度对齐 */
   --text-inverse: var(--gray-050);
   --border-subtle: var(--gray-200);
   --border-strong: var(--gray-900);
@@ -154,7 +154,7 @@ html[data-ui="lite"][data-theme="dark"] {
   --bg-inverse: #e6e9e6;
   --text-primary: #e6e9e6;
   --text-secondary: #9aa69d;
-  --text-tertiary: #5d685f;
+  --text-tertiary: #8fa093;   /* P0-9：lite 暗色对比度 */
   --text-inverse: #0b0e0c;
   --border-subtle: #343b36;   /* 提亮：卡片/按钮描边与表面拉开，1px 才浮得出来 */
   --border-strong: #3a423d;
@@ -176,7 +176,7 @@ html[data-ui="lite"][data-theme="night"] {
   --bg-inverse: #e8e2d4;       /* 同暗色：反色按钮为亮底，避免黑上加黑 */
   --text-primary: #e8e2d4;
   --text-secondary: #a89f8c;
-  --text-tertiary: #6f6858;
+  --text-tertiary: #9a8f7a;   /* P0-9：夜巡对比度 */
   --text-inverse: #0d0c0a;
   --border-subtle: #3b3529;   /* 同暗色：描边提亮 */
   --border-strong: #3d372e;
