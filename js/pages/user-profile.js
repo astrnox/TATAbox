@@ -256,7 +256,7 @@ function renderSettingsPanel(container) {
     <!-- 自定义 AI API Key -->
     <div class="user-card">
       <div class="user-card-title">AI 模型 API Key（个人使用）</div>
-      <div class="user-card-subtitle">自带 Key 可解锁 AI 导师、讨论、错题讲解等高级功能，仅你本人使用</div>
+      <div class="user-card-subtitle">未填写时默认使用内置的智谱 glm-4-flash 免费模型；填写自己的 Key 后优先使用你的 Key（仅你本人使用）</div>
 
       <div class="user-setting-row" style="flex-direction:column;align-items:stretch;gap:10px;">
         <div>
@@ -289,6 +289,10 @@ function renderSettingsPanel(container) {
             <input type="checkbox" id="aiKeyRememberCb" ${apiKeyConfig.remember ? 'checked' : ''} style="accent-color:var(--color-sage,#5a7d5c);width:16px;height:16px;">
             <span>会话内记住 Key（刷新不丢失，关闭标签页自动清除）</span>
           </label>
+        </div>
+
+        <div style="font-size:0.78rem;color:var(--text-secondary,#4a4a4a);line-height:1.6;">
+          留空则使用站点内置的免费模型（智谱 glm-4-flash），可直接前往「AI 导师」对话。
         </div>
 
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">

@@ -12,7 +12,14 @@
   // 部署时可通过修改本文件集中调整，无需改动业务源码）
   var DEFAULT_CONFIG = {
     // Metaso 知识库 subject_id（AI 知识库检索）
-    METASO_SUBJECT_ID: '2045811707737636864'
+    METASO_SUBJECT_ID: '2045811707737636864',
+    // AI 导师内置免费模型（智谱 GLM）：用户未配置个人 Key 时的默认凭证。
+    // 注意：纯前端静态站的任何内置 Key 都会随页面下发、可被访问者看到；
+    // 仅用于免费额度体验，公开大规模分发请改用服务端代理（见 SECURITY.md）。
+    AI_BUILTIN_ENABLED: true,
+    AI_BUILTIN_PROVIDER: 'zhipu',
+    AI_BUILTIN_MODEL: 'glm-4-flash',
+    AI_BUILTIN_ZHIPU_KEY: 'c4e389fcd6944f519fecd2cf83fc86b4.YToz1gupuQQd9YgW'
   };
 
   var cfg = {};

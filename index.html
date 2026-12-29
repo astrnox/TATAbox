@@ -25,7 +25,7 @@
     connect-src 'self'
       https://qxehkfucvmxuojjkdaqy.supabase.co
       https://files.rcsb.org https://igv.org https://s3.amazonaws.com https://storage.googleapis.com
-      https://open.bigmodel.cn https://metaso.cn https://api.deepseek.com
+      https://open.bigmodel.cn https://api.z.ai https://metaso.cn https://api.deepseek.com
       https://dashscope.aliyuncs.com https://api.moonshot.cn
       https://integrate.api.nvidia.com https://api.siliconflow.cn
       https://cdn.jsdelivr.net https://r.jina.ai https://raw.githubusercontent.com;
@@ -1176,11 +1176,11 @@
 
   <!-- 核心模块直接加载，避免动态 import 兼容性问题 -->
   <!-- Issue #106：运行时配置独立文件，须在依赖方（ai-client.js）之前加载 -->
-  <script src="js/core/config.js?v=20260828a" defer></script>
+  <script src="js/core/config.js?v=20261229a" defer></script>
   <!-- ai-key-store.js 先行：提供加密/闭包化的 AI Key 存取（P1-3），供后续脚本使用 -->
   <script src="js/ai/ai-key-store.js?v=20260819a" defer></script>
   <!-- ai-client.js 先加载（纯前端 AI 调用，供 tutor/discussion 复用） -->
-  <script src="js/ai/ai-client.js?v=20261212a" defer></script>
+  <script src="js/ai/ai-client.js?v=20261229a" defer></script>
   <!-- v3.4 基础能力：事件总线 + TTS + 白板 + 多智能体 -->
   <script src="js/core/event-bus.js?v=20260712k" defer></script>
   <!-- 统一会话落盘服务：practice/exam/quiz/每日亿题共用的「刷题→全局体系」入口（纯 typeof 守卫，无加载期依赖） -->

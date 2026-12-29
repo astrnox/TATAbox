@@ -105,7 +105,7 @@ showToast('今日 AI 调用已达上限（' + _AI_DAILY_LIMIT + ' 次），明�
 // 服务商 → 端点/默认模型 映射
 var _AI_PROVIDER_MAP = {
   deepseek:    { base: 'https://api.deepseek.com/v1',           defaultModel: 'deepseek-chat',         name: 'DeepSeek' },
-  zhipu:       { base: 'https://open.bigmodel.cn/api/paas/v4',  defaultModel: 'glm-4-flash',           name: '智谱 GLM' },
+  zhipu:       { base: 'https://api.z.ai/api/coding/paas/v4', defaultModel: 'glm-4-flash',           name: '智谱 GLM' },
   qwen:        { base: 'https://dashscope.aliyuncs.com/compatible-mode/v1', defaultModel: 'qwen-turbo', name: '通义千问' },
   moonshot:    { base: 'https://api.moonshot.cn/v1',            defaultModel: 'moonshot-v1-8k',        name: 'Kimi' },
   nvidia:      { base: 'https://integrate.api.nvidia.com/v1',   defaultModel: 'meta/llama-3.3-70b-instruct', name: 'NVIDIA NIM' },

@@ -21,8 +21,10 @@
   }
 
   // 服务商 → base_url + 默认模型
+  // 智谱说明：浏览器直连 open.bigmodel.cn 的 OPTIONS 预检不返回 CORS 头，会被浏览器拦截；
+  // api.z.ai 的 coding 基址同一 Key 可用、支持 CORS 预检与 SSE 流式，故纯前端统一走该基址。
   var PROVIDER_MAP = {
-    zhipu:       { base: 'https://open.bigmodel.cn/api/paas/v4', defaultModel: 'glm-4-flash', name: '智谱 GLM' },
+    zhipu:       { base: 'https://api.z.ai/api/coding/paas/v4', defaultModel: 'glm-4-flash', name: '智谱 GLM' },
     metaso:      { base: 'https://metaso.cn/api/v1', defaultModel: 'gpt-3.5-turbo', name: '秘塔 Metaso' },
     deepseek:    { base: 'https://api.deepseek.com/v1', defaultModel: 'deepseek-chat', name: 'DeepSeek' },
     qwen:        { base: 'https://dashscope.aliyuncs.com/compatible-mode/v1', defaultModel: 'qwen-turbo', name: '通义千问' },
@@ -33,14 +35,14 @@
 
   // 服务商 → 文生图模型（用于生成题目配图）
   var IMAGE_MODELS = {
-    zhipu:       { base: 'https://open.bigmodel.cn/api/paas/v4', model: 'cogview-3-flash', name: '智谱 CogView-3-Flash（免费）' },
+    zhipu:       { base: 'https://api.z.ai/api/coding/paas/v4', model: 'cogview-3-flash', name: '智谱 CogView-3-Flash（免费）' },
     siliconflow: { base: 'https://api.siliconflow.cn/v1', model: 'stabilityai/stable-diffusion-3-medium', name: '硅基流动 SD3' }
   };
 
   // 服务商 → 视觉多模态模型（用于图片 OCR、识图等）
   // 按优先级排序：1. 智谱 GLM-4V（中文 OCR 最强）2. 通义 Qwen-VL 3. SiliconFlow Qwen2-VL 4. NVIDIA Llama-Vision
   var VISION_MODELS = {
-    zhipu:       { base: 'https://open.bigmodel.cn/api/paas/v4', model: 'glm-4v-flash', name: '智谱 GLM-4V' },
+    zhipu:       { base: 'https://api.z.ai/api/coding/paas/v4', model: 'glm-4v-flash', name: '智谱 GLM-4V' },
     qwen:        { base: 'https://dashscope.aliyuncs.com/compatible-mode/v1', model: 'qwen-vl-plus', name: '通义 Qwen-VL' },
     siliconflow: { base: 'https://api.siliconflow.cn/v1', model: 'Qwen/Qwen2-VL-72B-Instruct', name: '硅基 Qwen2-VL' },
     nvidia:      { base: 'https://integrate.api.nvidia.com/v1', model: 'meta/llama-3.2-90b-vision-instruct', name: 'NVIDIA Llama-Vision' }
@@ -589,27 +591,63 @@
       }
     } catch (e) {}
 
+    // 未配置个人 Key 且内置免费模型可用 → 强制使用内置服务商与免费模型，
+    // 避免把内置 Key 发往用户偏好里的其他服务商（会 401）。
+    if (!_getUserKey()) {
+      var builtin = _builtinConfig();
+      if (builtin) return { provider: builtin.provider, model: builtin.model };
+    }
+
     var model = _normalizeModel(prefs.provider, prefs.model) ||
       (PROVIDER_MAP[prefs.provider] ? PROVIDER_MAP[prefs.provider].defaultModel : '');
     return { provider: prefs.provider, model: model };
   }
 
-  // 读取当前有效 API Key（仅内部使用，不对外返回）：
-  //   P1-3 修复：统一走 window.BioQuestKeyStore 闭包单例读取。
-  //   该单例负责旧版 localStorage 明文迁移与「会话内记住」的恢复，
-  //   不再在 window 上暴露可直读的明文属性 window.__bioquest_ai_key_memory__。
-  function _getApiKey() {
+  // 读取用户自己配置的 Key（闭包单例优先，其次兼容极早期版本遗留的全局属性）
+  function _getUserKey() {
     try {
       if (typeof window.BioQuestKeyStore === 'object' && typeof window.BioQuestKeyStore.get === 'function') {
         var k = window.BioQuestKeyStore.get();
-        return _isValidKey(k) ? k : '';
+        if (_isValidKey(k)) return k;
       }
     } catch (e) {}
     // 兜底：极早期版本可能在 window 上残留明文（理论上已被 ai-key-store 迁移清除）
     try {
-      if (window && typeof window.__bioquest_ai_key_memory__ === 'string') return window.__bioquest_ai_key_memory__;
+      if (window && typeof window.__bioquest_ai_key_memory__ === 'string' && _isValidKey(window.__bioquest_ai_key_memory__)) {
+        return window.__bioquest_ai_key_memory__;
+      }
     } catch (e) {}
     return '';
+  }
+
+  // 内置免费模型配置（来自 js/core/config.js 注入的 window.BQ_CONFIG）
+  function _builtinConfig() {
+    try {
+      var c = (typeof window !== 'undefined' && window.BQ_CONFIG) || {};
+      if (c.AI_BUILTIN_ENABLED === false) return null;
+      var key = typeof c.AI_BUILTIN_ZHIPU_KEY === 'string' ? c.AI_BUILTIN_ZHIPU_KEY.trim() : '';
+      if (!key || !_isValidKey(key)) return null;
+      var provider = (typeof c.AI_BUILTIN_PROVIDER === 'string' && PROVIDER_MAP[c.AI_BUILTIN_PROVIDER])
+        ? c.AI_BUILTIN_PROVIDER : 'zhipu';
+      var model = (typeof c.AI_BUILTIN_MODEL === 'string' && c.AI_BUILTIN_MODEL.trim())
+        ? c.AI_BUILTIN_MODEL.trim()
+        : PROVIDER_MAP[provider].defaultModel;
+      return { provider: provider, model: model, key: key };
+    } catch (e) { return null; }
+  }
+
+  // 是否正在使用内置免费模型（未配置个人 Key 且内置 Key 可用）
+  function usingBuiltinKey() {
+    return !_getUserKey() && !!_builtinConfig();
+  }
+
+  // 读取当前有效 API Key（仅内部使用，不对外返回）：
+  //   优先用户个人 Key（BioQuestKeyStore）；未配置时回退到内置免费模型 Key。
+  function _getApiKey() {
+    var userKey = _getUserKey();
+    if (userKey) return userKey;
+    var builtin = _builtinConfig();
+    return builtin ? builtin.key : '';
   }
 
   // 检查每日用量上限
@@ -639,11 +677,11 @@
     var data = getUsage();
     // 调用额度（已放大到 9999，基本不限）
     if (data.count >= AI_DAILY_USAGE_LIMIT) return { ok: false, reason: '今日 AI 调用已达上限（' + AI_DAILY_USAGE_LIMIT + ' 次），明日 0:00 重置' };
-    // P0-1/S-001 修复：无内置兜底 Key，一律 BYOK。未配置则给出配置引导。
+    // 未配置个人 Key 时回退内置免费模型；两者都不可用才给出配置引导。
     if (!_isValidKey(_getApiKey())) {
       return { ok: false, reason: '尚未配置 AI API Key，请前往「我的 → 设置」填写你自己的免费 Key（智谱 glm-4-flash、DeepSeek 均有免费额度）。' };
     }
-    return { ok: true, useBackend: false, config: cfg };
+    return { ok: true, useBackend: false, config: cfg, builtin: usingBuiltinKey() };
   }
 
   /**
@@ -1342,6 +1380,7 @@
     streamChat: streamChat,
     chat: chat,
     canUse: canUse,
+    usingBuiltinKey: usingBuiltinKey,
     incrementUsage: incrementUsage,
     getUsage: getUsage,
     loadConfig: loadConfig,

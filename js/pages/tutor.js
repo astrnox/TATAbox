@@ -321,6 +321,16 @@ function injectTutorStyles() {
     '  font-size: 0.82rem;',
     '  line-height: 1.5;',
     '}',
+    '.tutor-welcome-model {',
+    '  display: inline-block;',
+    '  margin-top: 8px;',
+    '  padding: 3px 10px;',
+    '  border-radius: 999px;',
+    '  background: #fff;',
+    '  border: 1px solid #e2ddd6;',
+    '  font-size: 0.72rem;',
+    '  color: #5a6b5f;',
+    '}',
 
     /* 未配置 AI Key 时的前置引导（消除「点进去是死路」） */
     '.tutor-setup {',
@@ -598,9 +608,17 @@ function _renderTutorMessages(container) {
   container.replaceChildren();
   if (_tutorState.messages.length === 0) {
     var mode = TUTOR_MODES[_tutorState.currentMode];
+    var modelNote = '';
+    try {
+      if (window.AiClient && typeof window.AiClient.usingBuiltinKey === 'function' && window.AiClient.usingBuiltinKey()) {
+        var cfg = typeof window.AiClient.loadConfig === 'function' ? window.AiClient.loadConfig() : null;
+        modelNote = '<div class="tutor-welcome-model">当前模型：' + escapeHtml((cfg && cfg.model) || 'glm-4-flash') + '（内置免费）</div>';
+      }
+    } catch (e) { /* 忽略 */ }
     container.innerHTML = '<div class="tutor-welcome">' +
       '<div class="tutor-welcome-title">' + mode.label + '</div>' +
       '<div class="tutor-welcome-desc">' + mode.greeting + '</div>' +
+      modelNote +
       '</div>';
     return;
   }
@@ -898,7 +916,8 @@ function _tutorAiGate(target) {
   var hasKey = false;
   try {
     hasKey = !!(window.BioQuestKeyStore && window.BioQuestKeyStore.get &&
-      window.BioQuestKeyStore.get().length >= 8);
+      window.BioQuestKeyStore.get().length >= 8) ||
+      !!(window.AiClient && typeof window.AiClient.usingBuiltinKey === 'function' && window.AiClient.usingBuiltinKey());
   } catch (e) { hasKey = false; }
 
   if (hasKey) {
@@ -1068,8 +1087,8 @@ function _renderTutorSetup(target) {
     '<div class="tutor-setup-foot">索引覆盖 710 道官方题（2021–2026 联赛 + IBO + 四川初赛）；更早年份或开放问答请在下方配置 AI Key。</div>' +
     '</div>' +
     '<div class="tutor-setup">' +
-    '<div class="tutor-setup-title">或者配置一个免费的 AI Key</div>' +
-    '<div class="tutor-setup-desc">AI 导师由你自己的大模型 Key 驱动，直连服务商，Key 只保存在本机、不上传服务器。智谱 GLM、DeepSeek 均有免费额度。</div>' +
+    '<div class="tutor-setup-title">或者配置自己的 AI Key（可选）</div>' +
+    '<div class="tutor-setup-desc">站点已内置智谱 glm-4-flash 免费模型，正常情况下无需配置即可直接对话；如内置额度用完或想换更强模型，可填写自己的 Key（直连服务商，只保存在本机、不上传服务器）。</div>' +
     '<div class="tutor-setup-field">' +
     '<label class="tutor-setup-label" for="tutor-provider">服务商</label>' +
     '<select id="tutor-provider">' +
