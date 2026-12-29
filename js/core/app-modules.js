@@ -372,6 +372,9 @@ function doRouteRender(route, target) {
           _renderModuleError(target, route, new Error('数据口径页未加载'));
         }
         break;
+      case '/t-value':
+        _safeInit('initTValue', route, target);
+        break;
       case '/search':
         renderSearchPage();
         break;

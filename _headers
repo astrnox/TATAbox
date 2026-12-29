@@ -11,7 +11,7 @@
   Permissions-Policy: camera=(self), microphone=(self), geolocation=()
   # M-05：Trusted Types 强制模式。存量 innerHTML 由默认策略统一经 safeHtml 消毒；
   # 已通过 16 条主路由 + 后台全 tab + 社区发帖弹窗的强制模式浏览器实测（0 违规）。
-  Content-Security-Policy: require-trusted-types-for 'script'; trusted-types dompurify default 'allow-duplicates'
+  Content-Security-Policy: require-trusted-types-for 'script'; trusted-types dompurify default 'allow-duplicates'; frame-ancestors 'none'
 
 
 # 不可变资源（哈希/内容寻址或基本不变）：长缓存
@@ -32,3 +32,12 @@
 /js/core/*
 /css/*
   Cache-Control: public, max-age=600, stale-while-revalidate=3600
+
+# P1-10：公开只读接口与 RSS（无需登录，允许跨域读取）
+/api/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+/rss.xml
+  Access-Control-Allow-Origin: *
+  Content-Type: application/rss+xml; charset=utf-8
+  Cache-Control: public, max-age=300

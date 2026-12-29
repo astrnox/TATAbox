@@ -1,0 +1,35 @@
+{
+  "generated_at": "2026-12-28",
+  "papers": [
+    {
+      "key": "2024",
+      "year": 2024,
+      "title": "2024 年全国中学生生物学联赛试题",
+      "supported": false,
+      "complete": false,
+      "voided_count": 14,
+      "answer_status": "final",
+      "official_url": ""
+    },
+    {
+      "key": "2025",
+      "year": 2025,
+      "title": "2025 年全国中学生生物学联赛试题",
+      "supported": true,
+      "complete": true,
+      "voided_count": 0,
+      "answer_status": "final",
+      "official_url": ""
+    },
+    {
+      "key": "2026",
+      "year": 2026,
+      "title": "2026 年全国中学生生物学联赛试题",
+      "supported": true,
+      "complete": true,
+      "voided_count": 0,
+      "answer_status": "final",
+      "official_url": ""
+    }
+  ]
+}

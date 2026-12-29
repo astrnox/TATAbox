@@ -799,6 +799,15 @@ function injectExamStyles() {
       border-bottom: 1px solid var(--border-light, #ece8e1);
     }
 
+    /* P1-2：MTF 子项掌握矩阵 */
+    .exam-mtf-matrix-counts { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 0.84rem; color: var(--text-secondary, #54665c); margin-bottom: 10px; }
+    .exam-mtf-matrix-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+    .exam-mtf-matrix-cell { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 0.76rem; border: 1px solid var(--border-light, #ece8e1); }
+    .exam-mtf-matrix-cell--4 { background: var(--state-success-bg, #e8f5ec); color: var(--state-success, #2b6a47); }
+    .exam-mtf-matrix-cell--3 { background: var(--state-info-bg, #eaf2f8); color: var(--text-primary, #2c3840); }
+    .exam-mtf-matrix-cell--2 { background: var(--state-warning-bg, #fdf4e3); color: var(--text-primary, #2c3840); }
+    .exam-mtf-matrix-cell--le1 { background: var(--state-error-bg, #fbeaea); color: var(--state-error, #b91c1c); }
+
     .exam-modules-score-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -1306,6 +1315,11 @@ let examQuestions = [];
 let currentIndex = 0;
 let userAnswers = {};
 let markedQuestions = {};
+// P1-2：H（犹豫/卡壳）自评标记、单题耗时、当前题开始时间
+let hesitationQuestions = {};
+let questionTime = {};
+let questionStartedAt = 0;
+let lastTimedIndex = -1;
 let timeRemaining = 9000;
 let timerInterval = null;
 let examSubmitted = false;
@@ -1778,6 +1792,8 @@ function autoSave() {
     currentIndex,
     userAnswers,
     markedQuestions,
+    hesitationQuestions,
+    questionTime,
     timeRemaining,
     examStarted,
     examStartTime,
@@ -1811,6 +1827,10 @@ function restoreExamState() {
     currentIndex = state.currentIndex || 0;
     userAnswers = state.userAnswers || {};
     markedQuestions = state.markedQuestions || {};
+    hesitationQuestions = state.hesitationQuestions || {};
+    questionTime = state.questionTime || {};
+    lastTimedIndex = currentIndex;
+    questionStartedAt = Date.now();
     timeRemaining = typeof state.timeRemaining === 'number' ? Math.max(0, state.timeRemaining) : TOTAL_TIME;
     examStarted = state.examStarted;
     examStartTime = state.examStartTime || Date.now();
@@ -2138,6 +2158,10 @@ async function startExam(target, paperMode) {
   currentIndex = 0;
   userAnswers = {};
   markedQuestions = {};
+  hesitationQuestions = {};
+  questionTime = {};
+  lastTimedIndex = -1;
+  questionStartedAt = Date.now();
   timeRemaining = TOTAL_TIME;
   examSubmitted = false;
   examStarted = true;
@@ -2265,8 +2289,11 @@ function renderQuestionHTML(qIndex) {
   html += `
       </div>
       <div class="exam-q-actions">
-        <button class="btn btn-sm exam-mark-btn${isMarked ? ' exam-mark-btn--active' : ''}" id="examMarkBtn">
-          ${isMarked ? '[M] 已标记' : '[ ] 标记疑问'}
+        <button class="btn btn-sm exam-mark-btn${isMarked ? ' exam-mark-btn--active' : ''}" id="examMarkBtn" title="不确定/蒙的（快捷键 M）">
+          ${isMarked ? '[M] 不确定' : '[ ] M 不确定'}
+        </button>
+        <button class="btn btn-sm exam-mark-btn${hesitationQuestions[qIndex] ? ' exam-mark-btn--active' : ''}" id="examHesitateBtn" title="犹豫/卡壳（快捷键 H）">
+          ${hesitationQuestions[qIndex] ? '[H] 犹豫' : '[ ] H 犹豫'}
         </button>
         <div class="exam-q-nav-btns">
           <button class="btn btn-sm btn-secondary exam-nav-btn" id="examPrevBtn"${qIndex === 0 ? ' disabled' : ''}>
@@ -2383,6 +2410,15 @@ function refreshQuestionContent() {
   const content = document.getElementById('examContent');
   if (!content) return;
 
+  // P1-2：切题时累计上一题用时
+  if (examStarted && !examSubmitted) {
+    if (lastTimedIndex >= 0 && lastTimedIndex !== currentIndex && questionStartedAt) {
+      questionTime[lastTimedIndex] = (questionTime[lastTimedIndex] || 0) + Math.max(0, Math.round((Date.now() - questionStartedAt) / 1000));
+    }
+    lastTimedIndex = currentIndex;
+    questionStartedAt = Date.now();
+  }
+
   content.innerHTML = renderQuestionHTML(currentIndex);
   bindQuestionEvents();
 
@@ -2411,6 +2447,10 @@ function bindQuestionEvents() {
   const markBtn = document.getElementById('examMarkBtn');
   if (markBtn) {
     markBtn.addEventListener('click', toggleMark);
+  }
+  const hesitateBtn = document.getElementById('examHesitateBtn');
+  if (hesitateBtn) {
+    hesitateBtn.addEventListener('click', toggleHesitate);
   }
 
   const prevBtn = document.getElementById('examPrevBtn');
@@ -2504,6 +2544,9 @@ function handleExamKeydown(e) {
   } else if (e.key === 'm' || e.key === 'M') {
     e.preventDefault();
     toggleMark();
+  } else if (e.key === 'h' || e.key === 'H') {
+    e.preventDefault();
+    toggleHesitate();
   }
 }
 
@@ -2562,15 +2605,31 @@ function toggleMark() {
   if (markBtn) {
     if (markedQuestions[currentIndex]) {
       markBtn.classList.add('exam-mark-btn--active');
-      markBtn.innerHTML = '[M] 已标记';
+      markBtn.innerHTML = '[M] 不确定';
     } else {
       markBtn.classList.remove('exam-mark-btn--active');
-      markBtn.innerHTML = '[ ] 标记疑问';
+      markBtn.innerHTML = '[ ] M 不确定';
     }
   }
 
   renderNavGrid();
   renderMobileNavGrid();
+  autoSave();
+}
+
+function toggleHesitate() {
+  if (examSubmitted) return;
+  hesitationQuestions[currentIndex] = !hesitationQuestions[currentIndex];
+  const btn = document.getElementById('examHesitateBtn');
+  if (btn) {
+    if (hesitationQuestions[currentIndex]) {
+      btn.classList.add('exam-mark-btn--active');
+      btn.innerHTML = '[H] 犹豫';
+    } else {
+      btn.classList.remove('exam-mark-btn--active');
+      btn.innerHTML = '[ ] H 犹豫';
+    }
+  }
   autoSave();
 }
 
@@ -2593,6 +2652,18 @@ function submitExam(isAuto) {
     var examCount = parseInt(localStorage.getItem('tatabox_exam_count') || '0') + 1;
     localStorage.setItem('tatabox_exam_count', String(examCount));
     checkAchievement('exam', examCount);
+  }
+
+  // P1-2：累计当前题用时；P1-3：记录已做指纹
+  if (questionStartedAt) {
+    questionTime[currentIndex] = (questionTime[currentIndex] || 0) + Math.max(0, Math.round((Date.now() - questionStartedAt) / 1000));
+  }
+  if (window.BioQuestDiagnosis && typeof window.BioQuestDiagnosis.recordSeen === 'function') {
+    examQuestions.forEach(function (q) {
+      if (!q) return;
+      var id = q.id || q.bioId || '';
+      if (id) window.BioQuestDiagnosis.recordSeen(id, { year: q.year || null, source: q.source || '' });
+    });
   }
 
   stopTimer();
@@ -2772,6 +2843,32 @@ function renderResultPage(target) {
           </div>
         </div>
 
+        ${(() => {
+          try {
+            const rows = examQuestions.map((q, i) => ({
+              index: i + 1,
+              correctSubs: calcQuestionScore(i).correct,
+              totalSubs: 4
+            }));
+            const matrix = (window.BioQuestDiagnosis && typeof window.BioQuestDiagnosis.summarizeMtfMatrix === 'function')
+              ? window.BioQuestDiagnosis.summarizeMtfMatrix(rows) : null;
+            if (!matrix) return '';
+            const c = matrix.counts;
+            return `<div class="exam-result-detail exam-mtf-matrix" aria-label="MTF 子项掌握矩阵">
+              <h3>MTF 子项掌握矩阵（4/4 满分 · 3/4 得 1 分 · 2/4 得 0.2 分 · ≤1/4 得 0 分）</h3>
+              <div class="exam-mtf-matrix-counts">
+                <span>4/4：${c['4']} 题</span>
+                <span>3/4：${c['3']} 题</span>
+                <span>2/4：${c['2']} 题</span>
+                <span>≤1/4：${c.le1} 题</span>
+              </div>
+              <div class="exam-mtf-matrix-grid">
+                ${matrix.rows.map((r) => `<span class="exam-mtf-matrix-cell exam-mtf-matrix-cell--${r.bucket}">第${r.index}题 ${r.correctSubs}/4${markedQuestions[r.index - 1] ? ' M' : ''}${hesitationQuestions[r.index - 1] ? ' H' : ''}${questionTime[r.index - 1] ? ' · ' + questionTime[r.index - 1] + 's' : ''}</span>`).join('')}
+              </div>
+            </div>`;
+          } catch (e) { return ''; }
+        })()}
+
         ${totalWrong > 0 ? `
         <div class="exam-result-wrong">
           <h3>错题列表 (${totalWrong} 题)</h3>
@@ -2782,7 +2879,7 @@ function renderResultPage(target) {
               const result = calcQuestionScore(item.index);
               return `
                 <div class="exam-wrong-item">
-                  <div class="exam-wrong-num">第 ${item.index + 1} 题 · ${mod.name}</div>
+                  <div class="exam-wrong-num">第 ${item.index + 1} 题 · ${mod.name}${markedQuestions[item.index] ? ' · M 不确定' : ''}${hesitationQuestions[item.index] ? ' · H 犹豫' : ''}${questionTime[item.index] ? ' · 用时 ' + questionTime[item.index] + ' 秒' : ''}</div>
                   <div class="exam-wrong-stem">${escapeHtml(q.question)}</div>
                   ${(typeof window !== 'undefined' && window.BioQuestFigure) ? window.BioQuestFigure.render(q, { alt: '题目配图' }) : ''}
                   <div class="exam-wrong-score">${result.correct}/4 正确 (${result.score.toFixed(1)}分)</div>
@@ -2988,7 +3085,22 @@ function saveExamRecord(score, duration) {
           const wId = qBio
             ? String(qBio) + '#sub' + (j + 1)
             : String(hashQuestionId('exam_' + i + '_sub' + j));
-          addWrongQuestion(wId, `module_${moduleKey}`, examQ?.subQuestions?.[j]?.text || examQ?.question || '');
+          const spent = questionTime[i] || 0;
+          const mark = hesitationQuestions[i] ? 'H' : (markedQuestions[i] ? 'M' : '');
+          const subText = examQ?.subQuestions?.[j]?.text || examQ?.question || '';
+          addWrongQuestion(wId, `module_${moduleKey}`, subText, Object.assign({}, examQ || {}, {
+            question: '判断：' + subText,
+            self_mark: mark,
+            time_spent: spent,
+            suspected_guess: spent > 0 && spent < 5 && markedQuestions[i] === true,
+            stuck: spent > 120,
+            error_reason: spent > 120 ? '时间不足' : '',
+            atomic_of: qBio || '',
+            sub_index: j + 1,
+            answer: examQ?.subQuestions?.[j]?.expected !== undefined
+              ? examQ.subQuestions[j].expected
+              : examQ?.subQuestions?.[j]?.answer
+          }));
         }
       }
     }

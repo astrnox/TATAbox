@@ -244,6 +244,17 @@ function injectPracticeStyles() {
     .practice-shortcut-hint .sh-sep {
       color: var(--border-light, #d0ccc4);
     }
+    /* P1-2：M/H 自评标记与 MTF 子项矩阵 */
+    .practice-mark-btn { border: 1px solid var(--border-subtle, #e2ddd6); background: var(--bg-surface, #fff); color: var(--text-secondary, #54665c); }
+    .practice-mark-btn--active { background: var(--accent-text, #3a6b4a); color: #fff; border-color: var(--accent-text, #3a6b4a); }
+    .practice-anti-spoiler-toggle { border: 1px dashed var(--border-subtle, #e2ddd6); background: transparent; color: var(--text-secondary, #54665c); border-radius: 999px; padding: 2px 9px; font-size: 0.72rem; cursor: pointer; }
+    .practice-mtf-matrix-counts { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 0.82rem; color: var(--text-secondary, #54665c); margin-bottom: 10px; }
+    .practice-mtf-matrix-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+    .practice-mtf-matrix-cell { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 0.75rem; border: 1px solid var(--border-subtle, #e2ddd6); }
+    .practice-mtf-matrix-cell--4 { background: var(--state-success-bg, #e8f5ec); color: var(--state-success, #2b6a47); }
+    .practice-mtf-matrix-cell--3 { background: var(--state-info-bg, #eaf2f8); color: var(--text-primary, #2c3840); }
+    .practice-mtf-matrix-cell--2 { background: var(--state-warning-bg, #fdf4e3); color: var(--text-primary, #2c3840); }
+    .practice-mtf-matrix-cell--le1 { background: var(--state-error-bg, #fbeaea); color: var(--state-error, #b91c1c); }
     @media (max-width: 768px) {
       /* 移动端无实体键盘，隐藏快捷键提示，避免占用首屏空间 */
       .practice-shortcut-hint {

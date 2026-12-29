@@ -200,12 +200,61 @@ function handleSubmitAnswer() {
   }
 
   PracticeState.submitted = true;
+
+  // P1-2：单题耗时 + M/H 标记；P1-3：已做指纹
+  var qIdx = PracticeState.currentIndex;
+  var elapsed = PracticeState._questionStartedAt ? Math.max(0, (Date.now() - PracticeState._questionStartedAt) / 1000) : 0;
+  if (!PracticeState.questionTiming) PracticeState.questionTiming = {};
+  if (!PracticeState.timingResults) PracticeState.timingResults = {};
+  PracticeState.questionTiming[qIdx] = Math.round(elapsed);
+  var scoredForTiming = calculateQuestionScore(q, userAnswers);
+  var isCorrectForTiming = scoredForTiming.correct === scoredForTiming.total;
+  var timing = (window.BioQuestDiagnosis && typeof window.BioQuestDiagnosis.classifyTiming === 'function')
+    ? window.BioQuestDiagnosis.classifyTiming(isCorrectForTiming, elapsed, PracticeState.selfMarks && PracticeState.selfMarks[qIdx])
+    : { mark: '', suspected_guess: false, stuck: false, time_spent: Math.round(elapsed), primary: '' };
+  PracticeState.timingResults[qIdx] = timing;
+  if (timing.mark && !(PracticeState.selfMarks && PracticeState.selfMarks[qIdx])) {
+    if (!PracticeState.selfMarks) PracticeState.selfMarks = {};
+    PracticeState.selfMarks[qIdx] = timing.mark;
+  }
+  if (window.BioQuestDiagnosis && typeof window.BioQuestDiagnosis.recordSeen === 'function') {
+    var seenId = getQuestionBioId(q);
+    if (seenId) window.BioQuestDiagnosis.recordSeen(seenId, { year: q.year || null, source: q.source || '' });
+  }
+
   // 统计仅在首次提交时计入：R 键重做后再次提交不会重复计数
   // （bio_score / 错题本 / 成就 / 难度统计均只触发一次）
   if (!PracticeState._counted) PracticeState._counted = {};
   if (!PracticeState._counted[PracticeState.currentIndex]) {
     PracticeState._counted[PracticeState.currentIndex] = true;
     updateStatsForQuestion(q, userAnswers);
+    // 答错时写入本地错题本（带 M/H/耗时），MTF 拆成子项原子卡
+    if (!isCorrectForTiming && typeof addWrongQuestion === 'function') {
+      var wrongId = getQuestionBioId(q);
+      var meta = {
+        self_mark: timing.mark || (PracticeState.selfMarks && PracticeState.selfMarks[qIdx]) || '',
+        time_spent: timing.time_spent,
+        suspected_guess: timing.suspected_guess,
+        stuck: timing.stuck,
+        error_reason: timing.stuck ? '时间不足' : ''
+      };
+      addWrongQuestion(wrongId, q.subject || 'general', q.question || '', Object.assign({}, q, meta));
+      if (q.type === 'mtf' && Array.isArray(q.subQuestions)) {
+        var grade = QuestionModel.gradeQuestion(q, userAnswers, 'practice');
+        (grade.details || []).forEach(function (d, subIdx) {
+          if (d && d.isCorrect === false) {
+            var sub = q.subQuestions[subIdx] || {};
+            addWrongQuestion(wrongId + '#sub' + (subIdx + 1), q.subject || 'general', sub.text || q.question || '',
+              Object.assign({}, q, meta, {
+                question: '判断：' + (sub.text || ''),
+                atomic_of: wrongId,
+                sub_index: subIdx + 1,
+                answer: sub.expected !== undefined ? sub.expected : sub.answer
+              }));
+          }
+        });
+      }
+    }
     // 每提交一题后检查是否需要同步分数到服务器
     checkAndSyncScore();
   }

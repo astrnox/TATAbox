@@ -229,6 +229,18 @@ function handlePracticeKeydown(e) {
     return;
   }
 
+  // P1-2：M → 不确定/蒙的，H → 犹豫/卡壳
+  if (!typing && (key === 'm' || key === 'M')) {
+    e.preventDefault();
+    if (typeof togglePracticeMark === 'function') togglePracticeMark('M');
+    return;
+  }
+  if (!typing && (key === 'h' || key === 'H')) {
+    e.preventDefault();
+    if (typeof togglePracticeMark === 'function') togglePracticeMark('H');
+    return;
+  }
+
   // Space / Enter → 提交答案 / 下一题
   // 统一 preventDefault：无论焦点在哪个按钮，Space/Enter 都固定走提交/下一题，
   // 避免点完收藏/错题按钮后焦点停留导致 Space 误触发该按钮

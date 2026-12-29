@@ -356,7 +356,8 @@ function handleRoute(route) {
     '/smiles': 'rdkit-viewer',
     '/molecules': 'molecule-viewer',
     '/genome': 'genome-browser',
-    '/daily-billion': 'daily-billion'
+    '/daily-billion': 'daily-billion',
+    '/t-value': 't-value'
   };
   var modName = moduleMap[route];
 

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="theme-color" content="#1a2f1d">
+  <meta name="color-scheme" content="light dark">
+  <!-- 生产 CSP：与根 index.html 对齐（script-src 不含 'unsafe-inline'，仅额外放行下方同步主题脚本的 sha256）。
+       dev 模式由 vite.config.js 的 devCspPlugin 临时移除本 meta（Vite HMR / React Refresh 需要内联 preamble 与 ws:），
+       详见 docs/P1-7-React迁移说明.md。 -->
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self';
+    script-src 'self' 'sha256-MIOsi0D2ymE8OJ/FsooLRSTAbv9KlZM4OF3fmMrh91Q=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com;
+    style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com;
+    img-src 'self' data: blob: https://cdn.jsdelivr.net https://gcore.jsdelivr.net https://testingcf.jsdelivr.net https://fastly.jsdelivr.net https://cdnjs.cloudflare.com https://upload.wikimedia.org https://qxehkfucvmxuojjkdaqy.supabase.co;
+    font-src 'self' data: https://cdn.jsdelivr.net https://cdnjs.cloudflare.com;
+    connect-src 'self'
+      https://qxehkfucvmxuojjkdaqy.supabase.co
+      https://files.rcsb.org https://igv.org https://s3.amazonaws.com https://storage.googleapis.com
+      https://open.bigmodel.cn https://metaso.cn https://api.deepseek.com
+      https://dashscope.aliyuncs.com https://api.moonshot.cn
+      https://integrate.api.nvidia.com https://api.siliconflow.cn
+      https://cdn.jsdelivr.net https://r.jina.ai https://raw.githubusercontent.com;
+    frame-src 'self' https://phet.colorado.edu;
+    media-src 'self' blob: data:;
+    worker-src 'self' blob:;
+    object-src 'none';
+    base-uri 'self';
+    form-action 'self';
+  ">
+  <title>TATABOX — 高中生物刷题平台 | 专项练习 · 限时模考 · 错题本</title>
+  <meta name="description" content="TATABOX 是面向高中生物学习的刷题与复习平台：专项练习、限时模考、能力诊断、错题管理与知识卡片，支持手机和电脑。">
+  <meta name="keywords" content="生物竞赛,生物联赛,生物奥赛,刷题平台,生物题库,限时模考,能力诊断,错题本,TATABOX">
+  <meta name="author" content="TATABOX">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://tatabox.cc.cd/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TATABOX">
+  <meta property="og:title" content="TATABOX — 高中生物刷题平台">
+  <meta property="og:description" content="专项练习、限时模考、能力诊断、错题管理与知识卡片，支持手机和电脑。">
+  <meta property="og:url" content="https://tatabox.cc.cd/">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="https://tatabox.cc.cd/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="TATABOX — 高中生物刷题平台">
+  <meta name="twitter:description" content="限时模考 · 专项练习 · 错题本 · 学习诊断。">
+  <meta name="twitter:image" content="https://tatabox.cc.cd/og-image.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2764%27%20height%3D%2764%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%231a2f1d%27%2F%3E%3Cg%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%3E%3Crect%20x%3D%273%27%20y%3D%273%27%20width%3D%2726%27%20height%3D%2726%27%20rx%3D%277.6%27%20stroke%3D%27%23d4a87e%27%20stroke-width%3D%272.6%27%2F%3E%3Cpath%20d%3D%27M16%2010.2v11.8%27%20stroke%3D%27%23f5f0e8%27%20stroke-width%3D%272.6%27%2F%3E%3Cpath%20d%3D%27M11.2%2010.2h9.6%27%20stroke%3D%27%23f5f0e8%27%20stroke-width%3D%272.6%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <!-- 主题防闪烁：渲染前同步读取 localStorage（与 js/core/theme-init.js 同一 key bioquest-theme，三态 light/dark/night） -->
+  <script>(function(){try{var t=localStorage.getItem('bioquest-theme');if(t==='dark'||t==='light'||t==='night'){document.documentElement.setAttribute('data-theme',t);}else{var m=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)');if(m&&m.matches){document.documentElement.setAttribute('data-theme','dark');}}}catch(e){}})();</script>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+</html>

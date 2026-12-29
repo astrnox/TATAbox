@@ -1,0 +1,51 @@
+/* P1-8：纯净模式（主站 ?mode=pure / 旧 lite 链接重定向目标）
+ * 共用主站路由/状态/数据层，只关闭重动画、3D 与重背景，降低首屏干扰。 */
+html[data-mode="pure"] {
+  scroll-behavior: auto !important;
+}
+html[data-mode="pure"] *,
+html[data-mode="pure"] *::before,
+html[data-mode="pure"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+html[data-mode="pure"] body {
+  background-image: none !important;
+}
+html[data-mode="pure"] canvas,
+html[data-mode="pure"] .hero-3d,
+html[data-mode="pure"] .hero-canvas,
+html[data-mode="pure"] #hero3d,
+html[data-mode="pure"] .video-section,
+html[data-mode="pure"] .home-videos,
+html[data-mode="pure"] .microscope-3d,
+html[data-mode="pure"] .phet-section,
+html[data-mode="pure"] .home-video-strip,
+html[data-mode="pure"] .splash-screen,
+html[data-mode="pure"] .ai-float,
+html[data-mode="pure"] .classmate-widget {
+  display: none !important;
+}
+html[data-mode="pure"] .header,
+html[data-mode="pure"] .bottom-tab-bar,
+html[data-mode="pure"] .home-quiz,
+html[data-mode="pure"] .hero,
+html[data-mode="pure"] .section {
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+html[data-mode="pure"] .pure-mode-badge {
+  display: inline-flex !important;
+}
+.pure-mode-badge {
+  display: none;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  background: var(--bg-subtle, #f0f2f5);
+  color: var(--text-secondary, #54665c);
+  border: 1px solid var(--border-subtle, #e2ddd6);
+}

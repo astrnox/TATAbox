@@ -1,0 +1,751 @@
+{
+  "schema_version": 1,
+  "updated_at": null,
+  "summary": {
+    "questions_total": 2885,
+    "questions_modified_text": 48,
+    "questions_with_proofread_note": 55,
+    "corrections_total": 57,
+    "corrections_by_type": {
+      "underline_fullwidth": 37,
+      "ocr_typo_heyu": 2,
+      "underline_run": 11,
+      "duplicate_alias": 7
+    },
+    "underline_fullwidth_questions": 37,
+    "underline_run_questions": 11,
+    "heyu_corrected_questions": 1,
+    "heyu_corrected_occurrences": 2,
+    "duplicate_alias_groups": 7,
+    "alias_questions": 7,
+    "same_stem_distinct_groups": 5,
+    "stem_groups_adjudicated": 12,
+    "source_ref_questions": 2885,
+    "answer_digest": "1f2bdb992e778cadad43be5a465c8ac192f170f7f6a18a9ec50cc73618fe9e28"
+  },
+  "corrections": [
+    {
+      "id": "M1-01-a053b4f9bcc9",
+      "field": "question",
+      "before": "高等植物生活史中具有明显的世代交替现象，＿是有性世代的第一个细胞，是无性世代的第一个细胞。",
+      "after": "高等植物生活史中具有明显的世代交替现象，____是有性世代的第一个细胞，是无性世代的第一个细胞。",
+      "type": "underline_fullwidth",
+      "date": "2026-12-29",
+      "note": "校勘注：原卷此处为全角填空符，已统一为 ____（不改原意）。"
+    },
+    {
+      "id": "M1-01-a053b4f9bcc9",
+      "field": "options.C",
+      "before": "孢子，合于",
+      "after": "孢子，合子",
+      "type": "ocr_typo_heyu",
+      "date": "2026-12-29",
+      "note": "校勘注：原卷此处疑为「合子」（形近/OCR 误排），已据上下文校正为「合子」。",
+      "replacements": 1,
+      "meta_replaced": false
+    },
+    {
+      "id": "M1-01-a053b4f9bcc9",
+      "field": "explanation",
+      "before": "【解析】A．错误。配子是配子体经有丝分裂产生的生殖细胞，是世代交替的产物而非某一代的起点。B．错误。合子由雌雄配子结合形成（2n），发育成孢子体，应是无性世代的第一个细胞，此选项把两代起点颠倒。C．正确。孢子由减数分裂产生（n），萌发形成配子体，是有性世代（配子体世代）的第一个细胞；合子（2n）发育成孢子体，是无性世代（孢子体世代）的第一个细胞，'合于'系'合子'排版之误。D．错误。配子不构成世代起点，合子也只是无性世代的起点，二者配对错误。故答案为C。\n【易错易混】易混：有性世代＝配子体世代（n），起点是孢子；无性世代＝孢子体世代（2n），起点是合子，切勿把有性世代的起点误记为配子或合子。",
+      "after": "【解析】A．错误。配子是配子体经有丝分裂产生的生殖细胞，是世代交替的产物而非某一代的起点。B．错误。合子由雌雄配子结合形成（2n），发育成孢子体，应是无性世代的第一个细胞，此选项把两代起点颠倒。C．正确。孢子由减数分裂产生（n），萌发形成配子体，是有性世代（配子体世代）的第一个细胞；合子（2n）发育成孢子体，是无性世代（孢子体世代）的第一个细胞，原卷将「合子」误排为形近字（已校正）。D．错误。配子不构成世代起点，合子也只是无性世代的起点，二者配对错误。故答案为C。\n【易错易混】易混：有性世代＝配子体世代（n），起点是孢子；无性世代＝孢子体世代（2n），起点是合子，切勿把有性世代的起点误记为配子或合子。",
+      "type": "ocr_typo_heyu",
+      "date": "2026-12-29",
+      "note": "校勘注：解析中引用原卷误排「合子」的说明已改为规范校勘表述。",
+      "replacements": 0,
+      "meta_replaced": true
+    },
+    {
+      "id": "M2-02-cf884434e304",
+      "field": "question",
+      "before": "草莓的果实是＿，由＿发育形成。",
+      "after": "草莓的果实是____，由____发育形成。",
+      "type": "underline_fullwidth",
+      "date": "2026-12-29",
+      "note": "校勘注：原卷此处为全角填空符，已统一为 ____（不改原意）。"
+    },
+    {
+      "id": "M1-05-f6cd729aea54",
+      "field": "question",
+      "before": "蔷薇科中的苹果是由＿发育形成的",
+      "after": "蔷薇科中的苹果是由____发育形成的",
+      "type": "underline_fullwidth",
+      "date": "2026-12-29",
+      "note": "校勘注：原卷此处为全角填空符，已统一为 ____（不改原意）。"
+    },
+    {
+      "id": "M1-08-7261ef6e1d66",
+      "field": "question",
+      "before": "植物细胞作为植物有机体的结构和功能的基本单位，区别于动物细胞的结构是＿",
+      "after": "植物细胞作为植物有机体的结构和功能的基本单位，区别于动物细胞的结构是____",
+      "type": "underline_fullwidth",
+      "date": "2026-12-29",
+      "note": "校勘注：原卷此处为全角填空符，已统一为 ____（不改原意）。"
+    },
+    {
+      "id": "M1-09-6b585dc777e6",
+      "field": "question",
+      "before": "某学生将2.5%的脲滴加在载玻片上的蚕豆表皮上，观察到植物细胞的质壁分离。2 小时后企图再次观察时却发现理想的视野找不到了。原因是＿",
+      "after": "某学生将2.5%的脲滴加在载玻片上的蚕豆表皮上，观察到植物细胞的质壁分离。2 小时后企图再次观察时却发现理想的视野找不到了。原因是____",
+      "type": "underline_fullwidth",
+      "date": "2026-12-29",
+      "note": "校勘注：原卷此处为全角填空符，已统一为 ____（不改原意）。"
+    },
+    {
+      "id": "M1-10-b35b76ec8d8f",
+      "field": "question",
+      "before": "高等植株S 形的生长曲线中，其纵坐标可以用＿等多种参数来表示。",
+      "after": "高等植株S 形的生长曲线中，其纵坐标可以用____等多种参数来表示。",
+      "type": "underline_fullwidth",
+      "date": "2026-12-29",
+      "note": "校勘注：原卷此处为全角填空符，已统一为 ____（不改原意）。"
+    },
+    {
+      "id": "M2-13-00b164a0764d",
+      "field": "question",
+      "before": "将一根柳条枝分成四段，A 和B 分别表示枝条的形态学上端和下端，悬挂在潮湿的环境中。若干天后只有＿的枝条不是在形态学的上端长出芽来。",
+      "after": "将一根柳条枝分成四段，A 和B 分别表示枝条的形态学上端和下端，悬挂在潮湿的环境中。若干天后只有____的枝条不是在形态学的上端长出芽来。",
+      "type": "underline_fullwidth",
+      "date": "2026-12-29",
+      "note": "校勘注：原卷此处为全角填空符，已统一为 ____（不改原意）。"
+    },
+    {
+      "id": "M2-14-198c9108e9c8",
+      "field": "question",
+      "before": "植物的光周期习性往往与其原产地有关，因此在由北往南和由南往北引种短日植物新品种时，一般注意＿。",
+      "after": "植物的光周期习性往往与其原产地有关，因此在由北往南和由南往北引种短日植物新品种时，一般注意____。",
+      "type": "underline_fullwidth",
+      "date": "2026-12-29",
+      "note": "校勘注：原卷此处为全角填空符，已统一为 ____（不改原意）。"
+    },
+    {
+      "id": "M2-15-e82d8da7cc55",
+      "field": "question",
+      "before": "菌根是＿在植物体上形成的，二者是一种＿关系。",
+      "after": "菌根是____在植物体上形成的，二者是一种____关系。",
+      "type": "underline_fullwidth",
+      "date": "2026-12-29",
+      "note": "校勘注：原卷此处为全角填空符，已统一为 ____（不改原意）。"
+    },
+    {
+      "id": "M2-16-00c9722f54f2",
+      "field": "question",
+      "before": "在提取叶绿素时，加入少量碳酸钙的目的是＿。",
+      "after": "在提取叶绿素时，加入少量碳酸钙的目的是____。",
+      "type": "underline_fullwidth",
+      "date": "2026-12-29",
+      "note": "校勘注：原卷此处为全角填空符，已统一为 ____（不改原意）。"
+    },
+    {
+      "id": "M3-22-a2e2fc40d269",
+      "field": "question",
+      "before": "半变态昆虫在羽化之前发育的一般特征为＿",
+      "after": "半变态昆虫在羽化之前发育的一般特征为____",
+      "type": "underline_fullwidth",
+      "date": "2026-12-29",
+      "note": "校勘注：原卷此处为全角填空符，已统一为 ____（不改原意）。"
+    },
+    {
+      "id": "M3-24-44918db47779",
+      "field": "question",
+      "before": "哺乳类动物中唯一能飞行的类群是＿",
+      "after": "哺乳类动物中唯一能飞行的类群是____",
+      "type": "underline_fullwidth",
+      "date": "2026-12-29",
+      "note": "校勘注：原卷此处为全角填空符，已统一为 ____（不改原意）。"
+    },
+    {
+      "id": "M3-26-0ff0b5fabe0c",
+      "field": "question",
+      "before": "对于哺乳动物细胞来说，分化最明显最集中的时期是＿。",
+      "after": "对于哺乳动物细胞来说，分化最明显最集中的时期是____。",
+      "type": "underline_fullwidth",
+      "date": "2026-12-29",
+      "note": "校勘注：原卷此处为全角填空符，已统一为 ____（不改原意）。"
+    },
+    {
+      "id": "M3-27-39ce928b1209",
+      "field": "question",
+      "before": "关于“蜻蜓点水”现象的正确解释为＿。",
+      "after": "关于“蜻蜓点水”现象的正确解释为____。",
+      "type": "underline_fullwidth",
+      "date": "2026-12-29",
+      "note": "校勘注：原卷此处为全角填空符，已统一为 ____（不改原意）。"
+    },
+    {
+      "id": "M3-29-0ba495e9b6cc",
+      "field": "question",
+      "before": "哺乳动物的胎盘是＿。",
+      "after": "哺乳动物的胎盘是____。",
+      "type": "underline_fullwidth",
+      "date": "2026-12-29",
+      "note": "校勘注：原卷此处为全角填空符，已统一为 ____（不改原意）。"
+    },
+    {
+      "id": "M1-30-fc624f8967b8",
+      "field": "question",
+      "before": "人感染血吸虫的主要途径是＿。",
+      "after": "人感染血吸虫的主要途径是____。",
+      "type": "underline_fullwidth",
+      "date": "2026-12-29",
+      "note": "校勘注：原卷此处为全角填空符，已统一为 ____（不改原意）。"
+    },
+    {
+      "id": "M3-31-67448c9a1601",
+      "field": "question",
+      "before": "在短时间内突然从低海拔上升至高海拔处，鼓膜会感觉不适，需要张大嘴做咀嚼运动，并大口吞咽空气，这样做可以＿。",
+      "after": "在短时间内突然从低海拔上升至高海拔处，鼓膜会感觉不适，需要张大嘴做咀嚼运动，并大口吞咽空气，这样做可以____。",
+      "type": "underline_fullwidth",
+      "date": "2026-12-29",
+      "note": "校勘注：原卷此处为全角填空符，已统一为 ____（不改原意）。"
+    },
+    {
+      "id": "M1-32-7043b6df52d2",
+      "field": "question",
+      "before": "食虫目属真兽亚纲中较原始的类群，其原始特征是＿。",
+      "after": "食虫目属真兽亚纲中较原始的类群，其原始特征是____。",
+      "type": "underline_fullwidth",
+      "date": "2026-12-29",
+      "note": "校勘注：原卷此处为全角填空符，已统一为 ____（不改原意）。"
+    },
+    {
+      "id": "M1-33-0c38b7e142c8",
+      "field": "question",
+      "before": "地球上最早的细胞大约出现在＿亿年。",
+      "after": "地球上最早的细胞大约出现在____亿年。",
+      "type": "underline_fullwidth",
+      "date": "2026-12-29",
+      "note": "校勘注：原卷此处为全角填空符，已统一为 ____（不改原意）。"
+    },
+    {
+      "id": "M1-35-9ec24e942bdb",
+      "field": "question",
+      "before": "物质进出细胞核是受到控制的，其控制的机制主要是＿。",
+      "after": "物质进出细胞核是受到控制的，其控制的机制主要是____。",
+      "type": "underline_fullwidth",
+      "date": "2026-12-29",
+      "note": "校勘注：原卷此处为全角填空符，已统一为 ____（不改原意）。"
+    },
+    {
+      "id": "M1-36-59cdfd0a2beb",
+      "field": "question",
+      "before": "用两种不同的荧光素分子分别标记两个细胞质膜中的脂类分子，再将两个细胞融合，经过一定时间后，会发现两种荧光均匀分布在细胞质膜上，这表明了组成质膜的脂分子＿。",
+      "after": "用两种不同的荧光素分子分别标记两个细胞质膜中的脂类分子，再将两个细胞融合，经过一定时间后，会发现两种荧光均匀分布在细胞质膜上，这表明了组成质膜的脂分子____。",
+      "type": "underline_fullwidth",
+      "date": "2026-12-29",
+      "note": "校勘注：原卷此处为全角填空符，已统一为 ____（不改原意）。"
+    },
+    {
+      "id": "M1-37-0409a3215273",
+      "field": "question",
+      "before": "对于细胞周期时间相差很大的不同种类的两种细胞来说，通常它们的差别最明显的时期是＿。",
+      "after": "对于细胞周期时间相差很大的不同种类的两种细胞来说，通常它们的差别最明显的时期是____。",
+      "type": "underline_fullwidth",
+      "date": "2026-12-29",
+      "note": "校勘注：原卷此处为全角填空符，已统一为 ____（不改原意）。"
+    },
+    {
+      "id": "M1-42-d21479af6783",
+      "field": "question",
+      "before": "天然蛋白质中不存在的氨基酸是＿。",
+      "after": "天然蛋白质中不存在的氨基酸是____。",
+      "type": "underline_fullwidth",
+      "date": "2026-12-29",
+      "note": "校勘注：原卷此处为全角填空符，已统一为 ____（不改原意）。"
+    },
+    {
+      "id": "M1-43-26eb5902ac61",
+      "field": "question",
+      "before": "三羧酸循环第一步反应产物是＿。",
+      "after": "三羧酸循环第一步反应产物是____。",
+      "type": "underline_fullwidth",
+      "date": "2026-12-29",
+      "note": "校勘注：原卷此处为全角填空符，已统一为 ____（不改原意）。"
+    },
+    {
+      "id": "M1-44-99f2d862416e",
+      "field": "question",
+      "before": "以RNA 为模板，即按照RNA 中核苷酸顺序合成DNA(称逆转录)此过程中需要的酶是＿。",
+      "after": "以RNA 为模板，即按照RNA 中核苷酸顺序合成DNA(称逆转录)此过程中需要的酶是____。",
+      "type": "underline_fullwidth",
+      "date": "2026-12-29",
+      "note": "校勘注：原卷此处为全角填空符，已统一为 ____（不改原意）。"
+    },
+    {
+      "id": "M1-45-32abb5b41b86",
+      "field": "question",
+      "before": "巴斯德效应指的是＿。",
+      "after": "巴斯德效应指的是____。",
+      "type": "underline_fullwidth",
+      "date": "2026-12-29",
+      "note": "校勘注：原卷此处为全角填空符，已统一为 ____（不改原意）。"
+    },
+    {
+      "id": "M1-48-20f1ebe5ec27",
+      "field": "question",
+      "before": "血清与血浆的主要区别是＿。",
+      "after": "血清与血浆的主要区别是____。",
+      "type": "underline_fullwidth",
+      "date": "2026-12-29",
+      "note": "校勘注：原卷此处为全角填空符，已统一为 ____（不改原意）。"
+    },
+    {
+      "id": "M1-51-3023fd70a87a",
+      "field": "question",
+      "before": "O2 进入细胞膜的机制属于＿。",
+      "after": "O2 进入细胞膜的机制属于____。",
+      "type": "underline_fullwidth",
+      "date": "2026-12-29",
+      "note": "校勘注：原卷此处为全角填空符，已统一为 ____（不改原意）。"
+    },
+    {
+      "id": "M1-55-57fbaf44d587",
+      "field": "question",
+      "before": "一个患白化病的女人(其父是红绿色盲患者)与一个正常男人(其父是白化病患者)结婚。请预测他们所生子女是正常者的概率为＿。答〔〕",
+      "after": "一个患白化病的女人(其父是红绿色盲患者)与一个正常男人(其父是白化病患者)结婚。请预测他们所生子女是正常者的概率为____。答〔〕",
+      "type": "underline_fullwidth",
+      "date": "2026-12-29",
+      "note": "校勘注：原卷此处为全角填空符，已统一为 ____（不改原意）。"
+    },
+    {
+      "id": "M4-56-e8486234f8da",
+      "field": "question",
+      "before": "如果让小眼睛的雄果蝇与正常眼睛的雌果蝇交配，其后代中有77 只眼睛全部正常的雄果蝇，78 只全为小眼睛的雌果蝇。小眼睛这一性状属＿遗传。",
+      "after": "如果让小眼睛的雄果蝇与正常眼睛的雌果蝇交配，其后代中有77 只眼睛全部正常的雄果蝇，78 只全为小眼睛的雌果蝇。小眼睛这一性状属____遗传。",
+      "type": "underline_fullwidth",
+      "date": "2026-12-29",
+      "note": "校勘注：原卷此处为全角填空符，已统一为 ____（不改原意）。"
+    },
+    {
+      "id": "M1-57-7d1eee0287b0",
+      "field": "question",
+      "before": "一个二倍体的配子(AA，A 为一个染色体组)与该物种正常的单倍体配子(A)相结合，其后代是＿。",
+      "after": "一个二倍体的配子(AA，A 为一个染色体组)与该物种正常的单倍体配子(A)相结合，其后代是____。",
+      "type": "underline_fullwidth",
+      "date": "2026-12-29",
+      "note": "校勘注：原卷此处为全角填空符，已统一为 ____（不改原意）。"
+    },
+    {
+      "id": "M1-60-8669b2d30115",
+      "field": "question",
+      "before": "在一家庭中，双亲均有镰刀型细胞贫血症，其子女患病的概率为＿。",
+      "after": "在一家庭中，双亲均有镰刀型细胞贫血症，其子女患病的概率为____。",
+      "type": "underline_fullwidth",
+      "date": "2026-12-29",
+      "note": "校勘注：原卷此处为全角填空符，已统一为 ____（不改原意）。"
+    },
+    {
+      "id": "M3-62-664e69dc9973",
+      "field": "question",
+      "before": "生物群落的动态至少应包括三个方面的内容：群落的内部动态、＿和地球上的生物群落的进化。",
+      "after": "生物群落的动态至少应包括三个方面的内容：群落的内部动态、____和地球上的生物群落的进化。",
+      "type": "underline_fullwidth",
+      "date": "2026-12-29",
+      "note": "校勘注：原卷此处为全角填空符，已统一为 ____（不改原意）。"
+    },
+    {
+      "id": "M4-64-2c6bb019ca0b",
+      "field": "question",
+      "before": "身体无毒的拟斑蝶，外观酷似色彩鲜艳、身体有毒的王斑蝶，这一现象属于＿。",
+      "after": "身体无毒的拟斑蝶，外观酷似色彩鲜艳、身体有毒的王斑蝶，这一现象属于____。",
+      "type": "underline_fullwidth",
+      "date": "2026-12-29",
+      "note": "校勘注：原卷此处为全角填空符，已统一为 ____（不改原意）。"
+    },
+    {
+      "id": "M3-56-f39b924185e2",
+      "field": "question",
+      "before": "蜜蜂是一种典型的社会性昆虫，它们的社会生活高度发展主要表现在个体形态和职能分工上的高度专门化，在蜜蜂群体中______表现出明显的利他行为。",
+      "after": "蜜蜂是一种典型的社会性昆虫，它们的社会生活高度发展主要表现在个体形态和职能分工上的高度专门化，在蜜蜂群体中____表现出明显的利他行为。",
+      "type": "underline_run",
+      "date": "2026-12-29",
+      "note": "校勘注：原卷此处连续下划线填空符已统一为 ____（不改原意）。"
+    },
+    {
+      "id": "M4-70-1d3b33cbf4d7",
+      "field": "question",
+      "before": "在水稻中，A 对a、B 对b 为完全显性，Ab/aB 基因型的植株自交，在其后代中数目最少的类型占子代总数的0.16%，则A-a 和B-b 两个基因座之间的距离为＿个图距单位。",
+      "after": "在水稻中，A 对a、B 对b 为完全显性，Ab/aB 基因型的植株自交，在其后代中数目最少的类型占子代总数的0.16%，则A-a 和B-b 两个基因座之间的距离为____个图距单位。",
+      "type": "underline_fullwidth",
+      "date": "2026-12-29",
+      "note": "校勘注：原卷此处为全角填空符，已统一为 ____（不改原意）。"
+    },
+    {
+      "id": "M1-32-5a3b938abda6",
+      "field": "question",
+      "before": "人类单倍体基因组是指存在于__________条染色体上的全部遗传信息",
+      "after": "人类单倍体基因组是指存在于____条染色体上的全部遗传信息",
+      "type": "underline_run",
+      "date": "2026-12-29",
+      "note": "校勘注：原卷此处连续下划线填空符已统一为 ____（不改原意）。"
+    },
+    {
+      "id": "M3-44-b119bbbe4510",
+      "field": "question",
+      "before": "人情绪紧张时往往脸色发白，这是因为增加了＿＿＿素，而使面部血管收缩的结果",
+      "after": "人情绪紧张时往往脸色发白，这是因为增加了____素，而使面部血管收缩的结果",
+      "type": "underline_fullwidth",
+      "date": "2026-12-29",
+      "note": "校勘注：原卷此处为全角填空符，已统一为 ____（不改原意）。"
+    },
+    {
+      "id": "M1-50-405cac0b6ee6",
+      "field": "question",
+      "before": "昆虫羽化后体壁要经历硬化过程，这种硬化过程是＿＿＿＿＿的变化过程",
+      "after": "昆虫羽化后体壁要经历硬化过程，这种硬化过程是____的变化过程",
+      "type": "underline_fullwidth",
+      "date": "2026-12-29",
+      "note": "校勘注：原卷此处为全角填空符，已统一为 ____（不改原意）。"
+    },
+    {
+      "id": "M1-03-93d855cf37aa",
+      "field": "question",
+      "before": "胰岛素原转变成胰岛素是在_______中进行的：",
+      "after": "胰岛素原转变成胰岛素是在____中进行的：",
+      "type": "underline_run",
+      "date": "2026-12-29",
+      "note": "校勘注：原卷此处连续下划线填空符已统一为 ____（不改原意）。"
+    },
+    {
+      "id": "M2-06-806bd10104d1",
+      "field": "question",
+      "before": "孢子囊是真菌的_______结构：",
+      "after": "孢子囊是真菌的____结构：",
+      "type": "underline_run",
+      "date": "2026-12-29",
+      "note": "校勘注：原卷此处连续下划线填空符已统一为 ____（不改原意）。"
+    },
+    {
+      "id": "M2-08-5711e23c63e2",
+      "field": "question",
+      "before": "人类的疟疾是由_______引发的疾病：",
+      "after": "人类的疟疾是由____引发的疾病：",
+      "type": "underline_run",
+      "date": "2026-12-29",
+      "note": "校勘注：原卷此处连续下划线填空符已统一为 ____（不改原意）。"
+    },
+    {
+      "id": "M2-23-afc66e1776a8",
+      "field": "question",
+      "before": "初生分生组织中的________可以分化出维管束?",
+      "after": "初生分生组织中的____可以分化出维管束?",
+      "type": "underline_run",
+      "date": "2026-12-29",
+      "note": "校勘注：原卷此处连续下划线填空符已统一为 ____（不改原意）。"
+    },
+    {
+      "id": "M3-117-4f9f0da4519c",
+      "field": "question",
+      "before": "植物群落的形成，可以从裸地上开始，也可以从已有的另一个群落中开始。但是任何一个群落在其形成过程中，至少需要经过_______阶段。",
+      "after": "植物群落的形成，可以从裸地上开始，也可以从已有的另一个群落中开始。但是任何一个群落在其形成过程中，至少需要经过____阶段。",
+      "type": "underline_run",
+      "date": "2026-12-29",
+      "note": "校勘注：原卷此处连续下划线填空符已统一为 ____（不改原意）。"
+    },
+    {
+      "id": "M2-30-9b0386b9d68f",
+      "field": "question",
+      "before": "生长在岩石上的一片干地衣和生长在地里的一株萎蔫的棉花，一场阵雨后，两者的吸水方式________。",
+      "after": "生长在岩石上的一片干地衣和生长在地里的一株萎蔫的棉花，一场阵雨后，两者的吸水方式____。",
+      "type": "underline_run",
+      "date": "2026-12-29",
+      "note": "校勘注：原卷此处连续下划线填空符已统一为 ____（不改原意）。"
+    },
+    {
+      "id": "M1-88-0dc9632ebd67",
+      "field": "question",
+      "before": "异型世代交替是指在植物的生活史中，________在形态构造上显著不同。",
+      "after": "异型世代交替是指在植物的生活史中，____在形态构造上显著不同。",
+      "type": "underline_run",
+      "date": "2026-12-29",
+      "note": "校勘注：原卷此处连续下划线填空符已统一为 ____（不改原意）。"
+    },
+    {
+      "id": "M1-19-c84708ee8067",
+      "field": "question",
+      "before": "在大肠杆菌溶原性细胞中，原噬菌体以______状态存在于宿主细胞内。",
+      "after": "在大肠杆菌溶原性细胞中，原噬菌体以____状态存在于宿主细胞内。",
+      "type": "underline_run",
+      "date": "2026-12-29",
+      "note": "校勘注：原卷此处连续下划线填空符已统一为 ____（不改原意）。"
+    },
+    {
+      "id": "M2-30-390e846c7dd2",
+      "field": "question",
+      "before": "植物叶子呈现的颜色是叶子各种色素的综合表现，主要包含两大类，叶绿素和类胡萝卜素（包含叶黄素和胡萝卜素）。一般来说高等植物的正常叶子的叶绿素和类胡萝卜素分子比例为_____，其中叶黄素和胡萝卜素的分子比为",
+      "after": "植物叶子呈现的颜色是叶子各种色素的综合表现，主要包含两大类，叶绿素和类胡萝卜素（包含叶黄素和胡萝卜素）。一般来说高等植物的正常叶子的叶绿素和类胡萝卜素分子比例为____，其中叶黄素和胡萝卜素的分子比为",
+      "type": "underline_run",
+      "date": "2026-12-29",
+      "note": "校勘注：原卷此处连续下划线填空符已统一为 ____（不改原意）。"
+    },
+    {
+      "id": "M2-91-2b8c1806cdf3",
+      "field": "alias_of",
+      "before": null,
+      "after": "M2-10-606f8fd076a9",
+      "type": "duplicate_alias",
+      "date": "2026-12-29",
+      "group_id": "DG-f38635238a5b",
+      "note": "校勘注：本题与 M2-10-606f8fd076a9 为同题复现（规范化题干一致），已标注 alias_of 指向 canonical，保留题量不删除。"
+    },
+    {
+      "id": "M2-27-1a395ab53e41ed0e",
+      "field": "alias_of",
+      "before": null,
+      "after": "M2-27-1a395ab53e41",
+      "type": "duplicate_alias",
+      "date": "2026-12-29",
+      "group_id": "DG-bfa0a8f2b1bd",
+      "note": "校勘注：本题与 M2-27-1a395ab53e41 为同题复现（规范化题干一致），已标注 alias_of 指向 canonical，保留题量不删除。"
+    },
+    {
+      "id": "M2-59-c993e9211196",
+      "field": "alias_of",
+      "before": null,
+      "after": "M2-74-c993e9211196f53e",
+      "type": "duplicate_alias",
+      "date": "2026-12-29",
+      "group_id": "DG-09d72ce7037f",
+      "note": "校勘注：本题与 M2-74-c993e9211196f53e 为同题复现（规范化题干一致），已标注 alias_of 指向 canonical，保留题量不删除。"
+    },
+    {
+      "id": "M1-08-9196bf3e4f91",
+      "field": "alias_of",
+      "before": null,
+      "after": "M1-62-b9b7fdcfaab4",
+      "type": "duplicate_alias",
+      "date": "2026-12-29",
+      "group_id": "DG-cbb1df55e4c1",
+      "note": "校勘注：本题与 M1-62-b9b7fdcfaab4 为同题复现（规范化题干一致），已标注 alias_of 指向 canonical，保留题量不删除。"
+    },
+    {
+      "id": "M1-65-7de2c536ad8e",
+      "field": "alias_of",
+      "before": null,
+      "after": "M1-01-f4a64c3ef979",
+      "type": "duplicate_alias",
+      "date": "2026-12-29",
+      "group_id": "DG-84af936d561e",
+      "note": "校勘注：本题与 M1-01-f4a64c3ef979 为同题复现（规范化题干一致），已标注 alias_of 指向 canonical，保留题量不删除。"
+    },
+    {
+      "id": "M1-78-55a9bc4a4095",
+      "field": "alias_of",
+      "before": null,
+      "after": "M1-22-5bd6bce91a4c",
+      "type": "duplicate_alias",
+      "date": "2026-12-29",
+      "group_id": "DG-b759e83c5856",
+      "note": "校勘注：本题与 M1-22-5bd6bce91a4c 为同题复现（规范化题干一致），已标注 alias_of 指向 canonical，保留题量不删除。"
+    },
+    {
+      "id": "M1-87-c8dec788ffcb",
+      "field": "alias_of",
+      "before": null,
+      "after": "M1-48-c8dec788ffcb8b7f",
+      "type": "duplicate_alias",
+      "date": "2026-12-29",
+      "group_id": "DG-72a9c23b4d07",
+      "note": "校勘注：本题与 M1-48-c8dec788ffcb8b7f 为同题复现（规范化题干一致），已标注 alias_of 指向 canonical，保留题量不删除。"
+    }
+  ],
+  "duplicate_groups": [
+    {
+      "group_id": "DG-f38635238a5b",
+      "stem": "自然界最小的细胞是",
+      "decision": "alias",
+      "kind": "duplicate",
+      "canonical_id": "M2-10-606f8fd076a9",
+      "member_ids": [
+        "M2-10-606f8fd076a9",
+        "M2-91-2b8c1806cdf3"
+      ],
+      "aliased_ids": [
+        "M2-91-2b8c1806cdf3"
+      ],
+      "canonical_source_ref": "原卷第 10 题",
+      "reason": "规范化题干完全相同且题型/正确答案语义一致（同题跨年复现），保留内容更完整的一条为 canonical，其余设置 alias_of（不删除题目、不改题量）",
+      "date": "2026-12-29"
+    },
+    {
+      "group_id": "DG-fe13ddfeb132",
+      "stem": "下列对应关系正确的是",
+      "decision": "distinct_no_alias",
+      "kind": "same_stem_distinct",
+      "canonical_id": null,
+      "member_ids": [
+        "M2-64-9a2f8c31174a",
+        "M2-65-140f96841c2f",
+        "M1-66-4756d7ed4014",
+        "M2-67-87a323514902"
+      ],
+      "aliased_ids": [],
+      "canonical_source_ref": null,
+      "reason": "规范化题干相同，但题型/选项/设问或正确答案不同（含材料题共用题干、通用设问），属不同题目，不做 alias_of",
+      "date": "2026-12-29"
+    },
+    {
+      "group_id": "DG-662d305aeda1",
+      "stem": "爬行动物与鸟类共同的特征为",
+      "decision": "distinct_no_alias",
+      "kind": "same_stem_distinct",
+      "canonical_id": null,
+      "member_ids": [
+        "M3-118-ee8b215ced64",
+        "M3-101-dedcdef6eb3f"
+      ],
+      "aliased_ids": [],
+      "canonical_source_ref": null,
+      "reason": "规范化题干相同，但题型/选项/设问或正确答案不同（含材料题共用题干、通用设问），属不同题目，不做 alias_of",
+      "date": "2026-12-29"
+    },
+    {
+      "group_id": "DG-bfa0a8f2b1bd",
+      "stem": "一个精子和卵结合发育成胚，另一个精子和极核结合发育成胚乳，这种类型的双受精现象是哪类植物所特有的？",
+      "decision": "alias",
+      "kind": "duplicate",
+      "canonical_id": "M2-27-1a395ab53e41",
+      "member_ids": [
+        "M2-27-1a395ab53e41",
+        "M2-27-1a395ab53e41ed0e"
+      ],
+      "aliased_ids": [
+        "M2-27-1a395ab53e41ed0e"
+      ],
+      "canonical_source_ref": "原卷第 27 题",
+      "reason": "规范化题干完全相同且题型/正确答案语义一致（同题跨年复现），保留内容更完整的一条为 canonical，其余设置 alias_of（不删除题目、不改题量）",
+      "date": "2026-12-29"
+    },
+    {
+      "group_id": "DG-09d72ce7037f",
+      "stem": "光学显微镜能观察到的最小生物是",
+      "decision": "alias",
+      "kind": "duplicate",
+      "canonical_id": "M2-74-c993e9211196f53e",
+      "member_ids": [
+        "M2-59-c993e9211196",
+        "M2-74-c993e9211196f53e"
+      ],
+      "aliased_ids": [
+        "M2-59-c993e9211196"
+      ],
+      "canonical_source_ref": "原卷第 74 题",
+      "reason": "规范化题干完全相同且题型/正确答案语义一致（同题跨年复现），保留内容更完整的一条为 canonical，其余设置 alias_of（不删除题目、不改题量）",
+      "date": "2026-12-29"
+    },
+    {
+      "group_id": "DG-cbb1df55e4c1",
+      "stem": "以下对生物膜“流动镶嵌模型”描述正确的是",
+      "decision": "alias",
+      "kind": "duplicate",
+      "canonical_id": "M1-62-b9b7fdcfaab4",
+      "member_ids": [
+        "M1-62-b9b7fdcfaab4",
+        "M1-08-9196bf3e4f91"
+      ],
+      "aliased_ids": [
+        "M1-08-9196bf3e4f91"
+      ],
+      "canonical_source_ref": "原卷第 62 题",
+      "reason": "规范化题干完全相同且题型/正确答案语义一致（同题跨年复现），保留内容更完整的一条为 canonical，其余设置 alias_of（不删除题目、不改题量）",
+      "date": "2026-12-29"
+    },
+    {
+      "group_id": "DG-84af936d561e",
+      "stem": "癌细胞与正常细胞的不同之处在于",
+      "decision": "alias",
+      "kind": "duplicate",
+      "canonical_id": "M1-01-f4a64c3ef979",
+      "member_ids": [
+        "M1-65-7de2c536ad8e",
+        "M1-01-f4a64c3ef979"
+      ],
+      "aliased_ids": [
+        "M1-65-7de2c536ad8e"
+      ],
+      "canonical_source_ref": "原卷第 1 题",
+      "reason": "规范化题干完全相同且题型/正确答案语义一致（同题跨年复现），保留内容更完整的一条为 canonical，其余设置 alias_of（不删除题目、不改题量）",
+      "date": "2026-12-29"
+    },
+    {
+      "group_id": "DG-b759e83c5856",
+      "stem": "植物细胞不具有下列哪个结构？",
+      "decision": "alias",
+      "kind": "duplicate",
+      "canonical_id": "M1-22-5bd6bce91a4c",
+      "member_ids": [
+        "M1-22-5bd6bce91a4c",
+        "M1-78-55a9bc4a4095"
+      ],
+      "aliased_ids": [
+        "M1-78-55a9bc4a4095"
+      ],
+      "canonical_source_ref": "原卷第 22 题",
+      "reason": "规范化题干完全相同且题型/正确答案语义一致（同题跨年复现），保留内容更完整的一条为 canonical，其余设置 alias_of（不删除题目、不改题量）",
+      "date": "2026-12-29"
+    },
+    {
+      "group_id": "DG-72a9c23b4d07",
+      "stem": "绿眼虫在运动中有趋光性，其中能感受光线的结构是：",
+      "decision": "alias",
+      "kind": "duplicate",
+      "canonical_id": "M1-48-c8dec788ffcb8b7f",
+      "member_ids": [
+        "M1-87-c8dec788ffcb",
+        "M1-48-c8dec788ffcb8b7f"
+      ],
+      "aliased_ids": [
+        "M1-87-c8dec788ffcb"
+      ],
+      "canonical_source_ref": "原卷第 48 题",
+      "reason": "规范化题干完全相同且题型/正确答案语义一致（同题跨年复现），保留内容更完整的一条为 canonical，其余设置 alias_of（不删除题目、不改题量）",
+      "date": "2026-12-29"
+    },
+    {
+      "group_id": "DG-738861890832",
+      "stem": "地钱是研究苔藓植物的常用材料，雌雄异体，其性别是由性染色体决定的，并且属于 XY 型，下列地钱的哪部分细胞含有X 和Y 染色体：",
+      "decision": "distinct_no_alias",
+      "kind": "same_stem_distinct",
+      "canonical_id": null,
+      "member_ids": [
+        "M1-49-d9d3c691fd16",
+        "M1-67-29df8c40aec4"
+      ],
+      "aliased_ids": [],
+      "canonical_source_ref": null,
+      "reason": "规范化题干相同，但题型/选项/设问或正确答案不同（含材料题共用题干、通用设问），属不同题目，不做 alias_of",
+      "date": "2026-12-29"
+    },
+    {
+      "group_id": "DG-acfb91375700",
+      "stem": "（61-63 题共用题干）植物在遇到干旱时，叶片表面的气孔会关闭，以减少水分蒸腾， 基于以上实验结果，下列叙述，正确的是：",
+      "decision": "distinct_no_alias",
+      "kind": "same_stem_distinct",
+      "canonical_id": null,
+      "member_ids": [
+        "M2-61-68e0c45581db",
+        "M1-62-86ba1fb59c4f",
+        "M1-63-f0b86b40b094"
+      ],
+      "aliased_ids": [],
+      "canonical_source_ref": null,
+      "reason": "规范化题干相同，但题型/选项/设问或正确答案不同（含材料题共用题干、通用设问），属不同题目，不做 alias_of",
+      "date": "2026-12-29"
+    },
+    {
+      "group_id": "DG-e3becc0905ca",
+      "stem": "为了检测SPR1 蛋白的稳定性，分别使用环己亚胺（CHX）和/或 MG132 处理拟南芥幼苗16 小时 对以下陈述进行正误判断：",
+      "decision": "distinct_no_alias",
+      "kind": "same_stem_distinct",
+      "canonical_id": null,
+      "member_ids": [
+        "M1-12-434124439607",
+        "M1-13-28aa23cda773"
+      ],
+      "aliased_ids": [],
+      "canonical_source_ref": null,
+      "reason": "规范化题干相同，但题型/选项/设问或正确答案不同（含材料题共用题干、通用设问），属不同题目，不做 alias_of",
+      "date": "2026-12-29"
+    }
+  ]
+}

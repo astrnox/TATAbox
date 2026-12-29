@@ -109,6 +109,45 @@ for (const readme of ['README.md', 'README-en.md']) {
   }
 }
 
+// P1-9：单文件基线必须存在且覆盖全部迁移源（缺失或过期即失败）
+const baselinePath = path.join(SQL_DIR, 'baseline_latest.sql');
+if (!fs.existsSync(baselinePath)) {
+  errors.push('缺少 sql/baseline_latest.sql（新库单文件基线；运行 node scripts/build-baseline-sql.js 生成）');
+} else {
+  const baseline = fs.readFileSync(baselinePath, 'utf8');
+  if (!/CREATE\s+TABLE\s+IF\s+NOT\s+EXISTS\s+migration_log/i.test(baseline)) {
+    errors.push('sql/baseline_latest.sql 缺少 migration_log 定义');
+  }
+  if (!/CREATE\s+OR\s+REPLACE\s+FUNCTION\s+public\.migration_record/i.test(baseline)) {
+    errors.push('sql/baseline_latest.sql 缺少 public.migration_record 定义');
+  }
+  const expectedSources = [
+    'migration_tracker.sql',
+    'schema.sql',
+    'schema_safe.sql',
+    'storage_policies.sql',
+    'question_images_storage.sql',
+    'wiki_entries.sql',
+    'incremental_update.sql',
+    ...migrations.map((m) => m.file)
+  ];
+  const missingSources = expectedSources.filter((f) => !baseline.includes(`-- >>> SOURCE: sql/${f}`));
+  if (missingSources.length) {
+    errors.push(`sql/baseline_latest.sql 已过期：缺少 ${missingSources.join('、')}（运行 node scripts/build-baseline-sql.js 重新生成）`);
+  }
+  if (!/migration_record\s*\(\s*'baseline_latest'/i.test(baseline)) {
+    errors.push("sql/baseline_latest.sql 未调用 migration_record('baseline_latest', ...)");
+  }
+  if (latest > 0) {
+    if (!new RegExp(`'migration_v${latest}'`).test(baseline)) {
+      errors.push(`sql/baseline_latest.sql 未记录最新迁移版本 migration_v${latest}`);
+    }
+    if (latest >= TRACKER_SINCE && !new RegExp(`migration_record\\s*\\(\\s*'migration_v${latest}'`, 'i').test(baseline)) {
+      errors.push(`sql/baseline_latest.sql 缺少最新迁移 migration_v${latest} 的 migration_record 调用`);
+    }
+  }
+}
+
 if (warnings.length) {
   console.warn('[verify-migrations] 提示：');
   warnings.forEach((w) => console.warn('  - ' + w));

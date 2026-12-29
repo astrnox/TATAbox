@@ -4,7 +4,13 @@
 
   var _currentList = [];
   var _currentDetail = null;
-  var _filter = { concept: '', errorReason: '', queue: '' };
+  var _filter = { concept: '', errorReason: '', primaryReason: '', mark: '', delayed: '', queue: '' };
+  function _diag() { return (typeof window !== 'undefined' && window.BioQuestDiagnosis) ? window.BioQuestDiagnosis : null; }
+  function _primaryOf(q) {
+    var d = _diag();
+    if (d && typeof d.mapPrimaryReason === 'function') return d.mapPrimaryReason(q && q.error_reason);
+    return '思维路径';
+  }
   var _wbFocusTrap = null;
 
   // Issue #178：标准错因枚举。历史自由文本不在枚举内的一律归入「其他 / 未归类」，
@@ -74,6 +80,10 @@
       .wb-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
       .wb-tag { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 0.75rem; background: var(--color-sage); color: var(--color-text-inverse); }
       .wb-tag--reason { background: var(--color-warm); }
+      .wb-tag--primary { background: var(--color-sage); }
+      .wb-tag--mark-m { background: var(--state-warning, #b45309); }
+      .wb-tag--mark-h { background: var(--state-error, #b91c1c); }
+      .wb-tag--atomic { background: var(--color-deep); }
       .wb-actions { display: flex; gap: 8px; margin-top: 12px; }
       .wb-btn { padding: 6px 14px; border-radius: 8px; border: none; cursor: pointer; font-size: 0.85rem; background: var(--color-sage); color: var(--color-text-inverse); }
       .wb-btn--secondary { background: var(--color-surface-sunken); color: var(--color-text); }
@@ -202,6 +212,17 @@
     var items = _currentList.filter(function(q) {
       if (_filter.concept && q.concept !== _filter.concept) return false;
       if (_filter.errorReason && q.error_reason !== _filter.errorReason) return false;
+      // P1-2：四归因筛选 + M/H 标记筛选
+      if (_filter.primaryReason && _primaryOf(q) !== _filter.primaryReason) return false;
+      if (_filter.mark === 'M' && !(q.self_mark === 'M' || q.suspected_guess)) return false;
+      if (_filter.mark === 'H' && !(q.self_mark === 'H' || q.stuck)) return false;
+      // P1-3：7 天 / 30 天延迟复测窗口
+      if (_filter.delayed) {
+        var d = _diag();
+        var ts = q.timestamp || (q.created_at ? Date.parse(q.created_at) : 0) || 0;
+        var bucket = (d && typeof d.retestBucket === 'function') ? d.retestBucket(ts, now) : '';
+        if (bucket !== _filter.delayed) return false;
+      }
       // Issue #179：已掌握默认移出常规列表，仅「已掌握」筛选可见
       if (_filter.queue === 'graduated') return _isGraduated(q);
       if (_isGraduated(q)) return false;
@@ -254,6 +275,11 @@
         '</div>' +
         '<div class="wb-tags">' +
           (q.error_reason ? '<span class="wb-tag wb-tag--reason">' + _esc(q.error_reason) + '</span>' : '') +
+          '<span class="wb-tag wb-tag--primary">' + _esc(_primaryOf(q)) + '</span>' +
+          ((q.self_mark === 'M' || q.suspected_guess) ? '<span class="wb-tag wb-tag--mark-m">M 不确定/疑似蒙对</span>' : '') +
+          ((q.self_mark === 'H' || q.stuck) ? '<span class="wb-tag wb-tag--mark-h">H 犹豫/卡壳</span>' : '') +
+          (q.atomic_of ? '<span class="wb-tag wb-tag--atomic">子项原子卡</span>' : '') +
+          (typeof q.time_spent === 'number' && q.time_spent > 0 ? '<span class="wb-tag">用时 ' + q.time_spent + ' 秒</span>' : '') +
           (q.textbook_chapter ? '<span class="wb-tag">' + _esc(q.textbook_chapter) + '</span>' : '') +
           (q.difficulty ? '<span class="wb-tag">' + _esc(q.difficulty) + '</span>' : '') +
         '</div>' +
@@ -346,6 +372,28 @@
     ].map(function(o) {
       return '<option value="' + o.v + '"' + (_filter.queue === o.v ? ' selected' : '') + '>' + o.label + '</option>';
     }).join('');
+    var diag = _diag();
+    var primaryList = (diag && Array.isArray(diag.PRIMARY_CATEGORIES))
+      ? diag.PRIMARY_CATEGORIES : ['知识盲区', '思维路径', '审题失误', '时间不足'];
+    var primaryOpts = '<option value="">全部四类归因</option>' + primaryList.map(function(p) {
+      return '<option value="' + _escAttr(p) + '"' + (_filter.primaryReason === p ? ' selected' : '') + '>' + _esc(p) + '</option>';
+    }).join('');
+    var markOpts = [
+      { v: '', label: '全部标记' },
+      { v: 'M', label: '黄：M 不确定/蒙对' },
+      { v: 'H', label: '红：H 犹豫/卡壳' }
+    ].map(function(o) {
+      return '<option value="' + o.v + '"' + (_filter.mark === o.v ? ' selected' : '') + '>' + o.label + '</option>';
+    }).join('');
+    var delayedOpts = [
+      { v: '', label: '全部时间' },
+      { v: '7d', label: '7 天延迟复测' },
+      { v: '30d', label: '30 天延迟复测' }
+    ].map(function(o) {
+      return '<option value="' + o.v + '"' + (_filter.delayed === o.v ? ' selected' : '') + '>' + o.label + '</option>';
+    }).join('');
+    var delayedList = (diag && typeof diag.filterDelayedRetest === 'function')
+      ? diag.filterDelayedRetest(_currentList, Date.now(), '') : [];
     // Issue #179：待复测队列入口（due <= now 且未掌握），逾期最久的先练
     var now = Date.now();
     var dueList = _currentList.filter(function(q) {
@@ -354,9 +402,13 @@
 
     container.innerHTML = '<div class="wb-toolbar">' +
       '<select id="wb-filter-queue" aria-label="按复测状态筛选错题">' + queueOpts + '</select>' +
+      '<select id="wb-filter-primary" aria-label="按四类归因筛选错题">' + primaryOpts + '</select>' +
+      '<select id="wb-filter-mark" aria-label="按 M/H 标记筛选错题">' + markOpts + '</select>' +
+      '<select id="wb-filter-delayed" aria-label="按延迟复测时间筛选错题">' + delayedOpts + '</select>' +
       '<select id="wb-filter-concept" aria-label="按概念筛选错题">' + conceptOpts + '</select>' +
       '<select id="wb-filter-reason" aria-label="按错误原因筛选错题">' + reasonOpts + '</select>' +
       '<button class="wb-btn" id="wb-due-practice-btn"' + (dueList.length ? '' : ' disabled') + '>待复测练习（' + dueList.length + '）</button>' +
+      '<button class="wb-btn wb-btn--secondary" id="wb-delayed-practice-btn"' + (delayedList.length ? '' : ' disabled') + '>7/30 天延迟复测（' + delayedList.length + '）</button>' +
       '<button class="wb-btn" id="wb-add-btn">+ 添加错题</button>' +
       '<button class="wb-btn" id="wb-ocr-btn">拍照/OCR</button>' +
       '<input type="file" id="wb-ocr-input" accept="image/*" capture="environment" style="display:none;">' +
@@ -374,8 +426,23 @@
       _filter.queue = e.target.value;
       _renderList(document.getElementById('wb-list'));
     });
+    document.getElementById('wb-filter-primary').addEventListener('change', function(e) {
+      _filter.primaryReason = e.target.value;
+      _renderList(document.getElementById('wb-list'));
+    });
+    document.getElementById('wb-filter-mark').addEventListener('change', function(e) {
+      _filter.mark = e.target.value;
+      _renderList(document.getElementById('wb-list'));
+    });
+    document.getElementById('wb-filter-delayed').addEventListener('change', function(e) {
+      _filter.delayed = e.target.value;
+      _renderList(document.getElementById('wb-list'));
+    });
     document.getElementById('wb-due-practice-btn').addEventListener('click', function() {
       _launchRedoPractice(dueList, '待复测');
+    });
+    document.getElementById('wb-delayed-practice-btn').addEventListener('click', function() {
+      _launchRedoPractice(delayedList, '7/30 天延迟复测');
     });
     document.getElementById('wb-add-btn').addEventListener('click', function() { _openAddModal(); });
     document.getElementById('wb-ocr-btn').addEventListener('click', function() {

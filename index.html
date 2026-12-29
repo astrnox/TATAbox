@@ -263,6 +263,7 @@
   <link rel="stylesheet" href="css/bundle-core.css?v=20261212a">
   <!-- Issue #139：统一加载动画库（DNA 双螺旋 / 原子轨道 / 波浪 / 追点等，纯 CSS） -->
   <link rel="stylesheet" href="css/loaders.css?v=20260912a">
+  <link rel="stylesheet" href="css/pure-mode.css?v=20261229a">
   <!-- 全站统一题图渲染 + 图片查看器（缩放/标注/下载）样式 -->
   <link rel="stylesheet" href="css/figure-viewer.css?v=20261012a">
   <!-- 非首屏关键 CSS：异步加载，不阻塞首次渲染 -->
@@ -398,8 +399,9 @@
 
     <div class="header-right">
       <button type="button" class="header-help" id="onboarding-help" title="新手引导" aria-label="重新查看新手引导">?</button>
-      <!-- 极简版切换（设计方案 v2 §5.1）：跳转 lite 入口 -->
-      <a class="header-lite-btn" href="lite.html" title="切换到极简版">极简版</a>
+      <!-- P1-8：纯净模式（原极简版合并入主站，共用路由/状态/数据层） -->
+      <a class="header-lite-btn" href="?mode=pure" title="切换到纯净模式（无 3D / 无重动画 / 轻背景）">纯净模式</a>
+      <span class="pure-mode-badge" aria-label="当前为纯净模式">纯净模式</span>
       <button class="auth-btn" id="auth-btn" title="登录/注册">登录</button>
 
       <button class="hamburger" id="hamburgerBtn" aria-label="菜单" aria-expanded="false">
@@ -1041,6 +1043,7 @@
         <a href="#/privacy">隐私政策</a>
         <a href="#/rights">版权与下架</a>
         <a href="#/stats">数据口径</a>
+        <a href="#/t-value">T 值估算</a>
         <a href="resources.html">学习资源</a>
         <a href="#" role="button" data-action="showFeedbackModal" style="color:rgba(255,255,255,0.5);font-size:0.8rem;transition:color 0.15s">反馈</a>
         <a href="#" role="button" data-action="checkForAppUpdates" style="color:rgba(255,255,255,0.5);font-size:0.8rem;transition:color 0.15s" title="检查应用与题库更新">检查更新</a>
@@ -1218,6 +1221,9 @@
   <script src="js/core/legal-pages.js?v=20261228a" defer></script>
   <!-- P1-5：AI 导师无 Key 时的本地题库检索（确定性、不编造） -->
   <script src="js/core/kb-search.js?v=20261229a" defer></script>
+  <script src="js/core/learning-diagnosis.js?v=20261229a" defer></script>
+  <script src="js/core/t-value.js?v=20261229a" defer></script>
+  <script src="js/core/pure-mode.js?v=20261229a" defer></script>
   <!-- M-01：捐赠弹窗自 app.js 拆分，window.openDonation 入口保持不变 -->
   <script src="js/core/app-donation.js?v=20261031a" defer></script>
   <!-- M-01：主题切换 / 移动端菜单 / 标签页预取自 app.js 拆分 -->

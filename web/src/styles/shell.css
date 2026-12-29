@@ -1,0 +1,260 @@
+/* ============================================================
+ * TATABOX React 轻壳入口样式
+ * ------------------------------------------------------------
+ * 1) 通过相对路径引入现有设计令牌 css/tokens.css（Vite 构建期打包进
+ *    react-dist/assets/index-*.css，构建后不依赖外部路径）；
+ * 2) 这里只写「壳自身」的最小样式：加载态 / 错误边界 / 路由失败回退；
+ * 3) 页面视觉 1:1 复用 legacy CSS（由 LegacyRoute 适配层按路由注入
+ *    css/bundle-core.css 等，部署时这些文件仍在站点根目录）。
+ * ============================================================ */
+@import '../../../css/tokens.css';
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+}
+
+body {
+  background: var(--bg-page, #faf8f5);
+  color: var(--text-primary, #2c3e30);
+  overflow-x: clip;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* 壳槽位：不改变 legacy 片段自身的布局（header / mobile-nav 为 fixed，footer 正常流） */
+.shell-slot {
+  display: block;
+}
+
+.legacy-route-host {
+  position: relative;
+}
+
+/* ---------- 路由加载态 / 失败回退 ---------- */
+.shell-route-status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  box-sizing: border-box;
+  padding: calc(var(--header-height, 64px) + 56px) 20px 96px;
+  color: var(--text-secondary, #5a6b5e);
+  font-family: var(--font-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.legacy-route-host > .shell-route-status {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  min-height: 55vh;
+  pointer-events: none;
+}
+
+.legacy-route-host > .shell-route-status--error {
+  pointer-events: auto;
+  padding-bottom: 64px;
+  background: var(--bg-page, #faf8f5);
+}
+
+.shell-route-status-title {
+  margin: 0;
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 1.25rem;
+  color: var(--text-primary, #2c3e30);
+}
+
+.shell-route-status-desc {
+  margin: 0;
+  max-width: 520px;
+}
+
+.shell-spinner {
+  width: 32px;
+  height: 32px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 3px solid #34a853;
+  border-top-color: #4285f4;
+  border-right-color: #ea4335;
+  border-bottom-color: #fbbc05;
+  animation: shellSpinnerRotate 0.8s linear infinite;
+}
+
+@keyframes shellSpinnerRotate {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shell-spinner { animation-duration: 3.6s; }
+}
+
+/* ---------- 错误边界（整页可恢复 UI） ---------- */
+.shell-error-boundary {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 32px 20px;
+  background: var(--bg-page, #faf8f5);
+  color: var(--text-primary, #2c3e30);
+  font-family: var(--font-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif);
+}
+
+.shell-error-card {
+  width: 100%;
+  max-width: 560px;
+  box-sizing: border-box;
+  padding: 28px 24px;
+  border-radius: var(--radius-l, 12px);
+  border: 1px solid var(--border-subtle, #e2ddd6);
+  background: var(--bg-surface, #ffffff);
+  box-shadow: var(--shadow-card, 0 4px 16px rgb(44 62 48 / 0.08));
+}
+
+.shell-error-title {
+  margin: 0 0 10px;
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 1.3rem;
+  color: var(--text-primary, #2c3e30);
+}
+
+.shell-error-desc {
+  margin: 0 0 12px;
+  color: var(--text-secondary, #5a6b5e);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.shell-error-detail {
+  margin: 0 0 18px;
+  padding: 10px 12px;
+  max-height: 160px;
+  overflow: auto;
+  border-radius: 8px;
+  background: var(--bg-sunken, #f1ede6);
+  color: var(--text-secondary, #5a6b5e);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.shell-error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.shell-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 18px;
+  border-radius: var(--radius-btn, 8px);
+  border: 1px solid var(--border-subtle, #e2ddd6);
+  background: var(--bg-surface, #ffffff);
+  color: var(--text-primary, #2c3e30);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.shell-btn:hover {
+  border-color: var(--accent, #4a7c59);
+  color: var(--accent-text, #2f5a3d);
+}
+
+.shell-btn--primary {
+  border-color: var(--accent, #4a7c59);
+  background: var(--accent, #4a7c59);
+  color: #ffffff;
+}
+
+.shell-btn--primary:hover {
+  background: var(--sage-600, #3d6b4b);
+  color: #ffffff;
+}
+
+/* ============================================================
+ * 夜巡（第三态）最小回退
+ * 说明：tokens.css 的 night 调色板仅定义在 html[data-ui="lite"] 下，
+ * 主站旧 CSS 也只有 light/dark。这里把 night 映射到同一套琥珀暗色令牌，
+ * 保证 ThemeProvider 的三态切换在主站壳与 legacy 页面里都可见、可读。
+ * ============================================================ */
+html[data-theme="night"] {
+  --bg-page: #0d0c0a;
+  --bg-surface: #151310;
+  --bg-elevated: #1d1a15;
+  --bg-sunken: #080706;
+  --text-primary: #e8e2d4;
+  --text-secondary: #a89f8c;
+  --text-tertiary: #9a8f7a;
+  --text-inverse: #0d0c0a;
+  --border-subtle: #3b3529;
+  --border-strong: #3d372e;
+  --accent: #d9a648;
+  --accent-text: #f2cd88;
+  --accent-soft: #211a0d;
+  --on-accent: #0d0c0a;
+  --shadow-card: 0 1px 3px rgb(0 0 0 / 0.35);
+
+  /* legacy globals.css 变量别名（与 [data-theme="dark"] 同构，色相换为夜巡琥珀） */
+  --color-primary: #d9a648;
+  --color-primary-light: #e6bb6a;
+  --color-primary-dark: #c4923a;
+  --color-primary-50: #211a0d;
+  --color-primary-100: #2c2413;
+  --color-primary-200: #3a2f1a;
+  --color-primary-700: #b8832e;
+  --color-primary-900: #e8c98a;
+  --color-warm: #d9a648;
+  --color-warm-light: #e6bb6a;
+  --color-warm-50: #211a0d;
+  --color-warm-100: #2c2413;
+  --color-warm-200: #3a2f1a;
+  --color-bg: #0d0c0a;
+  --color-bg-warm: #151310;
+  --color-bg-cool: #11100d;
+  --color-surface: #151310;
+  --color-surface-elevated: #1d1a15;
+  --color-surface-sunken: #080706;
+  --color-text: #e8e2d4;
+  --color-text-secondary: #a89f8c;
+  --color-text-muted: #9a8f7a;
+  --color-text-inverse: #0d0c0a;
+  --color-text-accent: #f2cd88;
+  --color-border: #3b3529;
+  --color-border-light: #2a251d;
+  --color-border-focus: #d9a648;
+  --color-deep: #e8c98a;
+  --color-mid: #b8832e;
+  --color-sage: #d9a648;
+  --color-amber: #d9a648;
+  --color-cream: #0d0c0a;
+  --surface: #151310;
+  --border-default: #3b3529;
+  --border-light: #2a251d;
+}
+
+html[data-theme="night"] body {
+  background: #0d0c0a;
+  color: #e8e2d4;
+}

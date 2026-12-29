@@ -1018,6 +1018,13 @@ function addWrongQuestion(qId, module, questionText, fullQuestion) {
     if (!existing.subject) existing.subject = (fullQuestion && fullQuestion.subject) || module;
     if (!existing.concept && fullQuestion && fullQuestion.concept) existing.concept = fullQuestion.concept;
     if (!existing.created_at) existing.created_at = new Date(origTs).toISOString();
+    // P1-2：补写 M/H 标记、耗时、原子卡等诊断字段（不覆盖已有值）
+    if (fullQuestion && typeof fullQuestion === 'object') {
+      ['self_mark', 'time_spent', 'suspected_guess', 'stuck', 'error_reason', 'atomic_of', 'sub_index', 'due'].forEach(function (k) {
+        if (fullQuestion[k] !== undefined && existing[k] === undefined) existing[k] = fullQuestion[k];
+      });
+      if (fullQuestion.question_text && !existing.question_text) existing.question_text = fullQuestion.question_text;
+    }
   } else {
     var ts = Date.now();
     wrongQuestions.push({
@@ -1031,6 +1038,15 @@ function addWrongQuestion(qId, module, questionText, fullQuestion) {
       created_at: new Date(ts).toISOString(),
       timestamp: ts,
       wrongCount: 1,
+      // P1-2：M/H 标记、单题耗时、疑似蒙对/卡壳、原子卡归属
+      self_mark: (fullQuestion && fullQuestion.self_mark) || '',
+      time_spent: (fullQuestion && typeof fullQuestion.time_spent === 'number') ? fullQuestion.time_spent : 0,
+      suspected_guess: !!(fullQuestion && fullQuestion.suspected_guess),
+      stuck: !!(fullQuestion && fullQuestion.stuck),
+      error_reason: (fullQuestion && fullQuestion.error_reason) || '',
+      atomic_of: (fullQuestion && fullQuestion.atomic_of) || '',
+      sub_index: (fullQuestion && fullQuestion.sub_index) || 0,
+      due: (fullQuestion && fullQuestion.due) || 0,
       fullQuestion: typeof fullQuestion === 'object' ? fullQuestion : null
     });
   }

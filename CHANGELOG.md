@@ -2,6 +2,16 @@
 
 ## Unreleased — P0 止血
 
+### P1-2 / P1-3 / P1-4 / P1-6 / P1-7 / P1-8 / P1-9 / P1-10（2026-12-29）
+- **P1-2 错题四归因 / 子项矩阵 / M·H 标记**：新增 `js/core/learning-diagnosis.js`；练习/模考支持 M（不确定/蒙的）与 H（犹豫/卡壳）按钮及键盘快捷键，自动记录单题耗时（<5s 答对疑似蒙对、>120s 答错卡壳）；MTF 成绩单新增 4/4·3/4·2/4·≤1/4 子项矩阵；错题本新增四类归因筛选、黄/红标记筛选、耗时与原子卡徽章，MTF 错题拆为子项原子卡。
+- **P1-3 防污染与延迟复测**：已做指纹（`tatabox_seen_questions_v1`）在练习/模考提交时记录；练习页新增「防剧透」开关（隐藏年份/来源）；错题本新增 7 天/30 天延迟复测筛选与一键复测。
+- **P1-4 T 值估算器**：新增 `js/core/t-value.js` + `js/pages/t-value.js`，路由 `/t-value`（页脚入口）；公式 T=50+10(X−M)/SD 保留 4 位小数、±5 敏感性区间、无 M/SD 仅显示原始分与样本百分位，全程标注「估算值，非官方成绩/排名」。
+- **P1-6 真题校勘**：新增 `scripts/clean-question-text.js` 与 `data/corrections.json`；37 题全角下划线统一为 `____`、1 处误排「合于」改「合子」并留校勘注、7 组重复题干标 `alias_of`、全部 2885 题补 `source_ref`；`build-league-pool` 重建自动应用清洗。
+- **P1-7 React 新壳**：新增 `web/`（Vite + React，hash 路由/懒加载/错误边界/主题）+ `react-dist/` 产物；`LegacyRoute` 适配层按需注入旧 CSS/JS 并调用既有 render/init，覆盖 45 条路由，入口 script 标签 2 个；`?legacy=1` 可回退旧页。
+- **P1-8 Lite 合并**：`lite.html` 改为纯重定向到主站 `?mode=pure`（旧五视图 hash 自动映射）；主站新增纯净模式（`js/core/mode-init.js`、`pure-mode.js`、`css/pure-mode.css`），共用同一路由/状态/数据层。
+- **P1-9 SQL baseline**：新增 `sql/baseline_latest.sql`（32 个源文件，含 incremental_update/storage/wiki，覆盖 daily_checkins/cr_logs/review_cards/question_feedbacks 等 35 张表）、`scripts/build-baseline-sql.js`、`scripts/verify-baseline-sql.js`、`npm run db:verify` 与 `docs/db-baseline.md`。
+- **P1-10 只读接口与部署准备**：新增 `scripts/build-open-api.js` → `api/v1/*.json`（8 个只读端点）+ `rss.xml`；`_headers` 补 `frame-ancestors 'none'` 与 `/api/*`、`/rss.xml` CORS/缓存头；新增 `scripts/verify-deploy-headers.js` 与 `docs/P1-10-部署迁移与只读接口.md`（真实 DNS/托管切换需外部账号，未执行）。
+
 ### P0 剩余缺口 + P1-5（2026-12-29）
 - **P0-6 作答快照**：`BioQuestSession.finish` / `saveRecord` 为每条作答记录写入 `question_snapshot`（题型/答案/子项 expected/答案状态）、`answer_version`、`grading_rule_version`；`answer-regrade` 在变更未带题型时回退快照题型，保证旧记录可回放重算。
 - **P0-8 未成年人/监护人同意拆分**：新增 `BioQuestConsent.ensure('register'|'community'|'upload')` 弹窗（<14 监护人同意 / 14–17 监护人指导文案），接入注册、社区发帖、拍照/上传 OCR 与 AI 解析；只读浏览与本地练习不阻塞。

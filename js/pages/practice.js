@@ -68,6 +68,12 @@ const PracticeState = {
   currentIndex: 0,
   userAnswers: {},
   submitted: false,
+  // P1-2：M/H 自评标记、单题耗时（秒）、当前题开始时间；P1-3：已做指纹
+  selfMarks: {},
+  questionTiming: {},
+  _questionStartedAt: 0,
+  _questionStartIndex: -1,
+  timingResults: {},
   favorites: new Set(),
   wrongMarked: new Set(),
   totalScore: 0,

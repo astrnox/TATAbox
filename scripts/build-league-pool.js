@@ -30,6 +30,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { cleanQuestionPool, writeCorrectionsFile } = require('./clean-question-text.js');
 
 const ROOT = path.resolve(__dirname, '..');
 const SRC_DIR = path.join(ROOT, 'resource', 'cnbo_league');
@@ -430,6 +431,10 @@ function main() {
     if (q.stemGroup && groupSize[q.stemGroup] < 2) delete q.stemGroup;
   });
 
+  // P1-6：生成后应用脏文本清洗/校勘（全角与连续下划线统一、合于→合子、
+  // 重复题干 alias_of、source_ref），保证重建不丢校勘；不改题量与答案。
+  const cleaned = cleanQuestionPool(questions, { date: new Date().toISOString().slice(0, 10) });
+
   const all = {
     _meta: {
       generated_at: new Date().toISOString().slice(0, 10),
@@ -441,9 +446,10 @@ function main() {
       live: stats.total - stats.voided,
       playable: stats.kept
     },
-    questions
+    questions: cleaned.questions
   };
   fs.writeFileSync(OUT_ALL, JSON.stringify(all), 'utf8');
+  writeCorrectionsFile(cleaned, { mergeExisting: true, date: all._meta.generated_at });
 
   const count = {
     live: stats.total - stats.voided,
@@ -459,6 +465,12 @@ function main() {
     stats.kept, byType, size);
   console.log('[league-pool] 写入 %s', path.relative(ROOT, OUT_ALL));
   console.log('[league-pool] 写入 %s', path.relative(ROOT, OUT_COUNT));
+  console.log('[league-pool] 校勘：文本修改 %d 题，alias_of %d 题，重复组 %d（alias %d / 同题干不同题 %d）→ data/corrections.json',
+    cleaned.summary.questions_modified_text,
+    cleaned.summary.alias_questions,
+    cleaned.summary.stem_groups_adjudicated,
+    cleaned.summary.duplicate_alias_groups,
+    cleaned.summary.same_stem_distinct_groups);
 }
 
 main();

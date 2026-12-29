@@ -53,6 +53,11 @@ const Routes = {
     title: '数据口径',
     module: 'legal'
   },
+  '/t-value': {
+    title: '模块 T 值估算器',
+    render: 'renderTValuePage',
+    module: 't-value'
+  },
   '/search': {
     title: '搜索',
     render: 'renderSearchPage',

@@ -17,6 +17,16 @@ function _renderQuizImpl() {
   const q = PracticeState.currentSet[PracticeState.currentIndex];
   if (!q) return;
 
+  // P1-2：记录本题开始时间（切题时重置）
+  if (PracticeState._questionStartIndex !== PracticeState.currentIndex || !PracticeState._questionStartedAt) {
+    PracticeState._questionStartIndex = PracticeState.currentIndex;
+    PracticeState._questionStartedAt = Date.now();
+  }
+  const _diagnosis = (typeof window !== 'undefined' && window.BioQuestDiagnosis) ? window.BioQuestDiagnosis : null;
+  const _antiSpoiler = !!(_diagnosis && typeof _diagnosis.isAntiSpoiler === 'function' && _diagnosis.isAntiSpoiler());
+  const _selfMark = (PracticeState.selfMarks && PracticeState.selfMarks[PracticeState.currentIndex]) || '';
+  const _timing = (PracticeState.timingResults && PracticeState.timingResults[PracticeState.currentIndex]) || null;
+
   // IBO 等双语题：默认英文，可切中文；中文缺失时逐字段回退原文
   const _lang = (typeof QuestionI18n !== 'undefined') ? QuestionI18n.getLang() : 'en';
   const _stemText = (typeof QuestionI18n !== 'undefined') ? QuestionI18n.stem(q, _lang) : (q.question || '');
@@ -208,12 +218,17 @@ function _renderQuizImpl() {
       }).join('');
   }
 
+  const _timingNote = _timing
+    ? ' · 用时 ' + _timing.time_spent + ' 秒' +
+      (_timing.suspected_guess ? ' · 疑似蒙对（M）' : '') +
+      (_timing.stuck ? ' · 卡壳（H，归因时间不足）' : '')
+    : '';
   const scoreHtml = PracticeState.submitted
     ? `
     <div class="practice-score-display">
       <span class="practice-score-label">本题得分：</span>
       <span class="practice-score-value">${score} / ${QuestionModel.getQuestionMaxScore(q, 'practice')} 分</span>
-      <span class="practice-score-detail">（${correct}/${total} 正确）</span>
+      <span class="practice-score-detail">（${correct}/${total} 正确${_timingNote}）</span>
     </div>
     `
     : '';
@@ -250,8 +265,10 @@ function _renderQuizImpl() {
           ${q.subject ? '<span class="tag tag--info">' + escapeHtml(q.subject) + '</span>' : ''}
           ${typeof renderDifficultyTag === 'function' ? renderDifficultyTag(qId, q.difficulty || 3) : (q.difficulty ? '<span class="tag ' + getDifficultyClass(q.difficulty) + '">' + getDifficultyLabel(q.difficulty) + '</span>' : '')}
           ${q.concept ? '<span class="tag tag--outline">' + escapeHtml(q.concept) + '</span>' : ''}
-          ${q.year ? '<span class="tag tag--outline">' + escapeHtml(String(q.year)) + ' 年</span>' : ''}
-          ${_renderExamSourceTag(q)}
+          ${_antiSpoiler ? '<span class="tag tag--outline">防剧透模式：年份/来源已隐藏</span>'
+            : (q.year ? '<span class="tag tag--outline">' + escapeHtml(String(q.year)) + ' 年</span>' : '')}
+          ${_antiSpoiler ? '' : `${_renderExamSourceTag(q)}`}
+          <button type="button" class="practice-anti-spoiler-toggle" id="practice-anti-spoiler-btn" aria-pressed="${_antiSpoiler ? 'true' : 'false'}" title="隐藏年份与来源，避免背答案">${_antiSpoiler ? '关闭防剧透' : '防剧透'}</button>
           ${typeof _renderRightsBadge === 'function' ? _renderRightsBadge(q) : ''}
           ${_renderRatingTag(q, qId)}
           ${_hasZh ? `<button type="button" class="practice-lang-toggle" id="practice-lang-toggle"
@@ -298,6 +315,8 @@ function _renderQuizImpl() {
               <span id="practice-vote-down-count">${_getRatingCounts(qId).down}</span>
             </button>
           </div>
+          <button class="btn btn-sm practice-mark-btn${_selfMark === 'M' ? ' practice-mark-btn--active' : ''}" id="practice-mark-m-btn" title="标记为不确定/蒙的（快捷键 M）" aria-pressed="${_selfMark === 'M' ? 'true' : 'false'}">M 不确定</button>
+          <button class="btn btn-sm practice-mark-btn${_selfMark === 'H' ? ' practice-mark-btn--active' : ''}" id="practice-mark-h-btn" title="标记为犹豫/卡壳（快捷键 H）" aria-pressed="${_selfMark === 'H' ? 'true' : 'false'}">H 犹豫</button>
           <button class="btn btn-sm practice-fav-btn ${isFav ? 'practice-fav-active' : ''}"
             id="practice-fav-btn" title="${isFav ? '取消收藏' : '收藏题目'}">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -371,6 +390,7 @@ function _renderQuizImpl() {
         }
         <span><kbd>Space</kbd>/<kbd>Enter</kbd> ${PracticeState.submitted ? '下一题' : '提交答案'}</span>
         <span><kbd>R</kbd> 重做本题</span>
+        <span><kbd>M</kbd> 不确定 / <kbd>H</kbd> 犹豫</span>
         <span><kbd>Esc</kbd> 返回列表</span>
         <span class="sh-sep">·</span>
         <span><kbd>?</kbd> 全部快捷键</span>
@@ -408,6 +428,15 @@ function _renderQuestionTables(tables) {
       (head ? '<thead><tr>' + head + '</tr></thead>' : '') +
       '<tbody>' + body + '</tbody></table></div>';
   }).join('');
+}
+
+/** P1-2：切换当前题 M（不确定/蒙的）/ H（犹豫）自评标记 */
+function togglePracticeMark(mark) {
+  if (typeof PracticeState === 'undefined' || !PracticeState) return;
+  var idx = PracticeState.currentIndex;
+  if (!PracticeState.selfMarks) PracticeState.selfMarks = {};
+  PracticeState.selfMarks[idx] = (PracticeState.selfMarks[idx] === mark) ? '' : mark;
+  renderQuiz();
 }
 
 function calcAccuracyStr() {
@@ -496,6 +525,20 @@ function bindQuizEvents() {
     wrongBtn.addEventListener('click', handleMarkWrong);
   }
 
+  const markMBtn = document.getElementById('practice-mark-m-btn');
+  if (markMBtn) markMBtn.addEventListener('click', function () { togglePracticeMark('M'); });
+  const markHBtn = document.getElementById('practice-mark-h-btn');
+  if (markHBtn) markHBtn.addEventListener('click', function () { togglePracticeMark('H'); });
+  const antiSpoilerBtn = document.getElementById('practice-anti-spoiler-btn');
+  if (antiSpoilerBtn) {
+    antiSpoilerBtn.addEventListener('click', function () {
+      if (window.BioQuestDiagnosis && typeof window.BioQuestDiagnosis.setAntiSpoiler === 'function') {
+        window.BioQuestDiagnosis.setAntiSpoiler(!window.BioQuestDiagnosis.isAntiSpoiler());
+        renderQuiz();
+      }
+    });
+  }
+
   // 中英文切换（仅双语题渲染该按钮）：切换后原地重渲染，保留作答状态
   const langBtn = document.getElementById('practice-lang-toggle');
   if (langBtn) {
@@ -552,6 +595,38 @@ function bindQuizEvents() {
       });
     });
   }
+}
+
+/** P1-2：练习小结的 MTF 子项掌握矩阵（4/4、3/4、2/4、≤1/4） */
+function _renderPracticeMtfMatrix() {
+  try {
+    if (!PracticeState || !Array.isArray(PracticeState.currentSet)) return '';
+    var rows = [];
+    PracticeState.currentSet.forEach(function (q, i) {
+      if (!q || q.type !== 'mtf') return;
+      var r = calculateQuestionScore(q, (PracticeState.userAnswers && PracticeState.userAnswers[i]) || {});
+      rows.push({ index: i + 1, correctSubs: r.correct, totalSubs: r.total });
+    });
+    if (!rows.length) return '';
+    var matrix = (window.BioQuestDiagnosis && typeof window.BioQuestDiagnosis.summarizeMtfMatrix === 'function')
+      ? window.BioQuestDiagnosis.summarizeMtfMatrix(rows)
+      : null;
+    if (!matrix) return '';
+    var c = matrix.counts;
+    var cells = matrix.rows.map(function (r) {
+      return '<span class="practice-mtf-matrix-cell practice-mtf-matrix-cell--' + r.bucket + '">第' + r.index + '题 ' + r.correctSubs + '/4</span>';
+    }).join('');
+    return '<div class="practice-summary-detail practice-mtf-matrix" aria-label="MTF 子项掌握矩阵">' +
+      '<h3 class="practice-summary-detail-title">MTF 子项掌握矩阵</h3>' +
+      '<div class="practice-mtf-matrix-counts">' +
+        '<span>4/4 满分：' + c['4'] + ' 题（2 分）</span>' +
+        '<span>3/4：' + c['3'] + ' 题（1 分）</span>' +
+        '<span>2/4：' + c['2'] + ' 题（0.2 分）</span>' +
+        '<span>≤1/4：' + c.le1 + ' 题（0 分）</span>' +
+      '</div>' +
+      '<div class="practice-mtf-matrix-grid">' + cells + '</div>' +
+    '</div>';
+  } catch (e) { return ''; }
 }
 
 function showSummary() {
@@ -620,6 +695,8 @@ function showSummary() {
           ${moduleRows || '<p style="color:var(--text-muted);text-align:center;padding:16px;">暂无模块数据</p>'}
         </div>
 
+        ${_renderPracticeMtfMatrix()}
+
         <div class="practice-summary-actions">
           <button class="btn btn-primary" id="practice-restart-btn">再来一套</button>
           <button class="btn btn-secondary" id="practice-back-btn">返回筛选</button>
@@ -647,6 +724,7 @@ function showSummary() {
 window._renderQuizImpl = _renderQuizImpl;
 window.bindQuizEvents = bindQuizEvents;
 window.showSummary = showSummary;
+window.togglePracticeMark = togglePracticeMark;
 
 // 注册到全站唯一命名空间（window.BioQuest；旧全局别名保留）
 (function () {

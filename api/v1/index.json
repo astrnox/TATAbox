@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-28",
+  "name": "TATABOX 公开只读接口",
+  "auth_required": false,
+  "cors": "*",
+  "endpoints": [
+    {
+      "path": "/api/v1/index.json",
+      "url": "/api/v1/index.json"
+    },
+    {
+      "path": "/api/v1/catalog.json",
+      "url": "/api/v1/catalog.json"
+    },
+    {
+      "path": "/api/v1/stats.json",
+      "url": "/api/v1/stats.json"
+    },
+    {
+      "path": "/api/v1/answer-changes.json",
+      "url": "/api/v1/answer-changes.json"
+    },
+    {
+      "path": "/api/v1/official-papers.json",
+      "url": "/api/v1/official-papers.json"
+    },
+    {
+      "path": "/api/v1/rights.json",
+      "url": "/api/v1/rights.json"
+    },
+    {
+      "path": "/api/v1/corrections.json",
+      "url": "/api/v1/corrections.json"
+    },
+    {
+      "path": "/api/v1/daily-question.json",
+      "url": "/api/v1/daily-question.json"
+    }
+  ],
+  "rss": "/rss.xml",
+  "note": "静态只读 JSON；无需登录；答案/规则变更与校勘记录随发布更新。"
+}
