@@ -349,6 +349,18 @@ function injectTutorStyles() {
     '.tutor-setup-btn:hover { background: #3f6b4c; }',
     '.tutor-setup-msg { min-height: 18px; font-size: 0.78rem; color: #c45a4e; margin-top: 8px; }',
     '.tutor-setup-foot { font-size: 0.76rem; color: var(--text-muted, #5f6f63); margin-top: 12px; line-height: 1.6; }',
+    /* P1-5：无 Key 本地题库检索 */
+    '.tutor-setup input[type="text"] { width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid #dcdcd4; border-radius: 8px; font-size: 0.86rem; background: #fff; color: #1a1a1a; font-family: inherit; }',
+    '.tutor-local-results { margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }',
+    '.tutor-local-meta { font-size: 0.78rem; color: var(--text-secondary); margin-top: 8px; }',
+    '.tutor-local-card { border: 1px solid var(--border-subtle); border-radius: 10px; padding: 12px 14px; background: var(--bg-surface); text-align: left; }',
+    '.tutor-local-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 6px; }',
+    '.tutor-local-pool { padding: 1px 7px; border-radius: 999px; background: var(--bg-subtle); color: var(--text-secondary); }',
+    '.tutor-local-q { font-size: 0.86rem; font-weight: 600; color: var(--text-primary); margin-bottom: 6px; line-height: 1.55; }',
+    '.tutor-local-answer { font-size: 0.8rem; color: var(--accent-text); font-weight: 600; margin-bottom: 4px; }',
+    '.tutor-local-exp { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.65; margin-bottom: 8px; }',
+    '.tutor-local-link { font-size: 0.78rem; color: var(--accent-text); text-decoration: underline; text-underline-offset: 2px; }',
+    '.tutor-page--setup { height: auto; min-height: calc(100vh - var(--header-height, 64px) - 56px); overflow: visible; padding-bottom: 24px; }',
 
     /* 动画可访问性 — 尊重减少动态偏好 */
     '@media (prefers-reduced-motion: reduce) {',
@@ -919,10 +931,144 @@ function _tutorAiGate(target) {
   return true;
 }
 
+/* ======================= P1-5：无 Key 本地题库检索 ======================= */
+var _tutorKbIndexPromise = null;
+function _loadTutorKbIndex() {
+  if (!_tutorKbIndexPromise) {
+    _tutorKbIndexPromise = fetch('data/kb-index.json', { cache: 'no-cache' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .catch(function (e) {
+        console.warn('[Tutor] 本地检索索引加载失败:', e && e.message ? e.message : e);
+        return null;
+      });
+  }
+  return _tutorKbIndexPromise;
+}
+
+function _tutorSearchLocal(entries, query) {
+  if (window.BioQuestKbSearch && typeof window.BioQuestKbSearch.search === 'function') {
+    return window.BioQuestKbSearch.search(entries, query, 6);
+  }
+  // 兜底：kb-search.js 未加载时做最小匹配，避免页面报错
+  var q = String(query || '').trim().toLowerCase();
+  if (!q || !Array.isArray(entries)) return [];
+  return entries.filter(function (en) {
+    if (!en) return false;
+    return (String(en.q || '') + ' ' + String(en.e || '') + ' ' + String(en.title || '')).toLowerCase().indexOf(q) >= 0;
+  }).slice(0, 6);
+}
+
+function _renderTutorLocalResults(container, results, query) {
+  if (!container) return;
+  container.textContent = '';
+  if (!results.length) {
+    var none = document.createElement('div');
+    none.className = 'tutor-local-meta';
+    none.textContent = '没找到可靠出处：当前索引未覆盖「' + query + '」。请换更具体的知识点关键词，或配置下方 AI Key 继续提问。';
+    container.appendChild(none);
+    return;
+  }
+  var meta = document.createElement('div');
+  meta.className = 'tutor-local-meta';
+  meta.textContent = '从官方题索引中匹配到 ' + results.length + ' 条（按相关度排序）';
+  container.appendChild(meta);
+  results.forEach(function (en) {
+    var card = document.createElement('div');
+    card.className = 'tutor-local-card';
+    var head = document.createElement('div');
+    head.className = 'tutor-local-head';
+    var src = document.createElement('span');
+    src.textContent = en.s || '题库';
+    head.appendChild(src);
+    if (en.p) {
+      var pool = document.createElement('span');
+      pool.className = 'tutor-local-pool';
+      pool.textContent = en.p === 'league_pool' ? 'CnBO 联赛' : (en.p === 'ibo_pool' ? 'IBO' : (en.p === 'provincial_pool' ? '省初赛' : en.p));
+      head.appendChild(pool);
+    }
+    card.appendChild(head);
+    var qEl = document.createElement('div');
+    qEl.className = 'tutor-local-q';
+    qEl.textContent = en.q || en.title || '';
+    card.appendChild(qEl);
+    if (en.a) {
+      var aEl = document.createElement('div');
+      aEl.className = 'tutor-local-answer';
+      aEl.textContent = '答案：' + en.a;
+      card.appendChild(aEl);
+    }
+    if (en.e) {
+      var eEl = document.createElement('div');
+      eEl.className = 'tutor-local-exp';
+      eEl.textContent = en.e;
+      card.appendChild(eEl);
+    }
+    if (en.id) {
+      var link = document.createElement('a');
+      link.className = 'tutor-local-link';
+      link.href = '#/practice?qid=' + encodeURIComponent(en.id);
+      link.textContent = '去练习页看原题与完整解析 →';
+      card.appendChild(link);
+    }
+    container.appendChild(card);
+  });
+}
+
+function _bindTutorLocalSearch() {
+  var input = document.getElementById('tutor-local-q');
+  var btn = document.getElementById('tutor-local-search-btn');
+  var resultsEl = document.getElementById('tutor-local-results');
+  if (!input || !btn || !resultsEl) return;
+  var running = false;
+  function run() {
+    var q = String(input.value || '').trim();
+    if (!q) {
+      resultsEl.textContent = '请输入知识点或题干关键词';
+      input.focus();
+      return;
+    }
+    if (running) return;
+    running = true;
+    btn.disabled = true;
+    btn.textContent = '检索中…';
+    resultsEl.textContent = '正在加载本地题库索引…';
+    _loadTutorKbIndex().then(function (data) {
+      var entries = data && Array.isArray(data.entries) ? data.entries : [];
+      if (!entries.length) {
+        resultsEl.textContent = '本地检索索引加载失败，请检查网络或稍后重试；也可以配置下方 AI Key 继续提问。';
+        return;
+      }
+      _renderTutorLocalResults(resultsEl, _tutorSearchLocal(entries, q), q);
+    }).then(function () {
+      running = false;
+      btn.disabled = false;
+      btn.textContent = '检索本地解析';
+    });
+  }
+  btn.addEventListener('click', run);
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); run(); }
+  });
+}
+
 /* 内联的 API Key 配置卡：保存后即可直接开始对话（无需登录） */
 function _renderTutorSetup(target) {
-  target.innerHTML = '<div class="tutor-page"><div class="tutor-setup">' +
-    '<div class="tutor-setup-title">先配置一个免费的 AI Key</div>' +
+  target.innerHTML = '<div class="tutor-page tutor-page--setup"><div class="tutor-setup">' +
+    '<div class="tutor-setup-title">没配 Key？先查本地题库解析</div>' +
+    '<div class="tutor-setup-desc">输入知识点或题干关键词，从 2021–2026 联赛 / IBO / 四川初赛官方题中检索匹配解析与出处。不联网、不需要 Key、不编造答案；未命中会明确告知「没找到可靠出处」。</div>' +
+    '<div class="tutor-setup-field">' +
+    '<label class="tutor-setup-label" for="tutor-local-q">检索关键词</label>' +
+    '<input type="text" id="tutor-local-q" placeholder="例如：灭菌方法、光合作用、遗传密码" autocomplete="off">' +
+    '</div>' +
+    '<button type="button" class="tutor-setup-btn" id="tutor-local-search-btn">检索本地解析</button>' +
+    '<div class="tutor-local-results" id="tutor-local-results" aria-live="polite"></div>' +
+    '<div class="tutor-setup-foot">索引覆盖 710 道官方题（2021–2026 联赛 + IBO + 四川初赛）；更早年份或开放问答请在下方配置 AI Key。</div>' +
+    '</div>' +
+    '<div class="tutor-setup">' +
+    '<div class="tutor-setup-title">或者配置一个免费的 AI Key</div>' +
     '<div class="tutor-setup-desc">AI 导师由你自己的大模型 Key 驱动，直连服务商，Key 只保存在本机、不上传服务器。智谱 GLM、DeepSeek 均有免费额度。</div>' +
     '<div class="tutor-setup-field">' +
     '<label class="tutor-setup-label" for="tutor-provider">服务商</label>' +
@@ -944,6 +1090,8 @@ function _renderTutorSetup(target) {
     '<div class="tutor-setup-msg" id="tutor-key-msg"></div>' +
     '<div class="tutor-setup-foot">也可以稍后在「我的 → 设置」中修改 Key。不配置 Key 时，练习、模考、错题本等核心功能仍可正常使用。</div>' +
     '</div></div>';
+
+  _bindTutorLocalSearch();
 
   var saveBtn = document.getElementById('tutor-key-save');
   if (!saveBtn) return;

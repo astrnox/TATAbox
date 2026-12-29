@@ -81,6 +81,61 @@ function main() {
     }
   }
 
+  // 逐题覆盖：所有题库题目都必须能映射到已登记权属的题池（100% 覆盖）
+  function poolForQuestion(q) {
+    const comp = String((q && q.competition) || '');
+    if (comp === 'CnBO' || comp === 'cnbo') return 'league_pool';
+    if (comp === 'IBO' || comp === 'ibo') return 'ibo_pool';
+    const tags = Array.isArray(q && q.tags) ? q.tags : [];
+    if (tags.indexOf('cnbo_league') >= 0) return 'league_pool';
+    if (tags.indexOf('ibo') >= 0) return 'ibo_pool';
+    if (tags.indexOf('provincial') >= 0 || comp === 'SC-Prelim' || /初赛|省赛/.test(String((q && q.source) || ''))) {
+      return 'provincial_pool';
+    }
+    if (q && (q.category === 'logic' || q.sourceType === 'logic')) return 'logic';
+    return 'quiz';
+  }
+
+  let coverageTotal = 0;
+  const coverageByPool = {};
+  function countQuestions(list) {
+    for (const q of (Array.isArray(list) ? list : [])) {
+      if (!q || typeof q !== 'object') continue;
+      coverageTotal++;
+      const key = poolForQuestion(q);
+      coverageByPool[key] = (coverageByPool[key] || 0) + 1;
+      const p = rights.pools && rights.pools[key];
+      if (!p) errors.push(`题目 ${q.id || q.bioId || '(无 id)'} 映射到未登记题池 ${key}`);
+    }
+  }
+  try {
+    countQuestions(readJSON('resource/all.json').questions);
+    countQuestions(readJSON('resource/ibo.json').questions);
+    countQuestions(readJSON('resource/provincial.json').questions);
+    const logicData = readJSON('data/logic_questions.json');
+    countQuestions(Array.isArray(logicData) ? logicData : (logicData.questions || []));
+    const quizData = readJSON('data/quiz.json');
+    countQuestions(Array.isArray(quizData) ? quizData : (quizData['题库'] || quizData.questions || []));
+    const bankDir = path.join(ROOT, 'data', 'bank');
+    if (fs.existsSync(bankDir)) {
+      for (const f of fs.readdirSync(bankDir).filter((x) => x.endsWith('.json'))) {
+        const bank = JSON.parse(fs.readFileSync(path.join(bankDir, f), 'utf8').replace(/^\uFEFF/, ''));
+        if (Array.isArray(bank)) {
+          countQuestions(bank);
+        } else if (bank && typeof bank === 'object') {
+          countQuestions(Object.keys(bank).map((k) => bank[k]).filter((v) => v && typeof v === 'object'));
+        }
+      }
+    }
+  } catch (e) {
+    errors.push('逐题权属覆盖检查失败：' + e.message);
+  }
+  const covered = Object.keys(coverageByPool).reduce((n, k) => n + coverageByPool[k], 0);
+  if (coverageTotal === 0) errors.push('未读取到任何题目，无法验证权属覆盖');
+  if (coverageTotal > 0 && covered !== coverageTotal) {
+    errors.push(`权属覆盖不完整：${covered}/${coverageTotal}`);
+  }
+
   if (errors.length) {
     console.error('[verify-rights] 失败：');
     errors.forEach((e) => console.error('  - ' + e));
@@ -90,6 +145,7 @@ function main() {
   const hiddenPools = poolKeys.filter((k) => rights.pools && rights.pools[k] && rights.pools[k].hidden === true);
   console.log('[verify-rights] 通过');
   console.log(`  pools=${poolKeys.length} 官方声明=非官方 下架政策=已登记 已隐藏=${hiddenPools.length ? hiddenPools.join(',') : '无'}`);
+  console.log(`  逐题覆盖=${covered}/${coverageTotal}（${Object.keys(coverageByPool).map((k) => k + ':' + coverageByPool[k]).join(' ')}）`);
 }
 
 main();

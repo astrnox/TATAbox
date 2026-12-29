@@ -581,6 +581,9 @@ function saveRecord(record) {
     totalScore: record.totalScore || 0,
     duration: record.duration || 0,
     module: record.module || 'general',
+    // P0-6：作答快照的规则/答案版本（旧记录缺省为空，不影响读取）
+    grading_rule_version: record.grading_rule_version || '',
+    answer_version: record.answer_version || '',
     questions: record.questions || []
   };
 

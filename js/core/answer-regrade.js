@@ -109,7 +109,14 @@
         correctedKeys.push(qid);
         return;
       }
-      var q = buildQuestion(change);
+      // P0-6：变更未带题型时，回退使用作答快照里的题型，保证旧记录也能重算
+      var changeForBuild = change;
+      if (!change.question_type && item.question_snapshot && item.question_snapshot.type) {
+        changeForBuild = {};
+        for (var ck in change) { if (Object.prototype.hasOwnProperty.call(change, ck)) changeForBuild[ck] = change[ck]; }
+        changeForBuild.question_type = item.question_snapshot.type;
+      }
+      var q = buildQuestion(changeForBuild);
       if (!q) return;
       var g = window.QuestionModel.gradeQuestion(q, item.userAnswers || {}, profile);
       item.score = g.score;

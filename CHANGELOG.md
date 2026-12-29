@@ -2,6 +2,12 @@
 
 ## Unreleased — P0 止血
 
+### P0 剩余缺口 + P1-5（2026-12-29）
+- **P0-6 作答快照**：`BioQuestSession.finish` / `saveRecord` 为每条作答记录写入 `question_snapshot`（题型/答案/子项 expected/答案状态）、`answer_version`、`grading_rule_version`；`answer-regrade` 在变更未带题型时回退快照题型，保证旧记录可回放重算。
+- **P0-8 未成年人/监护人同意拆分**：新增 `BioQuestConsent.ensure('register'|'community'|'upload')` 弹窗（<14 监护人同意 / 14–17 监护人指导文案），接入注册、社区发帖、拍照/上传 OCR 与 AI 解析；只读浏览与本地练习不阻塞。
+- **P0-1 权属覆盖**：`verify:rights` 增加逐题覆盖校验（3,826/3,826 全部映射到已登记题池）。
+- **P1-5 无 Key 检索问答**：新增 `scripts/build-kb-index.js` → `data/kb-index.json`（2021–2026 联赛 + IBO + 四川初赛共 710 题，661KB）；新增 `js/core/kb-search.js`（中文二元+英文词确定性检索）；AI 导师未配置 Key 时直接展示本地题库检索入口，返回题干/答案/解析/出处并可跳转练习页，无命中明确提示「没找到可靠出处」。
+
 ### P0-1 / P0-5 / P0-7 / P0-9 收尾（2026-12-28）
 - **P0-1 版权 UI**：新增 `/rights` 版权与下架政策页（读取 `data/rights.json`，页脚「版权与下架」入口）；练习页题目详情新增「来源/许可」徽章；`data/rights.json` 增加 `pools.<key>.hidden` 开关，`scripts/rights-toggle.js` + `npm run rights:hide/show -- <pool>` 可按来源整体隐藏，练习/模考加载自动跳过 hidden 题池。
 - **P0-5 数字字典**：`build-data-stats.js` 同步生成 `data/catalog.json`（六池相加、去重 101、减去 400 每日联赛等公式），新增 `/stats` 数据口径页（首页/练习页/数字字典同源，提供 JSON 下载）；`verify-data-stats` 同时校验 catalog。

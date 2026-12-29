@@ -1505,6 +1505,15 @@ async function handleRegister() {
     }
   }
 
+  // P0-8：注册会创建云端账号并处理个人信息，需单独确认隐私政策与未成年人监护人同意
+  if (window.BioQuestConsent && typeof window.BioQuestConsent.ensure === 'function') {
+    var consentOk = await window.BioQuestConsent.ensure('register');
+    if (!consentOk) {
+      if (errorEl) errorEl.textContent = '需要确认《隐私政策》与未成年人监护人同意后才能注册';
+      return;
+    }
+  }
+
   // 滑动拼图验证码（通过后 60s 内有效）
   if (!_isSlideCaptchaPassed('register')) {
     errorEl.textContent = '请先完成安全验证';

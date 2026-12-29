@@ -645,10 +645,15 @@
     }
 
     // OCR 识别按钮：调用视觉模型或本地 Tesseract，识别结果自动填入题目输入框
-    ocrBtn.addEventListener('click', function () {
+    ocrBtn.addEventListener('click', async function () {
       if (!_currentPhoto) {
         if (typeof window.showToast === 'function') window.showToast('请先拍照或上传图片');
         return;
+      }
+      // P0-8：上传/拍照识别可能把图片或题目发送给 AI 服务商，先确认隐私政策与未成年人监护人同意
+      if (window.BioQuestConsent && typeof window.BioQuestConsent.ensure === 'function') {
+        var ocrConsent = await window.BioQuestConsent.ensure('upload');
+        if (!ocrConsent) return;
       }
       ocrBtn.disabled = true;
       ocrBtn.textContent = '识别中…';
@@ -735,11 +740,15 @@
     clearPhotoBtn.addEventListener('click', showVideo);
 
     // AI 解析（抽成 runAnalyze 便于「重试」复用）
-    function runAnalyze() {
+    async function runAnalyze() {
       var q = questionInput.value.trim();
       if (!q) {
         if (typeof window.showToast === 'function') window.showToast('请先输入题目文字');
         return;
+      }
+      if (window.BioQuestConsent && typeof window.BioQuestConsent.ensure === 'function') {
+        var uploadConsent = await window.BioQuestConsent.ensure('upload');
+        if (!uploadConsent) return;
       }
       analyzeBtn.disabled = true;
       analyzeBtn.textContent = '解析中…';

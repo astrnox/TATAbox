@@ -34,6 +34,41 @@
   };
 
   var DAILY_POINTS_KEY = 'tatabox_daily_points_v1';
+  // P0-6：判分规则版本号（分值表/判分逻辑变化时递增，随作答记录落盘以支持回放）
+  var GRADING_RULE_VERSION = '2026-12-28';
+
+  /** P0-6：单题作答快照（紧凑结构，用于官方勘误后的成绩重算与回放） */
+  function _snapshotOf(q) {
+    if (!q || typeof q !== 'object') return null;
+    var subs = null;
+    if (Array.isArray(q.subQuestions)) {
+      subs = q.subQuestions.map(function (s) {
+        if (!s) return null;
+        if (s.expected !== undefined) return s.expected;
+        if (typeof s.answer === 'boolean') return s.answer;
+        return null;
+      });
+    }
+    return {
+      id: _qid(q),
+      type: q.type || '',
+      answer: (q.answer !== undefined && q.answer !== null) ? q.answer : null,
+      expected: subs,
+      answer_status: q.answer_status || 'final',
+      paper: q.paper || null,
+      question_no: q.paper_question_no || q.question_no || null
+    };
+  }
+
+  /** P0-6：题目答案版本（优先 answer_history 最新版本，其次 answer_status） */
+  function _answerVersionOf(q) {
+    if (!q || typeof q !== 'object') return 'final';
+    if (Array.isArray(q.answer_history) && q.answer_history.length) {
+      var last = q.answer_history[q.answer_history.length - 1];
+      if (last && (last.version || last.id)) return String(last.version || last.id);
+    }
+    return String(q.answer_status || 'final');
+  }
 
   /* 挂起的信用发放：addPoints 实现在 js/pages/user.js（历史上仅 /user 路由可达）。
    * practice/每日亿题等路由下 user.js 未加载时，先挂起、按需加载后补发，
@@ -352,6 +387,10 @@
         correctSubs: correctSubs,
         totalSubs: totalSubs,
         moduleKey: moduleKey,
+        // P0-6：作答快照 + 规则/答案版本，保证官方勘误后可回放重算
+        question_snapshot: item.question_snapshot || _snapshotOf(q),
+        answer_version: item.answer_version || _answerVersionOf(q),
+        grading_rule_version: item.grading_rule_version || GRADING_RULE_VERSION,
         _correct: isCorrect
       };
     });
@@ -368,6 +407,10 @@
     // 空会话不落记录：0 题的空成绩单没有统计意义，还会污染记录列表
     if (p.record !== false && out.totalQuestions > 0 && typeof window.saveRecord === 'function') {
       try {
+        var _anyProvisional = items.some(function (it) {
+          return it.answer_version === 'provisional' ||
+            (it.question_snapshot && it.question_snapshot.answer_status === 'provisional');
+        });
         window.saveRecord({
           totalQuestions: out.totalQuestions,
           correctCount: out.correctCount,
@@ -375,11 +418,16 @@
           totalScore: out.totalScore,
           duration: p.duration || 0,
           module: p.module,
+          grading_rule_version: p.grading_rule_version || GRADING_RULE_VERSION,
+          answer_version: p.answer_version || (_anyProvisional ? 'provisional' : 'final'),
           questions: items.map(function (it) {
             return {
               questionId: it.questionId, qId: it.qId, question: it.question,
               subject: it.subject, concept: it.concept, userAnswers: it.userAnswers,
-              score: it.score, correctSubs: it.correctSubs, totalSubs: it.totalSubs
+              score: it.score, correctSubs: it.correctSubs, totalSubs: it.totalSubs,
+              question_snapshot: it.question_snapshot,
+              answer_version: it.answer_version,
+              grading_rule_version: it.grading_rule_version
             };
           })
         });
@@ -411,7 +459,8 @@
   window.BioQuestSession = {
     question: onQuestion,
     finish: onFinish,
-    // 测试/诊断用：暴露每日封顶配置
-    MODULE_POINTS: MODULE_POINTS
+    // 测试/诊断用：暴露每日封顶配置与判分规则版本
+    MODULE_POINTS: MODULE_POINTS,
+    GRADING_RULE_VERSION: GRADING_RULE_VERSION
   };
 })();

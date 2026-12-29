@@ -65,3 +65,44 @@ describe('P0-8 隐私提示', () => {
     window.location.hash = '';
   });
 });
+
+describe('P0-8 注册/发帖/上传前的未成年人监护人同意', () => {
+  beforeEach(() => {
+    document.body.innerHTML = '';
+    window.localStorage.clear();
+    loadPrivacy();
+  });
+
+  test('取消不写入同意；勾选同意后持久化，后续直接通过', async () => {
+    const p1 = window.BioQuestConsent.ensure('register');
+    const modal = document.getElementById('bq-consent-modal');
+    expect(modal).not.toBeNull();
+    // 未勾选时确认按钮禁用
+    expect(document.getElementById('bq-consent-ok').disabled).toBe(true);
+    document.getElementById('bq-consent-cancel').click();
+    await expect(p1).resolves.toBe(false);
+    expect(window.BioQuestConsent.isConfirmed('register')).toBe(false);
+
+    const p2 = window.BioQuestConsent.ensure('register');
+    const cb = document.getElementById('bq-consent-checkbox');
+    cb.checked = true;
+    cb.dispatchEvent(new Event('change'));
+    document.getElementById('bq-consent-ok').click();
+    await expect(p2).resolves.toBe(true);
+    expect(window.BioQuestConsent.isConfirmed('register')).toBe(true);
+    expect(window.localStorage.getItem('tatabox_consent_v2_register')).toBe('1');
+
+    // 已同意后不再弹窗
+    await expect(window.BioQuestConsent.ensure('register')).resolves.toBe(true);
+    expect(document.getElementById('bq-consent-modal')).toBeNull();
+  });
+
+  test('注册/发帖/上传流程都接入 consent 确认', () => {
+    const root = path.join(__dirname, '..', '..');
+    expect(fs.readFileSync(path.join(root, 'js/core/auth-ui.js'), 'utf8')).toContain("BioQuestConsent.ensure('register')");
+    expect(fs.readFileSync(path.join(root, 'js/pages/community.js'), 'utf8')).toContain("BioQuestConsent.ensure('community')");
+    const photo = fs.readFileSync(path.join(root, 'js/pages/photo-quiz.js'), 'utf8');
+    expect(photo).toContain("BioQuestConsent.ensure('upload')");
+    expect(photo.split("BioQuestConsent.ensure('upload')").length).toBeGreaterThanOrEqual(3);
+  });
+});

@@ -259,6 +259,33 @@ describe('BioQuestSession.finish（一段刷题结束）', () => {
     expect(out.bioScore).toBeNull();
   });
 
+  test('P0-6：记录写入作答快照、判分规则版本与答案版本', () => {
+    const s = loadSession();
+    const mtfQ = {
+      id: 'BQ-snap-1',
+      bioId: 'BQ-snap-1',
+      type: 'mtf',
+      subject: '遗传学',
+      answer_status: 'provisional',
+      answer_history: [{ version: 2, effective_at: '2026-12-28' }],
+      subQuestions: [
+        { label: 'A', answer: true, expected: true },
+        { label: 'B', answer: false, expected: false },
+        { label: 'C', answer: null, expected: 'any' },
+        { label: 'D', answer: false, expected: false }
+      ]
+    };
+    s.finish({ module: 'exam', questions: [{ q: mtfQ, userAnswers: { A: true }, score: 2, totalScore: 2, correctSubs: 4, totalSubs: 4 }], stats: false, bio: false });
+    const rec = window.saveRecord.mock.calls[0][0];
+    expect(rec.grading_rule_version).toBeTruthy();
+    expect(rec.answer_version).toBe('provisional');
+    const item = rec.questions[0];
+    expect(item.question_snapshot).toMatchObject({ id: 'BQ-snap-1', type: 'mtf', answer_status: 'provisional' });
+    expect(item.question_snapshot.expected).toEqual([true, false, 'any', false]);
+    expect(item.answer_version).toBe('2');
+    expect(item.grading_rule_version).toBe(rec.grading_rule_version);
+  });
+
   test('空 questions：返回全 0 且不落 saveRecord（0 题空记录不污染列表）', () => {
     const s = loadSession();
     const out = s.finish({ module: 'practice', questions: [] });

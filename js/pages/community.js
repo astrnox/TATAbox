@@ -3329,6 +3329,12 @@ if (typeof window._cspHoverOut !== 'function') {
       var content = textarea.value.trim();
       if (!content) return;
 
+      // P0-8：社区发帖会公开内容，需单独确认隐私政策与未成年人监护人同意
+      if (window.BioQuestConsent && typeof window.BioQuestConsent.ensure === 'function') {
+        var consentOk = await window.BioQuestConsent.ensure('community');
+        if (!consentOk) return;
+      }
+
       var submitBtn = document.getElementById('community-compose-submit');
       submitBtn.disabled = true;
       submitBtn.textContent = '发布中...';

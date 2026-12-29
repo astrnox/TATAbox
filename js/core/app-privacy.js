@@ -63,7 +63,8 @@ function renderPrivacyPage(target) {
         '撤回同意与投诉：可通过下方邮箱联系我们对数据处理行为提出异议。'
       ]) +
       _privacySection('七、未成年人保护', [
-        '本平台面向生物学科学习，若你为未成年人，建议在监护人指导下使用，并由监护人知悉本政策后使用。'
+        '本平台面向生物学科学习。若你未满 14 周岁，请在监护人阅读本政策并同意后再注册、社区发帖或上传/拍照搜题；14–17 周岁请在监护人指导下使用。',
+        '注册、社区发帖、上传/拍照搜题等会处理个人信息的流程会单独弹出年龄与监护人同意确认，不阻塞只读浏览与本地练习。'
       ]) +
       _privacySection('八、政策更新与联系', [
         '我们会不时更新本政策，重大变更将在页面明显位置提示。',
@@ -166,6 +167,155 @@ function _maybeShowPrivacyNotice() {
     document.body.appendChild(el);
   } catch (e) { /* 提示失败绝不能影响应用启动 */ }
 }
+
+/**
+ * P0-8：在「真正处理个人信息的流程」中单独确认年龄/监护人同意
+ * （注册、社区发帖、上传/拍照搜题）。不阻塞只读浏览与本地练习。
+ * 用法：await BioQuestConsent.ensure('register' | 'community' | 'upload') → boolean
+ */
+(function () {
+  'use strict';
+  var STYLE_ID = 'bq-consent-style';
+  var TITLES = {
+    register: '注册前请确认',
+    community: '发布前请确认',
+    upload: '上传 / 拍照搜题前请确认'
+  };
+  var DESCS = {
+    register: '注册会创建云端账号并保存你的学习数据。若你未满 14 周岁，请在监护人阅读《隐私政策》并同意后再注册；14–17 周岁请在监护人指导下使用。',
+    community: '发帖会把你的昵称与内容公开到社区。若你未满 14 周岁，请在监护人阅读《隐私政策》并同意后再发布；14–17 周岁请在监护人指导下使用。',
+    upload: '拍照/上传图片用于 OCR 识别，题目文字会发送到你配置的 AI 服务商解析。若你未满 14 周岁，请在监护人阅读《隐私政策》并同意后再使用；14–17 周岁请在监护人指导下使用。'
+  };
+
+  function _injectStyles() {
+    if (document.getElementById(STYLE_ID)) return;
+    var style = document.createElement('style');
+    style.id = STYLE_ID;
+    style.textContent = [
+      '.bq-consent-overlay{position:fixed;inset:0;z-index:2147483200;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(12,20,15,0.55);}',
+      '.bq-consent-card{width:min(460px,100%);background:var(--bg-surface);color:var(--text-primary);border:1px solid var(--border-subtle);border-radius:16px;box-shadow:var(--shadow-lg);padding:24px 24px 20px;font-family:var(--font-sans,sans-serif);line-height:1.65;}',
+      '.bq-consent-title{font-family:var(--font-serif,serif);font-size:1.15rem;font-weight:600;margin:0 0 10px;}',
+      '.bq-consent-desc{font-size:0.88rem;color:var(--text-secondary);margin:0 0 14px;}',
+      '.bq-consent-check{display:flex;align-items:flex-start;gap:9px;font-size:0.85rem;color:var(--text-primary);margin:0 0 16px;cursor:pointer;}',
+      '.bq-consent-check input{width:16px;height:16px;margin-top:2px;accent-color:var(--accent-text);flex-shrink:0;}',
+      '.bq-consent-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;}',
+      '.bq-consent-btn{padding:8px 16px;border-radius:999px;font-size:0.86rem;font-family:inherit;cursor:pointer;border:1px solid var(--border-subtle);background:transparent;color:var(--text-primary);}',
+      '.bq-consent-btn--primary{background:var(--accent-text);border-color:var(--accent-text);color:#fff;}',
+      '.bq-consent-btn--primary:disabled{opacity:0.5;cursor:not-allowed;}',
+      '.bq-consent-links{font-size:0.8rem;margin:0 0 14px;}',
+      '.bq-consent-links a{color:var(--accent-text);text-decoration:underline;text-underline-offset:2px;}'
+    ].join('\n');
+    document.head.appendChild(style);
+  }
+
+  function _key(kind) { return 'tatabox_consent_v2_' + kind; }
+  function isConfirmed(kind) {
+    try { return localStorage.getItem(_key(kind)) === '1'; } catch (e) { return false; }
+  }
+
+  function ensure(kind) {
+    kind = String(kind || 'upload');
+    if (isConfirmed(kind)) return Promise.resolve(true);
+    if (typeof document === 'undefined' || !document.body) return Promise.resolve(true);
+    _injectStyles();
+    return new Promise(function (resolve) {
+      var lastFocus = document.activeElement;
+      var overlay = document.createElement('div');
+      overlay.className = 'bq-consent-overlay';
+      overlay.id = 'bq-consent-modal';
+      overlay.setAttribute('role', 'dialog');
+      overlay.setAttribute('aria-modal', 'true');
+      overlay.setAttribute('aria-labelledby', 'bq-consent-title');
+
+      var card = document.createElement('div');
+      card.className = 'bq-consent-card';
+
+      var title = document.createElement('h2');
+      title.className = 'bq-consent-title';
+      title.id = 'bq-consent-title';
+      title.textContent = TITLES[kind] || TITLES.upload;
+
+      var desc = document.createElement('p');
+      desc.className = 'bq-consent-desc';
+      desc.textContent = DESCS[kind] || DESCS.upload;
+
+      var links = document.createElement('p');
+      links.className = 'bq-consent-links';
+      var a1 = document.createElement('a');
+      a1.href = '#/privacy';
+      a1.textContent = '《隐私政策》';
+      a1.target = '_blank';
+      a1.rel = 'noopener';
+      var a2 = document.createElement('a');
+      a2.href = '#/rights';
+      a2.textContent = '《版权与下架政策》';
+      a2.target = '_blank';
+      a2.rel = 'noopener';
+      links.appendChild(a1);
+      links.appendChild(document.createTextNode(' · '));
+      links.appendChild(a2);
+
+      var label = document.createElement('label');
+      label.className = 'bq-consent-check';
+      var checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.id = 'bq-consent-checkbox';
+      var checkText = document.createElement('span');
+      checkText.textContent = '我已阅读并同意《隐私政策》；若我未满 14 周岁，已由监护人阅读并同意；14–17 周岁已在监护人指导下使用。';
+      label.appendChild(checkbox);
+      label.appendChild(checkText);
+
+      var actions = document.createElement('div');
+      actions.className = 'bq-consent-actions';
+      var cancel = document.createElement('button');
+      cancel.type = 'button';
+      cancel.className = 'bq-consent-btn';
+      cancel.id = 'bq-consent-cancel';
+      cancel.textContent = '取消';
+      var ok = document.createElement('button');
+      ok.type = 'button';
+      ok.className = 'bq-consent-btn bq-consent-btn--primary';
+      ok.id = 'bq-consent-ok';
+      ok.textContent = '同意并继续';
+      ok.disabled = true;
+
+      checkbox.addEventListener('change', function () { ok.disabled = !checkbox.checked; });
+
+      function close(result) {
+        try { if (overlay.parentNode) overlay.parentNode.removeChild(overlay); } catch (e) {}
+        document.removeEventListener('keydown', onKey);
+        if (result) {
+          try { localStorage.setItem(_key(kind), '1'); } catch (e) {}
+        }
+        try { if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus(); } catch (e) {}
+        resolve(!!result);
+      }
+      function onKey(e) {
+        if (e.key === 'Escape') { e.preventDefault(); close(false); }
+      }
+      cancel.addEventListener('click', function () { close(false); });
+      ok.addEventListener('click', function () { if (checkbox.checked) close(true); });
+      overlay.addEventListener('click', function (e) { if (e.target === overlay) close(false); });
+      document.addEventListener('keydown', onKey);
+
+      actions.appendChild(cancel);
+      actions.appendChild(ok);
+      card.appendChild(title);
+      card.appendChild(desc);
+      card.appendChild(links);
+      card.appendChild(label);
+      card.appendChild(actions);
+      overlay.appendChild(card);
+      document.body.appendChild(overlay);
+      try { checkbox.focus(); } catch (e) {}
+    });
+  }
+
+  window.BioQuestConsent = {
+    ensure: ensure,
+    isConfirmed: isConfirmed
+  };
+})();
 
 // M-01：显式挂载原全局入口，app.js 的 initApp / handleRoute 无需改动
 window.renderPrivacyPage = renderPrivacyPage;
