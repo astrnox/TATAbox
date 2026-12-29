@@ -21,8 +21,11 @@
   }
 
   // 服务商 → base_url + 默认模型
+  // 智谱说明：浏览器直连 open.bigmodel.cn 的 OPTIONS 预检不返回 CORS 头会被拦截；
+  // api.z.ai 的 coding 基址同 Key 可用且支持 CORS 预检与 SSE 流式（BYOK 直连用）。
+  // 无个人 Key 时不直连智谱，而是走 _aiFetch 的 Supabase Edge Function 代理。
   var PROVIDER_MAP = {
-    zhipu:       { base: 'https://open.bigmodel.cn/api/paas/v4', defaultModel: 'glm-4-flash', name: '智谱 GLM' },
+    zhipu:       { base: 'https://api.z.ai/api/coding/paas/v4', defaultModel: 'glm-4-flash', name: '智谱 GLM' },
     metaso:      { base: 'https://metaso.cn/api/v1', defaultModel: 'gpt-3.5-turbo', name: '秘塔 Metaso' },
     deepseek:    { base: 'https://api.deepseek.com/v1', defaultModel: 'deepseek-chat', name: 'DeepSeek' },
     qwen:        { base: 'https://dashscope.aliyuncs.com/compatible-mode/v1', defaultModel: 'qwen-turbo', name: '通义千问' },
@@ -33,14 +36,14 @@
 
   // 服务商 → 文生图模型（用于生成题目配图）
   var IMAGE_MODELS = {
-    zhipu:       { base: 'https://open.bigmodel.cn/api/paas/v4', model: 'cogview-3-flash', name: '智谱 CogView-3-Flash（免费）' },
+    zhipu:       { base: 'https://api.z.ai/api/coding/paas/v4', model: 'cogview-3-flash', name: '智谱 CogView-3-Flash（免费）' },
     siliconflow: { base: 'https://api.siliconflow.cn/v1', model: 'stabilityai/stable-diffusion-3-medium', name: '硅基流动 SD3' }
   };
 
   // 服务商 → 视觉多模态模型（用于图片 OCR、识图等）
   // 按优先级排序：1. 智谱 GLM-4V（中文 OCR 最强）2. 通义 Qwen-VL 3. SiliconFlow Qwen2-VL 4. NVIDIA Llama-Vision
   var VISION_MODELS = {
-    zhipu:       { base: 'https://open.bigmodel.cn/api/paas/v4', model: 'glm-4v-flash', name: '智谱 GLM-4V' },
+    zhipu:       { base: 'https://api.z.ai/api/coding/paas/v4', model: 'glm-4v-flash', name: '智谱 GLM-4V' },
     qwen:        { base: 'https://dashscope.aliyuncs.com/compatible-mode/v1', model: 'qwen-vl-plus', name: '通义 Qwen-VL' },
     siliconflow: { base: 'https://api.siliconflow.cn/v1', model: 'Qwen/Qwen2-VL-72B-Instruct', name: '硅基 Qwen2-VL' },
     nvidia:      { base: 'https://integrate.api.nvidia.com/v1', model: 'meta/llama-3.2-90b-vision-instruct', name: 'NVIDIA Llama-Vision' }
@@ -612,6 +615,121 @@
     return '';
   }
 
+  /* ============================================================
+   * Supabase Edge Function AI 代理（服务端持有内置 Key）
+   * ------------------------------------------------------------
+   * 无个人 Key（BYOK 未配置）时，浏览器不持有任何 LLM Key：
+   *   浏览器 --(anon JWT)--> Supabase Edge Function ai-proxy
+   *        --(服务端 ZHIPU_API_KEY)--> 智谱 api.z.ai
+   * Edge Function 把上游响应（SSE 流 / JSON）原样透传，前端
+   * _pumpSse / resp.json() 等后续处理逻辑完全不变。
+   * 有个人 Key 时仍直连服务商（BYOK），不经过代理。
+   * ============================================================ */
+  var _PROXY_UPSTREAM_BASES = [
+    'https://api.z.ai/api/coding/paas/v4',
+    'https://open.bigmodel.cn/api/paas/v4'
+  ];
+
+  /** 读取代理配置（js/core/config.js 注入；关闭/缺配置 → null） */
+  function _proxyConf() {
+    try {
+      var c = (typeof window !== 'undefined' && window.BQ_CONFIG) || {};
+      if (c.AI_PROXY_ENABLED === false) return null;
+      var url = typeof c.AI_PROXY_URL === 'string' ? c.AI_PROXY_URL.trim() : '';
+      var anon = typeof c.AI_PROXY_ANON_KEY === 'string' ? c.AI_PROXY_ANON_KEY.trim() : '';
+      if (!url || !anon) return null;
+      return { url: url, anon: anon };
+    } catch (e) { return null; }
+  }
+
+  /** 从智谱系直连 URL 提取上游路径（/chat/completions、/images/generations）；非智谱系返回 '' */
+  function _proxyPathFor(url) {
+    for (var i = 0; i < _PROXY_UPSTREAM_BASES.length; i++) {
+      var b = _PROXY_UPSTREAM_BASES[i];
+      if (url.indexOf(b) === 0) return url.slice(b.length);
+    }
+    return '';
+  }
+
+  /** 是否应走代理：无个人 Key + 代理已配置 + 目标是智谱系端点 */
+  function _shouldProxy(url) {
+    if (_getApiKey()) return false;   // 用户自带 Key → 直连（BYOK）
+    if (!_proxyConf()) return false;
+    return !!_proxyPathFor(url);
+  }
+
+  /** 无个人 Key 但代理可用 → 也算有可用凭证（canUse / 视觉 / 文生图放行） */
+  function _canAuth() {
+    return !!_getApiKey() || !!_proxyConf();
+  }
+
+  /**
+   * 代理自身故障（函数未部署 404 / 服务端 secret 未配置 503）→
+   * 把上游错误体替换成带中文指引的同状态响应；其余响应原样返回
+   * （含 SSE 流，绝不消费其 body）。
+   */
+  function _wrapProxyResp(resp) {
+    if (!resp || (resp.status !== 404 && resp.status !== 503)) return resp;
+    return resp.text().then(function (txt) {
+      var isFault = resp.status === 503
+        ? /proxy_not_configured/i.test(txt)
+        : /function not found|NOT_FOUND/i.test(txt);
+      var out = txt;
+      if (isFault) {
+        out = JSON.stringify({
+          error: {
+            message: resp.status === 503
+              ? 'AI 代理已部署但未配置服务端 Key（Supabase secret：ZHIPU_API_KEY）。请联系站长配置，或前往「我的 → 设置」填写自己的 Key 直连使用。'
+              : 'AI 代理尚未部署（Edge Function ai-proxy 未找到）。请联系站长部署 supabase/functions/ai-proxy，或前往「我的 → 设置」填写自己的 Key 直连使用。'
+          }
+        });
+      }
+      // 重放响应（404/503 不可能是正常 SSE，调用方只会读 text/json）
+      return {
+        ok: resp.ok,
+        status: resp.status,
+        headers: resp.headers,
+        text: function () { return Promise.resolve(out); },
+        json: function () { return Promise.resolve(JSON.parse(out)); }
+      };
+    });
+  }
+
+  /**
+   * 统一 AI 请求出口：
+   *   - 有个人 Key / 非智谱端点 / 代理关闭 → 原样直连（fetchWithRetry 含重试）；
+   *   - 无个人 Key 且目标为智谱系 → 改发 Edge Function 代理，
+   *     body 包成 { path, body }，Authorization 换成 Supabase anon JWT。
+   */
+  function _aiFetch(url, options) {
+    if (!_shouldProxy(url)) return fetchWithRetry(url, options);
+    var path = _proxyPathFor(url);
+    var bodyObj = null;
+    try { bodyObj = JSON.parse(options.body); } catch (e) {}
+    if (!bodyObj) return fetchWithRetry(url, options);
+
+    var conf = _proxyConf();
+    var proxied = {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + conf.anon,
+        'Accept': (options.headers && options.headers['Accept']) || '*/*'
+      },
+      body: JSON.stringify({ path: path, body: bodyObj }),
+      signal: options.signal
+    };
+    return fetchWithRetry(conf.url, proxied).then(_wrapProxyResp).catch(function (err) {
+      // 代理未部署时网关预检失败与断网同为 TypeError（fetchWithRetry 归为 NETWORK），
+      // 无法区分 → 文案同时给出两种排查方向
+      if (err && err.aiCode === AI_ERROR_CODES.NETWORK && err.message &&
+          err.message.indexOf('functions deploy') < 0) {
+        err.message += '（若刚启用代理：请确认已执行 supabase functions deploy ai-proxy；也可前往「我的 → 设置」配置个人 Key 直连）';
+      }
+      throw err;
+    });
+  }
+
   // 检查每日用量上限
   function getUsage() {
     try {
@@ -641,6 +759,8 @@
     if (data.count >= AI_DAILY_USAGE_LIMIT) return { ok: false, reason: '今日 AI 调用已达上限（' + AI_DAILY_USAGE_LIMIT + ' 次），明日 0:00 重置' };
     // P0-1/S-001 修复：无内置兜底 Key，一律 BYOK。未配置则给出配置引导。
     if (!_isValidKey(_getApiKey())) {
+      // 无个人 Key 但 Supabase Edge Function 代理可用 → 放行（Key 在服务端）
+      if (_proxyConf()) return { ok: true, useProxy: true, config: cfg };
       return { ok: false, reason: '尚未配置 AI API Key，请前往「我的 → 设置」填写你自己的免费 Key（智谱 glm-4-flash、DeepSeek 均有免费额度）。' };
     }
     return { ok: true, useBackend: false, config: cfg };
@@ -684,7 +804,7 @@
     return _scheduleAiRequest(function () {
       // P1-16：排队期间用户可能已中止（切换问题/停止生成）→ 静默结束
       if (opts.signal && opts.signal.aborted) return Promise.resolve();
-      return fetchWithRetry(url, {
+      return _aiFetch(url, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -724,7 +844,7 @@
     if (cfg.provider === 'metaso' && _metasoSubjectId()) {
       body.subject_id = _metasoSubjectId();
     }
-    fetchWithRetry(url, {
+    _aiFetch(url, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -791,7 +911,7 @@
     // Issue #136：流式对话（opts.onChunk / opts.stream 触发）
     if (wantsStream) {
       return _scheduleAiRequest(function () {
-        return fetchWithRetry(url, {
+        return _aiFetch(url, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -846,7 +966,7 @@
 
     // P1-16：非流式请求走调度器（限流 + 并发上限 + 同指纹并发去重）
     return _scheduleAiRequest(function () {
-      return fetchWithRetry(url, {
+      return _aiFetch(url, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -1083,7 +1203,7 @@
    */
   function visionRecognize(opts) {
     var cfg = loadConfig();
-    if (!_getApiKey()) {
+    if (!_canAuth()) {
       if (opts.onError) opts.onError(_makeError('未配置 AI API Key，无法使用视觉 OCR', AI_ERROR_CODES.NO_KEY));
       return Promise.reject(_makeError('未配置 AI API Key', AI_ERROR_CODES.NO_KEY));
     }
@@ -1119,7 +1239,7 @@
     return _scheduleAiRequest(function () {
       // P1-16：OCR 批量场景同样受速率限制/并发上限约束（防刷配额）
       if (opts.signal && opts.signal.aborted) return Promise.resolve('');
-      return fetchWithRetry(url, {
+      return _aiFetch(url, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -1155,14 +1275,14 @@
   // 检查当前配置是否支持视觉 OCR
   function hasVisionSupport() {
     var cfg = loadConfig();
-    // 必须有 API Key 且当前服务商在视觉模型表中（避免 DeepSeek/Kimi 误用智谱端点导致 401）
-    return !!_getApiKey() && !!VISION_MODELS[cfg.provider];
+    // 有凭证（个人 Key 或代理）且当前服务商在视觉模型表中（避免 DeepSeek/Kimi 误用智谱端点导致 401）
+    return _canAuth() && !!VISION_MODELS[cfg.provider];
   }
 
   // 检查当前配置是否支持文生图
   function hasImageGenSupport() {
     var cfg = loadConfig();
-    return !!_getApiKey() && !!IMAGE_MODELS[cfg.provider];
+    return _canAuth() && !!IMAGE_MODELS[cfg.provider];
   }
 
   /**
@@ -1175,7 +1295,7 @@
   function generateImage(opts) {
     opts = opts || {};
     var cfg = loadConfig();
-    if (!_getApiKey()) {
+    if (!_canAuth()) {
       var err = _makeError('未配置 AI API Key，无法使用文生图功能', AI_ERROR_CODES.NO_KEY);
       if (opts.onError) opts.onError(err);
       return Promise.reject(err);
@@ -1199,7 +1319,7 @@
       n: 1
     };
 
-    return fetchWithRetry(url, {
+    return _aiFetch(url, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -1366,7 +1486,12 @@
     METASO_SUBJECT_ID: _metasoSubjectId(),
     // Issue #187：错误码 + 分类器（各页面统一用 window.showAIError 展示）
     classifyError: classifyAIError,
-    ERROR_CODES: AI_ERROR_CODES
+    ERROR_CODES: AI_ERROR_CODES,
+    // Supabase Edge Function 代理诊断（是否启用 / 端点 / 是否会走代理）
+    proxyInfo: function () {
+      var conf = _proxyConf();
+      return { enabled: !!conf, url: conf ? conf.url : '', hasUserKey: !!_getApiKey() };
+    }
   };
 
   /* Issue #187：全局错误分类约定
