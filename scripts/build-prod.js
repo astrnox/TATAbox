@@ -152,6 +152,11 @@ function main() {
     }
   }
 
+  // 内置 AI Key 构建期注入：源码只有占位符，真实 Key 来自 CI secret（ZHIPU_API_KEY）；
+  // 必须在 SW 版本哈希之前执行，使缓存版本覆盖最终产物内容。
+  console.log('[build-prod] 2.5/3 注入内置 AI Key（ZHIPU_API_KEY）');
+  runScript('inject-builtin-key.js');
+
   console.log('[build-prod] 3/3 重写 SW 版本号 + 生成报告');
   const version = buildVersionHash();
   const swPath = path.join(DIST, 'sw.js');

@@ -14,12 +14,15 @@
     // Metaso 知识库 subject_id（AI 知识库检索）
     METASO_SUBJECT_ID: '2045811707737636864',
     // AI 导师内置免费模型（智谱 GLM）：用户未配置个人 Key 时的默认凭证。
+    // 【安全】源码树只允许出现占位符，真实 Key 由 CI 在构建期注入：
+    //   GitHub Actions secret（ZHIPU_API_KEY）→ scripts/inject-builtin-key.js
+    //   → 写入 dist 产物；占位符 / 空值一律视为「未配置」。
     // 注意：纯前端静态站的任何内置 Key 都会随页面下发、可被访问者看到；
-    // 仅用于免费额度体验，公开大规模分发请改用服务端代理（见 SECURITY.md）。
+    // 本方案只保证 Key 不进 git，不保证对站点访客保密；公开大规模分发请改服务端代理。
     AI_BUILTIN_ENABLED: true,
     AI_BUILTIN_PROVIDER: 'zhipu',
     AI_BUILTIN_MODEL: 'glm-4-flash',
-    AI_BUILTIN_ZHIPU_KEY: 'c4e389fcd6944f519fecd2cf83fc86b4.YToz1gupuQQd9YgW'
+    AI_BUILTIN_ZHIPU_KEY: '__BQ_BUILTIN_KEY__'
   };
 
   var cfg = {};

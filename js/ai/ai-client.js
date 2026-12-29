@@ -626,7 +626,8 @@
       var c = (typeof window !== 'undefined' && window.BQ_CONFIG) || {};
       if (c.AI_BUILTIN_ENABLED === false) return null;
       var key = typeof c.AI_BUILTIN_ZHIPU_KEY === 'string' ? c.AI_BUILTIN_ZHIPU_KEY.trim() : '';
-      if (!key || !_isValidKey(key)) return null;
+      // 占位符（未经过 CI 注入的源码/未配置 secret 的构建）视为未配置
+      if (!key || key.indexOf('__BQ_') === 0 || !_isValidKey(key)) return null;
       var provider = (typeof c.AI_BUILTIN_PROVIDER === 'string' && PROVIDER_MAP[c.AI_BUILTIN_PROVIDER])
         ? c.AI_BUILTIN_PROVIDER : 'zhipu';
       var model = (typeof c.AI_BUILTIN_MODEL === 'string' && c.AI_BUILTIN_MODEL.trim())

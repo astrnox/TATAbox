@@ -26,7 +26,10 @@ function freshAi(opts) {
     isRemember: () => false,
     whenReady: () => Promise.resolve()
   };
-  window.BQ_CONFIG = opts.config || {};
+  window.BQ_CONFIG = Object.assign({
+    // 源码里是占位符，真实 Key 由 CI 注入；单测显式提供测试 Key 模拟注入后的产物
+    AI_BUILTIN_ZHIPU_KEY: 'unit-test-builtin-key-0001'
+  }, opts.config || {});
   if (opts.provider) {
     localStorage.setItem('tatabox_ai_key_config', JSON.stringify({ provider: opts.provider, model: '' }));
   }
@@ -72,5 +75,13 @@ describe('内置免费 AI 模型（智谱 GLM-4-Flash）', () => {
     const cfg = Ai.loadConfig();
     expect(cfg.provider).toBe('zhipu');
     expect(cfg.model).toBe('glm-4-flash');
+  });
+
+  test('源码树 config.js 只含占位符，真实 Key 不进 git（CI 同款门禁）', () => {
+    const src = require('fs').readFileSync(CONFIG_PATH, 'utf8');
+    const m = /AI_BUILTIN_ZHIPU_KEY\s*:\s*("[^"]*"|'[^']*')/.exec(src);
+    expect(m).not.toBeNull();
+    const value = m[1].slice(1, -1);
+    expect(value === '' || value === '__BQ_BUILTIN_KEY__').toBe(true);
   });
 });

@@ -3,7 +3,8 @@
 ## Unreleased — P0 止血
 
 ### AI 导师内置免费模型（2026-12-29）
-- `js/core/config.js` 新增内置智谱免费模型配置（`AI_BUILTIN_ENABLED` / `AI_BUILTIN_MODEL=glm-4-flash` / `AI_BUILTIN_ZHIPU_KEY`），`js/ai/ai-client.js` 在用户未配置个人 Key 时自动回退到内置免费模型，个人 Key 仍优先；`usingBuiltinKey()` 暴露当前是否使用内置模型。
+- `js/core/config.js` 新增内置智谱免费模型配置（`AI_BUILTIN_ENABLED` / `AI_BUILTIN_MODEL=glm-4-flash`），`js/ai/ai-client.js` 在用户未配置个人 Key 时自动回退到内置免费模型，个人 Key 仍优先；`usingBuiltinKey()` 暴露当前是否使用内置模型。
+- **内置 Key 改 GitHub secret 构建期注入**：源码 `js/core/config.js` 只保留占位符 `__BQ_BUILTIN_KEY__`（视为未配置）；新增 `scripts/inject-builtin-key.js`（`build:prod` 自动调用，读 `ZHIPU_API_KEY` 写入 dist，无 secret 则置空）与 `--check` 源码门禁（CI 防真实 Key 进 git）；新增 `.github/workflows/deploy-pages.yml`（secret 注入 → 构建 dist → GitHub Pages Actions 部署），启用需在仓库 Settings 配置 `ZHIPU_API_KEY` secret 并把 Pages Source 切为 “GitHub Actions”。
 - 智谱端点切换：`open.bigmodel.cn/api/paas/v4` 浏览器预检不返回 CORS 头会被拦截，改为 `api.z.ai/api/coding/paas/v4`（同 Key 可用、支持 CORS 与 SSE 流式），CSP `connect-src` 增加 `api.z.ai`（index.html / web/index.html / .htaccess）。
 - AI 导师页欢迎区显示「当前模型：glm-4-flash（内置免费）」，设置页说明留空即用内置免费模型；内置开关关闭或额度耗尽时仍给出配置引导。
 - 无障碍修复（/tutor）：暂停/停止按钮补常驻 `aria-label`（移除 pause 的 `aria-hidden` hack），欢迎文案 `#888→#5f6f63` 满足 4.5:1；14 路由 axe 扫描 critical=0 serious=0 contrast=0。

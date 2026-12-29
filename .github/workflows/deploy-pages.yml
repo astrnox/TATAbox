@@ -1,0 +1,83 @@
+# TATABOX GitHub Pages 部署（Actions 构建 + 部署 dist/）
+#
+# 为什么不用「直接托管仓库根目录」：
+#   静态站的内置 AI Key 必须在构建期从 secret 注入（scripts/inject-builtin-key.js），
+#   源码树永远只保留占位符 __BQ_BUILTIN_KEY__，Key 不进 git。
+#
+# 启用步骤（一次性，需要仓库管理员权限）：
+#   1. Settings → Secrets and variables → Actions → New repository secret
+#        Name:  ZHIPU_API_KEY
+#        Value: <智谱 API Key>
+#   2. Settings → Pages → Build and deployment → Source 选 “GitHub Actions”
+#   3. push 到 main 后本工作流自动构建并部署
+#
+# 安全边界（务必知悉）：Key 会出现在部署后的 JS 产物里，任何访客可通过
+#   查看源码提取——本方案保护的是 git 仓库不泄密，不是对访客保密。
+#   公开大规模分发请改用服务端代理（Cloudflare Worker 等）。
+
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: 构建 dist（注入 secret）
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          # videos/*.mp4 与大 PDF 走 Git LFS，不拉取会把指针文本当资源发布（H-05）
+          lfs: true
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: 源码 Key 门禁（防真实 Key 进 git）
+        run: node scripts/inject-builtin-key.js --check js/core/config.js
+
+      - name: 生产构建（secret 注入 dist）
+        env:
+          ZHIPU_API_KEY: ${{ secrets.ZHIPU_API_KEY }}
+        run: |
+          npm run build:css
+          npm run build:prod
+          npm run verify:prod
+
+      - name: 配置 Pages
+        uses: actions/configure-pages@v5
+
+      - name: 上传 Pages 产物
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    name: 部署到 GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: 部署
+        id: deployment
+        uses: actions/deploy-pages@v4

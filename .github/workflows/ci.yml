@@ -82,6 +82,11 @@ jobs:
           done
           exit $fail
 
+      - name: 内置 AI Key 源码门禁（防真实 Key 进 git）
+        # 源码只允许占位符 __BQ_BUILTIN_KEY__ / 空串；真实 Key 只允许
+        # 经 secrets.ZHIPU_API_KEY 在 deploy-pages 构建期注入 dist。
+        run: node scripts/inject-builtin-key.js --check js/core/config.js
+
       - name: ESLint 静态检查（M-02）
         run: npm run lint:code
 
