@@ -297,7 +297,7 @@ function injectTutorStyles() {
     '.tutor-welcome {',
     '  text-align: center;',
     '  padding: 60px 20px 20px;',
-    '  color: #888;',
+    '  color: #5f6f63;', // #888 在 #f0f2f5 上仅 3.16:1，不满足 WCAG AA 4.5:1
     '}',
     '.tutor-welcome-icon {',
     '  width: 64px;',
@@ -492,15 +492,17 @@ function _setStreamPhase(phase) {
         '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><polygon points="6,4 20,12 6,20"/></svg>';
     } else {
       pauseBtn.disabled = true;
-      pauseBtn.removeAttribute('aria-label');
-      pauseBtn.title = '';
+      // 无障碍：禁用态也保留可辨识名称（axe button-name），不移除 aria-label
+      pauseBtn.setAttribute('aria-label', '暂停输出');
+      pauseBtn.title = '暂停输出';
       pauseBtn.innerHTML =
         '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
     }
   }
   if (stopBtn) {
     stopBtn.disabled = !(phase === 'streaming' || phase === 'paused');
-    stopBtn.title = stopBtn.disabled ? '' : '停止输出';
+    stopBtn.title = '停止输出';
+    stopBtn.setAttribute('aria-label', '停止输出');
   }
   var sendBtn = document.getElementById('tutor-send');
   if (sendBtn) sendBtn.disabled = (phase !== 'idle');
@@ -1176,10 +1178,10 @@ function renderTutorPage(target) {
     '<button class="tutor-export tutor-kb-entry" id="tutor-kb-btn" title="我的知识库" aria-pressed="false" aria-label="我的知识库">' +
     '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>' +
     '</button>' +
-    '<button class="tutor-ctrl tutor-pause" id="tutor-pause" disabled title="" aria-hidden="true">' +
+    '<button class="tutor-ctrl tutor-pause" id="tutor-pause" disabled title="暂停输出" aria-label="暂停输出">' +
     '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>' +
     '</button>' +
-    '<button class="tutor-ctrl tutor-stop" id="tutor-stop" disabled title="">' +
+    '<button class="tutor-ctrl tutor-stop" id="tutor-stop" disabled title="停止输出" aria-label="停止输出">' +
     '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.2"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>' +
     '</button>' +
     '<div class="tutor-input-wrap">' +

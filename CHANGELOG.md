@@ -4,7 +4,9 @@
 
 ### AI 导师内置免费模型（2026-12-29）
 - `js/core/config.js` 新增内置智谱免费模型配置（`AI_BUILTIN_ENABLED` / `AI_BUILTIN_MODEL=glm-4-flash` / `AI_BUILTIN_ZHIPU_KEY`），`js/ai/ai-client.js` 在用户未配置个人 Key 时自动回退到内置免费模型，个人 Key 仍优先；`usingBuiltinKey()` 暴露当前是否使用内置模型。
+- 智谱端点切换：`open.bigmodel.cn/api/paas/v4` 浏览器预检不返回 CORS 头会被拦截，改为 `api.z.ai/api/coding/paas/v4`（同 Key 可用、支持 CORS 与 SSE 流式），CSP `connect-src` 增加 `api.z.ai`（index.html / web/index.html / .htaccess）。
 - AI 导师页欢迎区显示「当前模型：glm-4-flash（内置免费）」，设置页说明留空即用内置免费模型；内置开关关闭或额度耗尽时仍给出配置引导。
+- 无障碍修复（/tutor）：暂停/停止按钮补常驻 `aria-label`（移除 pause 的 `aria-hidden` hack），欢迎文案 `#888→#5f6f63` 满足 4.5:1；14 路由 axe 扫描 critical=0 serious=0 contrast=0。
 - 安全提示：纯前端静态站内置 Key 会随页面下发，仅适合个人/小范围免费额度体验，公开分发建议改走服务端代理。
 
 ### P1-2 / P1-3 / P1-4 / P1-6 / P1-7 / P1-8 / P1-9 / P1-10（2026-12-29）
